@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep: #060914;
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.34);
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: #f4f7ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Wielowarstwowa scena Aurora Liquid Glass */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(48rem 36rem at 12% 14%, rgba(168, 85, 247, 0.28), transparent 70%),
+    radial-gradient(44rem 34rem at 88% 20%, rgba(34, 211, 238, 0.24), transparent 70%),
+    radial-gradient(48rem 38rem at 52% 90%, rgba(236, 72, 153, 0.18), transparent 72%),
+    linear-gradient(180deg, #050711 0%, #0b1126 55%, #060814 100%);
+}
+
+.liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.025) 100%),
+    rgba(16, 22, 42, 0.56);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 22px 50px -18px rgba(0, 0, 0, 0.72);
+}
+
+.liquid-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 100%),
+    rgba(19, 26, 49, 0.62);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 24px 48px -16px rgba(0, 0, 0, 0.75);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.22s, box-shadow 0.22s;
+}
+
+.liquid-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 211, 238, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 28px 60px -14px rgba(34, 211, 238, 0.35);
+}
