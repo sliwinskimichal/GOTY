@@ -30,6 +30,7 @@ Pełna lista źródeł z licencjami: [zrodla.md](zrodla.md).
 | [12-diagnoza-obrazu.md](12-diagnoza-obrazu.md) | Objaw i przyczyna, dopasowanie do wzorca, szarpanie, wiarygodny pomiar |
 | [13-dzwiek.md](13-dzwiek.md) | Szyny, głośność, muzyka reagująca na grę |
 | [14-interfejs-i-telefon.md](14-interfejs-i-telefon.md) | Układ na telefonie, interfejs bez ramek, pierwsza klatka |
+| [15-frontlines-roblox.md](15-frontlines-roblox.md) | Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki |
 
 ## Zasada nadrzędna
 
