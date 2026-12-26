@@ -69,3 +69,18 @@ Warstwy zależą od siebie w jedną stronę: **ekspozycja i krzywa → słońce 
 - Nazwij rodzaj zmiany **przed** sprawdzeniem: „obraz ma być identyczny” sprawdza się bajt w bajt, „ma być lepszy” porównuje się wycinkami obok siebie.
 - Próg tolerancji bierz z porównania tej samej wersji z samą sobą. Dopiero różnica większa od niego coś znaczy.
 - Porównuj wycinki w powiększeniu, nie całe kadry. Całość ukrywa wszystko, co mniejsze od kilku procent.
+
+## Cztery liczby, które łapią płaski kadr (Hushfall) **[K]**
+
+Mierzone na samym świecie: interfejs, broń i minimapa zasłonięte. Jasność 0–255.
+
+| Miara | Podłoga | Dlaczego |
+|---|---|---|
+| Rozpiętość (95. minus 5. percentyl) | ≥ 130 | w kadrze jest prawdziwa ciemność i prawdziwe światło |
+| Udział jasnych (powyżej 180) | 2–15 % | coś jest najjaśniejsze i nie jest to całe niebo |
+| Udział ciemnych (poniżej 40) | 12–55 % | ciemność istnieje, a da się grać |
+| Udział barwnych (nasycenie > 0,2) | ≥ 50 % | miejsce ma swoją barwę |
+
+- **To podłoga, a nie nagroda.** Najbrzydszy kadr zestawu miał rozpiętość 173 dzięki bladoszaremu niebu. Liczby wyłapują kandydatów, a decyduje oko.
+- Dwa typowe odcienie: policzyć, jaki udział barwnych pikseli mają dwa najczęstsze z dwunastu koszyków. Brak pary ciepły–zimny to sygnał do zmiany lamp.
+- Czytelność przeciwnika mierzyć jako różnicę jasności między nim a pierścieniem tła wokół. Bohater w barwie tła odróżnia się odcieniem, a nie jasnością, i to też trzeba sprawdzić.

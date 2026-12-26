@@ -87,3 +87,12 @@ Większość liczb zebrał projekt `m4bwav/game-juice` (MIT) z książek i wykł
 - Wstrząs i odłamki robią więcej niż sam wybuch. Autor uważa, że pracę w DICE dała mu ruszona kamera, a nie dym.
 - Wstrząs musi mieć granicę odległości. Bez niej cała mapa trzęsła się od każdego pocisku.
 - Ślad na ziemi i toczący się gruz opowiadają wybuch komuś, kto patrzył w inną stronę.
+
+## Kamera z tyłu na stoku (Versant, MIT) **[K]**
+
+- Nachylenie liczyć **wzdłuż kierunku jazdy**, a nie samego terenu. Surowe nachylenie opuszcza wzrok tak samo w dół i pod górę.
+- To nachylenie wygładzać osobno, bo ostry skręt przez stok przechyla horyzont o ok. 34° w kilka klatek.
+- Wysokość kamery to większa z dwóch: wysokość nad postacią albo grunt **pod kamerą** plus zapas. Inaczej garb z tyłu wchodzi w obiektyw.
+- Nigdy nie wygładzać położenia w świecie. Filtr na poruszającym się obiekcie spóźnia się o prędkość podzieloną przez tempo (3,2 m przy pełnym zjeździe). Wygładza się tylko mały odstęp od ciała.
+- Kąt widzenia rośnie z prędkością, a przechył to dziesiąta część przechyłu postaci.
+- Krótkie opuszczenie wzroku przy przyspieszaniu, najwyżej 0,06 rad, z powrotem do zera przy stałej prędkości.

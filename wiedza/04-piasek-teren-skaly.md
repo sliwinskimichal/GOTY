@@ -111,3 +111,31 @@
 - Upraszczanie siatek zostawia dwie liczby na wierzchołek (x, y), a wysokość czyta się z mapy. Osiem bajtów na wierzchołek, zachowana sylwetka i duże trójkąty, które karty graficzne lubią bardziej niż drobne.
 - Tekstura całego terenu liczona na żądanie w kafelkach (wirtualna) to rozwiązanie dla świata otwartego. Dla gry na szynach zbędne: wiadomo z góry, co i kiedy będzie widać.
 - Podobnie w Far Cry 5: maska unikalna o niskiej rozdzielczości razem z powtarzalną maską szczegółu, a jedno przesunięcie progu animuje wietrzenie albo zasypywanie.
+
+## Cień terenu za zasięgiem mapy cieni (wolffe/three.js-skills, MIT) **[K]**
+
+- W wierzchołku terenu osiem kroków w stronę słońca: 8, 14, 24, 40, 65, 105, 170, 270 m. W każdym `h(d) − (wysokość + tan(słońca)·d + 1,5 m)`, z tego maksimum, przejście na 4 m, siła 0,7.
+- Zastąpiło daleką kaskadę zajmującą 64 MB. Działa, gdy tangens wysokości słońca jest niższy od ok. 0,6, czyli dokładnie wtedy, gdy długie cienie robią obraz.
+- Narasta z wysokością słońca (sinus 0,02–0,12), a tangens nigdy poniżej 0,02, bo przy horyzoncie marsz nie ma końca.
+- Bliska kaskada nie krótsza niż ok. 100 m, bo inaczej widać miejsce zmiany.
+- Ten sam wynik w południe służy za tanie zaciemnienie dolin.
+
+## Dokładny cień skały jedną elipsą (Versant, MIT) **[K]**
+
+Bryła podobna do elipsoidy rzuca na płaski grunt **dokładnie elipsę**. Nie potrzeba tekstury, mapy cieni ani plamy styku.
+
+- Trzy osie elipsoidy (kierunek razy półoś) rzutować na dwie osie na ziemi: w poprzek słońca i od słońca. Drugi wiersz dostaje jeszcze `wysokość·(1/tan(słońca))`. Z macierzy 2×3 powstaje forma `Q = (M·Mᵀ)⁻¹`, czyli trzy liczby na skałę.
+- W pikselu `e = pᵀQp`, krycie `1 − smoothstep(0,18, 1, √e)`. Mieszanie przez mnożenie, więc kolejność nie ma znaczenia.
+- **Zakopana część skały nie rzuca cienia.** Liczyć tylko wystającą kopułę: spłaszczyć pionowo do zakresu od piasku do szczytu, a środek elipsy odsunąć od słońca o `0,5·wysokość·(1/tan)`. Bez tego skała stoi w środku własnego cienia.
+- Rozmiar brać z prawdziwych rozmiarów siatki, a nie ze średniego promienia, bo na płaskiej skale daje połowę wysokości.
+- Łatka z kilkunastu trójkątów kładzie się na terenie w shaderze wierzchołków tym samym wzorem, którym rysowany jest grunt.
+- **Jedna bryła ma albo cień z mapy, albo rysowany.** Oba naraz ciemnią to samo miejsce dwa razy i żadne przejście tego nie ukryje.
+- Dla drzew i posągów zamiast elipsy sylwetka namalowana raz od strony słońca i położona na grunt jednym ścięciem.
+- Warunek: rzadko ustawione obiekty (pokrycie poniżej 1 % gruntu). Gęsto ustawione cienie ciemnią się nawzajem.
+
+## Powierzchnia śniegu i piasku w ruchu (Versant, MIT) **[K]**
+
+- Krok pochodnej przy liczeniu normalnej rośnie z odległością (`0,35 + 0,05·odległość`). Znika drżenie drobnych fal w dali bez mapy normalnych.
+- Iskry: jedna na komórkę 0,25 m, tylko 20 % komórek, mały krążek, mruganie `pow(0,5+0,5·sin(t·(2,5+6r)+30r), 8)`, wygaszone między 120 a 340 m. **Cień słońca gasi iskry**, inaczej świecą w cieniu i kłamstwo wychodzi na jaw.
+- Przy bardzo niskim słońcu brakuje odbić od nieba: podłoga `albedo·0,40` zastępuje je i bryły nie robią się czarne.
+- Czas i współrzędne świata zawijać do małego zakresu, zanim trafią do `float32`. Po kilku kilometrach iskry i fale zaczynają skakać.

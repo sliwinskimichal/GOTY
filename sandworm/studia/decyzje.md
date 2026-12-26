@@ -90,6 +90,20 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 **Skala**
 
 - Każde miejsce przejść dwa razy: raz dla czerwia, raz dla jeźdźca. Schody, drzwi i ptaki mierzone człowiekiem.
+**Kolejność prac: najpierw miejsca, potem silnik** (pomiar z Hushfall, 68 map)
+
+- Przebiegi na całą scenę podniosły tam medianę ledwo widocznie, a jedna ręcznie ułożona mapa skoczyła z ostatniego miejsca do czołówki. Dlatego przed GTAO, tablicami barw i lokalną krzywą tonów powstaje po jednym **ręcznie ułożonym kadrze na każdy akt**: światło z niebem, jeden wielki punkt orientacyjny, ustawiony widok.
+- Dla każdego aktu zapisać jednym zdaniem, czego jest to obraz, zanim powstanie bryła.
+- Pierwsza sekunda po starcie: cel albo olbrzym na linii jazdy, nigdy pusty piasek w mgle.
+- Każdy z tych kadrów przechodzi przez cztery liczby z rozdziału 12 i przez porównanie w ciemno z obecną wersją.
+
+**Technika do wzięcia**
+
+- Cień wydm dalej niż 430 m: osiem kroków `groundH` w stronę słońca liczone w wierzchołku.
+- Skały i kolumny poza kaskadą: cień jako dokładna elipsa ułożona na piasku. Kto ma cień z mapy, ten nie dostaje drugiego.
+- Bryzgi piasku z wysokością nad ziemią zapisaną w cząstce, bez czytania głębi.
+- Przejście między panoramami aktów z wagą zależną od chmur. Panoramy na próbę z CC0 z `dl.polyhaven.org`.
+- Czerw potrzebuje naraz trzech śladów styku z piaskiem: ciemnego pasa, cienia pod sobą i czegoś wyrzucanego na boki.
 
 ## Ryzyka znalezione w obecnym kodzie (do naprawy przy budowie)
 

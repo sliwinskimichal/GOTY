@@ -170,3 +170,18 @@ Niezależne potwierdzenie przepisu na falę spod olbrzyma.
 - Najpierw cały efekt w brzydkiej wersji, potem szlif. Najczęstszy błąd: godziny nad doskonałą symulacją, która w grze nie działa.
 - **Realistyczna pogoda to nie cząstki, tylko zmiana wszystkiego:** mgły, barwy, materiałów i obrazu końcowego, i to powoli. Burza piaskowa w małej grze to dym wokół postaci, gęstsza mgła, pomarańczowa barwa i zmiana obrazu.
 - Chmura ze zdjęcia lub filmu jako podstawa, a symulacja tylko tego, czego brakuje.
+
+## Pióropusz spod nart bez drugiego renderowania sceny (Versant, MIT) **[K]**
+
+Zwykły sposób na miękki styk dymu z ziemią wymaga tekstury głębi. Tutaj wystarcza jedna liczba na cząstkę.
+
+- **Każdy kłąb niesie swoją wysokość nad ziemią.** Rogi kwadratu podnoszą się o `viewMatrix[1].x·róg.x + viewMatrix[1].y·róg.y`, a piksel gaśnie `smoothstep(0, 0,4 m, wysokość)`. Znika twarda linia przecięcia.
+- Przy patrzeniu prosto w dół kwadrat leży płasko i cały by zgasł. Ratunek: `wysokość + wzniesienie + miękkość·(1 − clamp(rozpiętość/miękkość, 0, 1))`.
+- **„Rzucone, a nie urodzone”:** obwiednia `smoothstep(0, 0,10, wiek)·(1 − smoothstep(0,32, 1, wiek))`. Szybkie wejście, długie znikanie.
+- Kłąb to 5–9 miękkich płatków i 90 drobnych kryształków z przezroczystym brzegiem, w atlasie 2×2 z obrotem i drganiem proporcji. Jedna plama Gaussa zawsze wygląda jak kropka z komputera.
+- Liczby na człowieka: życie 0,85 s ± 45 %, połowa wielkości 0,18 m i 0,62 m przyrostu, 300 sztuk na sekundę przy pełnym skręcie, 38 w pierścieniu lądowania, najwyżej 26 na klatkę z jednego źródła.
+- Wyrzut 3,4 m/s w bok i 2,1 w górę, plus **55 % prędkości postaci**. Opór 2,9/s policzony dokładnie, grawitacja 5,6 (lżej niż w naturze).
+- Kolor od cienia do słońca zmienia się z wysokością. Światło z przodu: `pow(max(dot(widok, słońce), 0), 3)·0,42`. Przy samej kamerze (1,6 m) wygasić.
+- Opadły kłąb staje (prędkość ×0,35) i topi się jako niski kopiec, zamiast znikać w powietrzu.
+- Pula 900, przy braku miejsca ginie najstarsza z trzech losowych. Martwe zamieniane z ostatnią, a na kartę idzie tylko żywy początek tablicy.
+- **Te same liczby sterują pyłem i dźwiękiem**, więc nigdy się nie rozjeżdżają.

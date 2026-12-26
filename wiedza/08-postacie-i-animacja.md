@@ -44,3 +44,21 @@
 - Drobne potknięcia i zawahania ożywiają bestię bardziej niż dokładność.
 - Projekt potwora zaczyna się od pytania, **co robi graczowi**. Pierwsza wersja z kul i walców, w skali gry i w ruchu. Większość projektów w DREDGE zmieniła się dopiero po takich próbach.
 - Kolosy z Shadow of the Colossus mieszają zwierzę, minerał i roślinę: coś znajomego (zwierzę, posąg, robot) zbudowane z rzeczy, które do niego nie pasują.
+
+## Sylwetki policzone zamiast ocenionych (Hushfall) **[K]**
+
+- Narysować każdą postać na czarno w tej samej skali i policzyć, jaką część wspólną mają dwie sylwetki. Trzy różne postacie miały 0,82–0,91, czyli z daleka były jedną. Po przebudowie 0,50–0,54, reszta poniżej 0,47. Cel: poniżej 0,5.
+- Poniżej pewnej wartości nie zejdzie się samą bryłą, bo wysokość i szerokość trzyma obszar trafienia. Wtedy rozdzielają: odcień, wysokość rekwizytu, nakrycie głowy, ruch.
+- Każda zmiana projektu wyszła z prawdziwego renderu, nie z rysunku: płatki aureoli czytały się jak kwiat, a dzwon na piersi jak latarnia. Rysunek koncepcyjny nie wykrywa pomyłki w odczycie.
+- Rekwizyt po jednej stronie ciała (dzwon na ramieniu) odróżnia mocniej niż ozdoby rozłożone równo. Twarz powstaje przypadkiem, gdy róg jest pośrodku, a kule pod nim.
+- Profil obracanej bryły zapisany od góry do dołu daje siatkę wywróconą na lewą stronę. Kielich wygląda wtedy jak lejek i nikt nie wie dlaczego.
+- Zanim skończą się poprawki geometrii, scalić nieruchome części jednego stawu w jedną siatkę. Przy śpiącym wrogu całość w jedną.
+
+## Ludzie z kodu: lista wad z jedenastu rund (Tides of Fortune) **[K]**
+
+- Kończyny jak rury, dłonie jak pastylki, stopy jak klocki. Potrzebne: tors w bryle, dłoń z 3–4 części, but z obcasem, fałdy płaszcza.
+- **Manekiny na siedem głów.** Ludzkie proporcje z daleka są nieczytelne. Głowa ×1,15–1,25, dłonie ×1,2, podudzia −8 %, trzy różne sylwetki (krępa, brzuchata, chuda).
+- Tłum z jednej pozy: osiem osób z tą samą pięścią w górze. Trzeba 6–8 póz, przesunięcia w fazie, dwóch, trzech rzędów na różnych wysokościach.
+- Twarz mająca 25–50 pikseli to dwie kropki i broda. Albo kamera bliżej, albo jasne światło tylko na postaci i zimny brzeg od tyłu.
+- Obrys tuszem na jednych, a na sąsiadach nie, robi z nich naklejki. Obrys dostają wszyscy albo nikt.
+- Jeden ciepły kolor twarzy i jaśniejsza głowa wystarczą na 20 m. Zmarszczki nie.

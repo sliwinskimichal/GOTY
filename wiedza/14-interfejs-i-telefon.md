@@ -29,3 +29,20 @@
 - Składany telefon: zmiana rozmiaru w locie bez przeładowania i bez skoku kamery. Chwalone jako „najlepsze, co widziano na składanym”.
 - Funkcja dostępna tylko z klawiatury jest na telefonie niewidoczna. Przycisk pojawia się w chwili, gdy ma sens.
 - Zapis stanu w `visibilitychange`, bo na telefonie nikt nie „zamyka” gry.
+
+## Napisy na żywym obrazie (Tides of Fortune) **[K]**
+
+- **Przezroczystość pojemnika z tekstem zawsze 1.** Stan nieaktywny pokazuje kolor i kropkowana ramka, a nie wyblakły napis.
+- Tekst na scenie 3D leży na ciemnej płytce o kryciu 0,85 z cienkim obrzeżem. Krycie 0,5–0,72 zawodziło na jasnym niebie.
+- Kontrast mierzyć na **prawdziwym tle**, w dzień, w nocy i w burzy: 4,5:1, a od 24 pikseli 3:1. Skrypt sprawdza każdy widoczny napis i przerywa budowę poniżej progu.
+- Najmniejszy tekst 13 px, najmniejszy znak klawisza 12 px. Ognisko klawiatury ma własny obrys.
+- Jedna klasa przycisku działania w całej grze, druga tylko na decyzje bez powrotu, najwyżej jedna taka na ekran.
+- Napis przycisku: czasownik i krótki dopełniacz, bez kropki. Cena po znaku „·”.
+
+## Dotyk w grze z widokiem z oczu (Hushfall) **[K]**
+
+- Gałka pływająca: pojawia się tam, gdzie palec dotknie lewej połowy. Prawa strona: przeciąganie wszędzie, gdzie nie ma przycisku.
+- Kciuk, który strzela, nie może się rozglądać. Drugi przycisk strzału po stronie gałki to najprostszy ratunek.
+- Przyciski znikają po użyciu myszy, klawiatury albo pada.
+- iPhone nie ma pełnego ekranu w karcie. Zamiast przycisku pokazać krótką podpowiedź „dodaj do ekranu początkowego” i mieć plik manifestu.
+- Blokada obrotu działa tylko w pełnym ekranie i nie wszędzie, więc gra musi przeżyć obrót.

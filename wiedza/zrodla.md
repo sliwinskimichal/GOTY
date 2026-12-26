@@ -32,6 +32,10 @@ Licencje sprawdzone w plikach repozytoriów w grudniu 2026. Przed przeniesieniem
 | [SnapdragonGameStudios/snapdragon-gsr](https://github.com/SnapdragonGameStudios/snapdragon-gsr) | BSD-3-Clause | skalowanie obrazu z wyostrzaniem |
 | [keijiro/ThreeDScans](https://github.com/keijiro/ThreeDScans) | bez ograniczeń (`Acknowledgement.txt`) | skany rzeźb |
 | [web-0/Dunerider](https://github.com/web-0/Dunerider), [Ayushman-00/Mirage-of-Solara](https://github.com/Ayushman-00/Mirage-of-Solara) | brak lub nieustalona: tylko oglądać | kadry |
+| [wolffe/three.js-skills](https://github.com/wolffe/three.js-skills) | MIT | niebo z fotografii, cień dalekiego terenu, słownik brył |
+| [red-reddington/web-demos](https://github.com/red-reddington/web-demos) (Versant i inne) | MIT | pióropusz śniegu bez tekstury głębi, cień jako elipsa, kamera na stoku, wiatr z szumu |
+| [sumosizedginger/Hushfall](https://github.com/sumosizedginger/Hushfall) | kod MIT, **grafika, mapy i dokumenty zastrzeżone: brać wnioski** | pomiar kadrów przed i po, pierwszy obraz mapy, miara zabawy, test na trzech osobach |
+| [silvestroz/tides-of-fortune](https://github.com/silvestroz/tides-of-fortune) | **PolyForm Noncommercial: brać wnioski, nie kod** | recenzent w ciemno, jedenaście rund krytyki, kontrast napisów |
 
 ## Artykuły, wykłady i strony (głównie ze streszczeń)
 

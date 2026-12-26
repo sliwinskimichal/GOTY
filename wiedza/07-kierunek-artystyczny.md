@@ -69,3 +69,47 @@ Z rozmowy z autorami odnowionej wersji (Bluepoint, 2018), z analizy oprawy (Four
 - **Ostateczne kamery zaraz po szarych bryłach.** Szczegóły dostaje tylko to, co naprawdę widać. Do każdego przedmiotu 3–6 zdjęć wzorcowych.
 - Trzy plany (bliski, średni, daleki), linie uciekające w głąb, piasek nasypany na wszystko, co patrzy w górę. (Voron, 2025)
 - Planeta na niebie: poświata atmosfery tylko od strony słońca, reszta tarczy wtapia się w dzienną mgłę. Niskie słońce daje bogatszy kolor. (Barbieux, 2017)
+
+## Co naprawdę podniosło obraz: jeden projekt, pomiar przed i po (Hushfall, 68 map) **[K]**
+
+Autor (z agentem) dołożył do silnika cienie słońca, wypieczone światło lamp, mgłę odległości, poświatę, snopy światła i automatyczną linię horyzontu, a potem policzył 68 kadrów przed i po.
+
+- **Przebiegi obejmujące cały silnik dały prawie nic.** Mediana rozpiętości jasności 129 → 135 (na 255), udział jasnych pikseli 0,7 → 0,9 %. Map spełniających wszystkie progi było 11, a zrobiło się 8.
+- **Jedna mapa ustawiona ręcznie dała skok z ostatniego miejsca do czołówki**: rozpiętość 159, jasnych 4,8 %, barwnych 88 %. Trzy zmiany: lepsze niebo razem ze światłem, jeden punkt orientacyjny, widok wybrany ręką.
+- Wniosek na każdy projekt: najpierw miejsca układane ręcznie, dopiero potem kolejny efekt w silniku.
+- **Mierzyć przepaść między najlepszym a typowym kadrem.** „Dwa kadry dostałyby spotkanie u inwestora, typowy by je przegrał”. Praca nad najlepszym nic już nie zmieniała.
+
+Co miał dobry kadr, a czego brakowało słabym:
+
+| | Dobry | Słaby |
+|---|---|---|
+| Światło | niskie słońce, lampa na cegle, plama na pokładzie | równe zewsząd, nic ciemnego, nic świecącego |
+| Horyzont | wieża i dźwig w sylwetce | nic ponad ścianami |
+| Głębia | daleki brzeg we mgle na tle nieba | dal tak ostra jak bliż |
+| Barwa | pomarańcz przeciw fioletowi | szare na szarym, brąz na brązie |
+| Kształt | łodzie, słupy, linia dachów | pudełka na siatce |
+| Widok | start patrzy wzdłuż miejsca | start patrzy w ścianę |
+
+- Mgła odległości kosztuje kontrast: w jednej mapie rozpiętość spadła ze 121 do 80. Po dodaniu mgły mierzyć jeszcze raz.
+- Automat wybierający „najładniejszy widok” (największa widoczna podłoga) wybierał źle. Widok ustawia człowiek.
+- W ciemnym miejscu i tak musi być jedna jasna rzecz.
+
+## Pierwszy obraz każdego odcinka (Hushfall) **[K]**
+
+Każdy gracz na pewno zobaczy jeden kadr: ten z pierwszej sekundy. Na 68 map 43 miały w nim wadę, 10 patrzyło w ścianę.
+
+- Najpierw odpowiedzieć na pytanie, **czego** to jest obraz. Kolejność wyboru: cel podróży widoczny z daleka → oświetlony próg na końcu ciemnego dojścia → punkt orientacyjny na horyzoncie → lampa i ścieżka.
+- Czym nie może być: ścianą bliżej niż 8 m, pustą podłogą uciekającą w mgłę, widokiem na tył planszy z drogą za plecami.
+- Najtańsza naprawa: nie obracać gracza, tylko postawić punkt orientacyjny na linii, w którą już patrzy.
+- Wielkie bryły w tle bez cieniowania wyglądają jak wycinanki. Wystarczy przejście: ciemniej u stopy, u góry barwa nieba z tego miejsca.
+- Ściana wyższa niż 4 m potrzebuje trzech pasów: ciemna podstawa (0,9 m), środek, jaśniejsza korona (0,6 m). Jeden kafel tekstury nigdy wyższy niż 2 m.
+- Na każde miejsce dwie temperatury: światło ogólne jedna, lampy druga.
+
+## Co wraca w każdej rundzie krytyki (Tides of Fortune, 11 rund) **[K]**
+
+- **Kontakt z podłożem był na liście wad od rundy 1 do 7** mimo poprawek: kadłub bez ciemnego pasa, bez cienia i bez piany „wisi nad wodą”. Duża rzecz w ruchu potrzebuje naraz trzech śladów styku: ciemniejszego pasa, cienia pod spodem i czegoś wyrzucanego na boki.
+- Ślad za obiektem nie może być jedną białą smugą o równej szerokości. Dwie linie rozchodzące się od przodu, poszarpane brzegi, krótsze życie.
+- Kłęby o twardym brzegu i jednej wielkości to „kulki waty”. Miękki brzeg, trzy wielkości, cień od słońca.
+- Pociski w równych odstępach wyglądają jak koraliki na sznurku. To samo dotyczy każdego powtarzanego efektu.
+- Znak naklejony na tkaninę wygląda jak naklejka, dopóki nie odkształca się razem z nią.
+- Po siedmiu rundach średnia 5,6 → 7,0 na 10. Najszybciej rosło to, co miało najniższą ocenę, a najwolniej postacie.

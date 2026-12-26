@@ -159,3 +159,21 @@ Autor Hard Road (jazda zimą, przeglądarka) tygodniami robił chmury objętośc
 - **Bez światła nieba w cieniu mgła przyciemnia zamiast rozjaśniać** i wygląda jak brud. Najpierw dodać światło otoczenia, potem słońce.
 - Rozrzut próbek co klatkę i mieszanie z poprzednią usuwa schody. W bryle jest to łatwiejsze niż na płaskim obrazie, bo odsłonięte miejsca mają poprawne dane.
 - Dla WebGL2 na telefonie: bryłę da się ułożyć jako atlas 2D, ale taniej wychodzi wzór na wysokość i kilka dużych płaszczyzn pyłu. Bryła ma sens dopiero, gdy słońce świeci przez bramy i ruiny.
+
+## Niebo z fotografii, które przechodzi z pory w porę (wolffe/three.js-skills, MIT) **[K]**
+
+- Górna połowa zdjęcia w rzucie równokątnym na kopule jadącej z kamerą kosztuje 1–3 odczyty tekstury, poniżej 1 ms. Marsz po chmurach w tej samej scenie: 2,3–5 ms. Cena: chmury stoją.
+- Słońce zdjęcia w kolumnie 0,5, obrót `u = fract(atan(z,x)/2π + 0,5 − azymut/2π)`. Wysokość słońca dopasować naciąganiem w pionie (horyzont i zenit bez zmian), najwyżej 2,2 raza.
+- Między dwoma zdjęciami przełączać tam, gdzie ich naciągnięte słońca się spotykają. W innym miejscu widać **dwa słońca**.
+- **Przenikanie, które zna chmury:** wagę zdjęcia pomnożyć przez `exp(4·chmurność)`, gdzie chmurność to `jasność·(1−nasycenie)`, a potem znormalizować. Chmury zostają kryjące i nie ma podwójnej ekspozycji.
+- Poniżej `dir.y = 0,22` niebo schodzi do koloru mgły, kopiowanego co klatkę. Zamglony teren nigdy nie odcina się od nieba.
+- Szew przy ±π: pochodną policzyć wzorem `(x·dz − z·dx)/(x²+z²)/2π` i czytać przez `textureGrad`. Inaczej w jednej kolumnie pojawia się pasek z najmniejszej mipmapy.
+- Podmieniać zdjęcie w gnieździe tylko wtedy, gdy jego waga wynosi 0.
+- 4096×1024 w WebP to 45–380 KB na dysku i 22 MB pamięci karty. Przy 2048 chmury się trzymają, mięknie tylko słońce.
+- Jednolite zachmurzenie wygląda jak mgła. Zdjęcie musi mieć widoczny kształt chmur.
+- Zdjęcia nieba CC0 w HDR: `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/<nazwa>_4k.hdr`.
+
+## Góry na horyzoncie z trzech wycinanek (Versant, MIT) **[K]**
+
+- Trzy pierścienie szumu grzbietowego (0,55 / 0,30 / 0,15 przy 4 / 11 / 27 powtórzeniach na okrąg, potęga 1,8), żeby wyszło kilka panujących masywów zamiast równej piły.
+- W kolorach wierzchołków zapieczona wysokość, strona słońca i mgła. Dolny rząd ma dokładnie kolor horyzontu, więc góry wyrastają z powietrza bez linii styku.

@@ -42,3 +42,18 @@ Wynik: 13 modeli z dwoma poziomami szczegółów, ok. 1,28 MB tekstu w pliku, ro
 - Zanim dojdzie detal, sprawdzić trzy ujęcia: szara glina, widok z ukosa, samo światło główne.
 - Prosta forma (jajo, kula, kamień) potrzebuje albo rozpoznawalnej powierzchni, albo prawdziwego otoczenia.
 - Głębia jednej rzeczy bije liczbę rzeczy: goście wystawy z 63 gatunkami oglądali pięć, sześć.
+
+## Słownik brył i kolejność pracy (wolffe/three.js-skills, MIT) **[K]**
+
+- Zanim powstanie kod, nazwać operację: wyciągnięcie po krzywej, przejście między przekrojami, obrót profilu, wyciągnięcie z grubością, zaokrąglenie, ścięcie, wcięcie, skorupa, szczelina między płytami. Nazwa operacji daje lepszą bryłę niż opis wyglądu.
+- Kolejność: sylwetka → proporcje → duże powierzchnie → krzywizna → konstrukcja → części, które coś robią → drobiazgi. Przeskok do drobiazgów to najczęstszy powód brzydkich modeli.
+- Pytanie kontrolne: jak ktoś by to zbudował i złożył?
+- Najpierw miejsce i skala: człowiek 1,8 m, drzwi 2,1 m, stopień 0,17 m. Potem grunt, niebo i światło, dopiero potem bryły, materiały, zarastanie, pogoda, na końcu postać.
+
+## Drzewo na jednej karcie (Versant, MIT) **[K]**
+
+- Rzecz obrotowo symetryczna wystarcza na jednym kwadracie obracanym do kamery wokół pnia. Wygięcie karty w łuk daje linię styku z ziemią i poprawne zasłanianie.
+- Normalna z położenia w poprzek karty (na zewnątrz od osi, lekko w górę) i miękkie światło `dot·0,5+0,5`. Do tego ciemniej przy pniu i u dołu.
+- Maluje się **szkielet**: pień, okółki, opadające gałęzie, a igły i śnieg idą wzdłuż gałęzi. Rozrzucone kępki bez osi zawsze wyglądają jak mech.
+- Wiatr z kwadratem wysokości, a faza z rozmiaru, nie z położenia, bo przy przesuwaniu początku świata położenie skacze.
+- To samo podejście pasuje do dalekich wież, minaretów i kolumn.

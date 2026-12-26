@@ -147,3 +147,19 @@ Zasłonięcia **nigdy** nie mnożyć przez słońce. Światła otoczenia mają b
 - Na każdej klatce najpierw zwykłe wygładzanie krawędzi, potem uśrednienie z lekkim wyostrzeniem. Gdy historia odpada, piksel idzie **bez** wyostrzania, żeby nie podkreślić schodków.
 - Całość do 1 ms na PS4 w 1080p. Najwięcej zyskują cienkie i daleko położone rzeczy: trawa, liny, włosy.
 - Wniosek o ostrości: przy ograniczonym budżecie lepiej zachować więcej szczegółu kosztem ostrości niż odwrotnie. Szczegół widać z każdej odległości.
+
+## Trzy różne rzeczy nazywane światłem (wolffe/three.js-skills, MIT) **[K]**
+
+- Oświetlenie sceny, świecąca powierzchnia i oprawa lampy to trzy osobne sprawy. Świecąca tekstura niczego nie oświetla, a światło bez widocznego źródła wygląda na błąd.
+- Myśleć stosunkami: niebo w pogodny dzień to 0,2–0,4 słońca, przy pełnym zachmurzeniu 1:1.
+- Tego samego światła nie liczyć dwa razy (zapieczone w teksturze i jeszcze raz z sondy).
+- Płomień: `jasność·(0,55 + 0,45·sin²(2,5t + 2φ))`, każda lampa z inną fazą.
+- Krzywa tonów wybrana przed ustawianiem świateł, bo zmienia wszystkie stosunki.
+
+## Droga słońca na wodzie i na piasku bez migotania (Tides of Fortune) **[K]** (tylko wniosek, licencja niekomercyjna)
+
+- Iskry losowane od nowa sześć razy na sekundę skokiem dawały migotanie. Pomogły dwie warstwy czasu przenikające się 2,5 raza na sekundę.
+- Komórki iskier przyczepione do powierzchni. Numer komórki liczony z przesunięciem od drobnej normalnej skacze co klatkę.
+- Kolumna odblasku budowana z normalnej spłaszczonej do 45 %, drobne fale tylko ją strzępią.
+- Pod księżycem droga węższa (wykładnik ×2,2) i słabsza (0,32 dziennej).
+- Noc podnosić osobno dla świata (trochę) i dla bohatera (dużo). Punkty lamp nigdy mniejsze niż 3,5 piksela.

@@ -93,3 +93,28 @@ Rozbiór kilku znanych biegaczy na cztery rodzaje odcinków. Każdy odcinek ma j
 
 - Miecz skupia światło w stronę celu, ale trzeba się zatrzymać albo oddać sterowanie. Wskazówka ma cenę, więc gracz patrzy na świat, a nie na kompas.
 - Po każdym pokonanym kolosie zostaje słup światła aż do chmur, widoczny prawie zewsząd. Ślad po własnym czynie jest zarazem punktem orientacyjnym.
+
+## Miara zabawy w dziesięciu punktach (Hushfall, sprawdzona na 68 mapach) **[K]**
+
+1. Miejsce, a nie wykres: pokoje różnych wielkości, żadnego lustrzanego odbicia (nakładanie połówek poniżej 0,85).
+2. Droga zawraca do siebie: co najmniej jedna pętla i jeden skrót otwierany od drugiej strony.
+3. Brama, do której się wraca, a powrót wygląda inaczej niż droga tam.
+4. Wysokość: choć jedno miejsce, które **widać, zanim da się do niego dojść**.
+5. Trzy do pięciu prawdziwych starć, każde z osłoną i dwoma wyjściami.
+6. Rytm: zagrożenie przez 40–70 % czasu. Powyżej 75 % to hałas, a ponad 90 m bez niczego to dziura.
+7. Dwa do czterech sekretów, co najmniej dwóch rodzajów, każdy z widoczną wskazówką.
+8. **Jedna pocztówka na mapę**, zapisana w opisie, zanim powstanie plansza.
+9. Zawsze wiadomo, dokąd iść.
+10. Właściwy rozmiar: 12 map było za dużych i za pustych, po zmniejszeniu o jedną trzecią zyskały.
+
+- Liczby pokazują, gdzie szukać, a o zabawie rozstrzyga gra. Bot jest szybki: człowiek potrzebuje trzy do pięciu razy więcej czasu.
+- Cztery z siedmiu bossów walczyły tak samo (pierścień fali do przejścia). Lista sposobów walki obok siebie wykrywa to w minutę.
+
+## Test na trzech obcych osobach (Hushfall) **[K]**
+
+- Osoby, które gry nie widziały ani o niej nie słyszały. Co najmniej jedna gra często i co najmniej jedna rzadko. Nikt na tyle bliski, żeby być uprzejmym.
+- Dostają link i jedno zdanie: „graj, jak długo chcesz, i myśl na głos”. Bez objaśniania sterowania, bo właśnie to się sprawdza.
+- Obserwator siedzi z tyłu i nie pomaga. Pytanie „co mam zrobić?” dostaje odpowiedź „a co by się chciało spróbować?”. Po pięciu minutach utknięcia jedna podpowiedź, zapisana.
+- Najważniejszy wynik: **dlaczego przestali**, słowo w słowo.
+- Z góry zapisana tabela „jeżeli zrobią X, zmieniamy Y”. Przykłady: nie użyli ruchu w dwóch pierwszych mapach → lekcja przychodzi za późno; trzy śmierci w jednym miejscu → to skok trudności; „nie widać było, skąd” → zapowiedź ciosu na tę odległość.
+- Nic się nie zmienia, dopóki nie zagrają wszyscy troje.

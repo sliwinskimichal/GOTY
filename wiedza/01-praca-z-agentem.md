@@ -131,3 +131,24 @@ Druga lekcja z tego wykładu: technika, której nie da się wygodnie ustawiać, 
 - Kilka wersji jednego przejścia pod osobnymi przyciskami i porównanie na miejscu zamiast opisywania rytmu słowami.
 - Obrazy koncepcyjne z generatora służą do zobaczenia głowy autora, a nie jako gotowa grafika.
 - Projekt stanął na dwa miesiące, bo główny element stał „w środku niczego”. Ruszył, gdy najpierw powstało **miejsce**, a dopiero potem bohater. Otoczenie nie jest dodatkiem.
+
+## Recenzent, który sądzi w ciemno (Tides of Fortune) **[K]**
+
+- Osobna rola: tylko ocenia i pisze listę poprawek, nigdy nie dotyka plików. Sam robi świeże zrzuty.
+- **Wzorzec opisuje z pamięci, zanim zobaczy nasz obraz** (kompozycja, światło, materiały, ruch). Inaczej opis wzorca nagina się do tego, co już jest.
+- Oceny 1–10 na każdej osi osobno dla nas i dla wzorca. Zwycięstwo tylko wtedy, gdy każda oś jest lepsza i przeciętna osoba wybrałaby nasz obraz dziewięć razy na dziesięć. Wszystko inne to porażka, także „bardzo blisko”.
+- Najwyżej 12 poprawek, od najważniejszej, każda z miejscem, oczekiwanym wyglądem i techniką. „Zrób ładniej” nie jest poprawką.
+- Porównanie „przed i po” też w ciemno: pary losowo podpisane A i B, klucz odczytany dopiero po wyborze. W rundzie 11 „po” wygrało 15 par z 17, a dwie przegrane okazały się prawdziwymi cofnięciami (w jednej bohater przestał się rysować).
+- Każda runda ma osobny dział **„co się pogorszyło”**. Bez niego poprawki psują po cichu.
+- Braku urody nie wolno tłumaczyć „rendererem programowym”, dopóki się tego nie udowodni.
+
+## Prawda symulacji i prawda obrazu (Hushfall, 68 map) **[K]**
+
+- Dwie osobne kontrole i żadna nie zastępuje drugiej: czy zasady działają (bot, skróty stanu) i **co naprawdę zostało narysowane**, w świecie, względem podłoża symulacji.
+- Każde zdanie w raporcie ma etykietę: ZBUDOWANE (kod jest), SPRAWDZONE (test to uruchamia), NIEWIDZIANE (odpowie tylko prawdziwe urządzenie). Dokument o telefonie zaczyna się od słów „nikt tego nie widział na telefonie”.
+- Bot przechodzi każdą mapę na trzech poziomach trudności. Mapa, której nie skończy, nie jest gotowa.
+- **Inne modele jako napastnicy**: „bądź najgorszą osobą, jaka to pobrała”. Wyszły pętle awarii z uszkodzonego zapisu (gra pada, wczytuje ten sam zapis, znowu pada) i komunikaty dłuższe niż odcinek, na którym miały wybrzmieć (62 s mowy na 25 s drogi).
+- **Napastnik też się myli.** „Można utknąć w przepaści” sprawdzono 1740 losowymi skokami: ani razu. Skrypt przeniósł gracza w miejsce nieosiągalne w grze. Każde zgłoszenie odtworzyć, zanim się naprawi.
+- Zmiana samego rysunku ma dowód: skrót trasy bota przed i po musi być identyczny.
+- Po trzech uczciwych próbach bez skutku zatrzymać się i to powiedzieć.
+- Dokument projektu ma mówić, czego **nie** relearnować: krótka lista „czego nauczyły nas pierwsze kadry” oszczędza następnej sesji tych samych błędów.
