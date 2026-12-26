@@ -1,0 +1,6 @@
+// Rzeźbi jeden model do pliku JSON: node rzezb.mjs katalog nazwa [mnożnik oczka]
+import fs from 'fs'; import { nets, snap, simplify, shade } from './siatka.mjs'; import { MODELS } from './modele.mjs'; import { gruz } from './gruz.mjs';
+const [, , dir, n, mul] = process.argv, m = MODELS[n], t = Date.now(), h = m.h * (+mul || 1), rnd = (M) => ({ P: Array.from(M.P, (v) => +v.toFixed(4)), T: [...M.T], N: Array.from(M.N, (v) => +v.toFixed(3)), A: Array.from(M.A, (v) => +v.toFixed(3)), W: Array.from(M.W, (v) => +v.toFixed(3)), K: [...M.K], G: M.G, C: M.C, lo: m.lo, hi: m.hi });
+const out = {}; if (m.gruz) out[n] = rnd(gruz(m.f, m.lo, m.hi, m.gruz, h, m.tri, m.mat)); else {
+  let M = nets(m.f, m.lo, m.hi, h); snap(M, m.f, h); const a = M.T.length / 3; M = simplify(M, m.tri, m.w); snap(M, m.f, h, 1); shade(M, m.f, h * 2.2, m.gy, m.mat); out[n] = rnd(M); let L = nets(m.f, m.lo, m.hi, h * 2.4); snap(L, m.f, h * 2.4, 1); L = simplify(L, m.far || Math.round(m.tri * .17), m.w); shade(L, m.f, h * 3.5, m.gy, m.mat); out[n + '~'] = rnd(L); console.log(n, a, '->', M.T.length / 3, L.T.length / 3, 'trójkątów'); }
+if (m.gruz) console.log(n, out[n].T.length / 3, 'trójkątów w', out[n].C.length, 'bryłach'); fs.writeFileSync(`${dir}/${n}.json`, JSON.stringify(out)); console.log(((Date.now() - t) / 1000).toFixed(1) + ' s');
