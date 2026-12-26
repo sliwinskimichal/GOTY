@@ -10,6 +10,7 @@
 - Piasek płynący przy ziemi widać najlepiej pod płaskim kątem. **[K]**
 - Przekątne siatki terenu obracać wzdłuż grani, inaczej ostrze wydmy ma zęby. **[K]**
 - Zachód słońca z grani, gdy zmarszczki łapią złoto pod światło, to gotowa pocztówka. **[K]** (Mirage-of-Solara, zrzuty)
+- **Brokat, gotowe liczby** (snowflow, śnieg, do przeniesienia na piasek): dwie siatki komórek 5,2 cm i 18,5 cm, iskra w 62% komórek, odchylenie lustereczka 0,10–0,36, wykładniki 780 i 1500. Każda siatka gaśnie, gdy komórka spada poniżej kilku pikseli. Najważniejsza bramka: iskry widać tylko, patrząc **wzdłuż** powierzchni pod słońce. Bez niej robi się brokat do paznokci. **[K]**
 
 ## Skały
 
@@ -19,3 +20,17 @@
 - Ściana bez reliefu średniej wielkości „czyta się jak malowany karton, gdy padnie na nią słońce”. **[K]** (Leonxlnx)
 - Kafel tekstury rozbić stochastycznie: losowe przesunięcia i ostre wagi. Do tego zmienność w skali świata i kurz na powierzchniach poziomych. **[K]**
 - Ta sama wielkość plam na 2 m i na 40 m zdradza generator. Potrzebne trzy skale odcieni. **[K]**
+
+## Ślady, które żyją (snowflow, MIT) **[K]**
+
+- Bufor stanu gruntu wokół gracza, adresowany w kółko (`fract(pozycja / rozmiar)`), więc nic się nie kopiuje, gdy gracz jedzie.
+- Cztery kanały: głębokość wgniecenia, **wysypany nadmiar**, ubicie, stan powierzchni. Drugi kanał odróżnia bruzdę z wałami od płaskiej naklejki.
+- Wały osuwają się trzy razy szybciej niż ubite dno, więc ślad mięknie od brzegów do środka.
+- Wiatr zasypuje z jednej strony. Zasypywanie równo z obu stron wygląda jak rozmycie, z jednej jak pogoda.
+- **Pułapka dokładności:** w buforze 16-bitowym powolny zanik liczony co klatkę jest mniejszy od najmniejszej różnicy i zaokrągla się zawsze w dół, więc ślad znika w 10 s zamiast w minuty, i to zależnie od liczby klatek. Czas zaniku zbierać i odejmować większymi porcjami co kilkanaście klatek.
+
+## Skąd się bierze ruch piasku
+
+- W filmowej „Diunie” zadziałały tylko punkty. Objętości i siatki nie dały wrażenia piasku. Ruch potwora uruchamiał zapadanie się pola wysokości wydmy, a zbocza osiadały do kąta ok. 32°. **[S]** (SideFX, DNEG)
+- Na planie pod piaskiem stała wibrująca blacha i to było źródło drżenia, które potem powiększono cyfrowo. **[S]**
+- Uncharted 3: osypujące się hałdy to wypieczone symulacje z Houdiniego i cząstki, które stopniowo się od nich odrywają. Pustynia była dla zespołu pierwszym poziomem „bez tłoku” i najdłużej szukano, co czyni ją ciekawą. **[S]**

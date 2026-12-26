@@ -36,3 +36,10 @@ Większość liczb zebrał projekt `m4bwav/game-juice` (MIT) z książek i wykł
 - W Mass Effect bieg po Cytadeli zmieniał tylko pole widzenia, prędkość była ta sama. **[S]**
 - Najmocniejsze są bliskie przedmioty mijane tuż obok i niska kamera nad ziemią. **[S]**
 - Rozmycie ruchu nie jest pewnym środkiem: jedno badanie wykazało, że silne **zmniejsza** odczuwaną prędkość, inne nie widzą różnicy. Ma służyć gładkości, nie prędkości. **[S]**
+
+## Sterowanie na telefonie
+
+- W pionie gra ma działać jednym kciukiem. Ważne rzeczy w zasięgu kciuka, ustawienia i rzadkie przyciski u góry. **[S]**
+- Najwyżej 5–6 aktywnych elementów na ekranie naraz. **[S]** (Fortnite)
+- Interfejs odsuwać od wcięcia ekranu i paska gestów wartościami systemowymi (`env(safe-area-inset-*)`), a nie stałą liczbą pikseli. **[S]** (Apple)
+- Tryb dla leworęcznych: lustrzane odbicie. **[S]**

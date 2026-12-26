@@ -20,6 +20,10 @@ Licencje sprawdzone w plikach repozytoriów w grudniu 2026. Przed przeniesieniem
 | [m4bwav/game-juice](https://github.com/m4bwav/game-juice) | MIT | liczby do czucia gry, z podaniem książek i wykładów |
 | [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | kamera, poziomy, wygląd; 82 skille dla agentów |
 | [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | MIT | role w studiu |
+| [Noniv/snowflow_demo](https://github.com/Noniv/snowflow_demo) | MIT | fala spod deski jako siatka, ślady z wałami, brokat, prześwietlony grzbiet |
+| [xr843/insect-world](https://github.com/xr843/insect-world) | MIT | przegląd modeli wzrokiem, choroby kształtu, podział efektów |
+| [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | Apache-2.0 | etapy budowy modelu z bramkami jakości |
+| [nucleartide/GameDevLectures](https://github.com/nucleartide/GameDevLectures), [EdwardLe0n/GDC-2026-Notes](https://github.com/EdwardLe0n/GDC-2026-Notes) | brak: tylko czytać | notatki z wykładów |
 | [SnapdragonGameStudios/snapdragon-gsr](https://github.com/SnapdragonGameStudios/snapdragon-gsr) | BSD-3-Clause | skalowanie obrazu z wyostrzaniem |
 | [keijiro/ThreeDScans](https://github.com/keijiro/ThreeDScans) | bez ograniczeń (`Acknowledgement.txt`) | skany rzeźb |
 | [web-0/Dunerider](https://github.com/web-0/Dunerider), [Ayushman-00/Mirage-of-Solara](https://github.com/Ayushman-00/Mirage-of-Solara) | brak lub nieustalona: tylko oglądać | kadry |
@@ -44,9 +48,19 @@ Licencje sprawdzone w plikach repozytoriów w grudniu 2026. Przed przeniesieniem
 - [80.lv: sztuka Sky](https://80.lv/articles/interview-a-deep-dive-into-the-art-of-sky-children-of-the-light-with-thatgamecompany)
 
 **Poziomy, kamera, prędkość**
+- [Zasada trójkątów, Kotaku](https://kotaku.com/breath-of-the-wilds-biggest-design-secret-lots-of-tria-1819113140), [tłumaczenie wykładów CEDEC 2017](https://gist.github.com/idbrii/e39fe96279aa1670319bfa521d907399), [GMTK o Zeldzie](https://gmtk.substack.com/p/how-nintendo-solved-zeldas-open-world)
+- [Postęp w biegaczach](https://gamedeveloper.com/design/studying-gameplay-progression-on-runners), [zadania w Alto's Adventure](https://gamedeveloper.com/design/quests-in-alto-s-adventure), [haczyk 30 sekund](https://gamedeveloper.com/design/the-30-second-hook), [Microsoft Research: pierwsza godzina](https://www.microsoft.com/en-us/research/?p=167075)
+- [Projektowanie pod kciuk](https://gamedeveloper.com/design/how-to-design-for-thumbs-in-the-era-of-huge-screens), [Fortnite na telefonie](https://dev.epicgames.com/documentation/fortnite/designing-for-mobile-in-fortnite), [Apple: sterowanie w grach](https://developer.apple.com/design/human-interface-guidelines/game-controls.md)
 - [Odmowa i nagroda w punktach orientacyjnych (praca SMU)](https://scholar.smu.edu/guildhall_leveldesign_etds/44), [Views and vistas](https://code.tutsplus.com/level-design-views-and-vistas--cms-25036a), [linie prowadzące w Ethanie Carterze](https://gamedeveloper.com/design/guiding-the-player-leading-lines-in-quot-the-vanishing-of-ethan-carter-quot-), [Unity: podstawy poziomów](https://unity.com/en/blog/level-design-basics)
 - [GDC: 50 błędów kamery](https://gdcvault.com/play/1020460/50-Camera)
 - [three.js: How to feel faster?](https://discourse.threejs.org/t/how-to-feel-faster/94266.md), [badanie prędkości w grach wyścigowych, 2017](https://rd.springer.com/chapter/10.1007/978-3-319-55834-9_14), [Mass Effect i pole widzenia](https://pcgamer.com/games/rpg/vile-treachery-when-you-ran-on-the-citadel-in-mass-effect-it-just-changed-the-fov-to-make-it-look-like-you-were-going-faster)
+
+**Efekty i animacja**
+- [Unity: dym w sześciu kierunkach](https://unity.com/blog/engine-platform/realistic-smoke-with-6-way-lighting-in-vfx-graph), [Simon Schreibt: wybuch z Battlefront II](https://simonschreibt.de/gat/battlefront-ii-layered-explosion/), [przewodnik efektów League of Legends](https://nexus.leagueoflegends.com/en-us/2017/10/dev-leagues-vfx-style-guide/)
+- [GDC: animacja proceduralna, David Rosen](https://gdcvault.com/play/1020049/Animation-Bootcamp-An-Indie-Approach)
+- [SideFX i DNEG: piaski Diuny](https://sidefx.com/community/dneg-the-sands-of-dune), [TheWrap: najtrudniejszy był piasek](https://www.thewrap.com/dune-visual-effects-interview-paul-lambert-sand-worm/), [projekt czerwi](https://beforesandafters.com/2022/02/14/how-the-sandworms-in-dune-were-designed/)
+- [SIGGRAPH: efekty Uncharted 3](https://history.siggraph.org/experience/uncharted-3-visual-effects-by-ikram-holder-and-ikram), [CGW: Drake's Deception](https://www.cgw.com/Publications/CGW/2012/Volume-35-Issue-2-Feb-Mar-2012-/Drakes-Deception.aspx)
+- [Sable: styl w służbie czytelności](https://www.gamedeveloper.com/marketing/how-shedworks-refined-the-art-of-sable-in-pursuit-of-readability)
 
 **Technika**
 - [Nubis Evolved](https://www.guerrilla-games.com/read/nubis-evolved), [takram three-clouds](https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.4/README.md), [runevision: filtr erozji](https://blog.runevision.com/2026/03/)

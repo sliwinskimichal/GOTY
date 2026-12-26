@@ -17,6 +17,10 @@
 
 - Mierzyć czas GPU przez `EXT_disjoint_timer_query_webgl2`. Poza pasmem 9,8–13,6 ms pomnożyć liczbę pikseli przez 11,7/zmierzone, z ograniczeniem 0,5–1,7. Szerokość skaluje się pierwiastkiem. **[S]** pomysł, jeszcze niesprawdzony na telefonie
 - Zapas też wykorzystywać: jakość ma umieć iść w górę, nie tylko w dół. **[Z]** wniosek z tej gry
+- Pierwsza decyzja: pominąć sekundę, zmierzyć medianę z trzech następnych. Powyżej 21 ms jeden poziom w dół, powyżej 34 ms dwa. Próg liczyć z częstotliwości ekranu, bo 90 Hz w połowie tempa daje ok. 22 ms. **[K]** (gamedev-craft)
+- Rozdzielczość zmieniać krokami 0,125. W dół, gdy ponad 10% klatek w sekundowym oknie się spóźnia. W górę po kilku czystych oknach, z przerwą 600 ms i sufitem poniżej skali, która dwa razy zawiodła. **[K]**
+- Na ekranach powyżej 90 Hz najpierw próbować połowy tempa, dopiero potem obcinać piksele. **[K]**
+- Rozgrzewka: skompilować wszystko pod tytułem, a potem **narysować** scenę do pomocniczego bufora po kilka siatek na klatkę. Sama kompilacja nie wystarcza. **[K]**
 
 ## Pułapki
 
@@ -24,3 +28,7 @@
 - Kompilacja shadera w trakcie gry to przestój 0,7–1,2 s. Rozgrzać wszystkie programy na ekranie ładowania. **[K]**
 - Nazwy zaczynające się od `gl_` są zastrzeżone. Shader się nie zlinkuje, a zrzut będzie po prostu pusty. **[Z]**
 - Duże dane w jednym pliku HTML: DEFLATE i base64 z własnym rozpakowaniem (ok. 40 ms na 1,3 MB na komputerze) albo wbudowany `DecompressionStream`, który jest asynchroniczny. **[Z]**
+- Pierwszy obraz bez żadnego pobierania: grafika i krój ekranu ładowania wbudowane w dokument. **[K]**
+- Pasek ładowania ma pokazywać wykonaną pracę, a nie upływ czasu. **[K]**
+- Wszystko, co się wije i zmienia długość (fala, smuga, lina, wstążka): stała siatka z numerami wierzchołków i mała tekstura z kręgosłupem. Jeden mały zapis na klatkę, zero alokacji. **[K]** (snowflow)
+- Wartości zmieniające się bardzo wolno nie mieszczą się w 16-bitowym buforze. Zmianę zbierać i zapisywać porcjami. **[K]**

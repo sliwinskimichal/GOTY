@@ -11,6 +11,8 @@
 - **Sufit podejścia „wszystko z kodu”** opisany przez samego autora: powierzchnie wyglądają jak szum, a nie sfotografowana rzeczywistość, postacie jak manekiny, brak światła odbitego. Dlatego skany i zdjęcia tekstur biją kolejny szum w shaderze. **[K]**
 - Klon Mario Galaxy zrobiony z Claude Code: 53 dni, ok. 95% kodu od agenta, plik `CLAUDE.md` na 164 linie, najtrudniejsze były kamera i cienie. **[S]**
 - Vibe Jam 2026 (945 gier): wygrały gry z jednym jasnym pomysłem i spójnym stylem, a nie z największą liczbą funkcji. **[S]**
+- **Kod nie wygra ze skanem w mikroskopijnym nieładzie. Wygrywa spójnym kierunkiem i gęstością detalu.** Każdy stwór dostaje jeden, dwa główne efekty materiału, a nie wszystkie naraz. „Nie dodać efektu to też decyzja”. Na każdą grupę jeden wzorcowy model, zatwierdzany pierwszy. **[K]** (insect-world, `polish-plan.md`)
+- **Etapy modelu bez przeskakiwania:** bryła → budowa → kształt → materiał → światło → ruch → optymalizacja, po każdym zrzut obok wzorca. Zła cecha rozpoznawcza oznacza porażkę, nawet gdy ogólna ocena jest wysoka. Najwyżej 3 poprawki na etap. **[K]** (img2threejs)
 
 ## Pętla testowania, która działa
 
@@ -22,6 +24,13 @@
 - **„Efekt nic nie robi”?** Najpierw pomalować jego maskę na jaskrawy kolor. **[K]** (michaelheina)
 - **Shader, który się nie skompilował, potrafi dać wiarygodny zrzut** (pusty albo stary obraz). Konsola musi być czytana przy każdym zrzucie. **[Z]**
 - Średnia klatek kłamie: 94 kl./s w teście i 12–17 w grze, a przestoje 0,7–1,2 s od kompilacji shaderów w trakcie. Rozgrzać wszystkie programy przed startem i patrzeć na p95 oraz p99. **[K]**
+- **Kolejność oglądania zepsutego shadera:** współrzędne → surowe pole → identyfikatory → normalne → liczba kroków → składowe światła, a dopiero na końcu pełny obraz. Tryby podglądu wbudować od razu w shader. **[K]** (gokayfem)
+- **Kolejność przeglądu jakości:** sylwetka → wartości w szarości → materiał → światło → powietrze → ruch → koszt. Najpierw ma być czytelnie, potem szczegółowo. **[K]**
+- **Zielone testy nie znaczą, że wygląda dobrze.** W projekcie z 63 owadami rzeźbionymi kodem przechodziło ponad 4000 testów, a przegląd wzrokiem znalazł 10 gatunków wyraźnie do siebie niepodobnych. Test pilnuje, żeby się nie zepsuło drugi raz. Wygląd ocenia się na obrazie. **[K]** (xr843/insect-world, `docs/model-audit-notes.md`)
+- **Miniatury kłamią.** Każdy model na polu co najmniej 340 px i z czterech stron: góra, bok, przód, skos. Przy 300 px widać, czy część jest, ale nie widać, że ma złe proporcje. **[K]**
+- **Dziury w siatce wykrywać różnicą sylwetek:** wszystkie materiały na świecącą biel, raz jednostronnie, raz dwustronnie, i odjąć obrazy. To, co zostało, to brakujące ściany. Porównanie zwykłych obrazów nic nie daje, bo topi je szum wygładzania i przezroczystości. **[K]**
+- **Czyj to piksel?** Każdy obiekt w innym jednolitym kolorze bez światła. Jedno spojrzenie zamiast zgadywania. **[K]**
+- **Skrypt diagnostyczny też kłamie.** Każda próba wypisuje: jakie wartości naprawdę wpisano, ile obiektów trafiono i ile pikseli się zmieniło. Zero zmienionych pikseli znaczy „próba nie zadziałała”, a nie „parametr nie ma wpływu”. **[K]**
 
 ## Mierniki kadru, które łapią brzydotę bez patrzenia
 

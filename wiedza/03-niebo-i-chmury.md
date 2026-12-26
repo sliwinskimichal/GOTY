@@ -37,6 +37,11 @@ Po erozji pole odległości przestaje być bezpieczną odległością. Przeskaki
 - Jedna masa, a nie „wycinki”: niska częstotliwość pod komórkami pokrycia, kłęby rzędu 10 km, erozja ok. 0,40. **[K]**
 - Jasna korona od słońca, brzuchy szaroniebieskie (0,30; 0,33; 0,39), nie brudnoszare. **[K]**
 - Druga, rzadka warstwa wysoko i cirrusy z włókien. Nubis: stratusy w 3D, cirrusy w 2,5D. **[S]**
+- **Trzy pułapki cirrusów** opisane w kodzie Claude-of-Duty: (1) włókna o stałym kierunku zbiegają się perspektywicznie w jeden punkt i robią „eksplozję gwiazdy”; (2) pełny obrót kierunku zamienia je w linie papilarne; (3) próg na grzbietach szumu daje długie pociągnięcia pędzla. Lekarstwo: **kształt** plamy z izotropowego szumu, a włókna tylko zmieniają jej jasność w granicach 0,35–1,2; dwie rodziny włókien pod kątem 75°. **[K]**
+- Grzbiet szumu `1 − |2v−1|` ma ostre załamanie: dobre na kalafior cumulusa, złe na cirrusy. Tam `1 − (2v−1)²`. **[K]**
+- Chmury przy horyzoncie są kilkadziesiąt kilometrów dalej. Bez wtopienia w mgłę zlewają się w twardą szarą ścianę. **[K]**
+- Zachmurzenie, od którego zależy przyciemnienie słońca, liczyć prostą funkcją dostępną i w shaderze, i w JavaScripcie. Wtedy cień pada dokładnie wtedy, gdy chmura naprawdę zasłania słońce. **[K]**
+- Fazę rozpraszania pomnożyć przez 4π, żeby światło słońca i światło nieba miały tę samą skalę. Bez tego chmury są płaskie. **[K]** (gokayfem)
 
 ## Burza i ściana pyłu
 

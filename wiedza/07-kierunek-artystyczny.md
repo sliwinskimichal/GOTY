@@ -14,6 +14,7 @@
 - Linie prowadzące pomagają patrzeć, ale do niczego nie zmuszają. W Metro Exodus wagony po obu stronach są lekko skręcone ku ścieżce i tworzą strzałkę. **[S]**
 - Daleki plan nie może kończyć się ślepą płytą tam, gdzie kompozycja prowadzi wzrok. W tym miejscu stoi punkt orientacyjny. **[K]** (Leonxlnx)
 - Dwie bruzdy w piasku prowadzą wzrok do zagrożenia. **[K]** (Dunerider)
+- **Zasada trójkątów** z Breath of the Wild: wzniesienie w kształcie trójkąta daje wybór „przez czy dookoła” i zasłania to, co za nim. Duży trójkąt to punkt orientacyjny, średni zasłania i odsłania, mały nadaje rytm. Powstała, bo testerzy czuli się prowadzeni po sznurku. **[S]** (CEDEC 2017)
 
 ## Scenariusz barwny
 
@@ -26,3 +27,5 @@
 - Scenograf „Diuny” stawiał się w roli architekta tego świata: betonowe, brutalistyczne bryły, inspiracja Carlem Scarpą. Tygodniami szukano właściwych wydm, bo kształt wydmy musi służyć i kadrowi, i światłu. **[S]** (Patrice Vermette, Dezeen i Empire)
 - Alto's Odyssey: świadomy minimalizm, pogoda, światło i zwierzęta jako niespodzianki, trzy krainy, każda z własnym nastrojem. **[S]**
 - Journey: projektować „chwilami”, a nie funkcjami. **[S]** (Matt Nava, GDC)
+- Sable: pustynia i płaski, komiksowy styl wynikły z możliwości małego zespołu, a nie z mody. Światło i cień służą temu, żeby gracz wiedział, gdzie stoi. Trzy uczucia przewodnie: ciekawość, zachwyt, samotność. Słaby punkt według recenzji: nocą we wnętrzach paleta się rozpada. **[S]** (GDC 2022)
+- Trzy uczucia przewodnie zapisane na początku projektu pomagają odrzucać dobre pomysły, które nie pasują. **[S]**

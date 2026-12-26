@@ -9,3 +9,34 @@
 - Ostrzeżenie musi zostawiać wybór. Jeżeli coś wygląda na twarde, ma być twarde. **[K]** (gamedev-craft)
 - Potknięcie przed śmiercią: pierwszy błąd kosztuje prędkość, drugi w ciągu ok. 5,5 s kończy bieg. **[K]** (game-juice)
 - Projektować chwilami: lista 5–7 obrazów, które gracz opowie znajomym. **[S]**
+
+## Uczenie i pomoc
+
+- Karta z lekcją dopiero po ok. sekundzie spokoju, jedna naraz. Znika, gdy gracz zrobi to, o czym mówi. Nigdy nie pokazywać jej komuś, kto już to umie. **[K]** (gamedev-craft)
+- Wykrywanie, że ktoś utknął: trzy śmierci w tym samym miejscu, 120 s bez postępu, pięć prób w tym samym promieniu w 40 s. Jedna osoba poddała się bez śmierci i bez stania w miejscu, a złapał to dopiero licznik prób. **[K]**
+- Oddzielić „nie zauważył” od „wie, ale nie umie wykonać”. Pierwsze naprawia wskazówka, drugie łagodniejsza próba. **[K]**
+
+## Zagrożenia
+
+- Ostrzeżenie przed atakiem: 0,45 s zwykły przeciwnik, 0,9 s boss. Przez pierwszą połowę celuje, potem jest zdecydowany i nie zmienia kierunku. **[K]**
+- Alarm ustawiać z danych. Jeżeli 90% ciosów zabiera do 31% życia, alarm przy 25% przychodzi razem ze śmiercią. Zadziałało wejście przy 35% i wyjście przy 39%. **[K]**
+- Fazy walki w jednej tabeli: życie, długość okna, przerwa, długość ostrzeżenia. **[K]**
+- Pierwszy odcinek gry doprowadzić do pełnej jakości, zanim doda się kolejne. **[K]**
+
+## Biegacze
+
+- Sama rosnąca prędkość wystarcza za krzywą trudności, jeżeli naprawdę rośnie. Jeżeli nie, układać odcinki według trudności. **[S]**
+- Po odpoczynku najpierw łatwa przeszkoda na rozgrzewkę, dopiero potem wielki pokaz. **[S]**
+- Alto's Adventure: zadania układane ręcznie, a każde albo uczy nowej rzeczy, albo podnosi umiejętność. Trudność nigdy nie przytłacza. **[S]**
+
+## Testy z ludźmi (Steve Bromley) **[K]** z notatek z wykładu
+
+- Zapisać hipotezę: „gracz zrobi X, bo Y”, i sprawdzać te najbardziej ryzykowne.
+- Żeby zmierzyć, użyć ankiety. Żeby zrozumieć, obserwować. Żeby wiedzieć dlaczego, zapytać.
+- Zachowanie jest dowodem, opinia tylko tropem. Dziesięć małych testów zamiast jednego dużego.
+
+## Pierwsze sekundy
+
+- Gracz decyduje w 15–30 s. Przy grze na dziesięć godzin najważniejsze okazało się pierwsze pół minuty. **[S]**
+- Pierwsze uruchomienie bez menu: jeden dotyk i już się gra. **[S]**
+- Jedna, prosta rzecz do pokazania znajomym. Wordle rozniósł się dzięki wynikowi, który daje się wkleić w rozmowę. **[K]** (notatki GDC 2026)
