@@ -92,3 +92,9 @@ W raporcie oddzielać trzy rzeczy: co zostało obejrzane lub usłyszane, co tylk
 ## Przyrządy, które gra powinna mieć w sobie
 
 `krok(n)` przesuwający symulację o n klatek, tryb automatyczny, tryb nieśmiertelności, ustawienie dowolnej chwili i kamery. Wnioski opierać na liczbach ze stanu gry, a zrzut traktować jako potwierdzenie. **[K]** (guizang, awesome-gamedev-agent-skills)
+
+## Wyszukiwarka myli rozmówców
+
+- Wyimek z artykułu o czterech twórcach przypisał zdanie „dałem 4K na wszystko” autorowi Frontlines. W pełnym tekście mówi to ktoś inny. Tak samo „wpis pracownika Robloxa” okazał się gościnnym poradnikiem eksperta z zewnątrz. **[Z]**
+- Reguła: cytat z imieniem wolno zapisać dopiero po otwarciu strony. Do tego czasu nosi znacznik [S] i nie stoi przy nazwisku.
+- Najlepsze źródło o czyjejś pracy to nie wywiad, tylko **jego własne posty na forum technicznym**: zgłoszenia błędów, prośby o funkcje, ogłoszenia o pracę. Tam widać daty, nazwy plików, stawki i prawdziwe kłopoty. Forum Discourse ma wyszukiwarkę `search.json?q=@nazwa` i czysty tekst pod `/raw/<numer tematu>`. Po kilku zapytaniach zwraca 429, więc między nimi odczekać 5–10 sekund.

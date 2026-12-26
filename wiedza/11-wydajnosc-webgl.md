@@ -34,3 +34,13 @@
 - Wartości zmieniające się bardzo wolno nie mieszczą się w 16-bitowym buforze. Zmianę zbierać i zapisywać porcjami. **[K]**
 - Zostawić 20–30% zapasu na nagrzany telefon. Podawać 95. i 99. percentyl czasu klatki, a nie średnią. **[K]**
 - Czy problemem jest zamalowywanie, sprawdza się bez profilera: ta sama liczba cząstek, dziesięć razy mniejsza powierzchnia. **[K]**
+
+## Budżety i upraszczanie z cudzych pomiarów (2024–2026)
+
+- Do porównań: 500 tys. trójkątów i 500 wywołań na ponad 90% telefonów w 60 klatkach (poradnik McNeilla), 1,1 mln trójkątów i 917 wywołań na telefonie w pokazie SIGGRAPH 2026. **[K]** Szczegóły: [15-frontlines-roblox.md](15-frontlines-roblox.md).
+- **Usuwanie wnętrza brył nachodzących na siebie**: punkty na trójkącie, z każdego kilka promieni, brak ucieczki z żadnego punktu oznacza trójkąt do skreślenia. Robi się to raz przy wypiekaniu. **[K]**
+- **Poziom szczegółowości po pokryciu ekranu i błędzie kształtu**, nie po odległości. Miara do kodu: błąd siatki w metrach × piksele na metr w tej odległości; zamiana, gdy wynik schodzi poniżej piksela. **[K]** idea, przelicznik mój
+- Przy braku pamięci wybierać ulepszenie o największym **zysku widocznym na bajt**. **[K]**
+- Kolejność oddawania jakości w dali: osobne materiały, potem jeden materiał z małymi teksturami, na końcu sam kolor. **[K]**
+- Najpierw wszystko w niskiej jakości, ostrzenie w trakcie: 3,0 s zamiast 20,6 s do pierwszego obrazu miasta. **[K]**
+- Drobiazgi znikają powyżej stałej odległości, sprawdzane porcjami i tylko po przesunięciu kamery. **[K]**
