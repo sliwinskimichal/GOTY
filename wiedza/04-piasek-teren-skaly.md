@@ -45,3 +45,42 @@
 - Okluzja z ekranu na otwartym piasku nic nie daje: daje szerokie ciemne plamy, które ślizgają się z ruchem kamery. Lepsza okluzja policzona z samych śladów.
 - Świeżo wyrzucony materiał jest **jaśniejszy i bardziej szorstki** niż ubity. Bez tej różnicy ślad zlewa się w szarą smugę. Kolor ma się jednak trzymać odcienia podłoża, bo wyszarzony wygląda jak goła ziemia.
 - Biel nigdy na 1,0. Śnieg 0,86/0,89/0,95, a piasek odpowiednio niżej. Wypalone światła czytają się jako brak tekstury.
+
+## Kopanie w piasku na siatce (Grain by Grain, MIT) **[K]**
+
+- Dwie siatki wysokości: `top` (piasek) i `base` (skała pod spodem). Kąt zsypu 34°. Przebieg osiadania patrzy na 8 sąsiadów i przesuwa `różnica · 0,22`.
+- Liczony jest tylko prostokąt, w którym coś się rusza, z limitem 60 000 komórek na klatkę. Kierunek przeglądania odwraca się co przebieg, inaczej piasek „płynie” w jedną stronę.
+- Tekstura RGBA zmiennoprzecinkowa: R wysokość, G skała, B wysokość pierwotna. Wysyłane są tylko zmienione wiersze.
+- Nietknięty piasek ma zmarszczki, ruszony jest luźniejszy i ciemniejszy. Warstwa cieńsza niż kilka centymetrów znika w ziarnie, więc spod spodu wychodzi przedmiot.
+- Przekątna trójkątów na zmianę co komórkę. Ze stałą przekątną zbocza mają smugi w jednym kierunku.
+
+## Stos z tysięcy lekkich rzeczy (Leaf Me Alone, 7200 liści, 230 KB) **[K]**
+
+- Siatka co 0,3 m zlicza elementy i daje wygładzoną wysokość stosu. Elementy głębiej są ciemniejsze (okluzja za darmo), strome brzegi się osuwają.
+- Leżący element budzi się dopiero, gdy podmuch przekroczy próg rosnący z wysokością stosu. Stąd zdmuchiwanie warstwa po warstwie.
+- Pierwszy test to jeden iloczyn skalarny: „za dyszą albo poza zasięgiem?”. Odrzuca większość.
+- Ten sam stożek powietrza trafia do shadera trawy, więc źdźbła uginają się od tego samego podmuchu.
+
+## Cieniowanie piasku pod światło (snowflow, MIT) **[K]**
+
+- **Prześwit pod słońce:** wektor `L + N·zniekształcenie`, a płat mierzony względem jego przeciwieństwa. Liczenie od `−L` odwraca efekt i świeci nie ta strona.
+- Cienka krawędź świeci szeroko i jasno (potęga 3, siła 1), głębia wąsko i słabo (potęga 9, siła 0,30). W cieniu zostaje 42 % prześwitu.
+- Zawinięcie światła 0,62 z podziałem przez `(1+w)²`, żeby nie dodawać energii. Odbicie od ziemi w górę: 0,28 · barwa.
+- **Okluzję nakładaj na końcu, na gotową jasność, z przesunięciem barwy.** Przygaszenie samego niebieskiego światła nieba robi zagłębienia brązowe i brudne.
+- **Iskry:** dwie siatki w świecie, komórki 5,2 cm i 18,5 cm, zapełnione w 62 %. Krążek ma 0,17 komórki, pochylenie 0,10–0,36, ostrość 780 i 1500. Gasną, gdy piksel pokrywa od 0,55 do 2,2 komórki. Bramka: `(1−N·V)` do potęgi 1,5–5 i `N·L` w przedziale 0,02–0,35. Mnożone przez cień i 0,55.
+- **Miękki cień w metrach, nie w pikselach.** Przy słońcu 13° nad horyzontem szukanie w promieniu 1,8 m to 7,8 m różnicy głębi, więc przesunięcie musi iść po płaszczyźnie odbiorcy.
+- Widoki kontrolne: ślad piksela na ziemi, sam cień ze ścianami odwróconymi od słońca na czerwono, same drobne normalne.
+
+## Wydmy, które nie wyglądają jak sztruks (snowflow, MIT) **[K]**
+
+- Trzy skale: falowanie 210 m o wysokości 26 m, wydmy 58 m o wysokości 15,5 m ściśnięte 2,1 raza wzdłuż wiatru, zaspy 13,5 m o wysokości 2,9 m.
+- Zaspy tylko w zaciszu, a ich siatka jest ścięta przez dużą wysokość. Dzięki temu stok zawietrzny jest stromszy.
+- **Wiatr lokalnie skręca** o ±0,42 rad (szum co ok. 120 m), a wydłużenie zmienia się od 2,3 do 4,7 (szum co ok. 80 m). Bez tego cały teren jest prążkowany jak sztruks.
+- Zmarszczki 42 cm o wysokości 2,4 cm, skręcone o połowę tego, co wiatr. Miejscami wywiane do gładkiego.
+
+## Góry na horyzoncie (snowflow, MIT) **[K]**
+
+- Liczone promieniem po polu wysokości w shaderze nieba, z własnym cieniem i mgłą zależną od odległości.
+- Powolne pole „masywów” decyduje, gdzie w ogóle jest łańcuch. Pusty horyzont między nimi jest częścią kompozycji.
+- **Wygięcie dziedziny o 1,35 km** zakrzywia granie. To największa różnica między „szumem z grzbietami” a górami.
+- Cztery oktawy i drugi zestaw w innej skali. Trzy oktawy wyglądają jak beza. Ostrość grani: `raw³·0,55 + raw·0,45`.

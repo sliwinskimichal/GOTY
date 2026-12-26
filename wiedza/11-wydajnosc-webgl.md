@@ -44,3 +44,17 @@
 - Kolejność oddawania jakości w dali: osobne materiały, potem jeden materiał z małymi teksturami, na końcu sam kolor. **[K]**
 - Najpierw wszystko w niskiej jakości, ostrzenie w trakcie: 3,0 s zamiast 20,6 s do pierwszego obrazu miasta. **[K]**
 - Drobiazgi znikają powyżej stałej odległości, sprawdzane porcjami i tylko po przesunięciu kamery. **[K]**
+
+## Pomiary i pułapki z cudzych gier (fora, 2025–2026) **[K]**
+
+- **Pamięć w Safari (Taco Rush):** każde płótno użyte jako źródło tekstury trzymało do czterech kopii (razem ok. 800 MB). Po wysłaniu ustaw `width = height = 0`. Każdy bufor GL kosztuje co najmniej 16 KB, więc 27 000 małych buforów zajęło 600 MB przy 212 MB danych. Łącz bufory. Sterta JavaScriptu wygląda przy tym zdrowo.
+- Zabita karta w Safari przeładowuje się w kółko. Zapisuj krótki kod etapu ładowania i pokaż go po powrocie.
+- **Budowa świata w plasterkach po 1,5 ms na klatkę** zamiast jednego długiego przycięcia. Pieczenie w wątkach pobocznych.
+- **Cień skały bez mapy cieni:** elipsoida oświetlona kierunkowo rzuca dokładnie elipsę. Jedno rozwiązanie na skałę (trzy iloczyny skalarne i odwrotność 2×2), w shaderze śniegu cztery mnożenia z dodawaniem, bez tekstury i bez drugiego przebiegu. Mapa cieni zostaje ostra tylko dla bohatera.
+- **Bloki po 60 m** w mieście: do przebiegu cieni trafia tylko to, co trzeba. Prostopadłościany zastępcze w cieniach i odbiciach.
+- **NVIDIA interpoluje stałe `varying` z drobnym błędem.** Skrót (hash) z takiej wartości migocze na pojedynczych pikselach. Używaj `flat`, a numer ściany bierz z zaokrąglenia, nie z `floor()` na równej liczbie.
+- **Gorąca pętla bez śmieci:** pętla z indeksem zamiast `for…of` i warunek wpisany w miejscu (funkcje zwracające liczby były pakowane na stercie) zmniejszyły sprzątanie pamięci ok. pięciokrotnie.
+- **Obiekty przezroczyste i cząstki ukryj w przebiegu głębi dla okluzji.** Inaczej kopuła nieba i kurz odbijają ciemne obwódki (Summit Rush).
+- **Stopień jakości według możliwości, nie według kształtu urządzenia.** Mocny telefon dostaje pełny obraz, a strażnik przez pierwsze 10 s ścina rozdzielczość i ciężkie przebiegi. Werdykt zapamiętany.
+- **WebGPU w three.js jest wolniejsze od WebGL przy tysiącach obiektów** (od ok. 4000 o 40–50 % po stronie procesora). Powód do przesiadki to obliczenia na karcie, a nie liczba obiektów.
+- **Rozmiar:** Messenger 5,7 MB na start i 17,5 MB razem. Cały świat: 81 tys. wierzchołków w 333 KB po kompresji Draco, największy plik to muzyka 2,3 MB. Mara Vey: ekran tytułowy najpierw, scena budowana za nim, z 4,7 na 0,9 MB przed pierwszym obrazem (30 → 3 s na 4G).

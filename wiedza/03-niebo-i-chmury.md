@@ -67,6 +67,8 @@ Po erozji pole odległości przestaje być bezpieczną odległością. Przeskaki
 - Nadgryzanie `remap(gęstość, m·0,3, 1, 0, 1)`, gdzie m przechodzi od szumu do jego odwrotności wraz z wysokością: strzępy na dole, kalafior na górze.
 - Budżet 8 ms, rozdzielczość 0,32–0,6 poprawiana pierwiastkiem ze stosunku budżetu do pomiaru, co 24 pomiary i tylko przy odchyleniu ponad 12%. Pojedyncze skoki ponad 2,5-krotne ignorować.
 - Składanie z poprzednich klatek po średniej głębi chmury, z odrzucaniem NaN.
+- Funkcja fazowa z trzech płatów: `0,2 + 0,8·(0,54·HG(0,6) + 0,22·HG(0,87) + 0,24·HG(−0,25))`. Stała 0,2 ratuje chmury od czerni po stronie odwrotnej do słońca.
+- Marsz ku słońcu zaczyna krokiem 0,07 i rośnie 1,65 raza co krok. Limit 30 kl./s i 300 tys. pikseli.
 
 ## Błyskawica w chmurze i do ziemi (ponlai, MIT) **[K]**
 
@@ -86,3 +88,11 @@ Po erozji pole odległości przestaje być bezpieczną odległością. Przeskaki
 - Osobne pochłanianie na kanał: powietrze traci najpierw błękit, potem czerwień. Daleki ląd szarzeje i chłodnieje, a niskie słońce się czerwieni. Mgła i pył rozpraszają szaro.
 - **Kolor mgły to kolor nieba w tym samym kierunku**, więc na horyzoncie nie ma szwu o żadnej porze.
 - Wierzch warstwy przyziemnej trzymać nisko (kilkanaście metrów), żeby kamera patrzyła przez czyste powietrze, a dal tonęła.
+
+## Chmury ze zdjęć zamiast z obliczeń **[K]**
+
+Autor Hard Road (jazda zimą, przeglądarka) tygodniami robił chmury objętościowe, które dławiły kartę. Potem sprawdził, jak robią to Euro Truck Simulator 2 i American Truck Simulator: **ok. 15 panoram nieba na różne pory dnia, przenikających się nawzajem**. Według niego obciążenie karty spadło o 90 %, a niebo wygląda lepiej.
+
+- Wniosek: przy kamerze, która nie wlatuje w chmury, panorama wygrywa z liczeniem na żywo. Moja wersja: panorama wypieczona własnym kodem, rozbita na składowe (słońce, niebo, błysk), żeby dało się ją doświetlać.
+- Krzywa tonów potrafi zjeść prześwit słońca przez chmurę. Autor generatora chmur szukał błędu w shaderze, a winna była krzywa ACES. Chmury oceniaj z wyłączoną krzywą i z włączoną.
+- Zachwyt i zarzut z wątku o chmurach WebGL 2 (496 głosów): zachwyca ilość szczegółu i to, że ta sama chmura przy innym położeniu słońca ma inny nastrój. Zarzut paralotniarza: brak rozpadu z wiatrem i wirów, czyli chmura stoi. Ruch jest częścią wyglądu.

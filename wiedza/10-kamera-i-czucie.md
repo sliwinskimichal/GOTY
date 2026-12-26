@@ -56,3 +56,11 @@ Większość liczb zebrał projekt `m4bwav/game-juice` (MIT) z książek i wykł
 - Zatrzymanie liczyć osobno dla postaci: bohater 0,06–0,09 s, uderzony 0,10–0,13 s. Uderzony drga, a nie stoi. Wciśnięcia z tego czasu trafiają do bufora. (guizang)
 - Film ma skończyć się **dokładnie** w ujęciu gry i rozpędzać się stopniowo. Cięcie na końcu odbiera wrażenie, że to ten sam świat. (guizang)
 - Smycz kamery najwyżej 3–4 m, zbliżenie w granicach 0,95–1,3. Przeszkoda między kamerą a bohaterem robi się przezroczysta. (guizang)
+
+## Kontakt z terenem przy szybkiej jeździe (Versant, narty) **[K]**
+
+- Stopa to punkt, narta to dwa metry sztywnej deski. Próbkuj teren **wzdłuż całej długości**, posadź na najwyższym styku i pochyl do tego, co jest pod spodem. Inaczej czubki wbijają się w śnieg albo tyły wiszą, a oko od razu widzi zabawkę. To samo dotyczy wszystkiego, co długie i jedzie po wydmach.
+- Noga liczona wstecz od stopy wzorem cosinusów, bez iteracji.
+- Nachylenie stoku dryfuje powolnym szumem między łagodnym a stromym. Stałe nachylenie po minucie przestaje być czuć.
+- Dźwięk robi połowę roboty: wiatr to szum z filtrem otwieranym prędkością, a zgrzyt krawędzi zależy od tego, **jak mocno krawędź naprawdę trzyma**, nie od wychylenia gałki.
+- Fizyka w stałych podkrokach, zderzenia sprawdzane po torze ruchu, a nie w punktach.

@@ -63,3 +63,9 @@ Warstwy zależą od siebie w jedną stronę: **ekspozycja i krzywa → słońce 
 - Zanim powstanie optymalizacja, zmierzyć jej górną granicę: ukryć obiekt albo pominąć przebieg. Jeżeli nawet to mało daje, odpuścić.
 - Koszt przebiegu mierzyć w dwóch rozdzielczościach. Część, która się nie zmienia, siedzi w wierzchołkach i wywołaniach, a nie w pikselach.
 - Na układach kafelkowych czasy przebiegów zachodzą na siebie, więc pewny jest tylko pomiar całości z przebiegiem i bez niego.
+
+## Zanim powiesz „nic się nie zmieniło” (ponlai, MIT) **[K]**
+
+- Nazwij rodzaj zmiany **przed** sprawdzeniem: „obraz ma być identyczny” sprawdza się bajt w bajt, „ma być lepszy” porównuje się wycinkami obok siebie.
+- Próg tolerancji bierz z porównania tej samej wersji z samą sobą. Dopiero różnica większa od niego coś znaczy.
+- Porównuj wycinki w powiększeniu, nie całe kadry. Całość ukrywa wszystko, co mniejsze od kilku procent.

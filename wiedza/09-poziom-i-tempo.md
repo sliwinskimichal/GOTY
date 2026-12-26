@@ -40,3 +40,24 @@
 - Gracz decyduje w 15–30 s. Przy grze na dziesięć godzin najważniejsze okazało się pierwsze pół minuty. **[S]**
 - Pierwsze uruchomienie bez menu: jeden dotyk i już się gra. **[S]**
 - Jedna, prosta rzecz do pokazania znajomym. Wordle rozniósł się dzięki wynikowi, który daje się wkleić w rozmowę. **[K]** (notatki GDC 2026)
+
+## Co gracze chwalą i co karzą (wątki o grach w przeglądarce) **[K]**
+
+**Messenger** (trzy osoby, 2131 głosów na Hacker News):
+
+- Chwalone: jeden spójny styl, płynność na słabym telefonie, muzyka, mała i gęsta planeta („prawie każdy kadr wygląda dobrze”), zapamiętany postęp, sekrety w miejscach, do których trzeba się wdrapać. Projekt zaczął się od pytania, **co gracz ma czuć**.
+- Karane: kamera, która sama się obraca i jest zbyt czuła. Dwanaście osób na 338 komentarzy pisze o mdłościach, część wyszła po 30 sekundach do 5 minut. Podejrzani: wąski kąt widzenia, pagórki i obrót bez udziału gracza.
+- Karane: nie wiadomo, co robić, niewidzialne ściany, brak możliwości rozejrzenia się przy ładnym widoku, biały ekran bez informacji, że coś się ładuje.
+
+**Vesper:** „10/10 za oprawę, 5/10 za zrozumiałość”. Nazwy i opisy były nastrojowe zamiast mówić, co nacisnąć.
+
+**Tides of Fortune:** walka ruszała, zanim gracz skończył czytać kartę. Teraz czeka na „gotowe”. Powiadomienia zasłaniały widok.
+
+**Drift World:** wielu graczy wychodziło na początku trasy. Autor uznał, że brakuje bodźca, i ustawił wyścig z rywalami jako tryb domyślny zamiast jazdy solo.
+
+**Taco Rush:** gracz nie wiedział, co to za gra. Pomogła postać, która podaje cel z liczbą i czasem, oraz strzałka na start.
+
+**Grid Hour:** link do gry z duchem i własną tabelą wyników. Znajomy dostaje wyzwanie, a nie reklamę.
+
+- Wspólny wniosek: ludzie wybaczają prostą grafikę, nie wybaczają mdłości, niejasnego celu i ekranu, który nic nie mówi.
+- Po pierwszych pięciu sekundach widać „DNA prototypu”: głębia, spójność i szlif nie dorównują pierwszemu wrażeniu. To najczęstszy zarzut wobec gier robionych z agentem.

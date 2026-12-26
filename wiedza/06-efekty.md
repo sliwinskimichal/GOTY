@@ -111,3 +111,16 @@ Wszystko liczyć w wielokrotnościach B, czyli jasności, od której zaczyna si�
 ## Najczęstsze powody odrzucenia **[K]**
 
 Równomierny czas, zbyt wiele elementów naraz, gryzące się kolory, nic nie zostaje na końcu, efekt za mały wobec zdarzenia. Kształt z jednej tekstury naklejonej na prostokąt: zamiast tego siatka dopasowana do toru ruchu, przesuwany szum i nadgryzanie w czasie.
+
+## Czas i warstwy efektu, uzupełnienie (rng-vfx, MIT) **[K]**
+
+- **Zdarzenie czy proces?** Wybuch ma szczyt i ogon, płomień ma cykl. Mieszanie tych dwóch dróg daje efekt, który nigdy nie kończy albo nigdy nie zaczyna.
+- Ostrzeżenie człowiek zauważa po 0,25 s, a reaguje po 0,65 s. Krótsza zapowiedź jest karą, nie zapowiedzią.
+- Rozmiar w pikselach na metr: `wysokość ekranu / (2 · odległość · tan(kąt/2))`. Policz, zanim zaczniesz dodawać detal, którego nie widać.
+- Ocena stopklatek w klatkach −2, 0, +2, +4, +8, +15, +30. Rozmyj klatkę szczytu: kształt musi przetrwać.
+- Kształt z funkcji odległości, szum tylko do brzegów i wygryzania, kolejne skale co najmniej dwukrotnie różne.
+- **Na jasnej pustyni światło dodawane znika.** Najpierw ciemny podkład z przezroczystością, dopiero na nim blask.
+- Światła: mało i duże, spadek do 10 % w kilka klatek, promień 2–5 rozmiarów efektu.
+- Jasności 0,85–1,15 progu poświaty migoczą. Trzymaj się wyraźnie pod progiem albo wyraźnie nad. Przed poświatą utnij do 256 i wyzeruj wartości nieliczbowe.
+- Krzywa ACES zostawia ogień pomarańczowym, AgX przesuwa go w łosoś.
+- Warstwy opisane jako niezbędne, smakowe i tło. Przy spadku płynności odpadają od końca.

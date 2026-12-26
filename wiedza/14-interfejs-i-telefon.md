@@ -21,3 +21,11 @@
 
 - Żywy obraz ok. sekundy przed końcem ładowania, ciężkie zasoby dociągane później. (guizang) **[K]**
 - Bufor rysowania: `min(dpr, 1,5, √(budżet/(szer·wys)))`. Przy spadku tempa najpierw rozdzielczość, potem cienie, poświata, na końcu drobiazgi. (guizang) **[K]**
+
+## Skargi z telefonów (wątki o grach w przeglądarce) **[K]**
+
+- Podpowiedź „obróć telefon” na środku ekranu, która nie znika po obróceniu, czyni grę niegrywalną. Belka przeglądarki w poziomie zjada połowę pola (Shepherd's Dog, iPhone 13 mini).
+- Gałka, która nic nie robi, przy działającej reszcie dotyku (Saltline). Test: każdy element dotyku osobno, na wąskim i szerokim ekranie.
+- Składany telefon: zmiana rozmiaru w locie bez przeładowania i bez skoku kamery. Chwalone jako „najlepsze, co widziano na składanym”.
+- Funkcja dostępna tylko z klawiatury jest na telefonie niewidoczna. Przycisk pojawia się w chwili, gdy ma sens.
+- Zapis stanu w `visibilitychange`, bo na telefonie nikt nie „zamyka” gry.

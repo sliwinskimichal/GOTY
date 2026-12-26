@@ -98,3 +98,18 @@ W raporcie oddzielać trzy rzeczy: co zostało obejrzane lub usłyszane, co tylk
 - Wyimek z artykułu o czterech twórcach przypisał zdanie „dałem 4K na wszystko” autorowi Frontlines. W pełnym tekście mówi to ktoś inny. Tak samo „wpis pracownika Robloxa” okazał się gościnnym poradnikiem eksperta z zewnątrz. **[Z]**
 - Reguła: cytat z imieniem wolno zapisać dopiero po otwarciu strony. Do tego czasu nosi znacznik [S] i nie stoi przy nazwisku.
 - Najlepsze źródło o czyjejś pracy to nie wywiad, tylko **jego własne posty na forum technicznym**: zgłoszenia błędów, prośby o funkcje, ogłoszenia o pracę. Tam widać daty, nazwy plików, stawki i prawdziwe kłopoty. Forum Discourse ma wyszukiwarkę `search.json?q=@nazwa` i czysty tekst pod `/raw/<numer tematu>`. Po kilku zapytaniach zwraca 429, więc między nimi odczekać 5–10 sekund.
+
+## Co mówią ci, którzy naprawdę coś wydali (fora, 2025–2026) **[K]**
+
+- **Trzy rundy krytyki na system, nie jedna na całość.** Tides of Fortune (otwarty świat piracki, jeden plik ok. 2 MB): każdy system przechodził trzy razy przez ocenę świeżych zrzutów względem spisanej „biblii stylu” i budżetu klatki; 22 testy naprawdę grają w grę.
+- **Dziennik „lubię / nie lubię” w repozytorium.** Drift World: agent dopisuje do pliku każdą decyzję smaku, bo nowa rozmowa nie pamięta starej. Bez tego te same uwagi wracają co sesję.
+- **Pytaj o wspólne moduły, zanim zapytasz o wygląd.** Ten sam autor odkrył, że kamera i fizyka były napisane osobno dla każdej mapy. Raz na kilka dni jedno pytanie: „co jest zrobione dwa razy?”.
+- **Praca równoległa działa dopiero z zamkiem na wdrożenie.** Tour du Pain: sześć sesji naraz, blokada publikacji i sprawdzenia bez okna. Bez zamka sesje nadpisują sobie wynik.
+- **Najpierw suwaki, potem prośby.** Zamiast dziesięciu próśb „trochę wolniej” agent buduje panel strojenia, a człowiek ustawia ręką i odsyła liczby.
+- **Najpierw narzędzie, które daje wspólny język.** Do 3D: podpisane osie, rzuty prostokątne, etykiety, tekst z liczbami. Dopiero potem poprawki na oko.
+- **Pytaj oko o wybór, nie o ocenę.** „Czy zakręt jest dobry?” zawsze daje „tak”. „Który z tych dwóch jest ostrzejszy i o ile?” daje odpowiedź.
+- **Duży krok na raz bije dwadzieścia drobnych.** Drobne poprawki psują sąsiednie rzeczy, jeśli architektura ich nie przewidziała. Drobiazgi zbierać i robić razem.
+- **27 flag na jeden błąd.** Tyle zostawił agent w projekcie wyrzuconym do kosza (jedna wystarczała). Gdy poprawka trzeci raz dokłada warunek, cofnij się i przepisz miejsce od zera.
+- **Karta graficzna testera pokaże to, czego nie pokaże testowa.** Mara Vey była czarna na Radeonie (nieskończoności w kilku shaderach), AFK City miało paski na RTX 4090. Ratunek: zero dzieleń bez podłogi, a po utracie kontekstu start o jeden stopień jakości niżej.
+- **Czego agent nie widzi:** układu interfejsu, dłoni trzymających przedmiot i tego, czy gra bawi. Te trzy rzeczy ogląda człowiek.
+- **Dlaczego gry „z jednej prośby” nudzą po dwóch minutach:** ta sama mechanika, to samo tempo, brak własnego pomysłu. Technika jest już tania, więc widać tylko zamysł. Każ modelowi zaproponować dziesięć rzeczy i skreślaj, aż zostanie coś, czego nie znasz.
