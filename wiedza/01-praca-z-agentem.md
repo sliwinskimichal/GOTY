@@ -1,0 +1,55 @@
+# Praca z agentem: Claude Code, Codex i pokrewne
+
+## Co naprawdę podnosi jakość
+
+- **Jeden właściciel i kolejne przejścia wygrywają z rozdaniem pracy.** W Claude of Duty (55 tys. linii, zero plików graficznych) sześciu agentów naraz dało +0,46 punktu w ocenie krytyków, a jedno przejście jednej osoby +1,00 i spadek liczby wad z 66 do 26. Tonemapping, niebo i światło odbite to jeden układ i nie da się go rozdzielić. **[K]** (mshumer/Claude-of-Duty)
+- **Pętla „Gauntlet”:** zrzut → krytyk ze świeżym okiem → jedna największa luka → poprawka → nowy zrzut. **[K]** (Leonxlnx/claude-of-duty)
+- **Krytyk zwykle dobrze widzi wadę, ale źle zgaduje przyczynę.** W trzech rundach z rzędu przyczyna była inna niż w recenzji. „Broń bez tekstury” była w rzeczywistości zalana połyskiem. Najpierw zmierzyć piksele, potem poprawiać. **[K]**
+- **Laboratorium zasobu.** Najpierw pojedynczy bohater (potwór, skała) sam, pod docelowym światłem gry, aż będzie skończony. Dopiero potem świat, na końcu pętla gry. **[K]** (amirmushichge/worm-rider)
+- **Jedno źródło prawdy.** Relief potwora to jedna funkcja wysokości: wypieczona do mapy normalnych i użyta drugi raz do przemieszczenia siatki. Światło i kształt mówią wtedy to samo. **[K]** (worm-rider)
+- **Ślepy test.** Zrzut z gry obok zdjęcia lub wzorca, bez podpisów, i pytanie „które jest gorsze i dlaczego”. **[K]** (directed-desert, Claude-of-Duty)
+- **Sufit podejścia „wszystko z kodu”** opisany przez samego autora: powierzchnie wyglądają jak szum, a nie sfotografowana rzeczywistość, postacie jak manekiny, brak światła odbitego. Dlatego skany i zdjęcia tekstur biją kolejny szum w shaderze. **[K]**
+- Klon Mario Galaxy zrobiony z Claude Code: 53 dni, ok. 95% kodu od agenta, plik `CLAUDE.md` na 164 linie, najtrudniejsze były kamera i cienie. **[S]**
+- Vibe Jam 2026 (945 gier): wygrały gry z jednym jasnym pomysłem i spójnym stylem, a nie z największą liczbą funkcji. **[S]**
+
+## Pętla testowania, która działa
+
+- Zmiana → uruchomienie → pauza → obserwacja → poprawka. OpenAI opisuje to w skillu `develop-web-game`: zrzuty z Playwrighta i funkcja `render_game_to_text`, która wypisuje stan gry słowami. **[S]**
+- Zrzuty muszą być powtarzalne: świeża strona, stałe ziarno losowania, stały zegar. Bez tego porównanie obrazów nic nie znaczy. **[K]**
+- Porównywać tę samą trasę z efektem i bez niego, przy tej samej kamerze i porze dnia: stop-klatka, powolny ruch kamery i najbardziej ruchliwa chwila, w wielkości, w jakiej ogląda to gracz. **[K]** (awesome-gamedev-agent-skills, game-visuals)
+- **Zrzut w gęstości telefonu.** Obraz oceniany w 1:1 na dużym ekranie kłamie: na telefonie widać rozmycie z niskiej skali renderu, której na zrzucie z komputera nie ma. **[Z]**
+- **Boty o różnych stylach gry** (mistrz, nowicjusz, spóźniony, ostrożny) przechodzą cały poziom bez grafiki w kilka sekund. Jeżeli po zmianie wyglądu wyniki nie drgnęły co do punktu, fizyka jest nietknięta. **[Z]**
+- **„Efekt nic nie robi”?** Najpierw pomalować jego maskę na jaskrawy kolor. **[K]** (michaelheina)
+- **Shader, który się nie skompilował, potrafi dać wiarygodny zrzut** (pusty albo stary obraz). Konsola musi być czytana przy każdym zrzucie. **[Z]**
+- Średnia klatek kłamie: 94 kl./s w teście i 12–17 w grze, a przestoje 0,7–1,2 s od kompilacji shaderów w trakcie. Rozgrzać wszystkie programy przed startem i patrzeć na p95 oraz p99. **[K]**
+
+## Mierniki kadru, które łapią brzydotę bez patrzenia
+
+- Entropia kolorów poniżej 3 bitów albo kolor dominujący powyżej 60% kadru: scena jest pusta. **[K]** (majidmanzarpour)
+- Gęstość krawędzi poniżej 0,04: widać gołe prymitywy. **[K]**
+- Kontrast jasności poniżej 60 (w skali 0–255): za dużo mgły. **[K]**
+- Percentyle jasności p1, p5, p50, p99 porównane z wzorcem. „Płaski” obraz miał p1 = 18 zamiast 7 i p99 = 190 zamiast 229. **[K]** (michaelheina)
+- Automatyczna porażka w karcie ocen: „mgła, ciemność, bloom albo cząstki zastępują brakującą geometrię”. **[K]**
+
+## Ograniczenia agenta i obejścia
+
+| Ograniczenie | Obejście |
+|---|---|
+| Brak generatora obrazów i modeli 3D | Skany muzealne i tekstury CC0, rzeźbienie z pola odległości, wypieki map (dział 05) **[Z]** |
+| Zamknięta sieć w kontenerze | GitHub jest dostępny, a wiele projektów trzyma w repozytorium kopie tekstur CC0 z Poly Haven **[Z]** |
+| Nie widać ruchu, tylko stop-klatki | Paski klatek obok siebie (np. 8 klatek co 0,1 s), nagranie z Playwrighta, wykres pozycji i prędkości **[Z]** |
+| Nie da się zmierzyć prawdziwego telefonu | Budżet z liczb producenta, automatyczna jakość mierząca czas GPU na urządzeniu gracza **[S]** |
+| Nie słychać dźwięku | Analiza widma i poziomów pliku wyrenderowanego offline **[Z]** |
+| Szum w shaderze wygląda jak szum | Piec: policzyć raz w najwyższej jakości, zapisać do tekstury, w grze tylko odczytać **[K]** |
+
+## Kapelusze do przeglądu
+
+Zamiast roju agentów: jeden autor i kilka kolejnych przeglądów, za każdym razem z jednym pytaniem. Lista ról pochodzi z Claude-Code-Game-Studios. **[K]**
+
+1. Dyrektor artystyczny: czy z miniatury wiadomo, co to za gra i co jest ważne?
+2. Technical artist: co kosztuje najwięcej i czy to widać?
+3. Projektant poziomów: gdzie gracz patrzy, co wie, a czego jeszcze nie?
+4. Animator: czy olbrzym ma ciężar?
+5. Efekty: czy każde zdarzenie ma inną sylwetkę?
+6. Operator kamery: czy kamerę widać wtedy, gdy nie powinno jej być widać?
+7. Tester: co zepsuje nowicjusz w pierwszych 30 sekundach?

@@ -1,0 +1,59 @@
+# Źródła
+
+Licencje sprawdzone w plikach repozytoriów w grudniu 2026. Przed przeniesieniem kodu zajrzeć jeszcze raz: licencja mogła się zmienić.
+
+## Repozytoria przeczytane w kodzie
+
+| Repozytorium | Licencja | Co z niego wzięte |
+|---|---|---|
+| [mshumer/Claude-of-Duty](https://github.com/mshumer/Claude-of-Duty) | MIT | metoda ocen, niebo, smugi, GTAO, raport z błędów |
+| [Leonxlnx/claude-of-duty](https://github.com/Leonxlnx/claude-of-duty) | MIT | pętla „Gauntlet”, ekspozycja pustyni, materiały ścian |
+| [marginsystems/threejs-game-rendering](https://github.com/marginsystems/threejs-game-rendering) | MIT | droga do realizmu: skany, HDRI, wypieczone odbicia |
+| [michaelheina/threejs-cinematic-skill-for-agents](https://github.com/michaelheina/threejs-cinematic-skill-for-agents) | MIT | barwa, niebo, pomiar kadru |
+| [gokayfem/shader-skills](https://github.com/gokayfem/shader-skills) | MIT | chmury objętościowe, budżety, kadry |
+| [lovisdotio/cloud-lab](https://github.com/lovisdotio/cloud-lab) | MIT | chmury z elipsoid, pamięć światła |
+| [fabioscarparo/cielo-weather-card](https://github.com/fabioscarparo/cielo-weather-card) | MIT | żywe niebo na silniku cloud-lab |
+| [directed-games/directed-desert](https://github.com/directed-games/directed-desert) | MIT | piasek, pióropusze z grani |
+| [amirmushichge/worm-rider](https://github.com/amirmushichge/worm-rider) | MIT | skóra potwora, warstwy skał, metoda „laboratorium” |
+| [majidmanzarpour/threejs-game-skills](https://github.com/majidmanzarpour/threejs-game-skills) | MIT | karta ocen, fazy efektu, biegacze |
+| [ndragun92/gamedev-craft](https://github.com/ndragun92/gamedev-craft) | MIT | pytania kontrolne, czytelność |
+| [m4bwav/game-juice](https://github.com/m4bwav/game-juice) | MIT | liczby do czucia gry, z podaniem książek i wykładów |
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | Apache-2.0 | kamera, poziomy, wygląd; 82 skille dla agentów |
+| [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) | MIT | role w studiu |
+| [SnapdragonGameStudios/snapdragon-gsr](https://github.com/SnapdragonGameStudios/snapdragon-gsr) | BSD-3-Clause | skalowanie obrazu z wyostrzaniem |
+| [keijiro/ThreeDScans](https://github.com/keijiro/ThreeDScans) | bez ograniczeń (`Acknowledgement.txt`) | skany rzeźb |
+| [web-0/Dunerider](https://github.com/web-0/Dunerider), [Ayushman-00/Mirage-of-Solara](https://github.com/Ayushman-00/Mirage-of-Solara) | brak lub nieustalona: tylko oglądać | kadry |
+
+## Artykuły, wykłady i strony (głównie ze streszczeń)
+
+**Gry robione z agentami**
+- [Vibe Jam 2026: pięć najlepszych](https://gamesbyai.win/blog/vibe-jam-2026-top-five/), [Nilo: najlepsze gry z AI](https://nilo.io/articles/best-ai-vibe-coded-games)
+- [OpenAI: gry w przeglądarce z Codexem](https://developers.openai.com/codex/use-cases/browser-games), [skill develop-web-game](https://officialskills.sh/openai/skills/develop-web-game), [Codex w tworzeniu gier](https://www.vibegamedev.com/codex-game-development)
+- [Jak powstała pełna gra w przeglądarce](https://gonzoml.substack.com/p/how-we-built-a-full-browser-game), [Hacker News 47600002](https://news.ycombinator.com/item?id=47600002), SUNEATER (dev.to, [huutrandev](https://dev.to/huutrandev))
+
+**Film i scenografia**
+- [Dezeen: Patrice Vermette](https://www.dezeen.com/2024/03/19/dune-part-two-production-design-patrice-vermette-interview/), [Empire: w głąb pustyni](https://empireonline.com/movies/features/making-dune-part-two-denis-villeneuve-takes-empire-deeper-into-the-desert), [British Cinematographer: Greig Fraser](https://britishcinematographer.co.uk/greig-fraser-asc-acs-dune-part-two/)
+- [VFX Voice: jazda na olbrzymach](https://vfxvoice.com/riding-on-the-back-of-giants-for-dune-part-two/), [postPerspective: Paul Lambert](https://postperspective.com/dune-part-twos-oscar-winning-vfx-supervisor-paul-lambert/), [befores & afters](https://beforesandafters.com/2025/01/02/i-still-have-red-dust-on-my-motion-base/)
+- [fxguide: Mad Max Fury Road](https://www.fxguide.com/fxfeatured/a-graphic-tale-the-visual-effects-of-mad-max-fury-road/)
+- [Pacific Rim: Uprising, dyrektor animacji](https://vfxblog.com/2018/04/09/inside-the-mind-of-pacific-rim-uprisings-animation-director), [Weta i ciężar potworów z Rampage](https://www.vfxvoice.com/weta-digital-gives-weight-to-the-giant-monsters-of-rampage/)
+
+**Kierunek artystyczny i światy**
+- [Siliconera: jak ożyły kolosy](https://www.siliconera.com/how-shadow-of-the-colossus-colossi-came-to-life/), [świat Shadow of the Colossus](https://www.siliconera.com/graphic-designers-discuss-creating-shadow-of-the-colossus-majestic-world/), [Glitterberri: wywiad z grafikami](https://glitterberri.com/extended-developer-interview/the-graphic-designers-tell-it-straight-2/)
+- [Thumbsticks: sztuka Firewatch](https://www.thumbsticks.com/gdc-2015-the-art-of-firewatch), [Beast Breaker: scenariusz barwny](https://gamedeveloper.com/art/how-color-scripting-conveyed-the-emotional-arcs-of-beast-breaker)
+- [GDC: The Art of Journey](https://gdcvault.com/play/1017799/The-Art-of), [GDC: piasek w Journey](https://gdcvault.com/play/1017742/Sand-Rendering-in), [Alan Zucconi: shader piasku](https://www.alanzucconi.com/2019/10/08/journey-sand-shader-1/), [Alto's Odyssey](https://www.imore.com/the-evolution-altos-odyssey-q-and-a)
+- [80.lv: sztuka Sky](https://80.lv/articles/interview-a-deep-dive-into-the-art-of-sky-children-of-the-light-with-thatgamecompany)
+
+**Poziomy, kamera, prędkość**
+- [Odmowa i nagroda w punktach orientacyjnych (praca SMU)](https://scholar.smu.edu/guildhall_leveldesign_etds/44), [Views and vistas](https://code.tutsplus.com/level-design-views-and-vistas--cms-25036a), [linie prowadzące w Ethanie Carterze](https://gamedeveloper.com/design/guiding-the-player-leading-lines-in-quot-the-vanishing-of-ethan-carter-quot-), [Unity: podstawy poziomów](https://unity.com/en/blog/level-design-basics)
+- [GDC: 50 błędów kamery](https://gdcvault.com/play/1020460/50-Camera)
+- [three.js: How to feel faster?](https://discourse.threejs.org/t/how-to-feel-faster/94266.md), [badanie prędkości w grach wyścigowych, 2017](https://rd.springer.com/chapter/10.1007/978-3-319-55834-9_14), [Mass Effect i pole widzenia](https://pcgamer.com/games/rpg/vile-treachery-when-you-ran-on-the-citadel-in-mass-effect-it-just-changed-the-fov-to-make-it-look-like-you-were-going-faster)
+
+**Technika**
+- [Nubis Evolved](https://www.guerrilla-games.com/read/nubis-evolved), [takram three-clouds](https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.4/README.md), [runevision: filtr erozji](https://blog.runevision.com/2026/03/)
+- [MDN: dobre praktyki WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices), [Vulkan: kafelkowe układy](https://docs.vulkan.org/guide/latest/tile_based_rendering_best_practices.html), [Meta: loads, stores, passes](https://developers.meta.com/horizon/blog/loads-stores-passes-and-advanced-gpu-pipelines/)
+- [Qualcomm: GSR](https://www.qualcomm.com/news/onq/2023/04/introducing-snapdragon-game-super-resolution), [AMD FSR 1](https://gpuopen.com/fidelityfx-superresolution/)
+- [wydmy w czystym WebGL](https://dev.to/keaukraine/rendering-dunes-terrain-in-webgl-30k2)
+
+**Zasoby**
+- [Skany rzeźb: opis kolekcji](https://www.blendernation.com/2016/05/09/free-high-resolution-3d-scans-download/), [skany z polskich muzeów](https://www.cgchannel.com/2021/04/get-1000-free-3d-models-of-objects-from-polish-museums/), [skany z Met](https://github.com/InconsolableCellist/met_scans)
+- Poly Haven (CC0): [cliff_side](https://polyhaven.com/a/cliff_side), [rock_face_03](https://polyhaven.com/a/rock_face_03), [red_sandstone_wall](https://polyhaven.com/a/red_sandstone_wall)
