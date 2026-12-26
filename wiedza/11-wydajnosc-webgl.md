@@ -68,3 +68,12 @@
 - Powtarzalne rzeczy grupować według częstości zmian: kamera i światło raz na przebieg, materiał raz na grupę, obiekt za każdym razem.
 - Wszystkie warianty shaderów zbudować przy starcie. Budowa w trakcie gry to zacięcie.
 - Głębia przeliczona na liniową i zapisana w 16 bitach oszczędza przepustowość w każdym efekcie, który ją czyta (Far Cry 5).
+
+## Telefony w liczbach (HypeHype 2025, Tencent 2024) **[K]**
+
+- Tani telefon z układem Adreno 610: około 15 GB/s pamięci i 250 GFLOP/s, czyli poziom Xboxa 360 i PS3, ale przy 3 W i bez wentylatora. Szczyt z górnej półki: około 85 GB/s i 5 W.
+- **Przeniesienie jednego bajtu do pamięci kosztuje około stu razy więcej prądu niż proste działanie.** Dlatego na telefonie wygrywa mniej przebiegów i mniej odczytów, a nie krótszy wzór.
+- Liczyć w `mediump` wszędzie, gdzie wynik na to pozwala: układy mobilne robią dwa razy więcej działań w 16 bitach.
+- Cienie słońca liczone raz na kwadrat 2×2 piksele zamiast na piksel dały obraz prawie taki sam, tylko minimalnie miększy cień.
+- **Grubsza bryła do mapy cienia**: około 100 zamiast 200 poleceń rysowania i różnica „ledwo zauważalna”. Najskuteczniejsze jest i tak zapamiętywanie cienia rzeczy nieruchomych.
+- Przy rysowaniu 80 milionów trójkątów w grupach po 128 na pięcioletnim telefonie najdroższe było **cieniowanie materiału**, a nie odrzucanie ani geometria.

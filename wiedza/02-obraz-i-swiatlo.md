@@ -86,6 +86,8 @@ Funkcja wymierna trzeciego stopnia rozwiązana z sześciu warunków: nachylenie 
 - Trzy strefy (cienie, środek, światła), każda z własnym zabarwieniem, jasnością i nasyceniem, a do tego kontrast wokół środka i korekta pasm odcienia.
 - Dwie tablice naraz z wagą, żeby płynnie przechodzić między aktami lub porami dnia.
 - Używać oszczędnie: mocne ruchy zostawić balansowi bieli i ekspozycji. **[K]** (ponlai, za Patry)
+- **Balans bieli zadany kolorem**: osoba od obrazu wskazuje barwę, którą ma się stać biel, a przeliczenie robi się w przestrzeni czopków (von Kries, macierz Bradforda). Prostsze i pewniejsze niż suwaki „temperatura” i „odcień” (Ghost of Tsushima, 2021). **[K]**
+- **Widzenie nocne**: gdy jasność spada, pręciki przesuwają barwy ku błękitowi. `lmsr = M·rgb; wzmocnienie = 1/sqrt(1 + lmsr.xyz); rgb += (N·wzmocnienie)·lmsr.w`. Noc robi się niebieska sama, bez osobnej tablicy (Ghost of Tsushima). **[K]**
 
 ## Poświata bez migotania
 

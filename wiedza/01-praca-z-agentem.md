@@ -119,3 +119,8 @@ W raporcie oddzielać trzy rzeczy: co zostało obejrzane lub usłyszane, co tylk
 Autor systemu dymu po nieudanych 2,5 miesiąca w dużym silniku napisał nową wersję w kilka wieczorów w zupełnie osobnym, pustym projekcie. Zobaczył tam wygląd i koszt, a dopiero potem przeniósł pomysł do gry. Dla pracy z agentem to zasada: ryzykowną technikę najpierw sprawdzić na pustej stronie z jednym obiektem i licznikiem czasu, a nie w działającej grze.
 
 Druga lekcja z tego wykładu: technika, której nie da się wygodnie ustawiać, daje brzydkie wyniki niezależnie od jakości wzorów. Każdy efekt powinien mieć kilka pokręteł z nazwami i podgląd.
+
+## Kiedy wykład z najwyższej półki nie jest dla Ciebie **[Z]**
+
+- Z kilkunastu wykładów SIGGRAPH przeczytanych jednym ciągiem mniej więcej połowa rozwiązuje problem, którego mała gra nie ma: setki lamp, świat otwarty, strumieniowanie tekstur. Pytanie filtrujące przed czytaniem: **„czy mam ten problem?”**, a nie „czy to jest imponujące?”.
+- Z takich wykładów i tak warto wyjąć trzy rzeczy: liczby (co ile kosztuje na jakim sprzęcie), nieudane próby i zdjęcia ekranów „przed i po”.

@@ -115,6 +115,14 @@ Autor Hard Road (jazda zimą, przeglądarka) tygodniami robił chmury objętośc
 - Smugi światła z rozmycia promienistego nie są dodawane do obrazu, tylko **mnożą światło mgły po stronie słońca**. Dzięki temu mają jej kolor i nie wchodzą na bliskie przedmioty.
 - Wzorce, do których autor wraca: Constable (warstwy głębi), Bierstadt (chmura przedłuża górę w pionie, najjaśniejsze miejsce prowadzi oko), Ansel Adams (kontrast tonów).
 - Jego własne ostrzeżenie: bez pilnowania powstaje system świetny w produkowaniu brzydoty. Pierwszy cel to 80 % niebrzydkiego nieba.
+- Wzory z notatek autora, gotowe do przepisania:
+  - kowadło: `pokrycie = pow(pokrycie, remap(h, .7, .8, 1., mix(1., .5, kowadło)))`,
+  - światło: `max(HG(.6), siła_srebra · HG(.99 − rozlanie_srebra))`,
+  - pochłanianie: `max(exp(−d), exp(−d·.25)·.7)`, dzięki czemu ciemna strona nie jest czarna,
+  - rozpraszanie w środku: `.05 + pow(gęstość, remap(h, .3, .85, .5, 2.))` razy `pow(remap(h, .07, .14, .1, 1.), .8)`.
+- Chmury przytulone do zbocza: `pow(1−h, 1.5) · pow(h, 2.) · remap(odległość od krawędzi, 0, 35 m, 1, 0)`.
+- Zmiana pogody trwa 10–30 s. Niebo nad ważną walką to **ręcznie namalowana mapa chmur z dziurą wokół słońca**, a nie losowanie.
+- Siatka zsumowanej gęstości w stronę słońca (256×256×32, odświeżana przez 8 klatek) zabrała 40 % kosztu. Bliskie chmury (do 200 m) w 480×270 i dalekie w 960×540 osobno: około połowy mniej.
 
 ## Superburza z Horizon Forbidden West (Schneider 2022) **[K]**
 
@@ -140,3 +148,14 @@ Autor Hard Road (jazda zimą, przeglądarka) tygodniami robił chmury objętośc
 - Osobno pochłanianie, osobno dosypywane światło, każde z innym współczynnikiem na kanał barwy.
 - Kolor w stronę słońca (1; 0,9; 0,7), poza nim (0,5; 0,6; 0,7), waga `max(dot(patrzenie, słońce), 0)⁸`.
 - W Decimie ta sama prosta formuła dostaje kolor słońca i nieba z wypieczonych tablic. Dwie tablice, pogodna i zamglona, wystarczyły na wszystkie pogody.
+
+## Mgła w bryle widzenia (Assassin's Creed IV, Wroński 2014) **[K]**
+
+- Bryła 160×90×64 ustawiona wzdłuż widoku, głębokość rośnie wykładniczo, zasięg 50–128 m. Dalej zwykły wzór. Całość 1,1 ms na konsoli z 2013 roku, a z tego 0,43 ms to gęstość i światło.
+- Trzy kroki: gęstość i światło w każdej komórce → sumowanie od kamery w głąb → jeden odczyt przy rysowaniu dowolnego przedmiotu, także półprzezroczystego.
+- **Cień do mgły jest rozmyty celowo**: mapa cienia zmniejszona czterokrotnie, zapisana wykładniczo (1024×256) i wygładzona. Ostry cień w rzadkiej siatce migocze.
+- Gęstość to jedna oktawa szumu niesiona wiatrem razy spadek z wysokością. Więcej nie trzeba.
+- Barwa: dwa kolory wybrane ręcznie, ku słońcu i od słońca. Fizyka przyszła dopiero później.
+- **Bez światła nieba w cieniu mgła przyciemnia zamiast rozjaśniać** i wygląda jak brud. Najpierw dodać światło otoczenia, potem słońce.
+- Rozrzut próbek co klatkę i mieszanie z poprzednią usuwa schody. W bryle jest to łatwiejsze niż na płaskim obrazie, bo odsłonięte miejsca mają poprawne dane.
+- Dla WebGL2 na telefonie: bryłę da się ułożyć jako atlas 2D, ale taniej wychodzi wzór na wysokość i kilka dużych płaszczyzn pyłu. Bryła ma sens dopiero, gdy słońce świeci przez bramy i ruiny.

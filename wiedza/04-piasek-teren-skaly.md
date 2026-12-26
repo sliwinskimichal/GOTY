@@ -101,3 +101,13 @@
 - Pochodne szumu liczyć wzorem, nie różnicami: pięć razy taniej.
 - Tłumienie kolejnych oktaw przez nachylenie sumy poprzednich daje góry z gładkimi dolinami i poszarpanymi graniami, czyli tanią namiastkę erozji.
 - Progi wysokości i stromości, od których zależy materiał, rozchwiać szumem. Równa linia piasku na skale zdradza komputer.
+
+## Teren w Call of Duty (Etienne, SIGGRAPH 2023) **[K]**
+
+- **Drugi, powiększony odczyt tej samej tekstury w oddali**: te same współrzędne przeskalowane w dół, odczyt koloru i normalnej jeszcze raz, przejście według odległości od kamery. Leczy sytuację, w której z daleka wszystkie szczegóły zlewają się w jeden kolor. Najlepiej działa na skałach.
+- **Ukrywanie powtórzeń**: każdemu narożnikowi siatki materiału przypisuje się jeden z 16 obrotów, wyliczony z położenia w świecie, i miesza cztery odczyty. Kosztuje do czterech odczytów zamiast jednego, a zespół uznał, że warto.
+- **Zniekształcenie współrzędnych szumem 256×256 przed odczytem mapy materiałów** usuwa schodkowane granice między piaskiem a ziemią.
+- **Przejście między materiałami robi mapa wysokości, a nie średnia**: piasek najpierw wypełnia zagłębienia skały. Bez tego granica jest ostra albo rozmazana.
+- Upraszczanie siatek zostawia dwie liczby na wierzchołek (x, y), a wysokość czyta się z mapy. Osiem bajtów na wierzchołek, zachowana sylwetka i duże trójkąty, które karty graficzne lubią bardziej niż drobne.
+- Tekstura całego terenu liczona na żądanie w kafelkach (wirtualna) to rozwiązanie dla świata otwartego. Dla gry na szynach zbędne: wiadomo z góry, co i kiedy będzie widać.
+- Podobnie w Far Cry 5: maska unikalna o niskiej rozdzielczości razem z powtarzalną maską szczegółu, a jedno przesunięcie progu animuje wietrzenie albo zasypywanie.

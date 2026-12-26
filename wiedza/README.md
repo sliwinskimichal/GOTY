@@ -31,6 +31,7 @@ Pełna lista źródeł z licencjami: [zrodla.md](zrodla.md).
 | [13-dzwiek.md](13-dzwiek.md) | Szyny, głośność, muzyka reagująca na grę |
 | [14-interfejs-i-telefon.md](14-interfejs-i-telefon.md) | Układ na telefonie, interfejs bez ramek, pierwsza klatka |
 | [15-frontlines-roblox.md](15-frontlines-roblox.md) | Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki |
+| [16-maskowanie-brakow.md](16-maskowanie-brakow.md) | Katalog oszustw z wydanych gier: styki brył, sylwetki, poświaty, dym, tkaniny, niebo, zmiana szczegółowości |
 
 ## Zasada nadrzędna
 
