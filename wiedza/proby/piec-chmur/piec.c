@@ -104,15 +104,15 @@ static void buduj2(void) {
   for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) DF[((size_t)k * NY + j) * NX + i] = baza((i + .5f) * P_vox, (j + .5f) * P_vox, (k + .5f) * P_vox) + P_kl * .28f;
   // Suma miękka, warstwa po warstwie w osi z, więc bez wyścigów między wątkami.
   #pragma omp parallel for schedule(dynamic, 1)
-  for (int k = 0; k < NZ; k++) { float z = (k + .5f) * P_vox; for (int q = 0; q < NK; q++) { kula K = KU[q]; float mar = K.r * .30f + P_vox * 2, dz = z - K.c.z, R = K.r + mar; if (fabsf(dz) > R) continue; int j0 = (K.c.y - R) / P_vox, j1 = (K.c.y + R) / P_vox + 1, i0 = floorf((K.c.x - R) / P_vox), i1 = (K.c.x + R) / P_vox + 1; if (j0 < 0) j0 = 0; if (j1 > NY) j1 = NY; float sk = K.r * P_mk;
+  for (int k = 0; k < NZ; k++) { float z = (k + .5f) * P_vox; for (int q = 0; q < (P_kind > 1.5f ? 0 : NK); q++) { kula K = KU[q]; float mar = K.r * .30f + P_vox * 2, dz = z - K.c.z, R = K.r + mar; if (fabsf(dz) > R) continue; int j0 = (K.c.y - R) / P_vox, j1 = (K.c.y + R) / P_vox + 1, i0 = floorf((K.c.x - R) / P_vox), i1 = (K.c.x + R) / P_vox + 1; if (j0 < 0) j0 = 0; if (j1 > NY) j1 = NY; float sk = K.r * P_mk;
       for (int j = j0; j < j1; j++) { float dy = (j + .5f) * P_vox - K.c.y, yz = dy * dy + dz * dz; if (yz > R * R) continue; float *row = DF + ((size_t)k * NY + j) * NX; for (int i = i0; i < i1; i++) { float dx = (i + .5f) * P_vox - K.c.x, l = dx * dx + yz; if (l > R * R) continue; float d = sqrtf(l) - K.r; int ii = md(i, NX); float o = row[ii], hh = clampf(.5f + .5f * (o - d) / sk, 0, 1); row[ii] = mixf(o, d, hh) - sk * hh * (1 - hh); } } } }
   #pragma omp parallel for schedule(dynamic, 2)
   for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) { size_t id = ((size_t)k * NY + j) * NX + i; float d = DF[id], q; float x = (i + .5f) * P_vox, y = (j + .5f) * P_vox, z = (k + .5f) * P_vox, L = P_W;
       if (d > 30) q = 0; else if (d < -90) q = 1; else { float ro = clampf(.6f + 1.4f * perlin(SX(300), y / 300, z / 300, PX(300), SD + 51), .1f, 1.4f) * P_det, dd = 0, l = 52; // drobne kłęby
         float wx = 14 * perlin(SX(90), y / 90, z / 90, PX(90), SD + 71), wy = 14 * perlin(SX(90), y / 90 + 5.3f, z / 90, PX(90), SD + 72); for (int o = 0; o < 3; o++) { if (l < P_vox * 1.7f) break; int p = per(L / l); float f = p / L; dd += l * .30f * ro * (kopuly((x + wx) * f, (y + wy) * f, z * f - dd * f * .4f, p, SD + 140 + o * 13) - .45f); l *= .46f; }
         q = ss(0, P_ramp, -(d - dd)); if (q > 0 && q < .98f) { float n = fbm(SX(46), y / 46, z / 46, PX(46), 3, SD + 90) * 1.5f + .5f; q = clampf(q - P_poszarp * n * (1 - q), 0, 1); } }
-      if (P_kurz > 0) { float h, zo; profil(x, &h, &zo); float n = .55f + .9f * fbm(SX(260), y / 90, z / 260, PX(260), 3, SD + 97); q = fmaxf(q, P_kurz * clampf(n, 0, 1.4f) * expf(-y / 55) * ss(zo + 330, zo + 20, z)); }
-      float e = fminf(fminf(k, NZ - 1 - k) / 6.f, (NY - 1 - j) / 6.f); G[id] = (uint8_t)(q * clampf(e, 0, 1) * 255 + .5f); }
+      if (P_kurz > 0 && !(P_kind > 1.5f)) { float h, zo; profil(x, &h, &zo); float n = .55f + .9f * fbm(SX(260), y / 90, z / 260, PX(260), 3, SD + 97); q = fmaxf(q, P_kurz * clampf(n, 0, 1.4f) * expf(-y / 55) * ss(zo + 330, zo + 20, z)); }
+      float e = fminf(fminf(k, NZ - 1 - k) / 6.f, (NY - 1 - j) / 6.f); if (P_kind > 1.5f) e = fminf(e, fminf(i, NX - 1 - i) / 6.f); G[id] = (uint8_t)(q * clampf(e, 0, 1) * 255 + .5f); }
   free(DF);
 }
 // Kalafior: gładka bryła z garbów, a na niej cztery rzędy kopuł liczonych w punkcie RZUTOWANYM na powierzchnię poprzedniego rzędu.
@@ -126,12 +126,16 @@ static float czapa(float x, float y, float z, int px, uint32_t s) { // półkule
 static float nosy(float x, float y) { float L = P_W; return P_garb * (kopuly(SX(980) + .35f * perlin(SX(700), y / 700, 2.2f, PX(700), SD + 401), y / 760 + .35f, .5f, PX(980), SD + 400) - .42f); } // nosy i szczeliny czoła prądu
 static void kule0(void) { rng r = { { SD * 7919ull + 13, SD * 104729ull + 17 } }; for (int i = 0; i < 20; i++) rn(&r); float R = P_kl; int nx = (int)(P_W / (R * .95f)), nt = 7;
   for (int j = 0; j < nt; j++) for (int i = 0; i < nx; i++) { float x = (i + (j & 1) * .5f + rf(&r) * .9f) * P_W / nx, t = (j + rf(&r)) / nt, f = t * 1.50f, h, zo; profil(x, &h, &zo); float A = h * .60f, y0 = h * .08f; v3 n = norm(V((rf(&r) - .5f) * .5f, sinf(f), cosf(f) * 1.1f)); float y = y0 + (h - y0) * sinf(f), z = zo - A + A * cosf(f) + P_lean * y + nosy(x, y), rr = R * mixf(.50f, 1.f, powf(sinf(PI * clampf(t * .9f + .08f, 0, 1)), .7f)) * mixf(.45f, 1.45f, rf(&r)); dodaj(V(x - n.x * rr * .5f, y - n.y * rr * .5f, z - n.z * rr * .5f), n, rr, 0); } }
+// Kłębiasta wieża (kind=2): kilka kolumn z malejących kul na płaskiej podstawie, pochylonych wiatrem. Detal dokłada ten sam kalafior co na ścianie.
+static struct { v3 c; float r; } WK[160]; static int WN;
+static void wieza0(void) { rng r = { { SD * 7919ull + 3, SD * 104729ull + 11 } }; for (int i = 0; i < 9; i++) rn(&r); int n = 9; float b = P_H * .13f; for (int j = 0; j < n; j++) { float a = j * 2.4f + rf(&r), q = j ? .16f + .24f * sqrtf(rf(&r)) : 0, r0 = P_W * (j ? mixf(.075f, .12f, rf(&r)) : .135f), top = j ? mixf(.24f, .62f, rf(&r)) * (1.15f - 1.1f * q) * P_top : P_top * .92f, x = P_W * (.5f + q * cosf(a)), z = P_D * (.5f + q * .8f * sinf(a)); for (float y = b + r0 * .35f; WN < 158;) { float t = clampf((y - b) / (top - b), 0, 1), R = r0 * mixf(1.08f, .60f, t * t) * (.82f + .4f * rf(&r)); WK[WN].c = V(x + P_lean * y + (rf(&r) - .5f) * r0 * .7f, y, z + (rf(&r) - .5f) * r0 * .7f); WK[WN++].r = R; if (y + R > top) break; y += R * .62f; } } }
+static float wieza(float x, float y, float z) { float d = 1e9f, k = P_W * .038f; for (int i = 0; i < WN; i++) { float dx = x - WK[i].c.x, dy = (y - WK[i].c.y) * 1.08f, dz = z - WK[i].c.z, q = sqrtf(dx * dx + dy * dy + dz * dz) - WK[i].r, h = clampf(.5f + .5f * (d - q) / k, 0, 1); d = mixf(d, q, h) - k * h * (1 - h); } float c = P_H * .13f + 16 * perlin(x / 240, 2.2f, z / 240, 0, SD + 3) - y, h = clampf(.5f + .5f * (d - c) / 40, 0, 1); return mixf(c, d, h) + 40 * h * (1 - h); }
 static void buduj3(void) {
-  size_t N = (size_t)NX * NY * NZ; DF = malloc(N * 4); kule0(); float L = P_W;
+  size_t N = (size_t)NX * NY * NZ; DF = malloc(N * 4); int kl2 = P_kind > 1.5f; if (kl2) wieza0(); else kule0(); float L = P_W;
   #pragma omp parallel for
-  for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) { float x = (i + .5f) * P_vox, y = (j + .5f) * P_vox, z = (k + .5f) * P_vox; DF[((size_t)k * NY + j) * NX + i] = baza(x, y, z - nosy(x, y)) + P_kl * .28f; }
+  for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) { float x = (i + .5f) * P_vox, y = (j + .5f) * P_vox, z = (k + .5f) * P_vox; DF[((size_t)k * NY + j) * NX + i] = kl2 ? wieza(x, y, z) + 24 : baza(x, y, z - nosy(x, y)) + P_kl * .28f; }
   #pragma omp parallel for schedule(dynamic, 1)
-  for (int k = 0; k < NZ; k++) { float z = (k + .5f) * P_vox; for (int q = 0; q < NK; q++) { kula K = KU[q]; float sk = K.r * .42f, mar = sk + P_vox * 2, dz = z - K.c.z, R = K.r + mar; if (fabsf(dz) > R) continue; int j0 = (K.c.y - R) / P_vox, j1 = (K.c.y + R) / P_vox + 1, i0 = floorf((K.c.x - R) / P_vox), i1 = (K.c.x + R) / P_vox + 1; if (j0 < 0) j0 = 0; if (j1 > NY) j1 = NY;
+  for (int k = 0; k < NZ; k++) { float z = (k + .5f) * P_vox; for (int q = 0; q < (P_kind > 1.5f ? 0 : NK); q++) { kula K = KU[q]; float sk = K.r * .42f, mar = sk + P_vox * 2, dz = z - K.c.z, R = K.r + mar; if (fabsf(dz) > R) continue; int j0 = (K.c.y - R) / P_vox, j1 = (K.c.y + R) / P_vox + 1, i0 = floorf((K.c.x - R) / P_vox), i1 = (K.c.x + R) / P_vox + 1; if (j0 < 0) j0 = 0; if (j1 > NY) j1 = NY;
       for (int j = j0; j < j1; j++) { float dy = (j + .5f) * P_vox - K.c.y, yz = dy * dy + dz * dz; if (yz > R * R) continue; float *row = DF + ((size_t)k * NY + j) * NX; for (int i = i0; i < i1; i++) { float dx = (i + .5f) * P_vox - K.c.x, l = dx * dx + yz; if (l > R * R) continue; float d = sqrtf(l) - K.r; int ii = md(i, NX); float o = row[ii], hh = clampf(.5f + .5f * (o - d) / sk, 0, 1); row[ii] = mixf(o, d, hh) - sk * hh * (1 - hh); } } } }
   #pragma omp parallel for schedule(dynamic, 2)
   for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) { size_t id = ((size_t)k * NY + j) * NX + i; float d = DF[id], q; float x = (i + .5f) * P_vox, y = (j + .5f) * P_vox, z = (k + .5f) * P_vox;
@@ -142,15 +146,15 @@ static void buduj3(void) {
         float D = 0, l = 172; for (int o = 0; o < 5; o++) { if (l < P_vox * 2.6f) break; float qx = X + n.x * D, qy = Y + n.y * D, qz = Z + n.z * D, wl = l * 1.7f, wa = l * .34f; qx += wa * perlin(qx / L * per(L / wl), qy / wl, qz / wl, per(L / wl), SD + 300 + o); qy += wa * perlin(qx / L * per(L / wl) + 5.5f, qy / wl + 3.1f, qz / wl, per(L / wl), SD + 320 + o); qz += wa * perlin(qx / L * per(L / wl), qy / wl, qz / wl + 7.7f, per(L / wl), SD + 340 + o);
           int p = per(L / l); float f = p / L, a = l * P_amp * (o < 1 ? sqrtf(akt) : akt) * (o > 2 ? 1 - .55f * mie : 1); D += a * (czapa(qx * f, qy * f, qz * f, p, SD + 140 + o * 13) - .52f); l *= .47f; }
         float e = d - D, rp = P_ramp * (1 + 5.f * mie); q = ss(0, rp, -e + rp * .15f); if (q > 0 && q < .985f) { float m = fbm(SX(64), y / 44, z / 64, PX(64), 4, SD + 90) * 1.7f + .5f; q = clampf(q - (P_poszarp + .55f * mie) * m * (1 - q), 0, 1); } }
-      if (P_kurz > 0) { float h, zo; profil(x, &h, &zo); float n = .55f + .9f * fbm(SX(260), y / 90, z / 260, PX(260), 3, SD + 97); q = fmaxf(q, P_kurz * clampf(n, 0, 1.4f) * expf(-y / 55) * ss(zo + 330, zo + 20, z)); }
-      float e = fminf(fminf(k, NZ - 1 - k) / 6.f, (NY - 1 - j) / 6.f); G[id] = (uint8_t)(q * clampf(e, 0, 1) * 255 + .5f); }
+      if (P_kurz > 0 && !kl2) { float h, zo; profil(x, &h, &zo); float n = .55f + .9f * fbm(SX(260), y / 90, z / 260, PX(260), 3, SD + 97); q = fmaxf(q, P_kurz * clampf(n, 0, 1.4f) * expf(-y / 55) * ss(zo + 330, zo + 20, z)); }
+      float e = fminf(fminf(k, NZ - 1 - k) / 6.f, (NY - 1 - j) / 6.f); if (P_kind > 1.5f) e = fminf(e, fminf(i, NX - 1 - i) / 6.f); G[id] = (uint8_t)(q * clampf(e, 0, 1) * 255 + .5f); }
   free(DF);
 }
 static void buduj(void) {
   NX = P_W / P_vox; NY = P_H / P_vox; NZ = P_D / P_vox; BX = (NX + BL - 1) / BL; BY = (NY + BL - 1) / BL; BZ = (NZ + BL - 1) / BL;
   G = malloc((size_t)NX * NY * NZ); M = calloc((size_t)BX * BY * BZ, 1); SD = (uint32_t)P_seed * 1000003u;
   size_t bajty = (size_t)NX * NY * NZ; char *plik = getenv("SIATKA"); FILE *fs = plik ? fopen(plik, "rb") : 0; int mam = 0; if (fs) { mam = fread(G, 1, bajty, fs) == bajty; fclose(fs); } // SIATKA=plik: raz policzona bryła dla wielu kierunków słońca
-  if (mam) ; else if (P_kind < -1.5f) buduj3(); else if (P_kind < -.5f) buduj2(); else
+  if (mam) ; else if (P_kind < -1.5f || P_kind > 1.5f) buduj3(); else if (P_kind < -.5f) buduj2(); else
   #pragma omp parallel for schedule(dynamic, 2)
   for (int k = 0; k < NZ; k++) for (int j = 0; j < NY; j++) for (int i = 0; i < NX; i++) {
     float x = (i + .5f) * P_vox, y = (j + .5f) * P_vox, z = (k + .5f) * P_vox, d = P_kind > .5f ? klab(x, y, z) : sciana(x, y, z), q = ss(0, P_ramp, -d);
