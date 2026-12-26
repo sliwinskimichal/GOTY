@@ -21,7 +21,7 @@ export class Renderer {
   }
   setTier(i) {
     this.ti = i; this.tier = TIERS[i]; const x = this.x, T = this.tier, D = this.D = `#define QUAL ${T.QUAL}`; if (this.pr) for (const p of this.x.programs) if (!p.keep) this.gl.deleteProgram(p.id);
-    x.programs = x.programs.filter((p) => p.keep); x.cur = null; const P = this.pr = {};
+    x.programs = x.programs.filter((p) => p.keep); x.cur = null; const P = this.pr = {}; if (x.aniso) for (const [u, a] of [['tG', [1, 2, 4]], ['tNoise', [1, 2, 4]], ['tSand', [2, 4, 8]], ['tWorm', [2, 4, 8]], ['tRock', [2, 3, 8]]]) { const gl = this.gl; gl.activeTexture(gl.TEXTURE0 + UNIT[u]); gl.texParameterf(gl.TEXTURE_2D, x.aniso.TEXTURE_MAX_ANISOTROPY_EXT, a[T.QUAL]); }
     P.sky = x.program('sky', W.FST.replace('0.,1.);}', '1.,1.);}'), W.SKY_FS, D); P.terrain = x.program('terrain', W.TERRAIN_VS, W.TERRAIN_FS, D);
     P.comp = x.program('comp', W.FST, W.COMP_FS, D); P.final = x.program('final', W.FST, W.FINAL_FS, D); P.bright = x.program('bright', W.FST, W.BRIGHT_FS); P.down = x.program('down', W.FST, W.DOWN_FS); P.up = x.program('up', W.FST, W.UP_FS);
     P.trail = x.program('trail', TRAIL_VS, TRAIL_FS);

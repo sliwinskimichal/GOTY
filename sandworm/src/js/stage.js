@@ -4,6 +4,11 @@ import { R, RIDER, BODY } from './sim.js';
 import { GATE } from './course.js';
 import { envAt } from './env.js';
 
+// W wąskim kadrze jeździec nie może uciec za krawędź: obróć kamerę o tyle, ile trzeba.
+export function keepIn(eye, at, p, fov, asp) {
+  const lm = Math.atan(Math.tan(fov / 2) * asp) * .6, ya = Math.atan2(at[0] - eye[0], at[2] - eye[2]); let d = Math.atan2(p[0] - eye[0], p[2] - eye[2]) - ya; d = Math.atan2(Math.sin(d), Math.cos(d)); const e = Math.abs(d) - lm; if (e > 0) { const y = ya + sgn(d) * e, l = Math.hypot(at[0] - eye[0], at[2] - eye[2]); at[0] = eye[0] + Math.sin(y) * l; at[2] = eye[2] + Math.cos(y) * l; } return at;
+}
+
 export class Stage {
   constructor(r, sim, o) {
     this.r = r; this.m = sim; this.C = sim.C; this.worm = o.worm; this.rider = o.rider; this.t = 0; this.stamps = []; this.lx = 0; this.ls = 0; this.clear = true; this.shake = 0; this.kick = [0, 0, 0]; this.cam = { eye: [0, 10, 0], at: [0, 10, 10], fov: 1.1, roll: 0 };
@@ -28,7 +33,7 @@ export class Stage {
     if (this.clear) { this.lx = m.x; this.ls = m.s; } const dx = m.x - this.lx, ds = m.s - this.ls; const q = this.stamps; if (dx * dx + ds * ds > .36 || this.clear) { const h = m.y - C.height(m.x, m.s) + o; if (h < 4.2 && !st.noTrail) q.push([this.lx, this.ls, m.x, m.s, 15, h < -2.2 ? 1 : 0, sat((4.2 - h) / 2.5), 0]); this.lx = m.x; this.ls = m.s; }
     const env = envAt(m.s, m.gap); this.camera(dt, t, st); const cam = this.cam;
     if (this.flash > 0) this.flash = Math.max(0, this.flash - dt * 4.5); this.stFlash = damp(this.stFlash, 0, 5, dt); if (this.bolt) { this.bolt.k -= dt * 3.2; if (this.bolt.k <= 0) this.bolt = null; }
-    const cx = C.center(m.s); const v = { time: t, dt, env, cam, focus: this.loc3(F.p), cx, stormS: m.S + (st.stormOff || 0), wind: [.30, -.954, 9 + env.ins * 26 + env.near * 14, clamp(.45 + env.ins * .5 + env.near * .4, 0, 1)], trailC: [m.x, m.s - 40], trailClear: this.clear, stamps: this.stamps, blur: st.blur === undefined ? (dt > 1e-4 ? clamp(.55 / 60 / dt, .15, .62) : 0) * this.motion : st.blur, flash: this.flash, stormFlash: this.stFlash, bolt: this.bolt, tint: st.tint, fade: st.fade, ca: .006 + (m.spur ? .011 : 0), exposure: st.exposure };
+    const cx = C.center(m.s); const v = { time: t, dt, env, cam, focus: this.loc3(F.p), cx, stormS: m.S + (st.stormOff || 0), wind: [.30, -.954, 9 + env.ins * 26 + env.near * 14, clamp(.45 + env.ins * .5 + env.near * .4, 0, 1)], trailC: [m.x, m.s - 40], trailClear: this.clear, stamps: this.stamps, blur: st.blur === undefined ? (dt > 1e-4 ? clamp(.55 / 60 / dt, .15, .62) : 0) * this.motion : st.blur, flash: this.flash, stormFlash: this.stFlash, bolt: this.bolt, tint: st.tint, seg: st.seg && [st.seg[0], st.seg[1], this.r.org - st.seg[2], st.seg[3]], fade: st.fade, ca: .006 + (m.spur ? .011 : 0), exposure: st.exposure };
     this.stamps = []; this.clear = false; return v;
   }
   loc3(p) { return [p[0], p[1], this.r.org - p[2]]; }
@@ -37,11 +42,12 @@ export class Stage {
     if (st.cam) { const c = this.cam; if (st.cam.blend === undefined || st.cam.blend >= 1) { c.eye = st.cam.eye; c.at = st.cam.at; c.fov = st.cam.fov; c.roll = st.cam.roll || 0; this.shakeIt(dt, t); this.smooth = null; return; } }
     // Kamera zaczepiona o ciało: nigdy nie przenika przez czerwia, bo liczy odsunięcie od jego toru.
     const air = m.air && m.airT > .12 ? sat((m.airT - .12) / .5) * sat(m.charge * 1.4) : 0; this.leapCam = damp(this.leapCam, air * (st.noLeapCam ? 0 : 1), air ? 2.6 : 4.2, dt); const L = this.leapCam * (1 - por * .45);
-    const back = RIDER + lerp(12.5, 17, por) + m.spur * 1.5 + L * 3; m.path(back, q); m.path(back - 5, p); const h = Math.atan2(p[0] - q[0], p[2] - q[2]); m.path(RIDER, p); const Rx = Math.cos(h), Rs = -Math.sin(h);
+    const back = RIDER + lerp(12.5, 17, por) + m.spur * 1.5 + L * lerp(3, 7, por); m.path(back, q); m.path(back - 5, p); const h = Math.atan2(p[0] - q[0], p[2] - q[2]); m.path(RIDER, p); const Rx = Math.cos(h), Rs = -Math.sin(h);
     const u = m.x - C.center(m.s), W = C.at(C.W, m.s); if (Math.abs(u) > W * .55) this.sideT = u > 0 ? -1 : 1; this.side = damp(this.side, this.sideT, 1.6, dt);
-    const dep = m.dep, sd = (lerp(7.0, 3.9, por) + L * 9) * this.side, up = lerp(8.2, 10.6, por) - dep * 1.4 - L * 5.5; let ey = q[1] + up + (1 - Math.abs(this.side)) * 5; const eye = [q[0] + Rx * sd, ey, q[2] + Rs * sd];
-    const gy = Math.max(C.height(eye[0], eye[2]), C.height(eye[0], eye[2] + 6)); eye[1] = Math.max(eye[1], gy + lerp(3.2, 5.2, por)); const fw = [Math.sin(m.psi), Math.cos(m.psi)]; const ah = lerp(24, 34, por) * (1 - L * .55); const at = [p[0] + fw[0] * ah - Rx * this.side * L * 1.5, lerp(p[1], m.y, .4) + lerp(4.6, 2.2, por) + L * 2 - dep * .6, p[2] + fw[1] * ah];
+    const dep = m.dep, sd = (lerp(7.0, 3.2, por) + L * lerp(9, 5, por)) * this.side, up = lerp(8.2, 10.6, por) - dep * 1.4 - L * 5.5; let ey = q[1] + up + (1 - Math.abs(this.side)) * 5; const eye = [q[0] + Rx * sd, ey, q[2] + Rs * sd];
+    const gy = Math.max(C.height(eye[0], eye[2]), C.height(eye[0], eye[2] + 6)); eye[1] = Math.max(eye[1], gy + lerp(3.2, 5.2, por)); const fw = [Math.sin(m.psi), Math.cos(m.psi)]; const ah = lerp(24, 34, por) * (1 - L * .55); const at = [p[0] + fw[0] * ah - Rx * this.side * (L * 1.5 + por * 1.3), lerp(p[1], m.y, .4) + lerp(4.6, 2.2, por) + L * 2 - dep * .6, p[2] + fw[1] * ah];
     if (snap) this.smooth = { oy: 0, dy: eye[1], ay: at[1], ax: at[0] - p[0] }; const S = this.smooth; S.dy = damp(S.dy, eye[1], 7, dt); S.ay = damp(S.ay, at[1], 6, dt); S.ax = damp(S.ax, at[0] - p[0], 6, dt); eye[1] = Math.max(S.dy, gy + 2.2); at[1] = S.ay; at[0] = p[0] + S.ax;
+    keepIn(eye, at, p, this.cam.fov, asp);
     this.back = damp(this.back, st.lookBack ? 1 : 0, 5, dt); if (this.back > .001) { // spojrzenie za siebie: jeździec na tle burzy
       const k = sstep(0, 1, this.back), a0 = Math.atan2(eye[0] - p[0], eye[2] - p[2]), r0 = Math.hypot(eye[0] - p[0], eye[2] - p[2]), a1 = Math.atan2(fw[0] * 15 + Rx * 4.5 * this.side, fw[1] * 15 + Rs * 4.5 * this.side); let da = a1 - a0; if (this.side > 0 && da > 0) da -= Math.PI * 2; if (this.side < 0 && da < 0) da += Math.PI * 2; if (Math.abs(da) > Math.PI * 1.5) da -= sgn(da) * Math.PI * 2;
       const an = a0 + da * k, rr = lerp(r0, lerp(14, 17, por), k); eye[0] = p[0] + Math.sin(an) * rr; eye[2] = p[2] + Math.cos(an) * rr; eye[1] = Math.max(lerp(eye[1], p[1] + lerp(7.6, 9.4, por), k), C.height(eye[0], eye[2]) + 2.4); at[0] = lerp(at[0], p[0] - fw[0] * 6, k); at[2] = lerp(at[2], p[2] - fw[1] * 6, k); at[1] = lerp(at[1], p[1] + lerp(8.6, 10.5, por), k); }

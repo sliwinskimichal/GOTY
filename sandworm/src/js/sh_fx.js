@@ -53,15 +53,15 @@ void main(){vec2 n=vU*2.-1.;vec3 d=uCamF.xyz+uCamR.xyz*n.x*uCamF.w*uCamR.w+uCamU
  #else
  {
  #endif
- float t=4.+j*10.,pt=0.,mn=1e4,hit=0.;
-  for(int i=0;i<STEPS;i++){vec3 p=uCam.xyz+d*t;if(t>tm||t>6500.||(d.y>0.&&p.y>1150.))break;float b=base(p);if(b>190.){pt=t;t+=(b-165.)*.92;continue;}float f=b-disp(p);if(f<0.){hit=1.;break;}mn=min(mn,f*(1.+90./t));pt=t;t+=max(f*.60,8.+t*.010);}
+ float t=4.+j*10.,pt=0.,mn=1e4,tn=t,hit=0.;
+  for(int i=0;i<STEPS;i++){vec3 p=uCam.xyz+d*t;if(t>tm||t>6500.||(d.y>0.&&p.y>1150.))break;float b=base(p);if(b>190.){pt=t;t+=(b-165.)*.92;continue;}float f=b-disp(p);if(f<0.){hit=1.;break;}float g=f*(1.+90./t);if(g<mn){mn=g;tn=t;}pt=t;t+=max(f*.60,8.+t*.010);}
   if(hit>.5){float a=pt,b=t;for(int i=0;i<4;i++){float m=(a+b)*.5;vec3 p=uCam.xyz+d*m;if(base(p)-disp(p)<0.)b=m;else a=m;}t=b;}
-  float k=hit>.5?smoothstep(-6.,34.,tm-t):smoothstep(26.,0.,mn)*.75*smoothstep(0.,60.,tm-t);vec3 p=uCam.xyz+d*(hit>.5?t:min(t,6000.));
+  float k=hit>.5?smoothstep(-6.,34.,tm-t):smoothstep(26.,0.,mn)*.75*smoothstep(0.,60.,tm-tn);if(hit<.5)tn=min(tn,6000.);else tn=t;vec3 p=uCam.xyz+d*tn; // muśnięta krawędź bierze barwę z miejsca zbliżenia, nie z końca promienia
   k*=uA.z;if(k>.004){float e0=16.,ds=disp(p),f0=base(p)-ds;vec3 N=vec3(base(p+vec3(e0,0,0))-disp(p+vec3(e0,0,0)),base(p+vec3(0,e0,0))-disp(p+vec3(0,e0,0)),base(p+vec3(0,0,e0))-disp(p+vec3(0,0,e0)))-f0;N=normalize(N+vec3(0.,0.,-.001));
    vec4 v=texture(tVol,p*(1./74.)+vec3(0.,-uCam.w*.03,0.));float up=sat(p.y/uStA.w),df=sat(dot(N,uSun.xyz)*.62+.38+(v.r-.45)*.55),cv=smoothstep(-55.,95.,ds+(v.r-.45)*30.);
    float l=df*df*(.30+.70*cv)*(.40+.75*up);vec3 c=mix(uStB.rgb*(.55+.75*cv),uStA.rgb,l);c+=uAmb.rgb*.10*sat(N.y*.5+.5)*cv*up;
    float q=floor(uCam.w*1.7);vec3 g=vec3(uStorm.y+(h11(q)-.5)*1500.,130.+h11(q+7.)*250.,uStorm.x+40.);float e=distance(p,g);c+=vec3(.55,.62,1.)*uStB.w*(exp(-e*e*.000020)*(1.4+2.4*(1.-cv))+.06);
-   c=mix(c,fogCol(d),sat(1.-exp(-t*uHaze.w*.50))*.50);C+=(1.-A)*k*c;A+=(1.-A)*k;}
+   c=mix(c,fogCol(d),sat(1.-exp(-tn*uHaze.w*.50))*.50);C+=(1.-A)*k*c;A+=(1.-A)*k;}
   // Pył wleczony po ziemi przed czołem
   {vec3 q=uCam.xyz+d*min(tm,t);float b=base(q);float s=smoothstep(150.,-10.,b+(texture(tNoise,q.xz*.006+uCam.w*.01).r-.5)*120.)*smoothstep(90.,0.,q.y)*.85*(1.-uStorm.w)*uA.z;if(s>.004&&min(tm,t)<8000.){vec3 c=mix(uStB.rgb*1.5,uStA.rgb*.62,.45);c=mix(c,fogCol(d),sat(1.-exp(-min(tm,t)*uHaze.w*.5))*.5);C+=(1.-A)*s*c;A+=(1.-A)*s;}}
  }
