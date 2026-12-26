@@ -12,7 +12,7 @@ export function keepIn(eye, at, p, fov, asp) {
 export class Stage {
   constructor(r, sim, o) {
     this.r = r; this.m = sim; this.C = sim.C; this.worm = o.worm; this.rider = o.rider; this.t = 0; this.stamps = []; this.lx = 0; this.ls = 0; this.clear = true; this.shake = 0; this.kick = [0, 0, 0]; this.cam = { eye: [0, 10, 0], at: [0, 10, 10], fov: 1.1, roll: 0 };
-    this.side = 1; this.sideT = 1; this.zoom = 0; this.look = 0; this.back = 0; this.open = 0; this.openT = 0; this.sandy = new Float32Array(BODY + 2); this.fovK = 0; this.camOv = null; this.lift = 0; this.flash = 0; this.stFlash = 0; this.bolt = null; this.dy = 0; this.smooth = null; this.rollC = 0; this.leapCam = 0; this.motion = 1; this.hist = 0;
+    this.side = 1; this.sideT = 1; this.zoom = 0; this.look = 0; this.back = 0; this.open = 0; this.openT = 0; this.sandy = new Float32Array(BODY + 2); this.fovK = 0; this.camOv = null; this.lift = 0; this.flash = 0; this.stFlash = 0; this.bolt = null; this.dy = 0; this.smooth = null; this.rollC = 0; this.leapCam = 0; this.wide = 14; this.motion = 1; this.hist = 0;
   }
   snap() { this.r.first = true; this.smooth = null; this.clear = true; this.side = this.sideT; this.lx = this.m.x; this.ls = this.m.s; this.sandy.fill(0); this.hist = 0; this.leapCam = 0; this.shake = 0; }
   bank(d) { // przechył z krzywizny toru
@@ -37,6 +37,17 @@ export class Stage {
     this.stamps = []; this.clear = false; return v;
   }
   loc3(p) { return [p[0], p[1], this.r.org - p[2]]; }
+  // Miejsce dla kamery: jak daleko w bok wolno jej odjechać od toru i jak nisko zejść, żeby nie weszła w skałę.
+  room(x, s, side) {
+    const m = this.m, C = this.C, L = m.L.solids, P = [0, 0, 0]; let i = m.lo || 0, wide = 99, top = 1e9, low = 0; while (i > 0 && L[i - 1].s > s - 40) i--;
+    for (; i < L.length && L[i].s < s + 44; i++) {
+      const e = L[i], d = e.s - s, ad = Math.abs(d); if (e.k === 'decor' || (e.hit && e.k !== 'fang')) continue; const ex = C.center(e.s) + e.u;
+      if (e.k === 'slab') { if (Math.abs(x - ex) > e.len / 2 + 4) continue; m.path(clamp(m.s - e.s, 0, BODY), P); const g = C.height(P[0], e.s); if (P[1] > g + e.clear) continue; const k = d > 0 ? sstep(42, e.r + 9, d) : sstep(e.r + 13, e.r + 1, ad); if (k > low) { low = k; top = g + e.clear - 1.35; } continue; }
+      const legs = e.k === 'arch' ? [-e.span / 2, e.span / 2] : e.k === 'fang' || e.k === 'tower' || e.k === 'column' || e.k === 'rib' ? [0] : null; if (!legs) continue;
+      for (const o of legs) { const gap = (ex + o - x) * side - e.r - 2.4; if (gap < -e.r * 2) continue; const k = sstep(e.r + 24, e.r + 5, ad); wide = Math.min(wide, lerp(14, Math.max(gap, .6), k)); }
+    }
+    return [wide, top, low];
+  }
   camera(dt, t, st) {
     const m = this.m, C = this.C, asp = this.r.W / this.r.H || 1.6, por = sstep(1.25, .62, asp), q = [0, 0, 0], p = [0, 0, 0]; const snap = !this.smooth;
     if (st.cam) { const c = this.cam; if (st.cam.blend === undefined || st.cam.blend >= 1) { c.eye = st.cam.eye; c.at = st.cam.at; c.fov = st.cam.fov; c.roll = st.cam.roll || 0; this.shakeIt(dt, t); this.smooth = null; return; } }
@@ -44,8 +55,8 @@ export class Stage {
     const air = m.air && m.airT > .12 ? sat((m.airT - .12) / .5) * sat(m.charge * 1.4) : 0; this.leapCam = damp(this.leapCam, air * (st.noLeapCam ? 0 : 1), air ? 2.6 : 4.2, dt); const L = this.leapCam * (1 - por * .45);
     const back = RIDER + lerp(12.5, 17, por) + m.spur * 1.5 + L * lerp(3, 7, por); m.path(back, q); m.path(back - 5, p); const h = Math.atan2(p[0] - q[0], p[2] - q[2]); m.path(RIDER, p); const Rx = Math.cos(h), Rs = -Math.sin(h);
     const u = m.x - C.center(m.s), W = C.at(C.W, m.s); if (Math.abs(u) > W * .55) this.sideT = u > 0 ? -1 : 1; this.side = damp(this.side, this.sideT, 1.6, dt);
-    const dep = m.dep, sd = (lerp(7.0, 3.2, por) + L * lerp(9, 5, por)) * this.side, up = lerp(8.2, 10.6, por) - dep * 1.4 - L * 5.5; let ey = q[1] + up + (1 - Math.abs(this.side)) * 5; const eye = [q[0] + Rx * sd, ey, q[2] + Rs * sd];
-    const gy = Math.max(C.height(eye[0], eye[2]), C.height(eye[0], eye[2] + 6)); eye[1] = Math.max(eye[1], gy + lerp(3.2, 5.2, por)); const fw = [Math.sin(m.psi), Math.cos(m.psi)]; const ah = lerp(24, 34, por) * (1 - L * .55); const at = [p[0] + fw[0] * ah - Rx * this.side * (L * 1.5 + por * 1.3), lerp(p[1], m.y, .4) + lerp(4.6, 2.2, por) + L * 2 - dep * .6, p[2] + fw[1] * ah];
+    const rm = this.room(q[0], q[2], this.side > 0 ? 1 : -1); this.wide = damp(snap ? 14 : this.wide, rm[0], 6, dt); const dep = m.dep, sd = Math.min(lerp(7.0, 3.2, por) + L * lerp(9, 5, por), Math.max(this.wide, 0)) * this.side, up = lerp(8.2, 10.6, por) - dep * 1.4 - L * 5.5; let ey = q[1] + up + (1 - Math.abs(this.side)) * 5; const eye = [q[0] + Rx * sd, ey, q[2] + Rs * sd];
+    const gy = Math.max(C.height(eye[0], eye[2]), C.height(eye[0], eye[2] + 6)); eye[1] = Math.max(eye[1], gy + lerp(3.2, 5.2, por)); if (rm[2] > 0) eye[1] = lerp(eye[1], Math.min(eye[1], Math.max(rm[1], gy + 2.2)), rm[2]); const fw = [Math.sin(m.psi), Math.cos(m.psi)]; const ah = lerp(24, 34, por) * (1 - L * .55); const at = [p[0] + fw[0] * ah - Rx * this.side * (L * 1.5 + por * 1.3), lerp(p[1], m.y, .4) + lerp(4.6, 2.2, por) + L * 2 - dep * .6, p[2] + fw[1] * ah];
     if (snap) this.smooth = { oy: 0, dy: eye[1], ay: at[1], ax: at[0] - p[0] }; const S = this.smooth; S.dy = damp(S.dy, eye[1], 7, dt); S.ay = damp(S.ay, at[1], 6, dt); S.ax = damp(S.ax, at[0] - p[0], 6, dt); eye[1] = Math.max(S.dy, gy + 2.2); at[1] = S.ay; at[0] = p[0] + S.ax;
     keepIn(eye, at, p, this.cam.fov, asp);
     this.back = damp(this.back, st.lookBack ? 1 : 0, 5, dt); if (this.back > .001) { // spojrzenie za siebie: jeździec na tle burzy
