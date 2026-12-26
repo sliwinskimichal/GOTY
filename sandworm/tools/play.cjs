@@ -1,0 +1,9 @@
+// Steruje złożoną grą klatka po klatce: node tools/play.cjs plik.png szer wys dotyk(0/1) '[{"js":"...","n":60,"shot":1},...]'
+const { chromium } = require('playwright'); const path = require('path');
+(async () => {
+  const [, , out, w, h, touch, js, file] = process.argv, L = JSON.parse(js), b = await chromium.launch(), c = await b.newContext({ viewport: { width: +w, height: +h }, hasTouch: !!+touch, isMobile: !!+touch, deviceScaleFactor: 1 }), p = await c.newPage(); const T0 = Date.now(); let bad = 0;
+  p.on('console', (m) => { const t = m.text(); if (!/ReadPixels|GPU stall/.test(t)) console.log('[' + m.type() + ']', t.slice(0, 700)); }); p.on('pageerror', (e) => { bad++; console.log('BŁĄD', String(e.stack || e).slice(0, 1500)); });
+  await p.goto('file://' + path.resolve(__dirname, '../dist', file || 'index.html') + '#dev'); await p.waitForFunction(() => window.ready || !document.getElementById('err').hidden, null, { timeout: 100000 }); console.log('wczytano', Date.now() - T0, 'ms');
+  for (let i = 0; i < L.length; i++) { const o = L[i], t = Date.now(); const r = await p.evaluate(async (o) => { const G = window.pb; let q; if (o.js) q = await eval('(async()=>{' + o.js + '})()'); G.noDraw = true; const dt = o.dt || 1 / 60; for (let i = 0; i < (o.n || 0); i++) { if (o.until && eval(o.until)) break; G.frame(dt); } G.noDraw = false; if (o.shot !== undefined) { G.R.first = true; G.frame(1e-5); G.R.gl.finish(); } return { q, st: G.state, s: Math.round(G.m.s), v: Math.round(G.m.v), gap: Math.round(G.m.gap), grip: Math.round(G.m.grip), gl: G.R.gl.getError() }; }, o); if (o.shot !== undefined) { await p.waitForTimeout(o.wait || 60); await p.screenshot({ path: out.replace('.png', `_${i}.png`), timeout: 90000 }); } console.log(i, JSON.stringify(r), Date.now() - t, 'ms'); }
+  await b.close(); if (bad) process.exit(2);
+})().catch((e) => { console.log('PADŁO', String(e).slice(0, 1800)); process.exit(1); });

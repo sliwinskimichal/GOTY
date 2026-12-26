@@ -1,0 +1,57 @@
+<title>Przed burzą</title>
+<meta name="claude:search" content="Przeglądarkowa gra akcji 3D po polsku. Jeździec na wielkim czerwiu ucieka przez pustynię przed ścianą burzy piaskowej. Taranuje ruiny, nurkuje pod bazaltem i skacze przez progi, żeby dojechać do Wrót.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>/*CSS*/</style>
+<!--BODY-->
+<div id="g" data-in="k">
+  <canvas id="cv" aria-label="Widok gry"></canvas>
+  <div id="vig"></div>
+
+  <div id="hud" hidden>
+    <div id="route" aria-hidden="true"><i id="rs"></i><b style="left:17.14%"></b><b style="left:40%"></b><b style="left:62.86%"></b><b style="left:84.29%"></b><em id="rm"></em></div>
+    <div id="hl" class="cl"><span class="lb">Burza za tobą</span><span class="nm"><b id="hg">640</b> m</span><div class="mt" id="mg"><span>Chwyt</span><i><u id="bg"></u></i></div></div>
+    <div id="hr" class="cl"><span class="lb">Prędkość</span><span class="nm"><b id="hv">0</b> km/h</span><div class="mt" id="ma"><span>Bursztyn</span><i><u id="ba"></u></i></div></div>
+    <div id="pts"><span id="sc">0</span><div id="pop" aria-hidden="true"></div></div>
+    <button id="bp" class="ic" aria-label="Pauza"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  </div>
+  <div id="card" hidden><span id="cn"></span><strong id="ct"></strong></div>
+  <div id="say" role="status" hidden></div>
+  <div id="tc" hidden>
+    <div id="stk"><i></i></div>
+    <button id="bl" class="ic" aria-label="Spójrz za siebie"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+    <button id="bs" class="rb"><svg viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 9-11.5h-6.2z"/></svg><span>Ostroga</span></button>
+    <button id="bd" class="rb"><svg viewBox="0 0 24 24"><path d="M12 3v12M6.5 10 12 15.5 17.500 10M3 20.500c2-1.600 4-1.600 6 0s4 1.600 6 0 4-1.600 6 0"/></svg><span>Nurkuj</span></button>
+  </div>
+
+  <section id="load"><h1>Przed burzą</h1><div class="lw"><div class="pg"><i id="lb"></i></div><p id="lt">Usypuję wydmy</p></div></section>
+
+  <section id="title" hidden>
+    <div class="hd"><h1>Przed burzą</h1><p>Dojedź na czerwiu do Wrót, zanim dogoni cię burza.</p></div>
+    <nav><button id="go" class="pr">Wezwij czerwia</button><div class="rw"><button id="tk">Sterowanie</button><button id="ts">Ustawienia</button></div><p id="bst" hidden></p></nav>
+  </section>
+
+  <section id="how" class="pn" role="dialog" aria-labelledby="h1" hidden><div class="bx"><h2 id="h1">Sterowanie</h2>
+    <dl id="keys"></dl>
+    <p>Piaskowiec możesz taranować. Przyspieszasz, ale tracisz chwyt. Gdy chwyt spadnie do zera, czerw cię zrzuci.</p>
+    <p>Czarny bazalt omijaj, przeskakuj albo nurkuj pod nim. Nurkowanie na zboczu wydmy rozpędza czerwia.</p>
+    <button class="pr" data-back>Gotowe</button></div></section>
+
+  <section id="set" class="pn" role="dialog" aria-labelledby="h2" hidden><div class="bx"><h2 id="h2">Ustawienia</h2>
+    <fieldset><legend>Jakość obrazu</legend><div class="sg" id="sq"><button data-q="auto">Auto</button><button data-q="0">Niska</button><button data-q="1">Średnia</button><button data-q="2">Wysoka</button></div><p id="qi"></p></fieldset>
+    <label class="ln"><span>Głośność</span><input id="sv" type="range" min="0" max="100" step="5"></label>
+    <div class="ln"><span id="l1">Muzyka</span><button class="sw" id="sm" role="switch" aria-labelledby="l1"><i></i></button></div>
+    <div class="ln"><span id="l2">Drgania kamery</span><button class="sw" id="sk" role="switch" aria-labelledby="l2"><i></i></button></div>
+    <div class="ln"><span id="l3">Błyski piorunów</span><button class="sw" id="sf" role="switch" aria-labelledby="l3"><i></i></button></div>
+    <div class="ln" id="lh"><span id="l4">Wibracje telefonu</span><button class="sw" id="sh" role="switch" aria-labelledby="l4"><i></i></button></div>
+    <button class="pr" data-back>Gotowe</button></div></section>
+
+  <section id="pause" class="pn" role="dialog" aria-labelledby="h3" hidden><div class="bx"><h2 id="h3">Pauza</h2><button class="pr" id="pr">Jedź dalej</button><button id="pc">Wróć do początku aktu</button><button id="pk">Sterowanie</button><button id="ps">Ustawienia</button><button id="px">Zakończ przejazd</button></div></section>
+
+  <section id="dead" class="pn lo" role="dialog" aria-labelledby="h4" hidden><div class="bx"><h2 id="h4"></h2><p id="dw"></p><button class="pr" id="dr"></button><button id="dx">Zakończ przejazd</button></div></section>
+
+  <section id="end" class="pn" role="dialog" aria-labelledby="h5" hidden><div class="bx wd"><div id="md" aria-hidden="true"></div><div class="rs"><h2 id="h5"></h2><p id="es"></p><dl id="tb"></dl><p id="nx"></p><div class="rw"><button class="pr" id="er">Jedź jeszcze raz</button><button id="em">Ekran tytułowy</button></div></div></div></section>
+
+  <section id="err" class="pn" role="alertdialog" aria-labelledby="h6" hidden><div class="bx"><h2 id="h6"></h2><p id="et"></p><button class="pr" id="ex">Wczytaj ponownie</button></div></section>
+  <div id="blk"></div>
+</div>
+<script>/*JS*/</script>
