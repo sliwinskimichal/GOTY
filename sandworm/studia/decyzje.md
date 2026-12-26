@@ -47,3 +47,53 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 
 - 16 jednostek tekstur jest zajętych. Mapa rzeźby wchodzi na jednostkę 11 (używana tylko w shaderach wierzchołków czerwia) i jest potem przywracana.
 - Dziś 0,84–1,48 mln indeksów wierzchołków na klatkę (jakość średnia).
+
+## Decyzje z rozdziałów 03, 04, 06, 07 i 16 (dopisane w trakcie studiów)
+
+**Burza**
+
+- Wygląd superkomórki: wieże u góry podświetlone pomarańczowo niskim słońcem, podstawa zimna, granatowoszara i gładka. Pierścienie kręcą się z własną prędkością i skosem.
+- Szczeliny świecą według wzoru `pow(1−d/r,12)·(wysokość nad podstawą/grubość)·(1−clamp(gęstość·5))`. W środku burzy osobne światło otoczenia.
+- Daleka burza i słupy dymu: wypieczona nieruchoma ściana, a po niej przesuwa się jasny dym widoczny tylko tam, gdzie podstawa jest jasna (Bad Company 2).
+- Pioruny mają rytm: błysk w chmurze, losowa przerwa, mocniejszy błysk, na końcu błysk w chmurze razem z uderzeniem w ziemię. Jedna liczba steruje światłem chmury, kanałem i odblaskiem na piasku.
+
+**Słońce i kadr**
+
+- Kierunek słońca ustawiony osobno dla każdego aktu względem kierunku jazdy, żeby cienie padały w bok (Anno 1800). Słońce za kamerą daje obraz bez światła.
+- Odsłona Wrót jak w otwarciu Shadow of the Colossus: ciemne ściany po bokach, szczelina jasności, krok i cały widok. Muzyka cichnie w tej chwili zamiast rosnąć.
+- Cel (Wrota) pokazany trzy razy, za każdym razem bliżej.
+- Ekran końcowy to odjazd kamery, aż czerw z jeźdźcem staje się kropką.
+
+**Piasek**
+
+- Wzór niesionego piasku płynie w stronę celu (Valve: 17 % mniej złych skrętów). Dwie warstwy przesunięte o pół fazy, każda odkształca najwyżej 1/3 tekstury.
+- Trzy warstwy powietrza: smugi przy ziemi, toczące się kamyki, wielkie podmuchy w tle.
+- Wydma nachodzi na skałę miękko, z poprawką na kąt patrzenia (Deus Ex). Piasek leży na wszystkim, co patrzy w górę.
+- Fontanna piasku w chwili, gdy czerw przełamuje się przez grań.
+
+**Czerw**
+
+- Fala piasku przy ciele: jeden przekrój łamiącej się fali (w poprzek i w czasie) przeciągnięty wzdłuż frontu, pierwsza i ostatnia klatka płaska.
+- Ciało to gładka bryła, a sylwetkę robią małe ruchome pierścienie i płyty (LEGO Batman). Paszcza świeci od środka, mocniej tam, gdzie patrzymy na wprost.
+- Strumienie piasku jako wstęga wzdłuż krzywej, zwrócona do kamery (GTA V, Company of Heroes).
+- W locie plama cienia pod ciałem, żeby było widać miejsce lądowania (Mario Odyssey, Infinity Nikki).
+- Z własnej woli rusza się żwawo, a gdy uderza lub obrywa, wszystko zwalnia i drży na długość ciała.
+
+**Rozpad ruin** w pięciu warstwach: brakująca bryła, poszarpany brzeg dziury, maska uszkodzeń na sąsiedniej ścianie, cząstki, toczący się gruz. Wstrząs z granicą odległości.
+
+**Obraz**
+
+- Miejscowe rozjaśnianie bez aureoli z uśrednionego światła pośredniego (Far Cry 5).
+- Dym barwiony z tabeli: jasność w poziomie, wiek cząstki w pionie (Fallout 4).
+- Światło rozproszone z pieca, a na żywo sam połysk. W pełni wypieczona scena w ruchu wygląda martwo.
+
+**Skala**
+
+- Każde miejsce przejść dwa razy: raz dla czerwia, raz dla jeźdźca. Schody, drzwi i ptaki mierzone człowiekiem.
+
+## Ryzyka znalezione w obecnym kodzie (do naprawy przy budowie)
+
+- `RIDER_VS` czyta `uB[14]`, a `SCARF_VS` czyta `uN[48]` obliczonym numerem. Na Galaxy S24 z układem Xclipse taki odczyt potrafił zwracać śmieci (zmierzone przez autorów strony Emotion, nie przeze mnie). Przenieść obie tablice do jednej małej tekstury `RGBA32F` czytanej przez `texelFetch`.
+- W teście dodać dwadzieścia powrotów do menu i startów z liczeniem tekstur, buforów i programów. Wyciek kończy się przeładowaniem karty na telefonie.
+- Safari przy zadyszce pokazuje stary obraz bez zmiany rytmu. `adapt()` mierzy tylko odstępy klatek, więc na iPhonie może nie zauważyć przeciążenia. Dołożyć pomiar przez `fenceSync`.
+- Sprawdzone i w porządku: losowanie w shaderach nie używa `sin`, a precyzja `highp` dla `int` jest ustawiona w nagłówku.

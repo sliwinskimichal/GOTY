@@ -156,3 +156,17 @@ Niezależne potwierdzenie przepisu na falę spod olbrzyma.
 - Cień rzucany przez dym może mieć 128×128 punktów, bo i tak jest miękki.
 - Światło liczyć rzadziej w głębi, gdzie obraz jest już częściowo zasłonięty, a dokładnie na brzegu. Oszczędność ok. 50 % przy gęstym dymie.
 - Rozdzielczości całego efektu nie obniżać: powiększanie z połowy dało smugi i widoczne brzegi.
+
+## Trzydzieści układów cząstek naraz (The Spark, 2026) **[K]**
+
+- **Jedna pula, wielu nadawców.** Zamiast osobnego układu dla każdego silnika jest po jednej puli na rodzaj dymu. Wybuch zabiera tylko martwe miejsca, więc przeciążona pula daje rzadszy dym, a nie spadek klatek. Programów do skompilowania przed startem ubyło ze 115 do 83.
+- **Cząstka rodzi cząstkę.** Kropla ginie w wodzie i zostawia miejsce śmierci, a pierścień piany o tym samym numerze tam się pojawia. Bez odczytu z karty graficznej. Jeżeli lot da się opisać wzorem, w WebGL2 wychodzi to jeszcze prościej: miejsce i czas upadku liczy się wprost.
+- **Jedna symulacja, kilka widoków.** Odbicie iskier w jeziorze to te same cząstki narysowane drugi raz do góry nogami, z grubszymi smugami, bo odbicie ma niższą rozdzielczość.
+- Dym silnika: czarny z żarem na pierwszych 30 % życia, potem szary.
+
+## Efekt w scenie, a nie na czarnym tle (Glad, Pouyez) **[K]**
+
+- Kolorowy sześcian na czarnym tle też wygląda dobrze. Oceniaj efekt tylko w miejscu, w którym zobaczy go gracz.
+- Najpierw cały efekt w brzydkiej wersji, potem szlif. Najczęstszy błąd: godziny nad doskonałą symulacją, która w grze nie działa.
+- **Realistyczna pogoda to nie cząstki, tylko zmiana wszystkiego:** mgły, barwy, materiałów i obrazu końcowego, i to powoli. Burza piaskowa w małej grze to dym wokół postaci, gęstsza mgła, pomarańczowa barwa i zmiana obrazu.
+- Chmura ze zdjęcia lub filmu jako podstawa, a symulacja tylko tego, czego brakuje.

@@ -77,3 +77,29 @@
 - Cienie słońca liczone raz na kwadrat 2×2 piksele zamiast na piksel dały obraz prawie taki sam, tylko minimalnie miększy cień.
 - **Grubsza bryła do mapy cienia**: około 100 zamiast 200 poleceń rysowania i różnica „ledwo zauważalna”. Najskuteczniejsze jest i tak zapamiętywanie cienia rzeczy nieruchomych.
 - Przy rysowaniu 80 milionów trójkątów w grupach po 128 na pięcioletnim telefonie najdroższe było **cieniowanie materiału**, a nie odrzucanie ani geometria.
+
+## Cztery pułapki telefonów z jednej dużej strony (Emotion, 2026) **[K]**
+
+- **`sin` liczy się inaczej na każdym układzie.** Losowanie `fract(sin(x)·43758)` dało inny krajobraz na różnych telefonach, a na części układów ARM całe niebo zamieniło się w jedną gwiazdę. Świat budować tylko z losowania bez `sin` (Dave Hoskins) albo na liczbach całkowitych.
+- **`int` w shaderze fragmentów ma domyślnie 16 bitów.** Bez `precision highp int` cząstki zbiły się w kulę na Androidzie.
+- **Tablica `uniform` czytana obliczonym numerem zwracała śmieci** na Galaxy S24 z układem Xclipse. Bezpieczniej trzymać takie dane w teksturze.
+- **Przeglądarka przeładowała kartę** po ok. dziesięciu przejściach, bo każde zostawiało 20 MB obrazu na karcie graficznej. Zwalniać przy wyjściu i sprawdzać w teście wielokrotnym.
+
+Do tego:
+
+- Fizyka cząstek w stałym kroku 1/60 s, a na ekran pozycja przesunięta o resztę czasu. Bez tego przy 120 Hz zachowuje się inaczej.
+- Najpierw spada ostrość do 1,5, dopiero potem wygładzanie krawędzi. Schodki widać najbardziej, więc znikają ostatnie.
+- Safari przy zadyszce trzyma rytm i pokazuje poprzedni obraz, więc zwykły pomiar klatek kłamie. Opóźnienie trzeba czytać z `fenceSync`.
+- Kompilować shadery w tym samym układzie celu, w którym będą użyte. Zły wariant kosztował 1555 ms przy pierwszym przejściu, dobry 1,5 ms.
+- Rady autorów: budżet telefonu ustalić pierwszego dnia i przyjąć, że część projektu powstanie dwa razy.
+
+## Światło z pieca w przeglądarce (Deguigne i Forged, 2025–2026) **[K]**
+
+- **Całość wypieczona wygląda pięknie, dopóki się nie poruszysz, a potem jest martwa.** Forged piecze światło rozproszone, a na żywo dolicza tylko połysk: `kolor = wypiek + połysk · suwak`. Ten drobny ruch światła wystarcza, żeby oko uwierzyło.
+- Mapy normalnych prawie nie było widać przy wypieczonym świetle, więc wyleciały. Do pobrania z 8,8 MB zrobiło się ok. 3 MB.
+- Kamera prawie się nie rusza, więc eksportuje się tylko widoczne ściany.
+- Odbicie w podłodze w jednej trzeciej rozdzielczości i rzadziej niż obraz, na telefonie policzone raz i zamrożone.
+- Prąd powietrza liczony na **jednej płaszczyźnie** ustawionej do kamery zamiast w całej objętości.
+- 120 000 punktów kształtu zapisanych w losowej kolejności: telefon czyta sam początek pliku i też ma cały kształt, tylko rzadszy.
+- Cztery stopnie jakości wybierane po nazwie układu, automatyczne schodzenie w dół i **zapamiętany wynik** na następną wizytę. Na Galaxy A54 wyszło 50–60 klatek.
+- Metoda: zmierz każdy efekt, wyłącz go, oceń okiem, co znika, i dopiero wtedy zdecyduj.

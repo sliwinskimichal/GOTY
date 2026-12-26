@@ -124,3 +124,10 @@ Druga lekcja z tego wykładu: technika, której nie da się wygodnie ustawiać, 
 
 - Z kilkunastu wykładów SIGGRAPH przeczytanych jednym ciągiem mniej więcej połowa rozwiązuje problem, którego mała gra nie ma: setki lamp, świat otwarty, strumieniowanie tekstur. Pytanie filtrujące przed czytaniem: **„czy mam ten problem?”**, a nie „czy to jest imponujące?”.
 - Z takich wykładów i tak warto wyjąć trzy rzeczy: liczby (co ile kosztuje na jakim sprzęcie), nieudane próby i zdjęcia ekranów „przed i po”.
+
+## Praca z agentem nad wyglądem: co działa u twórców stron 3D (2026) **[K]**
+
+- „Prompt?” to złe pytanie. Prawdziwym poleceniem są setki małych poprawek, a najwięcej daje **panel z suwakami**, który agent dobudowuje do każdego efektu: człowiek ustawia okiem, a potem wartości przepisuje się do kodu. (Deguigne)
+- Kilka wersji jednego przejścia pod osobnymi przyciskami i porównanie na miejscu zamiast opisywania rytmu słowami.
+- Obrazy koncepcyjne z generatora służą do zobaczenia głowy autora, a nie jako gotowa grafika.
+- Projekt stanął na dwa miesiące, bo główny element stał „w środku niczego”. Ruszył, gdy najpierw powstało **miejsce**, a dopiero potem bohater. Otoczenie nie jest dodatkiem.

@@ -33,3 +33,14 @@
 - Cios ma co najmniej pięć póz: start, zamach z przytrzymaniem ok. 0,08 s, szybkie cięcie z wygaszaniem czwartej potęgi, przelot za cel, powrót.
 - Efekty wiązać z kośćmi i punktami zaczepienia, a czas z tabelą zdarzeń zmierzoną na animacji. Nigdy z liczbą wpisaną z głowy.
 - Rozwijanie skrzydeł lub szczęk: `1 − (1 − u)³` przez ok. 3 s.
+
+## Ciężar olbrzyma, uzupełnienie **[K]**
+
+- **Ruchy z własnej woli szybkie i ludzkie, a reakcje mimowolne wolne i olbrzymie.** Cios potwora ma być żwawy, ale gdy to on oberwie, wszystko zwalnia, ziemia dudni, coś pęka. (Strange, 2012)
+- Przegrana, która wygląda wspaniale, o wiele mniej złości.
+- Olbrzym potrzebuje olbrzymich rzeczy wokół. Na pustej równinie nikt nie zobaczy jego rozmiaru.
+- Opinie testerów są ważne, ich uzasadnienia zwykle nie.
+- Naraz jedna główna czynność, przekazywana z członka na członek. Wielka zapowiedź z przytrzymaną pozą, potem gwałtowny zryw. Po uderzeniu drganie wędruje przez całe ciało. (Seyeux, Total War: Warhammer II)
+- Drobne potknięcia i zawahania ożywiają bestię bardziej niż dokładność.
+- Projekt potwora zaczyna się od pytania, **co robi graczowi**. Pierwsza wersja z kul i walców, w skali gry i w ruchu. Większość projektów w DREDGE zmieniła się dopiero po takich próbach.
+- Kolosy z Shadow of the Colossus mieszają zwierzę, minerał i roślinę: coś znajomego (zwierzę, posąg, robot) zbudowane z rzeczy, które do niego nie pasują.

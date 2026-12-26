@@ -64,3 +64,26 @@ Większość liczb zebrał projekt `m4bwav/game-juice` (MIT) z książek i wykł
 - Nachylenie stoku dryfuje powolnym szumem między łagodnym a stromym. Stałe nachylenie po minucie przestaje być czuć.
 - Dźwięk robi połowę roboty: wiatr to szum z filtrem otwieranym prędkością, a zgrzyt krawędzi zależy od tego, **jak mocno krawędź naprawdę trzyma**, nie od wychylenia gałki.
 - Fizyka w stałych podkrokach, zderzenia sprawdzane po torze ruchu, a nie w punktach.
+
+## Kamera za plecami: częste błędy i naprawy **[K]**
+
+- **Nie przyciągaj kamery, gdy coś ją zasłoni.** Trzymaj odległość, a ważną rzecz pokaż obrysem albo zrób dziurę w zasłonie. Skok kamery odbiera graczowi miarę odległości. (The curse of the camera, 2013)
+- Odległość w głąb ekranu ocenia się źle, a **czas do zderzenia** dobrze. Dlatego przeszkoda ma rosnąć w oczach równo i mieć cień na ziemi.
+- **Walec swobody** wokół postaci: dopóki się w nim mieści, kamera stoi. Do tego jeden parametr bezwładności i odległość rosnąca między prędkością najmniejszą i największą. (Pignole, 2015)
+- Przy spadaniu kamera pochyla się w dół, żeby było widać miejsce lądowania, i wraca dopiero po nim.
+- Na skoki reaguj dopiero powyżej progu wysokości. Kamera, która powtarza każdy podskok, wywołuje mdłości. Pozostali winowajcy: obrót w bok bez udziału gracza oraz ruch w górę połączony z obrotem. (Buehler, 2019)
+- Sprint: kamera odjeżdża i ustawia postać na środku (Batman: Arkham Asylum). Rzecz tuż przed obiektywem znika kratką punktów, a nie przezroczystością (Wiedźmin 3).
+- Zderzenia kamery: ma się ślizgać po ścianie i nigdy nie podejść bliżej niż ustalone minimum.
+
+## Co wysusza grę (Salyh, 2020) **[K]**
+
+- Długi zamach da się obronić jednym chwytem: **w klatce wciśnięcia** postać przeskakuje w wyraźnie inną pozę, a powolny ruch zaczyna się dopiero z niej (Bloodborne).
+- Nic nie porusza się ze stałą prędkością i nic nie znika bez śladu. Znikaniu towarzyszą iskry, wygaszenie albo chmura.
+- Policz następstwa jednego ciosu. W pokazanym ciosie Thora jest ich siedem: fala spod stóp, iskry z młota, piorun, wstrząs, odpadające płyty, iskry z płyt i peleryna przez cały czas.
+- Oko idzie za tym, co porusza się **najszybciej**, czy gracz chce, czy nie. Zmruż oczy: jeżeli dalej widać, o co chodzi, kadr jest czytelny.
+
+## Wstrząs od wybuchu (Battlefield 1, Glad) **[K]**
+
+- Wstrząs i odłamki robią więcej niż sam wybuch. Autor uważa, że pracę w DICE dała mu ruszona kamera, a nie dym.
+- Wstrząs musi mieć granicę odległości. Bez niej cała mapa trzęsła się od każdego pocisku.
+- Ślad na ziemi i toczący się gruz opowiadają wybuch komuś, kto patrzył w inną stronę.

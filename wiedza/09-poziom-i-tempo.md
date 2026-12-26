@@ -65,3 +65,31 @@
 ## Przepływ jako drogowskaz (Valve, 2010) **[K]**
 
 W Left 4 Dead 2 gracze gubili się na bagnach: miękkie światło bez kierunku, drzewa wszędzie. Woda płynąca w stronę wyjścia zmniejszyła liczbę złych skrętów o 17 % i skróciła przejście poziomu. Nikt z testerów nie musiał wiedzieć, że coś go prowadzi. Odpowiedniki na lądzie: niesiony piasek, chorągwie, ptaki, dym, kierunek zmarszczek.
+
+## Rytm biegacza z klocków (Raimbault, 2016) **[K]**
+
+Rozbiór kilku znanych biegaczy na cztery rodzaje odcinków. Każdy odcinek ma jedno zadanie.
+
+| Klocek | Co się w nim dzieje | Ile trwa |
+|---|---|---|
+| Rozgrzewka | Nie da się przegrać. Gracz widzi główny ruch i rzeczy do zbierania | 7–12 s na początku |
+| Kalibracja | Jedna przeszkoda, której prawie nie sposób trafić, ustawiona **obok** spodziewanej drogi | jedna sztuka |
+| Nagroda | Bezpiecznie, ładny widok, zmiana wyglądu świata | krótko, przed prawdziwym wyzwaniem |
+| Odpoczynek | Mało przeszkód, dużo miejsca | 2–3 razy dłużej niż nagroda |
+
+- Po co kalibracja: po restarcie palce pamiętają prędkość z końca poprzedniej próby. Pierwsza przeszkoda ma ostrzec, a nie zabić.
+- Wyzwania nie powtarzają się pod rząd. Odpoczynek losowany, ale z gwarancją: przychodzi najpóźniej po ustalonej liczbie wyzwań.
+- Po odpoczynku najpierw wyzwanie podstawowe, dopiero potem to jedyne w swoim rodzaju.
+- Po odrodzeniu zawsze czas na ponowne wejście w rytm: pusty tor albo nagroda.
+
+## Mieszanka ręcznej roboty i losowania **[K]**
+
+- Alto's Odyssey: tryb bez monet, celów i punktów, tylko jazda, okazał się dla części graczy ważniejszy od głównego. Tani do dodania i odpowiada na inną potrzebę.
+- Alto's Odyssey: ręcznie ułożone niezwykłe chwile wplecione w losowany teren. Zbyt częste przestają cieszyć. **[S]**
+- Sure Footing (Thompson, 2018): najpierw losowany jest ciąg **czynności** (skok, wślizg, sprint) z budżetem trudności, a dopiero potem kształt, który tę czynność wymusza. Odwrotna kolejność daje ładne odcinki, które nic nie znaczą.
+- Przeszkody mają wynikać ze świata gry. Jeżeli trzeba tłumaczyć, skąd się wzięły, gracz ich nie zapamięta.
+
+## Prowadzenie bez strzałek (Shadow of the Colossus) **[K]**
+
+- Miecz skupia światło w stronę celu, ale trzeba się zatrzymać albo oddać sterowanie. Wskazówka ma cenę, więc gracz patrzy na świat, a nie na kompas.
+- Po każdym pokonanym kolosie zostaje słup światła aż do chmur, widoczny prawie zewsząd. Ślad po własnym czynie jest zarazem punktem orientacyjnym.
