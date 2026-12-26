@@ -1,4 +1,4 @@
-import { FRAME, SKY, SHADOW, TERR, LIGHT } from './sh_common.js';
+import { FRAME, SKY, SHADOW, TERR, LIGHT, VEIL } from './sh_common.js';
 export const FSV = `void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
 export const FST = `out vec2 vU;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vU=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
 
@@ -85,7 +85,7 @@ void main(){
  if(w>0.)h+=textureLod(tTrail,vec2(xz.x,s)/256.,0.).r*w;
  vP=vec3(xz.x,h,xz.y);vS=vec2(xz.x,s);vC=vec4(c.y,6.*e*(1.-e)/150.*c.w*sign(dx),smoothstep(14190.,14330.,s),w);
  gl_Position=uVP*vec4(vP,1.);}`;
-export const TERRAIN_FS = FRAME + SKY + SHADOW + LIGHT + `
+export const TERRAIN_FS = FRAME + SKY + SHADOW + LIGHT + VEIL + `
 in vec3 vP;in vec2 vS;in vec4 vC;out vec4 o;uniform sampler2D tG,tAux,tSand,tTrail;
 void main(){
  vec2 uv=vS/2048.;vec4 g=texture(tG,uv);float cv=texture(tAux,uv).r;vec3 V=uCam.xyz-vP;float D=length(V);V/=D;
@@ -124,7 +124,7 @@ void main(){
  // Solnisko za Wrotami: płytka woda jak lustro
  if(vC.z>0.){vec3 R=reflect(-V,normalize(vec3((n1.r-.5)*.035+(texture(tNoise,vS*.05+uCam.w*.01).r-.5)*.03,1.,(n1.b-.5)*.03)));R.y=abs(R.y);
   vec3 w=skyBase(R)+uSunC.rgb*pow(max(dot(R,uSun.xyz),0.),420.)*7.;float F=.10+.90*pow(1.-sat(V.y),3.2);w=mix(vec3(.16,.115,.085)*uAmb.rgb*2.+alb*.06*uSunC.rgb,w,F);c=mix(c,w,vC.z*smoothstep(.62,.30,n0.r*.6+n1.r*.35));}
- o=vec4(max(fog(c,vP),0.),1.);}`;
+ o=vec4(max(veil(fog(c,vP),vP),0.),1.);}`;
 
 // Końcówka: rozmycie ruchu, poświata, mapowanie tonów, barwy.
 export const BRIGHT_FS = `in vec2 vU;out vec4 o;uniform sampler2D tA;uniform vec2 uPx;void main(){vec3 c=vec3(0);

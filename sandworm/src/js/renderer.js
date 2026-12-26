@@ -11,7 +11,7 @@ export const TIERS = [
   { name: 'średnia', scale: .74, dpr: 1.75, ms: 2, patch: 20, sh: 1536, sh1: 1024, vol: .42, steps: 14, bloom: 5, grains: 4200, dust: 340, QUAL: 1 },
   { name: 'wysoka', scale: .92, dpr: 2, ms: 4, patch: 32, sh: 2048, sh1: 1024, vol: .5, steps: 20, bloom: 6, grains: 9000, dust: 620, QUAL: 2 },
 ];
-const FRAME_FLOATS = 5 * 16 + 19 * 4;
+const FRAME_FLOATS = 5 * 16 + 20 * 4;
 
 export class Renderer {
   constructor(canvas) {
@@ -75,10 +75,12 @@ export class Renderer {
     const mk = (o, c, rad, res) => { const V = m4.make(), P = m4.make(), up = Math.abs(sun[1]) > .95 ? [1, 0, 0] : [0, 1, 0]; const z = sun, x = v3.norm(v3.cross(up, z)), y = v3.cross(z, x), px = 2 * rad / res; const a = Math.round(v3.dot(c, x) / px) * px, b = Math.round(v3.dot(c, y) / px) * px, d = v3.dot(c, z); const q = [x[0] * a + y[0] * b + z[0] * d, x[1] * a + y[1] * b + z[1] * d, x[2] * a + y[2] * b + z[2] * d]; m4.look(V, v3.mad(q, sun, 500), q, up); m4.ortho(P, -rad, rad, -rad, rad, 1, 1000); return m4.mul(o, P, V); };
     const c = this.loc(focus); mk(this.S0, [c[0] + this.f[0] * 14, c[1], c[2] + this.f[2] * 14], 62, this.tier.sh); mk(this.S1, [c[0] + this.f[0] * 330, 0, c[2] + this.f[2] * 330], 430, this.tier.sh1);
   }
+  // Ściana burzy: otulenie boków, czy w ogóle widoczna, krycie (rzednie, gdy pochłania kamerę), odsunięcie.
+  wall(v) { const gap = v.cam.eye[2] - v.stormS, fw = v.cam.at[2] >= v.cam.eye[2], a = clamp((820 - gap) / 560, 0, 1), op = v.noStorm ? 1 : clamp((gap - 20) / 90, 0, 1); return [a * a * (3 - 2 * a) * (1 - v.env.ins * .8), !v.noStorm && op > .01 && (!fw || a > 0) ? 1 : 0, op, v.stormPad || 0]; }
   uniforms(v) {
     const d = this.fd, e = v.env, o = this.org; d.set(this.VP, 0); d.set(this.IVP, 16); d.set(this.PVP, 32); d.set(this.S0, 48); d.set(this.S1, 64); let q = 80; const p = (a, b, c, w) => { d[q] = a; d[q + 1] = b; d[q + 2] = c; d[q + 3] = w; q += 4; };
     const s = this.sun; p(...this.e, v.time % 4096); p(...this.f, this.th); p(...this.r, this.asp); p(...this.u, v.flash || 0); p(...s, s[1] / Math.hypot(s[0], s[2])); p(...e.sun, e.az); p(...e.amb, e.bo); p(...e.haze, e.den); p(...e.glow, e.hf); p(...e.mid, e.hs); p(...e.zen, e.cl);
-    p(o - v.stormS, v.cx, e.dark, e.ins); p(...e.sa, 620); p(...e.sb, v.stormFlash || 0); const w = v.wind; p(w[0], w[1], w[2], w[3]); p(o, this.trail.cx || 0, this.trail.cs || 0, 0); const F = v.bolt; if (F) p(F.x, F.y, o - F.s, F.k); else p(0, 0, 0, 0); p(this.W, this.H, 1 / this.W, 1 / this.H); p(this.e[2] - (o - GATE) > 0 ? this.e[2] - (o - GATE) : -1, this.course.center(GATE), GATE - v.cam.eye[2], this.tier.QUAL);
+    p(o - v.stormS, v.cx, e.dark, e.ins); p(...e.sa, 620); p(...e.sb, v.stormFlash || 0); const w = v.wind; p(w[0], w[1], w[2], w[3]); p(o, this.trail.cx || 0, this.trail.cs || 0, 0); const F = v.bolt; if (F) p(F.x, F.y, o - F.s, F.k); else p(0, 0, 0, 0); p(this.W, this.H, 1 / this.W, 1 / this.H); p(this.e[2] - (o - GATE) > 0 ? this.e[2] - (o - GATE) : -1, this.course.center(GATE), GATE - v.cam.eye[2], this.tier.QUAL); p(...v.wall);
     const gl = this.gl; gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, d);
   }
   // Drzewo czwórkowe terenu z odrzucaniem poza kadrem.
@@ -106,16 +108,16 @@ export class Renderer {
   render(v) {
     const x = this.x, gl = this.gl, P = this.pr, T = this.tier, e = v.env; this.frameN++;
     const el = e.el * Math.PI / 180, az = lerp(SUN_AZ[0], SUN_AZ[1], e.az); this.sun = [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)];
-    this.trailPass(v); this.camera(v.cam); this.shadowMats(v.focus, this.sun); this.uniforms(v); for (const m of this.mods) if (m.update) m.update(this, v);
+    this.trailPass(v); this.camera(v.cam); this.shadowMats(v.focus, this.sun); v.wall = this.wall(v); this.uniforms(v); for (const m of this.mods) if (m.update) m.update(this, v);
     // Cienie
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4); gl.disable(gl.CULL_FACE);
     x.target(this.sh0); gl.clear(gl.DEPTH_BUFFER_BIT); this.pass = 1; for (const m of this.mods) if (m.shadow) m.shadow(this, v, 0, this.S0);
     x.target(this.sh1); gl.clear(gl.DEPTH_BUFFER_BIT); for (const m of this.mods) if (m.shadow) m.shadow(this, v, 1, this.S1); gl.disable(gl.POLYGON_OFFSET_FILL);
     // Tło burzy, potem scena
     let bk = 0; gl.disable(gl.DEPTH_TEST); x.target(this.back); for (const m of this.mods) if (m.backdrop && m.backdrop(this, v)) bk = 1; gl.enable(gl.DEPTH_TEST);
-    x.target(this.scene, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); for (const m of this.mods) if (m.opaque) m.opaque(this, v);
+    x.target(this.scene, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); x.bind(UNIT.tB, this.back.tex); for (const m of this.mods) if (m.opaque) m.opaque(this, v);
     const n = this.terrainNodes(); gl.bindBuffer(gl.ARRAY_BUFFER, this.nodeB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.nodes, 0, n * 4); gl.disable(gl.CULL_FACE); x.use(P.terrain, { uPatch: this.pn }); gl.bindVertexArray(this.pv); gl.drawElementsInstanced(gl.TRIANGLES, this.pc, gl.UNSIGNED_SHORT, 0, n);
-    x.bind(UNIT.tB, this.back.tex); x.use(P.sky, { uBk: bk }); x.tri(); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); for (const m of this.mods) if (m.glow) m.glow(this, v); gl.disable(gl.BLEND); x.resolve(this.scene);
+    x.use(P.sky, { uBk: bk }); x.tri(); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); for (const m of this.mods) if (m.glow) m.glow(this, v); gl.disable(gl.BLEND); x.resolve(this.scene);
     // Objętości
     gl.disable(gl.DEPTH_TEST); x.target(this.vol); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); x.bind(UNIT.tDepth, this.scene.dep); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); for (const m of this.mods) if (m.volume) m.volume(this, v); gl.disable(gl.BLEND);
     // Złożenie i poświata

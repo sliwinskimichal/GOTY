@@ -100,7 +100,7 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px;font-wei
 @media (max-width:720px){.wd{flex-direction:column;gap:12px;padding:20px 20px 22px}#md{flex-basis:auto;width:124px;height:124px}.rs{width:100%}.rs h2{font-size:36px;text-align:center}#es{text-align:center}#tb{grid-template-columns:1fr auto}#tb dd,#tb dt{line-height:1.25}}
 @media (max-width:720px) and (max-height:760px){#md{width:84px;height:84px}}
 @media (orientation:portrait){#g[data-in=t] #route{left:calc(18px + var(--sl));right:calc(86px + var(--sr));top:calc(33px + var(--st));width:auto;transform:none}#g[data-in=t] #bp{top:calc(10px + var(--st))}#g[data-in=t] .cl{top:calc(66px + var(--st));width:calc(50% - 26px)}#g[data-in=t] #hr{right:calc(18px + var(--sr))}#g[data-in=t] .mt,#g[data-in=t] #hr .mt{width:100%;grid-template-columns:auto 1fr}#g[data-in=t] #hr .mt{grid-template-columns:1fr auto}#g[data-in=t] #pts{right:calc(18px + var(--sr));top:calc(164px + var(--st))}#g[data-in=t] #card{top:24%}#g[data-in=t] #say{top:calc(34% + var(--st))}#g[data-in=t] #pop{font-size:15px}#g[data-in=t] #pop div.big{font-size:18px}}
-@media (max-height:480px){#g[data-in=t] .cl{top:calc(14px + var(--st))}#g[data-in=t] #bp{top:calc(12px + var(--st))}#g[data-in=t] #pts{top:calc(110px + var(--st))}#g[data-in=t] #say{top:26%}#g[data-in=t] .nm b{font-size:40px}#g[data-in=t] #route{width:34vw}#bd{width:104px;height:104px;bottom:calc(16px + var(--sb))}#bs{width:80px;height:80px;bottom:calc(20px + var(--sb));right:calc(134px + var(--sr))}#bl{bottom:calc(132px + var(--sb));right:calc(40px + var(--sr))}h1{font-size:64px}.hd p{margin-top:8px}#title,#load{padding-top:calc(16px + var(--st));padding-bottom:calc(18px + var(--sb))}nav .pr{min-height:54px}.bx{gap:9px;padding:16px 20px}.pn{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#pause .bx{width:min(620px,100%);display:grid;grid-template-columns:1fr 1fr}#pause h2,#pause .pr{grid-column:1/-1}#set .bx{width:min(760px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:6px}#set h2,#set fieldset,#set .pr{grid-column:1/-1}#set .ln{min-height:44px}#set .pr{margin-top:4px}#how .bx{width:min(760px,100%)}#how dl{grid-template-columns:auto 1fr auto 1fr}.wd{padding:14px 22px;gap:22px}#md{flex-basis:130px;height:130px}.rs{gap:8px}.rs h2{font-size:32px}#tb{padding:7px 0;gap:3px 14px;font-size:15px}}
+@media (max-height:480px){#g[data-in=t] .cl{top:calc(14px + var(--st))}#g[data-in=t] #bp{top:calc(12px + var(--st))}#g[data-in=t] #pts{top:calc(110px + var(--st))}#g[data-in=t] #say{top:26%}#g[data-in=t] .nm b{font-size:40px}#g[data-in=t] #route{width:34vw}#bd{width:104px;height:104px;bottom:calc(16px + var(--sb))}#bs{width:80px;height:80px;bottom:calc(20px + var(--sb));right:calc(134px + var(--sr))}#bl{bottom:calc(132px + var(--sb));right:calc(40px + var(--sr))}h1{font-size:64px}.hd p{margin-top:8px}#title,#load{padding-top:calc(16px + var(--st));padding-bottom:calc(18px + var(--sb))}nav .pr{min-height:54px}.bx{gap:9px;padding:16px 20px}.pn{padding-top:calc(10px + var(--st));padding-bottom:calc(10px + var(--sb))}#pause .bx{width:min(620px,100%);display:grid;grid-template-columns:1fr 1fr}#pause h2,#pause .pr{grid-column:1/-1}#set .bx{width:min(760px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:6px}#set h2,#set fieldset,#set #lh[hidden]+.pr{grid-column:1/-1}#set fieldset{position:relative}#set #qi{position:absolute;right:0;top:-30px;margin:0}#set .ln{min-height:44px}#how .bx{width:min(760px,100%)}#how dl{grid-template-columns:auto 1fr auto 1fr}.wd{padding:14px 22px;gap:22px}#md{flex-basis:130px;height:130px}.rs{gap:8px}.rs h2{font-size:32px}#tb{padding:7px 0;gap:3px 14px;font-size:15px}}
 @media (max-height:480px) and (orientation:landscape) and (max-width:720px){.wd{flex-direction:row}}
 @media (prefers-reduced-motion:reduce){#hl.hot .nm,#mg.hit{animation:none}#card,#say,#pop div{animation-duration:.01s}#pop div{animation:none}#card{animation:none}}
 </style>
@@ -513,7 +513,7 @@ return { KIND, makeLevel };
 })();
 M['gl.js'] = (() => {
 // Cienka warstwa nad WebGL2: programy, tekstury, cele renderowania, siatki.
-const UNIT = { tH: 0, tG: 1, tAux: 2, tCourse: 3, tTrail: 4, tNoise: 5, tSand: 6, tWorm: 7, tRock: 8, tSh0: 9, tSh1: 10, tCurve: 11, tVol: 12, tDepth: 13, tA: 14, tB: 15 };
+const UNIT = { tH: 0, tG: 1, tAux: 2, tCourse: 3, tTrail: 4, tNoise: 5, tSand: 6, tWorm: 7, tRock: 8, tSh0: 9, tSh1: 10, tCurve: 11, tVol: 12, tDepth: 13, tA: 14, tB: 15, tBk: 15 };
 
 class GLX {
   constructor(canvas) {
@@ -610,6 +610,7 @@ layout(std140) uniform Frame{
  vec4 uFl;     // błyskawica xyz, moc
  vec4 uView;   // szerokość, wysokość, 1/w, 1/h
  vec4 uGate;   // z wrót lokalnie, x wrót, dystans, poziom jakości
+ vec4 uStC;    // burza: otulenie boków, włączona, krycie, odsunięcie
 };
 const float PI=3.14159265;
 float sat(float x){return clamp(x,0.,1.);} vec3 sat(vec3 x){return clamp(x,vec3(0),vec3(1));}
@@ -635,6 +636,17 @@ vec3 fog(vec3 c,vec3 wp){
  if(uFl.w>0.){float e=length(wp-uFl.xyz);c+=vec3(.62,.72,1.)*uFl.w*exp(-e*e*.00008)*.35*sat(f+.15);}
  return c;
 }`;
+// Pole burzy: ujemne w środku chmury. Wspólne dla samej chmury i dla brył, które w niej znikają.
+const WALL = `uniform sampler3D tVol;
+float base(vec3 p){float d=max(abs(p.x-uStorm.y)-150.,0.)/270.,h=sat(p.y/uStA.w);float F=uStorm.x-min(d*d*230.,1700.)*uStC.x-uStC.w+h*h*h*170.-sin(h*2.7)*74.;
+ float dz=(F-p.z)*(.90-.28*uStC.x),H=uStA.w*(.62+.76*texture(tNoise,vec2(p.x*.00037,.31+uCam.w*.0011)).r),dy=(p.y-H)*.9,k=max(150.-abs(dz-dy),0.)/150.;return max(dz,dy)+k*k*37.;}
+float disp(vec3 p){vec3 q=vec3(p.x,p.y*.86-uCam.w*7.5,p.z+uCam.w*4.);float a=texture(tVol,q*(1./640.)).r,b=texture(tVol,q*(1./212.)+vec3(.3,uCam.w*.012,.1)).r;return ((a-.42)*205.+(b-.42)*74.)*mix(1.,.42,smoothstep(.55,1.05,p.y/uStA.w));}
+`;
+// Bryła albo grzbiet wydmy schowany w burzy bierze jej barwę z tła. Bez tego jasne krawędzie przebijają przez chmurę.
+const VEIL = WALL + `uniform sampler2D tBk;
+vec3 veil(vec3 c,vec3 p){float e=max(abs(p.x-uStorm.y)-150.,0.)/270.;if(uStC.y<.5||uStorm.x-min(e*e*230.,1700.)*uStC.x-uStC.w-p.z>420.)return c;float b=base(p);if(b>180.)return c;vec4 s=texture(tBk,gl_FragCoord.xy*uView.zw);if(s.a<.02)return c;
+ vec3 q=p-normalize(p-uCam.xyz)*38.;float f=min(b-disp(p),base(q)-disp(q));return mix(c,s.rgb/s.a,smoothstep(2.,-24.,f)*s.a);}
+`;
 const SHADOW = `
 uniform sampler2DShadow tSh0,tSh1;
 float shadowAt(vec3 wp,vec3 n){
@@ -676,10 +688,10 @@ vec3 lit(vec3 alb,vec3 N,vec3 V,float sh,float ao,float rough,float spec,float w
  return c;
 }`;
 
-return { FRAME, SKY, SHADOW, TERR, LIGHT };
+return { FRAME, SKY, WALL, VEIL, SHADOW, TERR, LIGHT };
 })();
 M['sh_world.js'] = (() => {
-const { FRAME, SKY, SHADOW, TERR, LIGHT } = M['sh_common.js'];
+const { FRAME, SKY, SHADOW, TERR, LIGHT, VEIL } = M['sh_common.js'];
 const FSV = `void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.-1.,0.,1.);}`;
 const FST = `out vec2 vU;void main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));vU=p;gl_Position=vec4(p*2.-1.,0.,1.);}`;
 
@@ -766,7 +778,7 @@ void main(){
  if(w>0.)h+=textureLod(tTrail,vec2(xz.x,s)/256.,0.).r*w;
  vP=vec3(xz.x,h,xz.y);vS=vec2(xz.x,s);vC=vec4(c.y,6.*e*(1.-e)/150.*c.w*sign(dx),smoothstep(14190.,14330.,s),w);
  gl_Position=uVP*vec4(vP,1.);}`;
-const TERRAIN_FS = FRAME + SKY + SHADOW + LIGHT + `
+const TERRAIN_FS = FRAME + SKY + SHADOW + LIGHT + VEIL + `
 in vec3 vP;in vec2 vS;in vec4 vC;out vec4 o;uniform sampler2D tG,tAux,tSand,tTrail;
 void main(){
  vec2 uv=vS/2048.;vec4 g=texture(tG,uv);float cv=texture(tAux,uv).r;vec3 V=uCam.xyz-vP;float D=length(V);V/=D;
@@ -805,7 +817,7 @@ void main(){
  // Solnisko za Wrotami: płytka woda jak lustro
  if(vC.z>0.){vec3 R=reflect(-V,normalize(vec3((n1.r-.5)*.035+(texture(tNoise,vS*.05+uCam.w*.01).r-.5)*.03,1.,(n1.b-.5)*.03)));R.y=abs(R.y);
   vec3 w=skyBase(R)+uSunC.rgb*pow(max(dot(R,uSun.xyz),0.),420.)*7.;float F=.10+.90*pow(1.-sat(V.y),3.2);w=mix(vec3(.16,.115,.085)*uAmb.rgb*2.+alb*.06*uSunC.rgb,w,F);c=mix(c,w,vC.z*smoothstep(.62,.30,n0.r*.6+n1.r*.35));}
- o=vec4(max(fog(c,vP),0.),1.);}`;
+ o=vec4(max(veil(fog(c,vP),vP),0.),1.);}`;
 
 // Końcówka: rozmycie ruchu, poświata, mapowanie tonów, barwy.
 const BRIGHT_FS = `in vec2 vU;out vec4 o;uniform sampler2D tA;uniform vec2 uPx;void main(){vec3 c=vec3(0);
@@ -871,7 +883,7 @@ const TIERS = [
   { name: 'średnia', scale: .74, dpr: 1.75, ms: 2, patch: 20, sh: 1536, sh1: 1024, vol: .42, steps: 14, bloom: 5, grains: 4200, dust: 340, QUAL: 1 },
   { name: 'wysoka', scale: .92, dpr: 2, ms: 4, patch: 32, sh: 2048, sh1: 1024, vol: .5, steps: 20, bloom: 6, grains: 9000, dust: 620, QUAL: 2 },
 ];
-const FRAME_FLOATS = 5 * 16 + 19 * 4;
+const FRAME_FLOATS = 5 * 16 + 20 * 4;
 
 class Renderer {
   constructor(canvas) {
@@ -935,10 +947,12 @@ class Renderer {
     const mk = (o, c, rad, res) => { const V = m4.make(), P = m4.make(), up = Math.abs(sun[1]) > .95 ? [1, 0, 0] : [0, 1, 0]; const z = sun, x = v3.norm(v3.cross(up, z)), y = v3.cross(z, x), px = 2 * rad / res; const a = Math.round(v3.dot(c, x) / px) * px, b = Math.round(v3.dot(c, y) / px) * px, d = v3.dot(c, z); const q = [x[0] * a + y[0] * b + z[0] * d, x[1] * a + y[1] * b + z[1] * d, x[2] * a + y[2] * b + z[2] * d]; m4.look(V, v3.mad(q, sun, 500), q, up); m4.ortho(P, -rad, rad, -rad, rad, 1, 1000); return m4.mul(o, P, V); };
     const c = this.loc(focus); mk(this.S0, [c[0] + this.f[0] * 14, c[1], c[2] + this.f[2] * 14], 62, this.tier.sh); mk(this.S1, [c[0] + this.f[0] * 330, 0, c[2] + this.f[2] * 330], 430, this.tier.sh1);
   }
+  // Ściana burzy: otulenie boków, czy w ogóle widoczna, krycie (rzednie, gdy pochłania kamerę), odsunięcie.
+  wall(v) { const gap = v.cam.eye[2] - v.stormS, fw = v.cam.at[2] >= v.cam.eye[2], a = clamp((820 - gap) / 560, 0, 1), op = v.noStorm ? 1 : clamp((gap - 20) / 90, 0, 1); return [a * a * (3 - 2 * a) * (1 - v.env.ins * .8), !v.noStorm && op > .01 && (!fw || a > 0) ? 1 : 0, op, v.stormPad || 0]; }
   uniforms(v) {
     const d = this.fd, e = v.env, o = this.org; d.set(this.VP, 0); d.set(this.IVP, 16); d.set(this.PVP, 32); d.set(this.S0, 48); d.set(this.S1, 64); let q = 80; const p = (a, b, c, w) => { d[q] = a; d[q + 1] = b; d[q + 2] = c; d[q + 3] = w; q += 4; };
     const s = this.sun; p(...this.e, v.time % 4096); p(...this.f, this.th); p(...this.r, this.asp); p(...this.u, v.flash || 0); p(...s, s[1] / Math.hypot(s[0], s[2])); p(...e.sun, e.az); p(...e.amb, e.bo); p(...e.haze, e.den); p(...e.glow, e.hf); p(...e.mid, e.hs); p(...e.zen, e.cl);
-    p(o - v.stormS, v.cx, e.dark, e.ins); p(...e.sa, 620); p(...e.sb, v.stormFlash || 0); const w = v.wind; p(w[0], w[1], w[2], w[3]); p(o, this.trail.cx || 0, this.trail.cs || 0, 0); const F = v.bolt; if (F) p(F.x, F.y, o - F.s, F.k); else p(0, 0, 0, 0); p(this.W, this.H, 1 / this.W, 1 / this.H); p(this.e[2] - (o - GATE) > 0 ? this.e[2] - (o - GATE) : -1, this.course.center(GATE), GATE - v.cam.eye[2], this.tier.QUAL);
+    p(o - v.stormS, v.cx, e.dark, e.ins); p(...e.sa, 620); p(...e.sb, v.stormFlash || 0); const w = v.wind; p(w[0], w[1], w[2], w[3]); p(o, this.trail.cx || 0, this.trail.cs || 0, 0); const F = v.bolt; if (F) p(F.x, F.y, o - F.s, F.k); else p(0, 0, 0, 0); p(this.W, this.H, 1 / this.W, 1 / this.H); p(this.e[2] - (o - GATE) > 0 ? this.e[2] - (o - GATE) : -1, this.course.center(GATE), GATE - v.cam.eye[2], this.tier.QUAL); p(...v.wall);
     const gl = this.gl; gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, d);
   }
   // Drzewo czwórkowe terenu z odrzucaniem poza kadrem.
@@ -966,16 +980,16 @@ class Renderer {
   render(v) {
     const x = this.x, gl = this.gl, P = this.pr, T = this.tier, e = v.env; this.frameN++;
     const el = e.el * Math.PI / 180, az = lerp(SUN_AZ[0], SUN_AZ[1], e.az); this.sun = [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)];
-    this.trailPass(v); this.camera(v.cam); this.shadowMats(v.focus, this.sun); this.uniforms(v); for (const m of this.mods) if (m.update) m.update(this, v);
+    this.trailPass(v); this.camera(v.cam); this.shadowMats(v.focus, this.sun); v.wall = this.wall(v); this.uniforms(v); for (const m of this.mods) if (m.update) m.update(this, v);
     // Cienie
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4); gl.disable(gl.CULL_FACE);
     x.target(this.sh0); gl.clear(gl.DEPTH_BUFFER_BIT); this.pass = 1; for (const m of this.mods) if (m.shadow) m.shadow(this, v, 0, this.S0);
     x.target(this.sh1); gl.clear(gl.DEPTH_BUFFER_BIT); for (const m of this.mods) if (m.shadow) m.shadow(this, v, 1, this.S1); gl.disable(gl.POLYGON_OFFSET_FILL);
     // Tło burzy, potem scena
     let bk = 0; gl.disable(gl.DEPTH_TEST); x.target(this.back); for (const m of this.mods) if (m.backdrop && m.backdrop(this, v)) bk = 1; gl.enable(gl.DEPTH_TEST);
-    x.target(this.scene, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); for (const m of this.mods) if (m.opaque) m.opaque(this, v);
+    x.target(this.scene, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); x.bind(UNIT.tB, this.back.tex); for (const m of this.mods) if (m.opaque) m.opaque(this, v);
     const n = this.terrainNodes(); gl.bindBuffer(gl.ARRAY_BUFFER, this.nodeB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.nodes, 0, n * 4); gl.disable(gl.CULL_FACE); x.use(P.terrain, { uPatch: this.pn }); gl.bindVertexArray(this.pv); gl.drawElementsInstanced(gl.TRIANGLES, this.pc, gl.UNSIGNED_SHORT, 0, n);
-    x.bind(UNIT.tB, this.back.tex); x.use(P.sky, { uBk: bk }); x.tri(); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); for (const m of this.mods) if (m.glow) m.glow(this, v); gl.disable(gl.BLEND); x.resolve(this.scene);
+    x.use(P.sky, { uBk: bk }); x.tri(); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); for (const m of this.mods) if (m.glow) m.glow(this, v); gl.disable(gl.BLEND); x.resolve(this.scene);
     // Objętości
     gl.disable(gl.DEPTH_TEST); x.target(this.vol); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); x.bind(UNIT.tDepth, this.scene.dep); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); for (const m of this.mods) if (m.volume) m.volume(this, v); gl.disable(gl.BLEND);
     // Złożenie i poświata
@@ -1502,7 +1516,7 @@ function envAt(s, gap) {
   for (const k in a) e[k] = mix(a[k], b[k], t);
   // Burza dogania: świat brunatnieje i traci dal, zanim front dosięgnie jeźdźca.
   const near = sat((260 - gap) / 300) * (1 - e.ins);
-  if (near > 0) { const q = near * near * (3 - 2 * near) * .85, z = K[4]; for (const k of ['sun', 'amb', 'haze', 'glow', 'mid', 'zen', 'hs', 'exp', 'hf', 'cl']) e[k] = mix(e[k], z[k], q); e.den = Math.exp(lerp(Math.log(e.den), Math.log(1 / 230), q)); e.dark = lerp(e.dark, .8, q); e.ins = lerp(e.ins, 1, sat((40 - gap) / 120)); }
+  if (near > 0) { const q = near * near * (3 - 2 * near) * lerp(.85, 1, sat(-gap / 60)), sk = 1 - (1 - q) * (1 - q), z = K[4]; for (const k of ['sun', 'amb', 'haze', 'glow', 'hs', 'exp', 'hf', 'cl']) e[k] = mix(e[k], z[k], q); for (const k of ['mid', 'zen']) e[k] = mix(e[k], z[k], sk); e.den = Math.exp(lerp(Math.log(e.den), Math.log(1 / 230), q)); e.dark = lerp(e.dark, .8, q); e.ins = lerp(e.ins, 1, sat((70 - gap) / 110)); }
   e.near = near; return e;
 }
 
@@ -1571,7 +1585,7 @@ class Stage {
     keepIn(eye, at, p, this.cam.fov, asp);
     this.back = damp(this.back, st.lookBack ? 1 : 0, 5, dt); if (this.back > .001) { // spojrzenie za siebie: jeździec na tle burzy
       const k = sstep(0, 1, this.back), a0 = Math.atan2(eye[0] - p[0], eye[2] - p[2]), r0 = Math.hypot(eye[0] - p[0], eye[2] - p[2]), a1 = Math.atan2(fw[0] * 15 + Rx * 4.5 * this.side, fw[1] * 15 + Rs * 4.5 * this.side); let da = a1 - a0; if (this.side > 0 && da > 0) da -= Math.PI * 2; if (this.side < 0 && da < 0) da += Math.PI * 2; if (Math.abs(da) > Math.PI * 1.5) da -= sgn(da) * Math.PI * 2;
-      const an = a0 + da * k, rr = lerp(r0, lerp(14, 17, por), k); eye[0] = p[0] + Math.sin(an) * rr; eye[2] = p[2] + Math.cos(an) * rr; eye[1] = Math.max(lerp(eye[1], p[1] + lerp(7.6, 9.4, por), k), C.height(eye[0], eye[2]) + 2.4); at[0] = lerp(at[0], p[0] - fw[0] * 6, k); at[2] = lerp(at[2], p[2] - fw[1] * 6, k); at[1] = lerp(at[1], p[1] + lerp(8.6, 10.5, por), k); }
+      const an = a0 + da * k, rr = lerp(r0, lerp(14, 17, por), k); eye[0] = p[0] + Math.sin(an) * rr; eye[2] = p[2] + Math.cos(an) * rr; eye[1] = Math.max(lerp(eye[1], p[1] + lerp(7.6, 9.4, por), k), C.height(eye[0], eye[2]) + 2.4); const rb = this.room(eye[0], eye[2], 1); if (rb[2] > 0) eye[1] = lerp(eye[1], Math.min(eye[1], Math.max(rb[1], C.height(eye[0], eye[2]) + 2.2)), rb[2] * k); at[0] = lerp(at[0], p[0] - fw[0] * 6, k); at[2] = lerp(at[2], p[2] - fw[1] * 6, k); at[1] = lerp(at[1], p[1] + lerp(8.6, 10.5, por), k); }
     this.fovK = damp(this.fovK, clamp((m.v - 46) / 40, -.2, 1) + (m.spur ? .28 : 0), 2.4, dt); const c = this.cam; c.fov = lerp(lerp(.98, 1.20, por) + this.fovK * .27, .95, L * .5); this.rollC = damp(this.rollC, -m.psiV * .075 - L * .06 * this.side, 3, dt); c.roll = this.rollC; c.eye = eye; c.at = at;
     if (st.cam && st.cam.blend > 0) { const k = sstep(0, 1, st.cam.blend), B = st.cam; c.eye = v3.lerp(eye, B.eye, k); c.at = v3.lerp(at, B.at, k); c.fov = lerp(c.fov, B.fov, k); c.roll = lerp(c.roll, B.roll || 0, k); const g = C.height(c.eye[0], c.eye[2]); c.eye[1] = Math.max(c.eye[1], g + 1.4); }
     this.shakeIt(dt, t);
@@ -1582,7 +1596,7 @@ class Stage {
 return { keepIn, Stage };
 })();
 M['sh_ruins.js'] = (() => {
-const { FRAME, SKY, SHADOW, TERR, LIGHT } = M['sh_common.js'];
+const { FRAME, SKY, SHADOW, TERR, LIGHT, VEIL } = M['sh_common.js'];
 const OUT = `
 #ifdef SH
 uniform mat4 uM;
@@ -1602,7 +1616,7 @@ void main(){
  if(T>0.){float tl=i4.w,t=min(T,tl);P+=i3.xyz*t;P.y-=11.*t*t;float ra=length(i4.xyz),an=ra*t;
   if(T>tl){float u=T-tl,e=1.-exp(-u*2.4);P.xz+=i3.xz*.16*e;P.y=i5.x+max(0.,i5.y*u-11.*u*u)-i5.z*smoothstep(.4,5.,u);an+=ra*.16*(1.-exp(-u*4.));}
   vec3 ax=i4.xyz/max(ra,1e-4);vec4 q=vec4(ax*sin(an*.5),cos(an*.5));w=qr(q,w);nn=qr(q,nn);}
- if(T>0.){w*=smoothstep(1.,8.,distance(P+uOff,uCam.xyz)-length(i1.xyz)); // lecący głaz nie zasłoni kamery
+ if(i3.w<1e7){w*=smoothstep(1.,8.,distance(P+uOff,uCam.xyz)-length(i1.xyz)); // głaz walonej ruiny nie zasłoni kamery
   if(uSeg.w>0.){vec3 a=P+uOff-uCam.xyz,b=uSeg.xyz-uCam.xyz;w*=mix(1.,smoothstep(.2,2.6,length(a-b*clamp(dot(a,b)/dot(b,b),0.,1.))-length(i1.xyz)),uSeg.w);}} // ani leżącego jeźdźca
  vP=P+uOff+w;vN=nn;vQ=vec4(mat,sd,vP.y-i5.w,T>0.?1.:0.);gl_Position=PROJ(vP);}`;
 const ROCKF = `
@@ -1610,7 +1624,7 @@ uniform sampler2D tRock,tSand;
 vec4 rk(vec3 p,vec3 n,float sc,out vec3 dn){vec3 a=abs(n)+vec3(.021,.013,0.);vec2 u;vec3 t,b;if(a.x>a.y&&a.x>a.z){u=p.zy;t=vec3(0,0,1);b=vec3(0,1,0);}else if(a.y>a.z){u=p.xz;t=vec3(1,0,0);b=vec3(0,0,1);}else{u=p.xy;t=vec3(1,0,0);b=vec3(0,1,0);}
  vec4 s=texture(tRock,u*sc),q=texture(tRock,u*sc*4.7+.2);vec2 g=(s.xy-.5)*1.3+(q.xy-.5)*.8;dn=-(t*g.x+b*g.y);return vec4(s.z*.65+q.z*.35,s.w*.6+q.w*.4,s.z,q.z);}
 `;
-const BLK_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + `in vec3 vP,vN,vL,vM;in vec4 vQ;out vec4 o;uniform vec4 uQb;
+const BLK_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + VEIL + `in vec3 vP,vN,vL,vM;in vec4 vQ;out vec4 o;uniform vec4 uQb;
 void main(){float mt=floor(vQ.x+.5);bool bz=mt==1.; // zaokrąglenie: interpolacja stałej daje raz 1, raz 0,9999999
  vec3 N=normalize(vN),V=normalize(uCam.xyz-vP),G=N,dn;float D=length(uCam.xyz-vP);vec4 r=rk(vL+vQ.y*37.,vM,bz?.16:.105,dn);
  N=normalize(N+dn*(bz?.6:1.)*smoothstep(900.,120.,D));vec3 c;float ro=.72,sp=.5;float ao=.45+.55*r.y;
@@ -1622,16 +1636,16 @@ void main(){float mt=floor(vQ.x+.5);bool bz=mt==1.; // zaokrąglenie: interpolac
  float n=texture(tNoise,vP.xz*.11).r;float s=smoothstep(.55,.85,G.y+(n-.5)*.7)*.85;s=max(s,smoothstep(2.2,-.4,vQ.z+(n-.5)*2.6)*(1.-vQ.w));c=mix(c,vec3(.600,.335,.132)*(.85+.3*n),s*(bz?.82:.9));ro=mix(ro,.8,s);
  ao*=mix(1.,.55+.45*smoothstep(-.5,5.,vQ.z),1.-vQ.w);float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,ao,ro,sp*(1.-s),.02);
  float rim=pow(1.-sat(dot(N,V)),3.);l+=(c+.02)*uSunC.rgb*rim*sat(dot(-V,uSun.xyz)+.1)*sh*.7;if(bz)l+=skyBase(reflect(-V,N))*(.025+.30*rim)*ao*(1.-s);
- o=vec4(fog(l,vP),1.);}`;
+ o=vec4(veil(fog(l,vP),vP),1.);}`;
 // Ostańce i Wrota: siatka z normalnymi, skała liczona trójpłaszczyznowo w świecie
 const MESA_VS = FRAME + OUT + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 iA;layout(location=3) in vec4 iB;uniform vec3 uOff;out vec3 vP,vN;out vec4 vQ;
 void main(){float c=cos(iB.w),s=sin(iB.w);vec3 p=vec3(aP.x*iB.x,aP.y*iB.y,aP.z*iB.x);p.xz=mat2(c,s,-s,c)*p.xz;vec3 n=normalize(vec3(aN.x/iB.x,aN.y/iB.y,aN.z/iB.x));n.xz=mat2(c,s,-s,c)*n.xz;vP=p+iA.xyz+uOff;vN=n;vQ=vec4(aP.y,iA.w,p.y,iB.z);gl_Position=PROJ(vP);}`;
-const MESA_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + `in vec3 vP,vN;in vec4 vQ;out vec4 o;
+const MESA_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + VEIL + `in vec3 vP,vN;in vec4 vQ;out vec4 o;
 void main(){vec3 G=normalize(vN),V=normalize(uCam.xyz-vP),N,dn;vec3 q=vec3(vP.x,vP.y,vP.z-uOrg.x);vec4 r=rk(q,G,.0135,dn);N=normalize(G+dn*1.25);
  float st=texture(tNoise,vec2(vP.y*.021+vQ.w*.37,q.x*.0006+q.z*.0007)).r,s2=texture(tNoise,vec2(vP.y*.11,.3+q.x*.001)).b;
  vec3 a=mix(vec3(.225,.098,.046),vec3(.500,.270,.125),smoothstep(.3,.7,st+(r.x-.5)*.5)),b=mix(vec3(.022,.017,.016),vec3(.115,.078,.060),smoothstep(.25,.8,st*.6+r.x*.5));vec3 c=mix(a,b,vQ.y)*(.72+.45*s2);
  float n=texture(tNoise,q.xz*.013).r;float s=smoothstep(.50,.82,G.y+(n-.5)*.75+dn.y*.25);s=max(s,smoothstep(9.,-1.,vQ.z+(n-.5)*14.));c=mix(c,vec3(.600,.335,.132)*(.85+.3*n),s*.9);
- float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,.40+.60*r.y,.75,.5*(1.-s),.02);o=vec4(fog(l,vP),1.);}`;
+ float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,.40+.60*r.y,.75,.5*(1.-s),.02);o=vec4(veil(fog(l,vP),vP),1.);}`;
 // Dzwon, bursztyn
 const BELL_VS = FRAME + OUT + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;uniform mat4 uW;out vec3 vP,vN,vL;void main(){vP=(uW*vec4(aP,1.)).xyz;vN=mat3(uW)*aN;vL=aP;gl_Position=PROJ(vP);}`;
 const BELL_FS = FRAME + SKY + SHADOW + LIGHT + `in vec3 vP,vN,vL;out vec4 o;uniform float uHot;void main(){vec3 N=normalize(vN),V=normalize(uCam.xyz-vP);if(dot(N,V)<0.)N=-N;float n=texture(tNoise,vL.xy*.4+vL.z*.2).r;
@@ -1789,7 +1803,7 @@ const hashf = (s) => { const q = Math.sin(s * 1.37) * 4375.5; return q - Math.fl
 return { Ruins };
 })();
 M['sh_fx.js'] = (() => {
-const { FRAME, SKY, SHADOW, TERR, LIGHT } = M['sh_common.js'];
+const { FRAME, SKY, SHADOW, TERR, LIGHT, WALL } = M['sh_common.js'];
 const DEP = `uniform sampler2D tDepth;float linZ(float z){return 7200./(9000.4-(z*2.-1.)*8999.6);}
 float sceneZ(vec2 u){return linZ(texelFetch(tDepth,ivec2(u*vec2(textureSize(tDepth,0))),0).r);}`;
 // Grudki piasku: tor balistyczny liczony w shaderze, smuga wzdłuż ruchu względem kamery.
@@ -1799,7 +1813,7 @@ void main(){float T=uCam.w-iA.w;vU=aP;vH=0.;vC=vec4(0);vP=vec3(0);if(T<0.||T>iC.
  float g=groundH(vec2(p.x,uOrg.x-p.z));float under=smoothstep(.35,-.25,p.y-g);if(G>0.)p.y=max(p.y,g+iB.w*.3);
  vec3 vel=vec3(v.x,v.y-G*T,-v.z)*exp(-k*T)*(1.-under)-uCv.xyz;float d=uCv.w;vec4 a=uVP*vec4(p,1.),b=uVP*vec4(p-vel*d,1.);
  if(a.w<.6||b.w<.6){gl_Position=vec4(2,2,2,1);return;}vec2 as=vec2(uCamR.w,1.),q=(a.xy/a.w-b.xy/b.w)*as;float l=length(q);vec2 dr=l>1e-5?q/l:vec2(1,0),nr=vec2(-dr.y,dr.x);
- float f=smoothstep(iC.x,iC.x*.7,T)*smoothstep(0.,.04,T);float r=max(iB.w*f*(.25+.75*smoothstep(1.5,9.,a.w))/(a.w*uCamF.w),.55*uView.w);r=min(r,.034+.010*fract(iC.w));vec4 c=aP.x>0.?a:b;vec2 o=(dr*(aP.x*r)+nr*(aP.y*r))/as;vH=l/(2.*r);gl_Position=vec4(c.xy+o*c.w,c.zw);
+ float f=smoothstep(iC.x,iC.x*.7,T)*smoothstep(0.,.04,T);float r=iB.w*f*(.25+.75*smoothstep(1.5,9.,a.w))/(a.w*uCamF.w),rm=.55*uView.w;if(G>0.&&r<rm*fract(iC.w*37.31)){gl_Position=vec4(2,2,2,1);return;}r=max(r,rm);r=min(r,.034+.010*fract(iC.w));vec4 c=aP.x>0.?a:b;vec2 o=(dr*(aP.x*r)+nr*(aP.y*r))/as;vH=l/(2.*r);gl_Position=vec4(c.xy+o*c.w,c.zw);
  vC=vec4(fract(iC.w),floor(iC.w),l/(r+1e-5),1.);vP=p;}`;
 const WIND_FS = FRAME + SKY + `in vec2 vU;in vec4 vC;in vec3 vP;in float vH;out vec4 o;void main(){float e=(1.-vU.y*vU.y)*smoothstep(1.,.2,abs(vU.x));float a=e*.42/(1.+vC.z*.012);vec3 c=vec3(1.,.74,.44)*(uSunC.rgb*.22+uAmb.rgb*.8);o=vec4(fog(c,vP)*a,a);}`;
 const GRAIN_FS = FRAME + SKY + LIGHT + SHADOW + `in vec2 vU;in vec4 vC;in vec3 vP;in float vH;out vec4 o;void main(){vec2 e=vec2(max(abs(vU.x)*(vH+1.)-vH,0.)*sign(vU.x),vU.y);vec2 fc=vec2(0);
@@ -1825,10 +1839,12 @@ void main(){float r2=dot(vU,vU);if(r2>1.||vC.y<.003)discard;float d0=bl(vW),b=sa
  float l=sat(.42+(d0-bl(vW+vL*.34))*.95+vU.y*.16);vec3 al=vC.w>.5?vec3(.20,.165,.145):vec3(.80,.520,.270);vec3 V=normalize(vP-uCam.xyz);float fw=pow(sat(dot(V,uSun.xyz)),4.);
  vec3 c=al*(uSunC.rgb*(.05+.95*l*l+.9*fw*(1.-b))+uAmb.rgb*(.34+.30*l));o=vec4(fog(c,vP)*a,a);}`;
 // Ściana burzy: powierzchnia kłębów znajdowana marszem promienia i dopracowana połowieniem.
-const STORM_FS = FRAME + SKY + DEP + `in vec2 vU;out vec4 o;uniform sampler3D tVol;uniform vec4 uA;
-float base(vec3 p){float d=max(abs(p.x-uStorm.y)-150.,0.)/270.,h=sat(p.y/uStA.w);float F=uStorm.x-min(d*d*230.,1700.)*uA.x-uA.w+h*h*h*170.-sin(h*2.7)*74.;
- float dz=(F-p.z)*(.90-.28*uA.x),H=uStA.w*(.62+.76*texture(tNoise,vec2(p.x*.00037,.31+uCam.w*.0011)).r),dy=(p.y-H)*.9,k=max(150.-abs(dz-dy),0.)/150.;return max(dz,dy)+k*k*37.;}
-float disp(vec3 p){vec3 q=vec3(p.x,p.y*.86-uCam.w*7.5,p.z+uCam.w*4.);float a=texture(tVol,q*(1./640.)).r,b=texture(tVol,q*(1./212.)+vec3(.3,uCam.w*.012,.1)).r;return ((a-.42)*205.+(b-.42)*74.)*mix(1.,.42,smoothstep(.55,1.05,p.y/uStA.w));}
+const STORM_FS = FRAME + SKY + DEP + WALL + `in vec2 vU;out vec4 o;
+vec3 puff(vec3 p,vec3 d,float t){float e0=16.,ds=disp(p),f0=base(p)-ds;vec3 N=vec3(base(p+vec3(e0,0,0))-disp(p+vec3(e0,0,0)),base(p+vec3(0,e0,0))-disp(p+vec3(0,e0,0)),base(p+vec3(0,0,e0))-disp(p+vec3(0,0,e0)))-f0;N=normalize(N+vec3(0.,0.,-.001));
+ vec4 v=texture(tVol,p*(1./74.)+vec3(0.,-uCam.w*.03,0.));float up=sat(p.y/uStA.w),df=sat(dot(N,uSun.xyz)*.62+.38+(v.r-.45)*.55),cv=smoothstep(-55.,95.,ds+(v.r-.45)*30.);
+ float l=df*df*(.30+.70*cv)*(.40+.75*up);vec3 c=mix(uStB.rgb*(.55+.75*cv),uStA.rgb,l);c+=uAmb.rgb*.10*sat(N.y*.5+.5)*cv*up;
+ float q=floor(uCam.w*1.7);vec3 g=vec3(uStorm.y+(h11(q)-.5)*1500.,130.+h11(q+7.)*250.,uStorm.x+40.);float e=distance(p,g);c+=vec3(.55,.62,1.)*uStB.w*(exp(-e*e*.000020)*(1.4+2.4*(1.-cv))+.06);
+ return mix(c,fogCol(d),sat(1.-exp(-t*uHaze.w*.50))*.50);}
 void main(){vec2 n=vU*2.-1.;vec3 d=uCamF.xyz+uCamR.xyz*n.x*uCamF.w*uCamR.w+uCamU.xyz*n.y*uCamF.w;float dl=length(d);d/=dl;
  #ifdef BG
  float tm=9000.;if(d.y<-.07){o=vec4(0);return;}
@@ -1840,21 +1856,25 @@ void main(){vec2 n=vU*2.-1.;vec3 d=uCamF.xyz+uCamR.xyz*n.x*uCamF.w*uCamR.w+uCamU
  // Zasłony pyłu wewnątrz burzy: warstwy zakotwiczone w świecie
  if(uStorm.w>.02){for(int i=0;i<QV;i++){float D=14.*pow(2.2,float(i));if(D>tm)break;vec3 p=uCam.xyz+d*D;vec3 w=vec3(uWind.x,.03,uWind.y)*uWind.z*uCam.w;float k=1./(24.+D*.80);vec4 v=texture(tVol,(p-w)*k*vec3(1.,1.7,1.));float f=v.r*.70+v.g*.50;float a=smoothstep(.42,.92,f)*(.15+.07*float(i))*uStorm.w*smoothstep(-3.,9.,p.y+6.);
    vec3 c=mix(uHaze.rgb*.50,uHaze.rgb*1.55+uGlow.rgb*pow(sat(dot(d,uSun.xyz)),4.)*.8,smoothstep(.25,.75,v.g));c+=vec3(.5,.6,.95)*uFl.w*exp(-pow(distance(p,uFl.xyz)*.010,2.))*1.2;C+=(1.-A)*a*c;A+=(1.-A)*a;}}
- if(uA.y>.5&&!sky){
+ // Czoło przy samej kamerze: zamiast powierzchni kłębów mgła gęstniejąca za płaszczyzną frontu. Dzięki temu burza połyka, a nie znika.
+ if(uStC.z<.999){float F=uStorm.x+14.,z0=uCam.z-F,te=min(tm,760./max(d.y,.02)),z1=z0+d.z*te;vec2 q=max(vec2(z0,z1),0.),G=mix(q*q/140.,q-35.,step(70.,q));
+  float L=abs(d.z)>.004?(G.y-G.x)/d.z:sat(z0/70.)*te,ts=d.z>.03?clamp((30.-z0)/d.z,14.,420.):34.;vec3 p=uCam.xyz+d*ts,w=vec3(uWind.x,.05,uWind.y)*uWind.z*uCam.w*.6;
+  float n=texture(tVol,(p-w)*vec3(1.,1.35,1.)*(1./210.)).r*.62+texture(tVol,(p-w*1.4)*(1./68.)+.37).g*.55,h=smoothstep(-10.,330.,p.y);
+  vec3 c=mix(uStB.rgb*(.62+.35*h),uStA.rgb*(.30+.34*h),smoothstep(.36,.82,n));c+=uGlow.rgb*pow(sat(dot(d,uSun.xyz)),6.)*.5;c+=vec3(.5,.6,.95)*(uFl.w*exp(-pow(distance(p,uFl.xyz)*.008,2.))+uStB.w*.05);
+  float a=(1.-exp(-L*(1./62.)*(.55+.9*n)))*(1.-uStC.z);C+=(1.-A)*a*c;A+=(1.-A)*a;}
+ if(uStC.y>.5&&!sky){
  #else
  {
  #endif
- float t=4.+j*10.,pt=0.,mn=1e4,tn=t,hit=0.;
-  for(int i=0;i<STEPS;i++){vec3 p=uCam.xyz+d*t;if(t>tm||t>6500.||(d.y>0.&&p.y>1150.))break;float b=base(p);if(b>190.){pt=t;t+=(b-165.)*.92;continue;}float f=b-disp(p);if(f<0.){hit=1.;break;}float g=f*(1.+90./t);if(g<mn){mn=g;tn=t;}pt=t;t+=max(f*.60,8.+t*.010);}
-  if(hit>.5){float a=pt,b=t;for(int i=0;i<4;i++){float m=(a+b)*.5;vec3 p=uCam.xyz+d*m;if(base(p)-disp(p)<0.)b=m;else a=m;}t=b;}
-  float k=hit>.5?smoothstep(-6.,34.,tm-t):smoothstep(26.,0.,mn)*.75*smoothstep(0.,60.,tm-tn);if(hit<.5)tn=min(tn,6000.);else tn=t;vec3 p=uCam.xyz+d*tn; // muśnięta krawędź bierze barwę z miejsca zbliżenia, nie z końca promienia
-  k*=uA.z;if(k>.004){float e0=16.,ds=disp(p),f0=base(p)-ds;vec3 N=vec3(base(p+vec3(e0,0,0))-disp(p+vec3(e0,0,0)),base(p+vec3(0,e0,0))-disp(p+vec3(0,e0,0)),base(p+vec3(0,0,e0))-disp(p+vec3(0,0,e0)))-f0;N=normalize(N+vec3(0.,0.,-.001));
-   vec4 v=texture(tVol,p*(1./74.)+vec3(0.,-uCam.w*.03,0.));float up=sat(p.y/uStA.w),df=sat(dot(N,uSun.xyz)*.62+.38+(v.r-.45)*.55),cv=smoothstep(-55.,95.,ds+(v.r-.45)*30.);
-   float l=df*df*(.30+.70*cv)*(.40+.75*up);vec3 c=mix(uStB.rgb*(.55+.75*cv),uStA.rgb,l);c+=uAmb.rgb*.10*sat(N.y*.5+.5)*cv*up;
-   float q=floor(uCam.w*1.7);vec3 g=vec3(uStorm.y+(h11(q)-.5)*1500.,130.+h11(q+7.)*250.,uStorm.x+40.);float e=distance(p,g);c+=vec3(.55,.62,1.)*uStB.w*(exp(-e*e*.000020)*(1.4+2.4*(1.-cv))+.06);
-   c=mix(c,fogCol(d),sat(1.-exp(-tn*uHaze.w*.50))*.50);C+=(1.-A)*k*c;A+=(1.-A)*k;}
+ // Promień, który musnął kłąb i leci dalej, zapamiętuje to miejsce: brzeg kłębu jest wtedy miękki, a nie ziarnisty.
+ float t=4.+j*10.,pt=0.,hit=0.,lf=1e4,lt=0.,gm=1e4,tg=0.;
+  for(int i=0;i<STEPS;i++){vec3 p=uCam.xyz+d*t;if(t>tm||t>6500.||(d.y>0.&&p.y>1150.))break;float b=base(p);if(b>190.){pt=t;t+=(b-165.)*.92;lf=1e4;continue;}float f=b-disp(p);if(f<0.){hit=1.;break;}float g=f*(1.+90./t);if(g>lf&&lf<gm){gm=lf;tg=lt;}lf=g;lt=t;pt=t;t+=max(f*.60,8.+t*.010);}
+  if(hit>.5){float a=pt,b=t;for(int i=0;i<4;i++){float m=(a+b)*.5;vec3 p=uCam.xyz+d*m;if(base(p)-disp(p)<0.)b=m;else a=m;}t=b;}else if(lf<gm){gm=lf;tg=lt;}
+  // Obie warstwy składają się najpierw ze sobą, a dopiero całość rzednie, gdy burza pochłania kamerę.
+  float ke=smoothstep(26.,0.,gm)*smoothstep(0.,60.,tm-tg),k=hit*smoothstep(-6.,34.,tm-t)*(1.-ke);vec3 S=vec3(0);if(ke>.004)S+=ke*puff(uCam.xyz+d*tg,d,tg);if(k>.004)S+=k*puff(uCam.xyz+d*t,d,t);
+  float kz=(1.-A)*uStC.z;C+=kz*S;A+=kz*(ke+k);
   // Pył wleczony po ziemi przed czołem
-  {vec3 q=uCam.xyz+d*min(tm,t);float b=base(q);float s=smoothstep(150.,-10.,b+(texture(tNoise,q.xz*.006+uCam.w*.01).r-.5)*120.)*smoothstep(90.,0.,q.y)*.85*(1.-uStorm.w)*uA.z;if(s>.004&&min(tm,t)<8000.){vec3 c=mix(uStB.rgb*1.5,uStA.rgb*.62,.45);c=mix(c,fogCol(d),sat(1.-exp(-min(tm,t)*uHaze.w*.5))*.5);C+=(1.-A)*s*c;A+=(1.-A)*s;}}
+  {vec3 q=uCam.xyz+d*min(tm,t);float b=base(q);float s=smoothstep(150.,-10.,b+(texture(tNoise,q.xz*.006+uCam.w*.01).r-.5)*120.)*smoothstep(90.,0.,q.y)*.85*(1.-uStorm.w)*uStC.z;if(s>.004&&min(tm,t)<8000.){vec3 c=mix(uStB.rgb*1.5,uStA.rgb*.62,.45);c=mix(c,fogCol(d),sat(1.-exp(-min(tm,t)*uHaze.w*.5))*.5);C+=(1.-A)*s*c;A+=(1.-A)*s;}}
  }
  o=vec4(C,A);}`;
 
@@ -1903,9 +1923,9 @@ class Fx {
   opaque(r, v) { const x = this.x, gl = x.gl; x.use(this.p.grain, { uCv: [...this.cv, .0125] }); gl.bindVertexArray(this.g.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.g.n); }
   glow(r, v) { const x = this.x, gl = x.gl; x.use(this.p.wind, { uCv: [...this.cv, .022] }); gl.bindVertexArray(this.w.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.w.n); }
   // Burza na tle nieba, liczona przed sceną; volume dokłada ją tylko przed geometrią.
-  backdrop(r, v) { const gap = v.cam.eye[2] - v.stormS, fw = v.cam.at[2] >= v.cam.eye[2], arm = clamp((820 - gap) / 560, 0, 1); const op = clamp((gap - 20) / 90, 0, 1); this.on = !v.noStorm && op > .01 && (!fw || arm > 0) ? 1 : 0; this.uA = [arm * arm * (3 - 2 * arm) * (1 - v.env.ins * .8), this.on, op, v.stormPad || 0]; if (!this.on) return false; this.x.use(this.p.back, { uA: this.uA }); this.x.tri(); return true; }
+  backdrop(r, v) { this.on = v.wall[1]; if (!this.on) return false; this.x.use(this.p.back, {}); this.x.tri(); return true; }
   volume(r, v) {
-    const x = this.x, gl = x.gl; if (this.on || v.env.ins > .02) { x.use(this.p.storm, { uA: this.uA }); x.tri(); }
+    const x = this.x, gl = x.gl; if (this.on || v.env.ins > .02 || v.wall[2] < 1) { x.use(this.p.storm, {}); x.tri(); }
     x.use(this.p.dust, { uStB2: [r.vol.w, r.vol.h] }); gl.bindVertexArray(this.d.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.d.n);
   }
 }

@@ -1,4 +1,4 @@
-import { FRAME, SKY, SHADOW, TERR, LIGHT } from './sh_common.js';
+import { FRAME, SKY, SHADOW, TERR, LIGHT, VEIL } from './sh_common.js';
 const OUT = `
 #ifdef SH
 uniform mat4 uM;
@@ -18,7 +18,7 @@ void main(){
  if(T>0.){float tl=i4.w,t=min(T,tl);P+=i3.xyz*t;P.y-=11.*t*t;float ra=length(i4.xyz),an=ra*t;
   if(T>tl){float u=T-tl,e=1.-exp(-u*2.4);P.xz+=i3.xz*.16*e;P.y=i5.x+max(0.,i5.y*u-11.*u*u)-i5.z*smoothstep(.4,5.,u);an+=ra*.16*(1.-exp(-u*4.));}
   vec3 ax=i4.xyz/max(ra,1e-4);vec4 q=vec4(ax*sin(an*.5),cos(an*.5));w=qr(q,w);nn=qr(q,nn);}
- if(T>0.){w*=smoothstep(1.,8.,distance(P+uOff,uCam.xyz)-length(i1.xyz)); // lecący głaz nie zasłoni kamery
+ if(i3.w<1e7){w*=smoothstep(1.,8.,distance(P+uOff,uCam.xyz)-length(i1.xyz)); // głaz walonej ruiny nie zasłoni kamery
   if(uSeg.w>0.){vec3 a=P+uOff-uCam.xyz,b=uSeg.xyz-uCam.xyz;w*=mix(1.,smoothstep(.2,2.6,length(a-b*clamp(dot(a,b)/dot(b,b),0.,1.))-length(i1.xyz)),uSeg.w);}} // ani leżącego jeźdźca
  vP=P+uOff+w;vN=nn;vQ=vec4(mat,sd,vP.y-i5.w,T>0.?1.:0.);gl_Position=PROJ(vP);}`;
 export const ROCKF = `
@@ -26,7 +26,7 @@ uniform sampler2D tRock,tSand;
 vec4 rk(vec3 p,vec3 n,float sc,out vec3 dn){vec3 a=abs(n)+vec3(.021,.013,0.);vec2 u;vec3 t,b;if(a.x>a.y&&a.x>a.z){u=p.zy;t=vec3(0,0,1);b=vec3(0,1,0);}else if(a.y>a.z){u=p.xz;t=vec3(1,0,0);b=vec3(0,0,1);}else{u=p.xy;t=vec3(1,0,0);b=vec3(0,1,0);}
  vec4 s=texture(tRock,u*sc),q=texture(tRock,u*sc*4.7+.2);vec2 g=(s.xy-.5)*1.3+(q.xy-.5)*.8;dn=-(t*g.x+b*g.y);return vec4(s.z*.65+q.z*.35,s.w*.6+q.w*.4,s.z,q.z);}
 `;
-export const BLK_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + `in vec3 vP,vN,vL,vM;in vec4 vQ;out vec4 o;uniform vec4 uQb;
+export const BLK_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + VEIL + `in vec3 vP,vN,vL,vM;in vec4 vQ;out vec4 o;uniform vec4 uQb;
 void main(){float mt=floor(vQ.x+.5);bool bz=mt==1.; // zaokrąglenie: interpolacja stałej daje raz 1, raz 0,9999999
  vec3 N=normalize(vN),V=normalize(uCam.xyz-vP),G=N,dn;float D=length(uCam.xyz-vP);vec4 r=rk(vL+vQ.y*37.,vM,bz?.16:.105,dn);
  N=normalize(N+dn*(bz?.6:1.)*smoothstep(900.,120.,D));vec3 c;float ro=.72,sp=.5;float ao=.45+.55*r.y;
@@ -38,16 +38,16 @@ void main(){float mt=floor(vQ.x+.5);bool bz=mt==1.; // zaokrąglenie: interpolac
  float n=texture(tNoise,vP.xz*.11).r;float s=smoothstep(.55,.85,G.y+(n-.5)*.7)*.85;s=max(s,smoothstep(2.2,-.4,vQ.z+(n-.5)*2.6)*(1.-vQ.w));c=mix(c,vec3(.600,.335,.132)*(.85+.3*n),s*(bz?.82:.9));ro=mix(ro,.8,s);
  ao*=mix(1.,.55+.45*smoothstep(-.5,5.,vQ.z),1.-vQ.w);float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,ao,ro,sp*(1.-s),.02);
  float rim=pow(1.-sat(dot(N,V)),3.);l+=(c+.02)*uSunC.rgb*rim*sat(dot(-V,uSun.xyz)+.1)*sh*.7;if(bz)l+=skyBase(reflect(-V,N))*(.025+.30*rim)*ao*(1.-s);
- o=vec4(fog(l,vP),1.);}`;
+ o=vec4(veil(fog(l,vP),vP),1.);}`;
 // Ostańce i Wrota: siatka z normalnymi, skała liczona trójpłaszczyznowo w świecie
 export const MESA_VS = FRAME + OUT + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 iA;layout(location=3) in vec4 iB;uniform vec3 uOff;out vec3 vP,vN;out vec4 vQ;
 void main(){float c=cos(iB.w),s=sin(iB.w);vec3 p=vec3(aP.x*iB.x,aP.y*iB.y,aP.z*iB.x);p.xz=mat2(c,s,-s,c)*p.xz;vec3 n=normalize(vec3(aN.x/iB.x,aN.y/iB.y,aN.z/iB.x));n.xz=mat2(c,s,-s,c)*n.xz;vP=p+iA.xyz+uOff;vN=n;vQ=vec4(aP.y,iA.w,p.y,iB.z);gl_Position=PROJ(vP);}`;
-export const MESA_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + `in vec3 vP,vN;in vec4 vQ;out vec4 o;
+export const MESA_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + VEIL + `in vec3 vP,vN;in vec4 vQ;out vec4 o;
 void main(){vec3 G=normalize(vN),V=normalize(uCam.xyz-vP),N,dn;vec3 q=vec3(vP.x,vP.y,vP.z-uOrg.x);vec4 r=rk(q,G,.0135,dn);N=normalize(G+dn*1.25);
  float st=texture(tNoise,vec2(vP.y*.021+vQ.w*.37,q.x*.0006+q.z*.0007)).r,s2=texture(tNoise,vec2(vP.y*.11,.3+q.x*.001)).b;
  vec3 a=mix(vec3(.225,.098,.046),vec3(.500,.270,.125),smoothstep(.3,.7,st+(r.x-.5)*.5)),b=mix(vec3(.022,.017,.016),vec3(.115,.078,.060),smoothstep(.25,.8,st*.6+r.x*.5));vec3 c=mix(a,b,vQ.y)*(.72+.45*s2);
  float n=texture(tNoise,q.xz*.013).r;float s=smoothstep(.50,.82,G.y+(n-.5)*.75+dn.y*.25);s=max(s,smoothstep(9.,-1.,vQ.z+(n-.5)*14.));c=mix(c,vec3(.600,.335,.132)*(.85+.3*n),s*.9);
- float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,.40+.60*r.y,.75,.5*(1.-s),.02);o=vec4(fog(l,vP),1.);}`;
+ float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,.40+.60*r.y,.75,.5*(1.-s),.02);o=vec4(veil(fog(l,vP),vP),1.);}`;
 // Dzwon, bursztyn
 export const BELL_VS = FRAME + OUT + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;uniform mat4 uW;out vec3 vP,vN,vL;void main(){vP=(uW*vec4(aP,1.)).xyz;vN=mat3(uW)*aN;vL=aP;gl_Position=PROJ(vP);}`;
 export const BELL_FS = FRAME + SKY + SHADOW + LIGHT + `in vec3 vP,vN,vL;out vec4 o;uniform float uHot;void main(){vec3 N=normalize(vN),V=normalize(uCam.xyz-vP);if(dot(N,V)<0.)N=-N;float n=texture(tNoise,vL.xy*.4+vL.z*.2).r;

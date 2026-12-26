@@ -18,6 +18,6 @@ export function envAt(s, gap) {
   for (const k in a) e[k] = mix(a[k], b[k], t);
   // Burza dogania: świat brunatnieje i traci dal, zanim front dosięgnie jeźdźca.
   const near = sat((260 - gap) / 300) * (1 - e.ins);
-  if (near > 0) { const q = near * near * (3 - 2 * near) * .85, z = K[4]; for (const k of ['sun', 'amb', 'haze', 'glow', 'mid', 'zen', 'hs', 'exp', 'hf', 'cl']) e[k] = mix(e[k], z[k], q); e.den = Math.exp(lerp(Math.log(e.den), Math.log(1 / 230), q)); e.dark = lerp(e.dark, .8, q); e.ins = lerp(e.ins, 1, sat((40 - gap) / 120)); }
+  if (near > 0) { const q = near * near * (3 - 2 * near) * lerp(.85, 1, sat(-gap / 60)), sk = 1 - (1 - q) * (1 - q), z = K[4]; for (const k of ['sun', 'amb', 'haze', 'glow', 'hs', 'exp', 'hf', 'cl']) e[k] = mix(e[k], z[k], q); for (const k of ['mid', 'zen']) e[k] = mix(e[k], z[k], sk); e.den = Math.exp(lerp(Math.log(e.den), Math.log(1 / 230), q)); e.dark = lerp(e.dark, .8, q); e.ins = lerp(e.ins, 1, sat((70 - gap) / 110)); }
   e.near = near; return e;
 }

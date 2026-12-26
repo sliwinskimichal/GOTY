@@ -40,9 +40,9 @@ export class Fx {
   opaque(r, v) { const x = this.x, gl = x.gl; x.use(this.p.grain, { uCv: [...this.cv, .0125] }); gl.bindVertexArray(this.g.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.g.n); }
   glow(r, v) { const x = this.x, gl = x.gl; x.use(this.p.wind, { uCv: [...this.cv, .022] }); gl.bindVertexArray(this.w.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.w.n); }
   // Burza na tle nieba, liczona przed sceną; volume dokłada ją tylko przed geometrią.
-  backdrop(r, v) { const gap = v.cam.eye[2] - v.stormS, fw = v.cam.at[2] >= v.cam.eye[2], arm = clamp((820 - gap) / 560, 0, 1); const op = clamp((gap - 20) / 90, 0, 1); this.on = !v.noStorm && op > .01 && (!fw || arm > 0) ? 1 : 0; this.uA = [arm * arm * (3 - 2 * arm) * (1 - v.env.ins * .8), this.on, op, v.stormPad || 0]; if (!this.on) return false; this.x.use(this.p.back, { uA: this.uA }); this.x.tri(); return true; }
+  backdrop(r, v) { this.on = v.wall[1]; if (!this.on) return false; this.x.use(this.p.back, {}); this.x.tri(); return true; }
   volume(r, v) {
-    const x = this.x, gl = x.gl; if (this.on || v.env.ins > .02) { x.use(this.p.storm, { uA: this.uA }); x.tri(); }
+    const x = this.x, gl = x.gl; if (this.on || v.env.ins > .02 || v.wall[2] < 1) { x.use(this.p.storm, {}); x.tri(); }
     x.use(this.p.dust, { uStB2: [r.vol.w, r.vol.h] }); gl.bindVertexArray(this.d.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.d.n);
   }
 }

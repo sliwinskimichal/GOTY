@@ -1,5 +1,5 @@
 // Cienka warstwa nad WebGL2: programy, tekstury, cele renderowania, siatki.
-export const UNIT = { tH: 0, tG: 1, tAux: 2, tCourse: 3, tTrail: 4, tNoise: 5, tSand: 6, tWorm: 7, tRock: 8, tSh0: 9, tSh1: 10, tCurve: 11, tVol: 12, tDepth: 13, tA: 14, tB: 15 };
+export const UNIT = { tH: 0, tG: 1, tAux: 2, tCourse: 3, tTrail: 4, tNoise: 5, tSand: 6, tWorm: 7, tRock: 8, tSh0: 9, tSh1: 10, tCurve: 11, tVol: 12, tDepth: 13, tA: 14, tB: 15, tBk: 15 };
 
 export class GLX {
   constructor(canvas) {

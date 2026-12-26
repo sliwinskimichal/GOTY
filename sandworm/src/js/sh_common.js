@@ -21,6 +21,7 @@ layout(std140) uniform Frame{
  vec4 uFl;     // błyskawica xyz, moc
  vec4 uView;   // szerokość, wysokość, 1/w, 1/h
  vec4 uGate;   // z wrót lokalnie, x wrót, dystans, poziom jakości
+ vec4 uStC;    // burza: otulenie boków, włączona, krycie, odsunięcie
 };
 const float PI=3.14159265;
 float sat(float x){return clamp(x,0.,1.);} vec3 sat(vec3 x){return clamp(x,vec3(0),vec3(1));}
@@ -46,6 +47,17 @@ vec3 fog(vec3 c,vec3 wp){
  if(uFl.w>0.){float e=length(wp-uFl.xyz);c+=vec3(.62,.72,1.)*uFl.w*exp(-e*e*.00008)*.35*sat(f+.15);}
  return c;
 }`;
+// Pole burzy: ujemne w środku chmury. Wspólne dla samej chmury i dla brył, które w niej znikają.
+export const WALL = `uniform sampler3D tVol;
+float base(vec3 p){float d=max(abs(p.x-uStorm.y)-150.,0.)/270.,h=sat(p.y/uStA.w);float F=uStorm.x-min(d*d*230.,1700.)*uStC.x-uStC.w+h*h*h*170.-sin(h*2.7)*74.;
+ float dz=(F-p.z)*(.90-.28*uStC.x),H=uStA.w*(.62+.76*texture(tNoise,vec2(p.x*.00037,.31+uCam.w*.0011)).r),dy=(p.y-H)*.9,k=max(150.-abs(dz-dy),0.)/150.;return max(dz,dy)+k*k*37.;}
+float disp(vec3 p){vec3 q=vec3(p.x,p.y*.86-uCam.w*7.5,p.z+uCam.w*4.);float a=texture(tVol,q*(1./640.)).r,b=texture(tVol,q*(1./212.)+vec3(.3,uCam.w*.012,.1)).r;return ((a-.42)*205.+(b-.42)*74.)*mix(1.,.42,smoothstep(.55,1.05,p.y/uStA.w));}
+`;
+// Bryła albo grzbiet wydmy schowany w burzy bierze jej barwę z tła. Bez tego jasne krawędzie przebijają przez chmurę.
+export const VEIL = WALL + `uniform sampler2D tBk;
+vec3 veil(vec3 c,vec3 p){float e=max(abs(p.x-uStorm.y)-150.,0.)/270.;if(uStC.y<.5||uStorm.x-min(e*e*230.,1700.)*uStC.x-uStC.w-p.z>420.)return c;float b=base(p);if(b>180.)return c;vec4 s=texture(tBk,gl_FragCoord.xy*uView.zw);if(s.a<.02)return c;
+ vec3 q=p-normalize(p-uCam.xyz)*38.;float f=min(b-disp(p),base(q)-disp(q));return mix(c,s.rgb/s.a,smoothstep(2.,-24.,f)*s.a);}
+`;
 export const SHADOW = `
 uniform sampler2DShadow tSh0,tSh1;
 float shadowAt(vec3 wp,vec3 n){
