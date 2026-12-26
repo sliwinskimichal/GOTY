@@ -21,12 +21,15 @@ Pełna lista źródeł z licencjami: [zrodla.md](zrodla.md).
 | [03-niebo-i-chmury.md](03-niebo-i-chmury.md) | Chmury objętościowe, wypiekane panoramy, burza |
 | [04-piasek-teren-skaly.md](04-piasek-teren-skaly.md) | Wydmy, zmarszczki, brokat piasku, warstwy skał |
 | [05-modele-i-tekstury.md](05-modele-i-tekstury.md) | Darmowe skany i tekstury, rzeźbienie z pola odległości, pakowanie siatek do jednego pliku |
-| [06-efekty.md](06-efekty.md) | Uderzenia, kurz, rozpad, pióropusze piasku |
+| [06-efekty.md](06-efekty.md) | Siedem cech gotowego efektu, czasy uderzenia, kurz, rozpad, pióropusze piasku |
 | [07-kierunek-artystyczny.md](07-kierunek-artystyczny.md) | Kompozycja, skala, punkty widokowe, scenariusz barwny |
 | [08-postacie-i-animacja.md](08-postacie-i-animacja.md) | Olbrzymy, ciężar, ruch wtórny |
 | [09-poziom-i-tempo.md](09-poziom-i-tempo.md) | Rytm, trudność, uczenie bez słów |
 | [10-kamera-i-czucie.md](10-kamera-i-czucie.md) | Kamera, reakcja, wstrząs, stop-klatka: konkretne liczby |
 | [11-wydajnosc-webgl.md](11-wydajnosc-webgl.md) | Telefon, budżet klatki, skalowanie obrazu, pułapki WebGL2 |
+| [12-diagnoza-obrazu.md](12-diagnoza-obrazu.md) | Objaw i przyczyna, dopasowanie do wzorca, szarpanie, wiarygodny pomiar |
+| [13-dzwiek.md](13-dzwiek.md) | Szyny, głośność, muzyka reagująca na grę |
+| [14-interfejs-i-telefon.md](14-interfejs-i-telefon.md) | Układ na telefonie, interfejs bez ramek, pierwsza klatka |
 
 ## Zasada nadrzędna
 

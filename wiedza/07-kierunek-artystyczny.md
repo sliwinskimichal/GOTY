@@ -29,3 +29,8 @@
 - Journey: projektować „chwilami”, a nie funkcjami. **[S]** (Matt Nava, GDC)
 - Sable: pustynia i płaski, komiksowy styl wynikły z możliwości małego zespołu, a nie z mody. Światło i cień służą temu, żeby gracz wiedział, gdzie stoi. Trzy uczucia przewodnie: ciekawość, zachwyt, samotność. Słaby punkt według recenzji: nocą we wnętrzach paleta się rozpada. **[S]** (GDC 2022)
 - Trzy uczucia przewodnie zapisane na początku projektu pomagają odrzucać dobre pomysły, które nie pasują. **[S]**
+
+## Świecący olbrzym (The Erdtree, badanie Elden Ring) **[K]**
+
+- Rdzeń nieprzezroczysty i złoty, a wokół niego ta sama bryła powiększona 1,05 raza, dodawana światłem, z połyskiem na brzegu i szumem płynącym w górę, który ją dziurawi.
+- Snopy światła jako losowane pasy tekstury, gasnące z wysokością. Plamy światła na ziemi jako naklejki.

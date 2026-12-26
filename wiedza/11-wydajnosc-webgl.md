@@ -32,3 +32,5 @@
 - Pasek ładowania ma pokazywać wykonaną pracę, a nie upływ czasu. **[K]**
 - Wszystko, co się wije i zmienia długość (fala, smuga, lina, wstążka): stała siatka z numerami wierzchołków i mała tekstura z kręgosłupem. Jeden mały zapis na klatkę, zero alokacji. **[K]** (snowflow)
 - Wartości zmieniające się bardzo wolno nie mieszczą się w 16-bitowym buforze. Zmianę zbierać i zapisywać porcjami. **[K]**
+- Zostawić 20–30% zapasu na nagrzany telefon. Podawać 95. i 99. percentyl czasu klatki, a nie średnią. **[K]**
+- Czy problemem jest zamalowywanie, sprawdza się bez profilera: ta sama liczba cząstek, dziesięć razy mniejsza powierzchnia. **[K]**

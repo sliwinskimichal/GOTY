@@ -62,3 +62,33 @@ Zamiast roju agentów: jeden autor i kilka kolejnych przeglądów, za każdym ra
 5. Efekty: czy każde zdarzenie ma inną sylwetkę?
 6. Operator kamery: czy kamerę widać wtedy, gdy nie powinno jej być widać?
 7. Tester: co zepsuje nowicjusz w pierwszych 30 sekundach?
+
+## Jedna wada na jeden obrót
+
+Metoda z img2threejs (Apache-2.0) i insect-world (MIT), sprawdzona przez autorów na dziesiątkach modeli. **[K]**
+
+1. Wyrenderować i nazwać **najgorszą** wadę jednym zdaniem. Sylwetka jest ważniejsza niż połysk.
+2. Zmierzyć ją i przypisać do konkretnej części.
+3. Poprawić tylko tę część, wyrenderować ponownie, zmierzyć.
+4. Zostawić albo cofnąć. Cofnięcie to też wynik.
+5. Po dwóch nieudanych obrotach przestać i zmienić podejście, a nie parametry.
+
+Przebudowę kodu bez zmiany wyglądu przyjmuje się dopiero, gdy domyślny kadr wychodzi identyczny co do piksela.
+
+## Siedem typowych porażek gier robionych z agentem
+
+Z chińskiego poradnika guizang-game-skill (AGPL-3.0, same wnioski, bez kodu). Autor sprowadza je do jednego zdania: projekty nie padają dlatego, że nie da się napisać kodu, tylko dlatego, że nikt nie obejrzał obrazu, nie posłuchał i nie wcisnął klawiszy. **[K]**
+
+- Bryły i dźwięki sklejone samodzielnie, choć istnieją gotowe zasoby na wolnej licencji.
+- Kąty stawów zgadywane zamiast brane z ruchu.
+- Efekt będący obrazkiem na prostokącie.
+- Gracz i przeciwnik, którzy się nie dotykają: cios nie przesuwa, nie błyska, nie zatrzymuje.
+- Poświata wypalona do bieli.
+- Sterowanie zepsute nadmiarem zabezpieczeń.
+- Pakowanie i wydanie odłożone na koniec.
+
+W raporcie oddzielać trzy rzeczy: co zostało obejrzane lub usłyszane, co tylko nie zgłosiło błędu, czego nie da się tu sprawdzić.
+
+## Przyrządy, które gra powinna mieć w sobie
+
+`krok(n)` przesuwający symulację o n klatek, tryb automatyczny, tryb nieśmiertelności, ustawienie dowolnej chwili i kamery. Wnioski opierać na liczbach ze stanu gry, a zrzut traktować jako potwierdzenie. **[K]** (guizang, awesome-gamedev-agent-skills)

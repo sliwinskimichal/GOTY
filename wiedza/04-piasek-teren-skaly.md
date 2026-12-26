@@ -34,3 +34,14 @@
 - W filmowej „Diunie” zadziałały tylko punkty. Objętości i siatki nie dały wrażenia piasku. Ruch potwora uruchamiał zapadanie się pola wysokości wydmy, a zbocza osiadały do kąta ok. 32°. **[S]** (SideFX, DNEG)
 - Na planie pod piaskiem stała wibrująca blacha i to było źródło drżenia, które potem powiększono cyfrowo. **[S]**
 - Uncharted 3: osypujące się hałdy to wypieczone symulacje z Houdiniego i cząstki, które stopniowo się od nich odrywają. Pustynia była dla zespołu pierwszym poziomem „bez tłoku” i najdłużej szukano, co czyni ją ciekawą. **[S]**
+
+## Składanie powierzchni sypkiej z kilku skal (snowflow, MIT) **[K]**
+
+- **Dodawać nachylenia, nie normalne.** Rzeźba terenu, zmarszczki i ślady są polami wysokości, więc sumuje się ich pochodne, a normalną liczy raz na końcu. Dodawanie normalnych gubi wydmę pod detalem. Tylko ziarno z tekstury dokłada się na końcu osobno.
+- Cztery źródła: wydma (dziesiątki metrów do 1 m), zmarszczki (2 m do 10 cm), ziarno (10 cm do 5 mm), ślady gracza.
+- Każda skala gaśnie, gdy piksel robi się od niej większy. Dla zmarszczek liczyć szerokość piksela jako średnią, a dla **śladów wąską oś piksela**, bo inaczej ślad zmienia kształt przy pochyleniu kamery.
+- Daleki ślad: zamiast go wygaszać, poszerzać krok różnicowania razem z pikselem. Zostaje jako kreska tonu, gdy przestaje być kształtem.
+- Normalną do odczytu cienia brać z tej samej powierzchni, którą rysował przebieg cienia, bez ziarna. Inaczej wraca szum.
+- Okluzja z ekranu na otwartym piasku nic nie daje: daje szerokie ciemne plamy, które ślizgają się z ruchem kamery. Lepsza okluzja policzona z samych śladów.
+- Świeżo wyrzucony materiał jest **jaśniejszy i bardziej szorstki** niż ubity. Bez tej różnicy ślad zlewa się w szarą smugę. Kolor ma się jednak trzymać odcienia podłoża, bo wyszarzony wygląda jak goła ziemia.
+- Biel nigdy na 1,0. Śnieg 0,86/0,89/0,95, a piasek odpowiednio niżej. Wypalone światła czytają się jako brak tekstury.

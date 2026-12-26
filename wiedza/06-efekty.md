@@ -1,5 +1,17 @@
 # Efekty
 
+## Siedem cech gotowego efektu (MRRengi/rng-vfx, MIT) **[K]**
+
+1. Czyta się z kamery gry, i to z jednej klatki. Jeden kształt główny niesie zdarzenie i wypełnia dokładnie obszar, w którym działa.
+2. Ma wagę proporcjonalną do zdarzenia. Drobne uderzenie jest małe i szybkie, wielkie na chwilę zabiera cały kadr.
+3. Świat reaguje: cel drga i dostaje światło, ziemia kurzy się i zostaje ślad.
+4. Czas ma kontrast: nagłe wejście, krótkie mocne trwanie, nierówne gaśnięcie.
+5. Każda materia zachowuje się po swojemu. Energia świeci. **Dym, kurz, ziemia i odłamki są oświetlane przez scenę** i nigdy nie rysuje się ich dodawaniem światła.
+6. Kształty są zaprojektowane: duże, średnie i małe, bez symetrii, bez równych odstępów, a każdy koniec się zwęża.
+7. Ruch jest gładki: krzywe zamiast prostych, bez migotania i wyskakiwania.
+
+Przed rysowaniem nazwać **siłę** i **materiał, który ona porusza**. Kształt, czas i sposób zaniku wynikają z tych dwóch rzeczy.
+
 ## Budowa pojedynczego efektu
 
 - Pięć uderzeń: zapowiedź 15–25% czasu → wskazanie miejsca 10–20% → bezdech 50–110 ms i szczyt 1–3 klatki → trwanie 30–45% → stygnięcie 15–25%. **[K]** (majidmanzarpour)
@@ -50,3 +62,52 @@ Najmocniejsza pojedyncza technika znaleziona na studiach. Śnieg spod deski (u n
 
 - Każdy efekt ma element główny (gdzie i kiedy boli) i poboczne (smak). Gdy się kłócą, wygrywa główny.
 - Żadnej czystej czerni ani bieli w efektach, bo zleją się z postaciami i interfejsem.
+
+## Uderzenie w ziemię krok po kroku (60 kl./s) **[K]** (rng-vfx)
+
+| Warstwa | Początek | Szczyt | Koniec |
+|---|---|---|---|
+| Błysk i światło punktowe | 0 | 0–1 | 2–3 |
+| Kolumna wyrzuconej ziemi, stożek 30–60° | 0 | 6–10 | opada i dryfuje do 60–90 |
+| Kurz pędzący po ziemi | 1 | 10–20 | 40–70, brązowa mgiełka do 120 |
+| Iskry | 0 | 0 | 20–60 |
+| Odłamki | 0 | szczyt łuku 15–30 | leżą |
+| Dym lub pył w górę | 2–6 | rośnie 60–120 | 180–400 |
+| Ślad na ziemi | 0 | 3 | zostaje |
+
+- Pierwsza klatka jest już duża. Rozrastanie przez 6–8 klatek czyni wybuch powolnym.
+- Fali uderzeniowej nie widać. Widać kurz, który podrywa. Rośnie więc **promień miejsca, w którym rodzą się kłęby**, a same kłęby prawie stoją. Płaski świecący pierścień wygląda jak celownik.
+- Z daleka czytają się ciemne masy na tle nieba, a nie jasność.
+- Odłamki lecą w kilku kępach, nie w równej kuli. Rozkład wielkości: kilka dużych, bardzo dużo małych. Duże wiszą dłużej i obracają się wolniej, kilka zawsze ląduje znacznie dalej niż reszta.
+- Każda faza wchodzi, zanim poprzednia się zatrzyma. Pełne zatrzymanie rozdziela efekt na dwa.
+
+## Dym i pył z bliska **[K]** (rng-vfx)
+
+- Kurz jest jaśniejszy i brązowszy niż dym, rozchodzi się na boki i opada, gdy tylko zniknie siła, która go podniosła.
+- Kłęby rodzą się przez cały czas u źródła, więc słup nie odrywa się od ziemi.
+- Turbulencja z wirowości szumu (curl), a nie z samego szumu, bo ten tworzy zbitki i dziury. Rośnie z wiekiem: najpierw spójnie, potem w strzępy.
+- Znikanie przez nadgryzanie od brzegów dużymi plamami, nierówno. Równe wygaszanie całości zdradza płaską kartkę.
+- Miękkie rzeczy się nie rozciągają w kierunku lotu. Smuga z dymu powstaje przez gęste rodzenie kłębów wzdłuż przebytej drogi. Rozciąga się tylko iskry i krople.
+- Światło: oświetlenie z zawijaniem `(N·L + 0,5) / 1,5`, lekki odcień nieba z góry i ziemi z dołu.
+- Karty dymu wygasić przy styku z ziemią (miękkie cząstki), a rodzić i gasić przez 1–3 klatki.
+
+## Wzory do przeniesienia **[K]** (rng-vfx)
+
+- Tłumienie niezależne od liczby klatek: `v *= exp(−k·dt)`.
+- Położenie bez symulacji, dla dowolnej chwili: `p = p0 + v0(1−e)/k + g(t/k − (1−e)/k²)`, gdzie `e = exp(−k·t)`. Kurz: duże k (2–6), odłamki: małe (0,3–1).
+- Iskry mają opór kwadratowy: `x(t) = ln(1 + c·v0·t)/c`, c = 0,8–2 przy uderzeniu. Z liniowym zatrzymują się w powietrzu.
+- Fala wybuchu: promień rośnie jak `t^0,4`.
+- **Skala to czas:** rzecz cztery razy większa ma opadać dwa razy wolniej (pierwiastek). Zawieszenie w najwyższym punkcie najmocniej mówi „to jest ogromne”.
+- Co najmniej 3 piksele szerokości, inaczej znika: `szer = max(szer, 3 · jednostek_na_piksel)`.
+
+## Piorun **[K]** (rng-vfx)
+
+Główny kanał rozgałęziony jak delta rzeki, gałęzie cieńsze i krótsze. Uderza w 1–2 klatkach, potem dwa, trzy ponowne błyski prawie tą samą drogą, za każdym razem narysowaną na nowo. Rozpada się na odcinki, nie gaśnie jako całość. Zostawia coś, co opada. Mało, a mocno: jeden wyraźny bije pięć cienkich.
+
+## Jasność a poświata **[K]** (rng-vfx)
+
+Wszystko liczyć w wielokrotnościach B, czyli jasności, od której zaczyna się poświata. Dym i kurz 0,4–0,9 B, ciało ognia 0,9–1,3 B, rdzeń 1,5–2,5 B i to najwyżej przez 3 klatki. Nasycone barwy mają małą jasność: czerwień trzeba pomnożyć ok. 4,7 raza, żeby zaczęła świecić tak jak biel. Nakładające się karty sumują się do białej plamy, więc odcień sprawdzać w szczycie. Szczyty trzymać na 2–3, bo pierwsza wersja prawie zawsze wypala się na biało (guizang-game-skill).
+
+## Najczęstsze powody odrzucenia **[K]**
+
+Równomierny czas, zbyt wiele elementów naraz, gryzące się kolory, nic nie zostaje na końcu, efekt za mały wobec zdarzenia. Kształt z jednej tekstury naklejonej na prostokąt: zamiast tego siatka dopasowana do toru ruchu, przesuwany szum i nadgryzanie w czasie.

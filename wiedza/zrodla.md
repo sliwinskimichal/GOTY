@@ -23,6 +23,11 @@ Licencje sprawdzone w plikach repozytoriów w grudniu 2026. Przed przeniesieniem
 | [Noniv/snowflow_demo](https://github.com/Noniv/snowflow_demo) | MIT | fala spod deski jako siatka, ślady z wałami, brokat, prześwietlony grzbiet |
 | [xr843/insect-world](https://github.com/xr843/insect-world) | MIT | przegląd modeli wzrokiem, choroby kształtu, podział efektów |
 | [img2threejs/img2threejs](https://github.com/img2threejs/img2threejs) | Apache-2.0 | etapy budowy modelu z bramkami jakości |
+| [HuberyLL/ponlai](https://github.com/HuberyLL/ponlai) | MIT (część z innych projektów MIT, podane w nagłówkach plików) | diagnoza obrazu, dopasowanie do wzorca, chmury, błyskawice, mgła, krzywa tonów, poświata |
+| [MRRengi/rng-vfx](https://github.com/MRRengi/rng-vfx) | MIT | podręcznik efektów: siedem cech, czasy, jasności, wzory |
+| [Nilo-Technologies/CORTAO.js](https://github.com/Nilo-Technologies/cortao.js) | MIT | szybka okluzja otoczenia na WebGL2 z pomiarami |
+| [op7418/guizang-game-skill](https://github.com/op7418/guizang-game-skill) | **AGPL-3.0: brać wnioski, nie kod** | lista porażek, czucie ciosu, układ na telefonie |
+| [Sahilk-027/The-Erdtree](https://github.com/Sahilk-027/the-erdtree) | brak: tylko czytać | świecące drzewo, promienie |
 | [nucleartide/GameDevLectures](https://github.com/nucleartide/GameDevLectures), [EdwardLe0n/GDC-2026-Notes](https://github.com/EdwardLe0n/GDC-2026-Notes) | brak: tylko czytać | notatki z wykładów |
 | [SnapdragonGameStudios/snapdragon-gsr](https://github.com/SnapdragonGameStudios/snapdragon-gsr) | BSD-3-Clause | skalowanie obrazu z wyostrzaniem |
 | [keijiro/ThreeDScans](https://github.com/keijiro/ThreeDScans) | bez ograniczeń (`Acknowledgement.txt`) | skany rzeźb |
@@ -71,3 +76,8 @@ Licencje sprawdzone w plikach repozytoriów w grudniu 2026. Przed przeniesieniem
 **Zasoby**
 - [Skany rzeźb: opis kolekcji](https://www.blendernation.com/2016/05/09/free-high-resolution-3d-scans-download/), [skany z polskich muzeów](https://www.cgchannel.com/2021/04/get-1000-free-3d-models-of-objects-from-polish-museums/), [skany z Met](https://github.com/InconsolableCellist/met_scans)
 - Poly Haven (CC0): [cliff_side](https://polyhaven.com/a/cliff_side), [rock_face_03](https://polyhaven.com/a/rock_face_03), [red_sandstone_wall](https://polyhaven.com/a/red_sandstone_wall)
+
+**Światło i obraz**
+- [SIGGRAPH 2021: Real-Time Samurai Cinema (Ghost of Tsushima)](https://advances.realtimerendering.com/s2021/): lokalna krzywa tonów, mgła, tablice barw. Czytane przez kod i komentarze ponlai.
+- [Frostbite: przejście na materiały fizyczne, notatki](https://seblagarde.wordpress.com/wp-content/uploads/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf)
+- [Behind the Pretty Frames: Elden Ring](https://mamoniem.com/behind-the-pretty-frames-elden-ring/)

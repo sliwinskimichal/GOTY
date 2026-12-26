@@ -33,3 +33,12 @@ Wynik: 13 modeli z dwoma poziomami szczegółów, ok. 1,28 MB tekstu w pliku, ro
 ## Czego nie brać
 
 - Popularne modele testowe (króliki, smoki, `common-3d-test-models`) mają różne, często niekomercyjne licencje. Sprawdzać każdy osobno. **[Z]**
+
+## Kiedy model wygląda na zrobiony byle jak **[K]** (insect-world, img2threejs)
+
+- Równe odstępy i pierścień jednakowych kulek to podpis lenistwa. Rozrzucać wielkości, kąty i przerwy.
+- Ciemna plama na jasnym czyta się jako brud, a nie jako konstrukcja.
+- Krawędzie muszą mieć ścięcie, bo dopiero ono łapie ruchomy połysk.
+- Zanim dojdzie detal, sprawdzić trzy ujęcia: szara glina, widok z ukosa, samo światło główne.
+- Prosta forma (jajo, kula, kamień) potrzebuje albo rozpoznawalnej powierzchni, albo prawdziwego otoczenia.
+- Głębia jednej rzeczy bije liczbę rzeczy: goście wystawy z 63 gatunkami oglądali pięć, sześć.

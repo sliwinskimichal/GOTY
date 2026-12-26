@@ -49,3 +49,40 @@ Po erozji pole odległości przestaje być bezpieczną odległością. Przeskaki
 - Haboob: gotowego opisu nikt nie opublikował. Typowa mieszanka to duże cząstki, gęsta mgła objętościowa kolorowana punktami i szum wirowy, a przed ścianą piasek strzelający do przodu. **[S]**
 - Burza w „Fury Road” to ok. 7 warstw kurzu, a trąby są osobnymi symulacjami. **[S]**
 - Trąba piaskowa: obrót przez dwufazową adwekcję (ok. 6 s), nie `omega·t`, bo szum zwija się w paski. **[K]**
+
+## Chmury z gradacją od warstwy do kłębu (ponlai, za Schneiderem, Horizon Zero Dawn) **[K]**
+
+- Niebo nie ma osobnego kodu na pogodę. Każda pogoda to jeden wiersz parametrów, a przejście polega na ich płynnej zmianie.
+- **Mapa pogody** mówi, gdzie w ogóle może stać chmura. Drugi kanał, o komórkach 14 km, przesuwa typ z miejsca na miejsce, dlatego obok siebie stoją chmury płaskie i wypiętrzone.
+- Typ 0 (warstwa): miękki brzeg 0,2 grubości, małe nadgryzanie u góry, jedna podstawa. Typ 1 (kłąb): brzeg ostry 0,095, nadgryzanie u dołu 0,24, u góry 2,15.
+- Kłęby pochylają się z wiatrem (przesunięcie wierzchołków ok. 1750 m).
+- Daleko dokładać zachmurzenia, bo inaczej horyzont jest pusty; najdalsze kłęby rozpuszczać w powietrzu między 25 a 45 km, bo zbijają się w pasy.
+- Rozpraszanie wielokrotne: trzy rzędy, każdy z połową grubości optycznej, połową energii i połową kierunkowości poprzedniego. Faza: dwa płaty, 0,8 w przód i −0,2 w tył, w stosunku 80:20.
+- Światło przechodzące przez grubą chmurę maleje jak `1/(1 + 0,75·(1−g)·τ)`, a nie wykładniczo. Dlatego grube masy są ciemnoszare, a nie czarne, a cienkie szwy jaśnieją.
+- Światło nieba z góry nigdy nie spada poniżej jednej piątej, bo część obchodzi chmurę bokiem.
+
+## Chmury wypiekane na karcie graficznej w przeglądarce (cielo-weather-card, MIT) **[K]**
+
+- Szum kształtu 128³ (Perlin-Worley i Worley 4/8/16) i szczegół 64³ liczone warstwa po warstwie, raz, najlepiej w osobnym wątku, i trzymane w IndexedDB. Drugi start: ok. 10 ms.
+- Nadgryzanie `remap(gęstość, m·0,3, 1, 0, 1)`, gdzie m przechodzi od szumu do jego odwrotności wraz z wysokością: strzępy na dole, kalafior na górze.
+- Budżet 8 ms, rozdzielczość 0,32–0,6 poprawiana pierwiastkiem ze stosunku budżetu do pomiaru, co 24 pomiary i tylko przy odchyleniu ponad 12%. Pojedyncze skoki ponad 2,5-krotne ignorować.
+- Składanie z poprzednich klatek po średniej głębi chmury, z odrzucaniem NaN.
+
+## Błyskawica w chmurze i do ziemi (ponlai, MIT) **[K]**
+
+- **Jedno natężenie na wyładowanie** steruje naraz światłem w chmurze, kanałem i błyskiem na ziemi. Wszystko pulsuje jako jedno zdarzenie.
+- Większość wyładowań zostaje w chmurze i prześwietla ją od środka. Do ziemi schodzi mniejszość.
+- Kanał do ziemi: zwiastun schodzi 0,06–0,14 s i jest ledwie widoczny, potem 2–4 uderzenia co 40–150 ms, kolejne słabsze (55–95%).
+- Jasność uderzenia: narasta w 6–8 ms, gaśnie jak `0,7·e^(−t/0,05) + 0,3·e^(−t/0,22)`. Na to nakłada się migotanie losowane co kilka klatek.
+- Gałęzie świecą tylko przy zwiastunie i pierwszym uderzeniu. Następne idą samym pniem.
+- Błysk w chmurze: 1–4 impulsy `(6,75·t·(1−t)²)²`, czas 0,25–1,6 s, drugie źródło 1–3 km obok migocze z przesunięciem 0,04–0,16 s, więc światło wędruje.
+- Barwa: 70% niebieskobiałych, 20% fioletowych, 10% ciepłych.
+- Kanał: podział na pół z przesunięciem proporcjonalnym do długości odcinka (chropowatość 0,93, prostość 0,88), 8 podziałów, 6 gałęzi, 3 pokolenia. Szerokość nie mniejsza niż ok. 1 piksel, a jasność dzielona przez poszerzenie.
+- Miejsce i czas wynikają z ziarna i zegara sceny, więc zatrzymana klatka zawsze pokazuje to samo.
+
+## Mgła jako jedno powietrze (ponlai, za Patry 2021) **[K]**
+
+- Dwie warstwy: przyziemna z miękkim wierzchem i głęboka, wykładnicza. Średnia gęstość na odcinku ma wzór zamknięty, więc bez maszerowania.
+- Osobne pochłanianie na kanał: powietrze traci najpierw błękit, potem czerwień. Daleki ląd szarzeje i chłodnieje, a niskie słońce się czerwieni. Mgła i pył rozpraszają szaro.
+- **Kolor mgły to kolor nieba w tym samym kierunku**, więc na horyzoncie nie ma szwu o żadnej porze.
+- Wierzch warstwy przyziemnej trzymać nisko (kilkanaście metrów), żeby kamera patrzyła przez czyste powietrze, a dal tonęła.

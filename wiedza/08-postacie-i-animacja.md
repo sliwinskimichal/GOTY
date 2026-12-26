@@ -26,3 +26,10 @@
 - Stopa zapisana raz, w chwili postawienia, i trzymana nieruchomo, a noga dosięga do niej odwrotną kinematyką. Poślizg jest wtedy niemożliwy. **[K]** (snowflow)
 - Tkanina: symulacja na małej siatce 36×12, a rysowanie na 72×32 wygładzone krzywą w shaderze. Fałdy są w kształcie spoczynkowym, a nie w mapie normalnych. **[K]**
 - Overgrowth: cała postać z kilkunastu póz kluczowych i sprężyn. Najpierw zaprogramowana reakcja fizyczna, dopiero na niej animacja. **[S]** (David Rosen, GDC 2014)
+
+## Ruch budowany wokół zatrzymania (img2threejs, guizang) **[K]**
+
+- Projektować moment, w którym ruch się kończy, a dopiero potem drogę do niego.
+- Cios ma co najmniej pięć póz: start, zamach z przytrzymaniem ok. 0,08 s, szybkie cięcie z wygaszaniem czwartej potęgi, przelot za cel, powrót.
+- Efekty wiązać z kośćmi i punktami zaczepienia, a czas z tabelą zdarzeń zmierzoną na animacji. Nigdy z liczbą wpisaną z głowy.
+- Rozwijanie skrzydeł lub szczęk: `1 − (1 − u)³` przez ok. 3 s.

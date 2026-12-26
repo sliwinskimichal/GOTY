@@ -61,3 +61,52 @@ Zdanie, od którego warto zacząć: wygląd mieszka w świetle i obróbce obrazu
 - `pow(x, y)` z ujemnym `x` daje NaN na Metalu (iPhone, Mac), a na innych kartach często działa. Zamiast `pow(x,2.0)` pisać `x*x`. **[K]**
 - `normalize(v + 1e-5)`, sufit HDR 4–6 na efektach. Jeden NaN przechodzi przez poświatę i gasi cały ekran. **[K]**
 - Nigdy piły (`fract`) w wysokości ani w normalnych: na dalekich górach rysuje cegiełki. Sinus i zanik według śladu piksela. **[K]**
+
+## Lokalna krzywa tonów
+
+Sposób z Ghost of Tsushima (Patry, SIGGRAPH 2021) na kadr z jasnym niebem i ciemnym pierwszym planem, przeczytany w kodzie ponlai (MIT). **[K]**
+
+- Rozdzielić jasność na **bazę** (duże plamy) i **szczegół**. Ściskać tylko bazę, a szczegół zostawić nietknięty. Zwykła krzywa zjada kontrast lokalny.
+- Baza to w 40% siatka dwustronna (64×32×64 przedziały jasności) i w 60% szerokie rozmycie. Sama siatka dzwoni na gładkich przejściach, samo rozmycie robi aureole przy krawędziach.
+- Wzmocnienie w stopniach przysłony: nachylenie powyżej zawiasu −0,2 do −0,3, poniżej od −0,2 (wyciąga cienie) do +0,2 (dociska je). O złotej godzinie i w nocy cienie **dociska się**, a w południe lekko wyciąga.
+- Jasny piasek o świcie wymagał dodatkowego ściśnięcia świateł (−0,3), inaczej był zimną bielą zamiast ciepłego kremu.
+- Tania wersja na telefon: tylko szerokie rozmycie jasności z istniejącej piramidy poświaty zamiast siatki. **[S]** własny wniosek, do sprawdzenia próbą.
+
+## Ekspozycja mierzona padającym światłem
+
+Światłomierz czyta światło **padające** na poziomą białą kartę, a nie odbite od kadru. Ciemna łąka zostaje ciemna przy jasnej plaży, a ekspozycja nie skacze przy obrocie kamery, tylko idzie za porą dnia i pogodą. **[K]** (ponlai)
+
+## Krzywa tonów z warunków zamiast z gotowca
+
+Funkcja wymierna trzeciego stopnia rozwiązana z sześciu warunków: nachylenie w czerni, miejsce środkowej szarości, nachylenie 1 w środku, punkt bieli, prawie płasko przy bieli, wartość dla jedynki. Każdy parametr ma nazwę i widoczny skutek. **[K]** (ponlai)
+
+## Tablica barw (LUT)
+
+- 32³, indeksowana **pierwiastkiem** z jasności, bo inaczej większość komórek idzie na światła, a cienie się paskują.
+- Trzy strefy (cienie, środek, światła), każda z własnym zabarwieniem, jasnością i nasyceniem, a do tego kontrast wokół środka i korekta pasm odcienia.
+- Dwie tablice naraz z wagą, żeby płynnie przechodzić między aktami lub porami dnia.
+- Używać oszczędnie: mocne ruchy zostawić balansowi bieli i ekspozycji. **[K]** (ponlai, za Patry)
+
+## Poświata bez migotania
+
+- Pierwszy poziom: 13 próbek ważonych przez `1/(1+jasność)`, żeby pojedynczy gorący piksel nie rozlał się w świecący krążek.
+- Miękkie kolano progu i ta sama skala dla wszystkich kanałów, czyli odcień zostaje.
+- Górna granica miękka: `y·m/√(m²+y²)`. Słaba poświata przechodzi w całości, mocna nie przekracza m.
+- **Niebo ma osobny, wyższy próg**, dzięki czemu w dzień świeci tylko słońce i skraj chmur, a nie całe niebo. **[K]** (ponlai)
+
+## Blask słońca bez flar i duchów
+
+Krzywa Lorentza w przestrzeni ekranu, `C/(1+r²/w²)`, r w wysokościach kadru, w ok. 0,045. Skalowana przez widoczną część tarczy (kilkanaście odczytów głębi) i przez mgłę. Dodawana do pierwszego poziomu poświaty, a nie wprost do obrazu. **[K]** (ponlai)
+
+## Okluzja otoczenia na WebGL2
+
+CORTAO (MIT), pomiary autorów na M1 Pro w 1280×720: 4 próbki 1,08 ms (błąd 0,0232), 8 próbek 1,34 ms (0,0171), 16 próbek 2,16 ms (0,0132). GTAO z three.js: 16 próbek 4,32 ms (0,0271). Przepis: głębia z normalną w połowie rozdzielczości, 16 przeplatanych wzorów w bloku 4×4, dwa rozmycia ważone odległością od płaszczyzny, powiększenie z czterech najbliższych punktów. **[K]**
+
+## Promienie słońca zza wydm (snowflow, MIT) **[K]**
+
+- Mają sens przy niskim słońcu: każdy grzbiet jest wtedy przesłoną. W południe efekt sam ma znikać.
+- Ćwierć rozdzielczości, 24 kroki w stronę słońca, zasięg 0,82 drogi (nie do samego słońca, bo wyjdzie gwiazda), osłabienie 0,955 na krok.
+- Pytanie w każdym kroku: czy w głębi jest niebo. Osobny przebieg zasłon jest zbędny.
+- **Wynik do kwadratu**. Liniowo każdy grzbiet daje tę samą mgiełkę i promienie tracą kształt.
+- Zanik z odległością od słońca na ekranie: 0,03–0,68 wysokości. Sięganie do rogów robi z całego kadru rozmycie promieniste i to wygląda tanio.
+- Początek każdego promienia przesunięty stałym szumem na piksel, inaczej widać 24 pierścienie.

@@ -43,3 +43,16 @@ Większość liczb zebrał projekt `m4bwav/game-juice` (MIT) z książek i wykł
 - Najwyżej 5–6 aktywnych elementów na ekranie naraz. **[S]** (Fortnite)
 - Interfejs odsuwać od wcięcia ekranu i paska gestów wartościami systemowymi (`env(safe-area-inset-*)`), a nie stałą liczbą pikseli. **[S]** (Apple)
 - Tryb dla leworęcznych: lustrzane odbicie. **[S]**
+
+## Trzy stopnie odpowiedzi (awesome-gamedev-agent-skills) **[K]**
+
+| Zdarzenie | Wstrząs | Zatrzymanie | Cząstki |
+|---|---|---|---|
+| Małe | 0,10–0,20 | brak | 0–4 |
+| Średnie | 0,30–0,50 | 0,04–0,06 s | 6–12 |
+| Duże | 0,70–1,0 | 0,10–0,15 s | 20–40 |
+
+- Wstrząs = uraz² × siła, uraz maleje o 1,2 na sekundę.
+- Zatrzymanie liczyć osobno dla postaci: bohater 0,06–0,09 s, uderzony 0,10–0,13 s. Uderzony drga, a nie stoi. Wciśnięcia z tego czasu trafiają do bufora. (guizang)
+- Film ma skończyć się **dokładnie** w ujęciu gry i rozpędzać się stopniowo. Cięcie na końcu odbiera wrażenie, że to ten sam świat. (guizang)
+- Smycz kamery najwyżej 3–4 m, zbliżenie w granicach 0,95–1,3. Przeszkoda między kamerą a bohaterem robi się przezroczysta. (guizang)
