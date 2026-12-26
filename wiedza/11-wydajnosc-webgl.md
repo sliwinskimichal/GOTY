@@ -58,3 +58,13 @@
 - **Stopień jakości według możliwości, nie według kształtu urządzenia.** Mocny telefon dostaje pełny obraz, a strażnik przez pierwsze 10 s ścina rozdzielczość i ciężkie przebiegi. Werdykt zapamiętany.
 - **WebGPU w three.js jest wolniejsze od WebGL przy tysiącach obiektów** (od ok. 4000 o 40–50 % po stronie procesora). Powód do przesiadki to obliczenia na karcie, a nie liczba obiektów.
 - **Rozmiar:** Messenger 5,7 MB na start i 17,5 MB razem. Cały świat: 81 tys. wierzchołków w 333 KB po kompresji Draco, największy plik to muzyka 2,3 MB. Mara Vey: ekran tytułowy najpierw, scena budowana za nim, z 4,7 na 0,9 MB przed pierwszym obrazem (30 → 3 s na 4G).
+
+## Silnik pod telefon od zera (HypeHype, Aaltonen 2023) **[K]**
+
+- Miara oczekiwań: zwykły telefon ma kartę graficzną klasy **Xboxa 360 i PS3**, drogi klasy Xboxa One, ale przegrzewa się, zanim to pokaże. Cel wizualny to najładniejsze gry tamtej generacji, a nie dzisiejsze konsole.
+- Wiele telefonów zapisuje dane przekazywane z shadera wierzchołków do pikseli **w pamięci głównej**. Każde zbędne `out` kosztuje przepustowość.
+- Dane wszystkich obiektów wysłać raz na przebieg jednym `bufferSubData`, a nie przed każdym rysowaniem. W ich wersji WebGL2 samo to dało ok. trzykrotnie szybszy procesor.
+- Siatki trzymać w jednym dużym buforze i zmieniać tylko przesunięcie. Na telefonach 30–40 % szybciej.
+- Powtarzalne rzeczy grupować według częstości zmian: kamera i światło raz na przebieg, materiał raz na grupę, obiekt za każdym razem.
+- Wszystkie warianty shaderów zbudować przy starcie. Budowa w trakcie gry to zacięcie.
+- Głębia przeliczona na liniową i zapisana w 16 bitach oszczędza przepustowość w każdym efekcie, który ją czyta (Far Cry 5).

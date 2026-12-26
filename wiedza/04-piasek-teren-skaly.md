@@ -84,3 +84,20 @@
 - Powolne pole „masywów” decyduje, gdzie w ogóle jest łańcuch. Pusty horyzont między nimi jest częścią kompozycji.
 - **Wygięcie dziedziny o 1,35 km** zakrzywia granie. To największa różnica między „szumem z grzbietami” a górami.
 - Cztery oktawy i drugi zestaw w innej skali. Trzy oktawy wyglądają jak beza. Ostrość grani: `raw³·0,55 + raw·0,45`.
+
+## Płynący wzór na powierzchni: mapa przepływu (Valve, Left 4 Dead 2 i Portal 2) **[K]**
+
+- Tekstura z kierunkami, mała, ok. 4 punkty na metr. Wzór przesuwa się wzdłuż kierunku, ale tylko o jedną trzecią swojej długości, bo dalej się rwie.
+- Dwie warstwy przesunięte o pół fazy, każda znika w chwili powrotu do początku. Każdy cykl zaczyna w innym miejscu wzoru, inaczej w kółko płynie to samo.
+- Pulsowanie całej powierzchni usuwa szum dodany do fazy.
+- Siła wypukłości rośnie z prędkością przepływu: stojące jest gładkie.
+- Kolor (a nie wypukłość) przesuwać od −połowy do +połowy, żeby najlepiej widoczna chwila była niezniekształcona.
+- Koszt względem zwykłego przewijania: 2 dodatkowe odczyty i 21 instrukcji. Działało na Xboxie 360.
+- **Przepływ prowadzi gracza.** Gdy woda płynęła w stronę wyjścia, testerzy skręcali źle o 17 % rzadziej. Na pustyni tę samą pracę może wykonać piasek niesiony wiatrem w kierunku celu.
+
+## Szum i góry (Inigo Quilez) **[K]**
+
+- Zniekształcenie dziedziny: `fbm(p + 4·fbm(p + 4·fbm(p)))`. Pośrednie wyniki od razu służą do barwienia, dlatego kolor zgadza się z kształtem.
+- Pochodne szumu liczyć wzorem, nie różnicami: pięć razy taniej.
+- Tłumienie kolejnych oktaw przez nachylenie sumy poprzednich daje góry z gładkimi dolinami i poszarpanymi graniami, czyli tanią namiastkę erozji.
+- Progi wysokości i stromości, od których zależy materiał, rozchwiać szumem. Równa linia piasku na skale zdradza komputer.

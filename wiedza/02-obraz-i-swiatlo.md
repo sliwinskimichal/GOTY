@@ -110,3 +110,38 @@ CORTAO (MIT), pomiary autorów na M1 Pro w 1280×720: 4 próbki 1,08 ms (błąd 
 - **Wynik do kwadratu**. Liniowo każdy grzbiet daje tę samą mgiełkę i promienie tracą kształt.
 - Zanik z odległością od słońca na ekranie: 0,03–0,68 wysokości. Sięganie do rogów robi z całego kadru rozmycie promieniste i to wygląda tanio.
 - Początek każdego promienia przesunięty stałym szumem na piksel, inaczej widać 24 pierścienie.
+
+## Zestaw świateł na dwór (Inigo Quilez) **[K]**
+
+Trzy światła w przestrzeni liniowej, materiał o odbiciu ok. 0,2:
+
+- słońce (1,64; 1,27; 0,99) · `pow(vec3(cień), vec3(1; 1,2; 1,5))`. Różne wykładniki barwią **półcień** na ciepło;
+- niebo (0,16; 0,20; 0,28) · `(0,5 + 0,5·n.y)` · zasłonięcie;
+- odbicie od ziemi (0,40; 0,28; 0,20) z poziomego kierunku przeciwnego do słońca · zasłonięcie.
+
+Zasłonięcia **nigdy** nie mnożyć przez słońce. Światła otoczenia mają być małe, inaczej obraz robi się płaski.
+
+## Światło pośrednie, które przeżyje zmianę pory dnia (Ghost of Tsushima, Patry 2021) **[K]**
+
+- Wypiekać nie światło, tylko **widoczność**: ile nieba widać z danego miejsca i ile nieba widać po jednym odbiciu. W grze mnoży się to przez bieżący kolor nieba. Jeden wypiek obsługuje świt, południe i noc.
+- Odbicie słońca udaje się dwoma kierunkami: słońce odbite w wyobrażonej podłodze i w wyobrażonej ścianie.
+- Światło otoczenia podkręcić o 25 % w kierunku, z którego przychodzi. Bez tego mapy normalnych w cieniu są płaskie.
+- Przedmioty, które da się przesunąć lub zniszczyć, wyłączyć z wypieku.
+- Tył wypukłości z mapy normalnych nie może łapać odbić (zasłonięcie horyzontem).
+- Zabarwienie czerwieni w krzywej tonów: czerwony wierzchołek przestrzeni barw przesunięty z 0,713 na 0,75 zatrzymał żółknięcie zachodów słońca.
+- Noc: `wzmocnienie = 1/√(1 + pobudzenie)`, ciemne tony jaśnieją i niebieszczeją. Najprostszy zastępca (Far Cry 5): księżyc od razu pomalowany na niebiesko, jak w filmie. Łatwiej wtedy oddzielić go od ciepłych ognisk.
+
+## Kontrast sceny bez aureoli (Far Cry 5, 2018) **[K]**
+
+- Rozmycie jasności w małej rozdzielczości było szybkie, ale dawało aureole przy oknach i drzwiach. Wersja bez aureol była za droga. Obie odrzucono.
+- Zadziałało coś innego: współczynnik jasności liczony z **uśrednionego światła pośredniego w danym miejscu** (światło nieba po zasłonięciach, bez kierunku i bez słońca). Podąża za geometrią, więc nie ma aureol.
+- Ekspozycję mierzyć z samego światła, bez koloru materiałów.
+- Świecące efekty kalibrować w jednej porze dnia i odejmować poprawkę zależną od ekspozycji. Inaczej w nocy oślepiają, a w dzień ich nie widać.
+- Lekcja warsztatowa: graficy przychodzą z rozwiązaniem („przyciemnij słońce”). Trzeba znaleźć powód, dla którego o nie proszą.
+
+## Wygładzanie w dwóch klatkach (Decima 2017) **[K]**
+
+- Kamera przesuwana o pół piksela: raz w poziomie, raz w pionie. Historią jest tylko **poprzednia surowa klatka**, a nie jej wynik, więc smugi nie mogą się ciągnąć.
+- Na każdej klatce najpierw zwykłe wygładzanie krawędzi, potem uśrednienie z lekkim wyostrzeniem. Gdy historia odpada, piksel idzie **bez** wyostrzania, żeby nie podkreślić schodków.
+- Całość do 1 ms na PS4 w 1080p. Najwięcej zyskują cienkie i daleko położone rzeczy: trawa, liny, włosy.
+- Wniosek o ostrości: przy ograniczonym budżecie lepiej zachować więcej szczegółu kosztem ostrości niż odwrotnie. Szczegół widać z każdej odległości.

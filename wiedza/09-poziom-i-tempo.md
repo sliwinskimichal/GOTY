@@ -61,3 +61,7 @@
 
 - Wspólny wniosek: ludzie wybaczają prostą grafikę, nie wybaczają mdłości, niejasnego celu i ekranu, który nic nie mówi.
 - Po pierwszych pięciu sekundach widać „DNA prototypu”: głębia, spójność i szlif nie dorównują pierwszemu wrażeniu. To najczęstszy zarzut wobec gier robionych z agentem.
+
+## Przepływ jako drogowskaz (Valve, 2010) **[K]**
+
+W Left 4 Dead 2 gracze gubili się na bagnach: miękkie światło bez kierunku, drzewa wszędzie. Woda płynąca w stronę wyjścia zmniejszyła liczbę złych skrętów o 17 % i skróciła przejście poziomu. Nikt z testerów nie musiał wiedzieć, że coś go prowadzi. Odpowiedniki na lądzie: niesiony piasek, chorągwie, ptaki, dym, kierunek zmarszczek.

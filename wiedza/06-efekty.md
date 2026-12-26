@@ -124,3 +124,35 @@ Równomierny czas, zbyt wiele elementów naraz, gryzące się kolory, nic nie zo
 - Jasności 0,85–1,15 progu poświaty migoczą. Trzymaj się wyraźnie pod progiem albo wyraźnie nad. Przed poświatą utnij do 256 i wyzeruj wartości nieliczbowe.
 - Krzywa ACES zostawia ogień pomarańczowym, AgX przesuwa go w łosoś.
 - Warstwy opisane jako niezbędne, smakowe i tło. Przy spadku płynności odpadają od końca.
+
+## Łamiąca się fala z jednego przekroju (Horizon Forbidden West, Malan 2022) **[K]**
+
+Niezależne potwierdzenie przepisu na falę spod olbrzyma.
+
+- Załamujący się grzbiet wygląda jak **stały przekrój przesuwany wzdłuż czoła fali**. Wystarczy więc jeden animowany przekrój, zapisany w teksturze: w poziomie miejsce na przekroju, w pionie czas. Jedna taka tekstura obsłużyła wszystkie fale w grze.
+- Przekrój wzięty z symulacji wymagał tylu poprawek, że ostatecznie powstał ręcznie.
+- Pierwsza i ostatnia klatka muszą być płaskie, bo inaczej fala znika skokiem.
+- Wnętrze rury musi istnieć, bo się w nie zagląda, choć to najwięcej trójkątów.
+- Osobno wypieczone pochodne (do wektorów powierzchni) i przesunięcie współrzędnych tekstury, bo wierzchołki ściskają się na ostrych krawędziach.
+- **Przerwy w grzbiecie** robi osobna siła deformacji z tekstury szumu, jeden wiersz na falę. Zerowanie samej animacji pokazałoby po drodze wszystkie kształty pośrednie.
+- Miejsce załamania ustawia się krzywą w świecie: fala łamie się tuż za nią. Ukośna krzywa daje załamanie biegnące wzdłuż grzbietu.
+- Czego brakło: trójkątów. Wysokie bryzgi trzeba było ściąć, a piana zapisana w kolorze wierzchołków migała. Pianę trzymać w teksturze.
+
+## Rozbita ściana w pięciu warstwach (Frostbite, Kihl 2010) **[K]**
+
+1. Znika kawałek geometrii. 2. Wokół dziury pojawiają się gotowe elementy: pręty, cegły, połamane deski. 3. Na sąsiednią ścianę wchodzi maska uszkodzeń. 4. Cząstki. 5. Odłamki jako siatki.
+
+- Maska to pole odległości od kilku kul położonych w miejscach ubytków, zapisane w teksturze 8×8×8, czyli jeden punkt na 2 m.
+- Szczegół bierze się z drugiej tekstury, która **przesuwa próg** pola. Z rozmytej plamy robi się wyszczerbiony brzeg.
+- Przy samym brzegu mocniejsza mapa normalnych, żeby krawędź wyskoczyła.
+- Na mało pikseli wewnątrz kul: najpierw odczyt pola, dalej liczyć tylko gdy trzeba.
+
+## Dym objętościowy w produkcji (007 First Light, Mueller 2026) **[K]**
+
+- Pierwsze podejście (setki tysięcy cząstek rysowanych jako miękkie kule) po 2,5 miesiąca poszło do kosza: małe kule widać jako kropki, duże dają rozmazaną chmurę, a graficy nie umieli tym sterować.
+- Drugie podejście, prosty marsz przez **symulację policzoną wcześniej**, trafiło do gry w ponad 450 miejscach.
+- Do zapisu gęstości wystarczyły 4 bity na punkt. Dwa bity psuły cienie. Połowa rozdzielczości oszczędza 80–85 % pamięci.
+- **Bez wypieczonego zasłonięcia dym był płaski.** Wystarczyła bardzo gruba siatka zasłonięć policzona losowymi próbkami.
+- Cień rzucany przez dym może mieć 128×128 punktów, bo i tak jest miękki.
+- Światło liczyć rzadziej w głębi, gdzie obraz jest już częściowo zasłonięty, a dokładnie na brzegu. Oszczędność ok. 50 % przy gęstym dymie.
+- Rozdzielczości całego efektu nie obniżać: powiększanie z połowy dało smugi i widoczne brzegi.

@@ -113,3 +113,9 @@ W raporcie oddzielać trzy rzeczy: co zostało obejrzane lub usłyszane, co tylk
 - **Karta graficzna testera pokaże to, czego nie pokaże testowa.** Mara Vey była czarna na Radeonie (nieskończoności w kilku shaderach), AFK City miało paski na RTX 4090. Ratunek: zero dzieleń bez podłogi, a po utracie kontekstu start o jeden stopień jakości niżej.
 - **Czego agent nie widzi:** układu interfejsu, dłoni trzymających przedmiot i tego, czy gra bawi. Te trzy rzeczy ogląda człowiek.
 - **Dlaczego gry „z jednej prośby” nudzą po dwóch minutach:** ta sama mechanika, to samo tempo, brak własnego pomysłu. Technika jest już tania, więc widać tylko zamysł. Każ modelowi zaproponować dziesięć rzeczy i skreślaj, aż zostanie coś, czego nie znasz.
+
+## Prototyp w obcym miejscu (007 First Light, 2026) **[K]**
+
+Autor systemu dymu po nieudanych 2,5 miesiąca w dużym silniku napisał nową wersję w kilka wieczorów w zupełnie osobnym, pustym projekcie. Zobaczył tam wygląd i koszt, a dopiero potem przeniósł pomysł do gry. Dla pracy z agentem to zasada: ryzykowną technikę najpierw sprawdzić na pustej stronie z jednym obiektem i licznikiem czasu, a nie w działającej grze.
+
+Druga lekcja z tego wykładu: technika, której nie da się wygodnie ustawiać, daje brzydkie wyniki niezależnie od jakości wzorów. Każdy efekt powinien mieć kilka pokręteł z nazwami i podgląd.

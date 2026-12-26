@@ -96,3 +96,47 @@ Autor Hard Road (jazda zimą, przeglądarka) tygodniami robił chmury objętośc
 - Wniosek: przy kamerze, która nie wlatuje w chmury, panorama wygrywa z liczeniem na żywo. Moja wersja: panorama wypieczona własnym kodem, rozbita na składowe (słońce, niebo, błysk), żeby dało się ją doświetlać.
 - Krzywa tonów potrafi zjeść prześwit słońca przez chmurę. Autor generatora chmur szukał błędu w shaderze, a winna była krzywa ACES. Chmury oceniaj z wyłączoną krzywą i z włączoną.
 - Zachwyt i zarzut z wątku o chmurach WebGL 2 (496 głosów): zachwyca ilość szczegółu i to, że ta sama chmura przy innym położeniu słońca ma inny nastrój. Zarzut paralotniarza: brak rozpadu z wiatrem i wirów, czyli chmura stoi. Ruch jest częścią wyglądu.
+
+## Chmury z Horizona, trzy wykłady autora (Schneider, 2015, 2017, 2022, 2023) **[K]**
+
+**Zanim zaczniesz liczyć chmury.** Killzone, strzelanka z wyznaczoną drogą gracza, miała niebo malowane ręcznie i płaskie karty z chmurami. Chmury liczone na żywo powstały dopiero dla Horizona, bo tam świat jest otwarty, a pora dnia się zmienia. Gra na szynach należy do pierwszej grupy.
+
+- `remap(v, a, b, c, d)` to podstawowe narzędzie: nakłada jeden zakres na drugi. Pokrycie działa jak **nadgryzanie**, a nie mnożenie: `remap(szum, 1−pokrycie, 1, 0, 1)`.
+- Profil chmury to iloczyn gradientu wysokości i pokrycia. Gęstość: `clamp(szum − (1 − profil))`. Najpierw liczony jest sam profil i jeśli wynosi zero, kończy się bez czytania szumu.
+- Strzępy (szum odwrócony) na dole, kłęby u góry, przejście wąskie: ±0,1 wysokości wokół typu chmury.
+- **Drobniejszy szum za darmo.** Zamiast kolejnego odczytu składa się na pół wartość już odczytaną: `1. - pow(abs(abs(g*2.-1.)*2.-1.), 4.)` daje cztery razy gęstsze strzępy, a `pow(abs(abs(a*2.-1.)*2.-1.), 2.)` gęstsze kłęby. Używane tylko bliżej niż 150 m.
+- Kształt trzymany w siatce co 8 m (512×512×64), a szum dorabia szczegół co 0,5 m. Pełna siatka kosztowała ponad 30 ms, ta droga 10 ms, a po optymalizacjach 2,2–4 ms w 960×540 na PS5.
+- Krok marszu rośnie z odległością: `3 + 60·d/16384` metrów. Wersja z 2023: `max(odległość od chmury, 1 m, √d·0,08)`, a rozrzut startu animowany tylko bliżej niż 250 m, dalej stały.
+- Światło otoczenia z samego profilu: `√(1 − profil)`. Wnętrze ciemnieje bez żadnej dodatkowej próbki.
+- Drugie rozpraszanie: `profil · exp(−gęstość do słońca · 0,25)`, a w stronę słońca wykładnik maleje do 0,05. Stąd świecące brzegi.
+- Dal: poza 15 km przejście do kłębów z pokryciem 50 %, żeby **horyzont zawsze był ciekawy**. Mniejszy promień planety pozwala zobaczyć więcej chmur naraz.
+- Ruch: animować szczegół, a duży układ zostawić prawie nieruchomy. Wierzchołki przesunięte z wiatrem o 500 m.
+- Najdroższe pozycje i co dało ich obcięcie (PS4): start 22 ms → krok i poziomy szczegółu 8,1 → światło liczone tylko tam, gdzie jest gęstość 3,3 → nic pod horyzontem 1,8 → nic za górami 1,2 ms.
+- Smugi światła z rozmycia promienistego nie są dodawane do obrazu, tylko **mnożą światło mgły po stronie słońca**. Dzięki temu mają jej kolor i nie wchodzą na bliskie przedmioty.
+- Wzorce, do których autor wraca: Constable (warstwy głębi), Bierstadt (chmura przedłuża górę w pionie, najjaśniejsze miejsce prowadzi oko), Ansel Adams (kontrast tonów).
+- Jego własne ostrzeżenie: bez pilnowania powstaje system świetny w produkowaniu brzydoty. Pierwszy cel to 80 % niebrzydkiego nieba.
+
+## Superburza z Horizon Forbidden West (Schneider 2022) **[K]**
+
+- Ma dwie części: gładką, wirującą podstawę i kowadło rozlane wysoko. Na zdjęciu wzorcowym wierzchołek jest rozpalony niskim słońcem na pomarańczowo, a podstawa zimna i granatowa. **Ten kontrast robi grozę, nie sama czerń.**
+- Obrót w pierścieniach: każdy pierścień ma własną prędkość, środek wiruje najszybciej, a do tego dochodzi skręt pierścieni względem siebie. Szum czytany jest w obróconych współrzędnych.
+- W środku burzy osobny zestaw światła otoczenia, mieszany według odległości i wysokości. Bez tego wnętrze jest płaską plamą.
+- Żar w środku: `(1 − d/r)¹² · (wysokość nad podstawą / grubość) · (1 − clamp(gęstość·5))`. Trzeci czynnik zastępuje pochłanianie: świecą szczeliny, a nie masa.
+- **Rytm wyładowań:** błysk w chmurze, losowa przerwa, błysk mocniejszy i tak dalej, aż do kulminacji, czyli błysku w chmurze razem z uderzeniem w ziemię. Napięcie rośnie, zamiast losowego migania.
+- Budżet: do 4 ms na PS4 (960×540, 60–90 próbek, 6 do światła), 2–3 ms na PS5 (1920×1080, 96–180 próbek, 10 do światła).
+
+## Niebo w Ghost of Tsushima (Patry 2021) **[K]**
+
+- Chmury liczone do jednej tekstury 768×768 z trzema liczbami: światło rozproszone do przodu, światło nieba, przezroczystość. Kolor słońca i nieba doklejany dopiero przy rysowaniu. Dwie tekstury przenikają się dla ruchu, a trzecia liczy się w tle przez 60 klatek.
+- **Cień zabiera światło rozproszone do przodu (od słońca), a zasłonięcie nieba zabiera światło nieba.** Pomylenie tych dwóch robi z mgły brud.
+- Srebrna obwódka bez sztuczki z „proszkiem”: kierunkowość rozpraszania zależy od przejrzystości, od −0,15 w gęstym środku do 0,85 na cienkim brzegu.
+- Mgła trzyma w siatce 128×64×64 **światło podzielone przez krycie**, a krycie liczy się na nowo dla każdego piksela. Inaczej na horyzoncie widać schody.
+- Cząstki oświetlone wzorem mgły wychodzą za ciemne, gdy słońce jest za kamerą. Pomaga mnożnik zależny od krycia cząstki.
+- Drugie i dalsze rozpraszanie w powietrzu ma największe znaczenie o wschodzie i zachodzie.
+
+## Mgła wysokościowa jednym wzorem (Decima 2017, Quilez) **[K]**
+
+- `ilość = (a/b)·exp(−y₀·b)·(1 − exp(−t·kierunek.y·b)) / kierunek.y`, gdzie y₀ to wysokość kamery. Bez maszerowania.
+- Osobno pochłanianie, osobno dosypywane światło, każde z innym współczynnikiem na kanał barwy.
+- Kolor w stronę słońca (1; 0,9; 0,7), poza nim (0,5; 0,6; 0,7), waga `max(dot(patrzenie, słońce), 0)⁸`.
+- W Decimie ta sama prosta formuła dostaje kolor słońca i nieba z wypieczonych tablic. Dwie tablice, pogodna i zamglona, wystarczyły na wszystkie pogody.
