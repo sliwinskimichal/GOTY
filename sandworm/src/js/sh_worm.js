@@ -105,7 +105,9 @@ export const SPINE_FS = FRAME + SKY + SHADOW + LIGHT + `in vec3 vP,vN;in vec2 vQ
 export const RIDER_VS = FRAME + OUT + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 aC;uniform mat4 uB[14];out vec3 vP,vN,vO;out vec4 vC;
 void main(){int b=int(aC.w+.5);mat4 m=uB[b];vP=(m*vec4(aP,1.)).xyz;vN=mat3(m)*aN;vC=vec4(aC.rgb,fract(aC.w+.25)-.25);vO=aP;gl_Position=PROJ(vP);}`;
 export const RIDER_FS = FRAME + SKY + SHADOW + LIGHT + `in vec3 vP,vN,vO;in vec4 vC;out vec4 o;
-void main(){vec3 N=normalize(vN),V=normalize(uCam.xyz-vP),G=N;float w=texture(tNoise,vO.xy*vec2(2.1,.9)+vO.z*.7).r-.5,w2=texture(tNoise,vO.zy*vec2(6.,3.1)).r-.5;N=normalize(N+vec3(w,w2*.3,w)*.9);
+void main(){vec3 N=normalize(vN),V=normalize(uCam.xyz-vP),G=N;
+ if(vC.r>1.5){vec3 R=reflect(-V,N);float F=.10+.90*pow(1.-sat(dot(N,V)),4.);vec3 g=vec3(.16,.050,.010)*(uAmb.rgb+uSunC.rgb*.30*sat(dot(N,uSun.xyz)))+skyBase(R)*F*.8+uSunC.rgb*pow(sat(dot(R,uSun.xyz)),90.)*2.2;o=vec4(fog(g,vP),0.);return;}
+ float w=texture(tNoise,vO.xy*vec2(2.1,.9)+vO.z*.7).r-.5,w2=texture(tNoise,vO.zy*vec2(6.,3.1)).r-.5;N=normalize(N+vec3(w,w2*.3,w)*.9);
  vec3 c=vC.rgb*(.82+.6*w+.35*w2);vec3 l=lit(c,N,V,shadowAt(vP,G),.75+.25*N.y,.7,.55,.18);float rim=pow(1.-sat(dot(N,V)),2.5);l+=(c*2.+.05)*uSunC.rgb*rim*sat(dot(-V,uSun.xyz)*.7+.45)*.55;o=vec4(fog(l,vP),0.);}`;
 // Szal: wstęga z falami i prześwitem
 export const SCARF_VS = FRAME + OUT + `layout(location=0) in vec3 aG;uniform vec4 uN[48];uniform vec4 uSc;out vec3 vP,vN;out vec3 vQ;

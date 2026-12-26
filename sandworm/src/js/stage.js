@@ -9,7 +9,7 @@ export class Stage {
     this.r = r; this.m = sim; this.C = sim.C; this.worm = o.worm; this.rider = o.rider; this.t = 0; this.stamps = []; this.lx = 0; this.ls = 0; this.clear = true; this.shake = 0; this.kick = [0, 0, 0]; this.cam = { eye: [0, 10, 0], at: [0, 10, 10], fov: 1.1, roll: 0 };
     this.side = 1; this.sideT = 1; this.zoom = 0; this.look = 0; this.back = 0; this.open = 0; this.openT = 0; this.sandy = new Float32Array(BODY + 2); this.fovK = 0; this.camOv = null; this.lift = 0; this.flash = 0; this.stFlash = 0; this.bolt = null; this.dy = 0; this.smooth = null; this.rollC = 0; this.leapCam = 0; this.motion = 1; this.hist = 0;
   }
-  snap() { this.smooth = null; this.clear = true; this.side = this.sideT; this.lx = this.m.x; this.ls = this.m.s; this.sandy.fill(0); this.hist = 0; this.leapCam = 0; this.shake = 0; }
+  snap() { this.r.first = true; this.smooth = null; this.clear = true; this.side = this.sideT; this.lx = this.m.x; this.ls = this.m.s; this.sandy.fill(0); this.hist = 0; this.leapCam = 0; this.shake = 0; }
   bank(d) { // przechył z krzywizny toru
     const m = this.m, a = m.path(Math.max(0, d - 5), [0, 0, 0]), b = m.path(d + 1, [0, 0, 0]), c = m.path(d + 7, [0, 0, 0]); const h1 = Math.atan2(a[0] - b[0], a[2] - b[2]), h2 = Math.atan2(b[0] - c[0], b[2] - c[2]); return clamp((h1 - h2) / 6 * 14, -.42, .42);
   }
@@ -17,12 +17,12 @@ export class Stage {
     const m = this.m, C = this.C, W = this.worm, w = W.player, o = st.offY || 0; this.t = t; const P = [0, 0, 0];
     // Przesuń zapis "świeżo wynurzony" wzdłuż ciała
     const mv = m.v * dt; this.hist += mv; const g0 = C.height(m.x, m.s); const wet = (m.y + 2.2 < g0 ? 1 : m.dep > .3 ? .9 : 0); const S = this.sandy; while (this.hist >= 1) { S.copyWithin(1, 0, S.length - 1); S[0] = wet; this.hist -= 1; } for (let i = 0; i < S.length; i++) S[i] = Math.max(0, S[i] - dt * .42);
-    this.r.org = Math.floor((st.cam ? st.cam.eye[2] : m.s - 40) / 2048) * 2048;
+    this.r.org = Math.floor((m.s - 40) / 2048) * 2048;
     const wob = (d, t) => sstep(34, 90, d) * Math.sin(d * .085 - t * 2.1) * 1.3;
     W.setCurve(w, (d, q) => { m.path(d, q); q[1] += o + (st.riseF ? st.riseF(d) : 0) - sstep(BODY * .55, BODY, d) * 5.2; q[0] += wob(d, t); if (st.idle) q[1] += Math.sin(d * .09 - t * 1.3) * .12; }, { bank: (d) => this.bank(d), sandy: (d) => { const f = d - this.hist + 1, i = clamp(Math.floor(f), 0, S.length - 2); return Math.max(lerp(S[i], S[i + 1], sat(f - i)), st.sandy || 0); } });
     this.openT = Math.max(0, this.openT - dt); this.open = damp(this.open, this.openT > 0 ? .95 : st.open || .04, this.openT > 0 ? 9 : 3, dt); w.open = this.open; w.glow = damp(w.glow, m.spur ? 2.2 : this.openT > 0 ? 1.4 : .7, 4, dt);
     // Jeździec
-    const F = W.frame(w, RIDER), rt = W.rad(w, RIDER) + .46; F.p = v3.mad(F.p, F.U, rt); const hd = RIDER - 6.4; F.hk = [-1, 1].map((q) => { const H = W.frame(w, hd), a = Math.PI / 2 - q * .62, n = v3.add(v3.mad([0, 0, 0], H.R, Math.cos(a)), v3.mad([0, 0, 0], H.U, Math.sin(a))); return { T: H.T, n, p: v3.mad(H.p, n, W.rad(w, hd) + .52) }; }); const hooks = F.hk.map((h) => h.p);
+    const F = W.frame(w, RIDER), rt = W.rad(w, RIDER) + .46; F.p = v3.mad(F.p, F.U, rt); if (st.stand) { const g = C.height(F.p[0], this.r.org - F.p[2]) - .05, k = sat((g + .5 - F.p[1]) / .5); if (F.p[1] < g) F.p[1] = g; if (k > 0) { F.U = v3.norm(v3.lerp(F.U, [0, 1, 0], k)); F.R = v3.norm(v3.cross(F.T, F.U)); F.T = v3.cross(F.U, F.R); } } const hd = RIDER - 6.4; F.hk = [-1, 1].map((q) => { const H = W.frame(w, hd), a = Math.PI / 2 - q * .62, n = v3.add(v3.mad([0, 0, 0], H.R, Math.cos(a)), v3.mad([0, 0, 0], H.U, Math.sin(a))); return { T: H.T, n, p: v3.mad(H.p, n, W.rad(w, hd) + .52) }; }); const hooks = F.hk.map((h) => h.p);
     let vel = [Math.sin(m.psi) * m.v, m.vy * .5, -Math.cos(m.psi) * m.v]; if (st.fly) { const f = st.fly; F.p = [f.p[0], f.p[1], this.r.org - f.p[2]]; F.R = f.R; F.U = f.U; F.T = f.T; vel = [f.v[0], f.v[1], -f.v[2]]; } const pose = Object.assign({ steer: m.st, crouch: m.air ? .25 : m.diving ? 1 : .34 + (m.hurtT < .5 ? .4 : 0), hold: 1, spur: m.spur ? 1 : 0, look: 0, pitch: 0, tension: m.air ? .4 : .92, wind: st.wind3 || [2, 0, -6] }, st.pose || {}); if (this.rider.on) this.rider.pose(F, pose, hooks, dt, t, vel); this.riderF = F;
     // Ślad na piasku za czołem
     if (this.clear) { this.lx = m.x; this.ls = m.s; } const dx = m.x - this.lx, ds = m.s - this.ls; const q = this.stamps; if (dx * dx + ds * ds > .36 || this.clear) { const h = m.y - C.height(m.x, m.s) + o; if (h < 4.2 && !st.noTrail) q.push([this.lx, this.ls, m.x, m.s, 15, h < -2.2 ? 1 : 0, sat((4.2 - h) / 2.5), 0]); this.lx = m.x; this.ls = m.s; }
@@ -39,7 +39,7 @@ export class Stage {
     const air = m.air && m.airT > .12 ? sat((m.airT - .12) / .5) * sat(m.charge * 1.4) : 0; this.leapCam = damp(this.leapCam, air * (st.noLeapCam ? 0 : 1), air ? 2.6 : 4.2, dt); const L = this.leapCam * (1 - por * .45);
     const back = RIDER + lerp(12.5, 17, por) + m.spur * 1.5 + L * 3; m.path(back, q); m.path(back - 5, p); const h = Math.atan2(p[0] - q[0], p[2] - q[2]); m.path(RIDER, p); const Rx = Math.cos(h), Rs = -Math.sin(h);
     const u = m.x - C.center(m.s), W = C.at(C.W, m.s); if (Math.abs(u) > W * .55) this.sideT = u > 0 ? -1 : 1; this.side = damp(this.side, this.sideT, 1.6, dt);
-    const dep = m.dep, sd = (lerp(7.0, 5.0, por) + L * 9) * this.side, up = lerp(8.2, 10.6, por) - dep * 1.4 - L * 5.5; let ey = q[1] + up + (1 - Math.abs(this.side)) * 5; const eye = [q[0] + Rx * sd, ey, q[2] + Rs * sd];
+    const dep = m.dep, sd = (lerp(7.0, 3.9, por) + L * 9) * this.side, up = lerp(8.2, 10.6, por) - dep * 1.4 - L * 5.5; let ey = q[1] + up + (1 - Math.abs(this.side)) * 5; const eye = [q[0] + Rx * sd, ey, q[2] + Rs * sd];
     const gy = Math.max(C.height(eye[0], eye[2]), C.height(eye[0], eye[2] + 6)); eye[1] = Math.max(eye[1], gy + lerp(3.2, 5.2, por)); const fw = [Math.sin(m.psi), Math.cos(m.psi)]; const ah = lerp(24, 34, por) * (1 - L * .55); const at = [p[0] + fw[0] * ah - Rx * this.side * L * 1.5, lerp(p[1], m.y, .4) + lerp(4.6, 2.2, por) + L * 2 - dep * .6, p[2] + fw[1] * ah];
     if (snap) this.smooth = { oy: 0, dy: eye[1], ay: at[1], ax: at[0] - p[0] }; const S = this.smooth; S.dy = damp(S.dy, eye[1], 7, dt); S.ay = damp(S.ay, at[1], 6, dt); S.ax = damp(S.ax, at[0] - p[0], 6, dt); eye[1] = Math.max(S.dy, gy + 2.2); at[1] = S.ay; at[0] = p[0] + S.ax;
     this.back = damp(this.back, st.lookBack ? 1 : 0, 5, dt); if (this.back > .001) { // spojrzenie za siebie: jeździec na tle burzy

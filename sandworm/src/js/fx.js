@@ -12,7 +12,7 @@ class Pool { constructor(x, n) { this.x = x; this.n = n; this.d = new Float32Arr
 export class Fx {
   constructor(course) { this.C = course; this.k = 1; this.acc = 0; this.ad = 0; this.aw = 0; this.pe = null; this.cv = [0, 0, 0]; }
   init(r) { this.r = r; this.x = r.x; }
-  programs(x, D, T) { this.T = T; const p = this.p = {}; p.grain = x.program('grain', S.GRAIN_VS, S.GRAIN_FS, D); p.dust = x.program('dust', S.DUST_VS, S.DUST_FS, D); p.storm = x.program('storm', FST, S.STORM_FS, D + `\n#define STEPS ${T.steps * 2}\n#define QV ${T.QUAL + 2}`); p.wind = x.program('wind', S.GRAIN_VS, S.WIND_FS, D); this.w = new Pool(x, 260 + T.QUAL * 220); this.g = new Pool(x, T.grains); this.d = new Pool(x, T.dust); this.k = T.grains / 9000; this.kd = T.dust / 620; }
+  programs(x, D, T) { this.T = T; const p = this.p = {}; p.grain = x.program('grain', S.GRAIN_VS, S.GRAIN_FS, D); p.dust = x.program('dust', S.DUST_VS, S.DUST_FS, D); const sd = D + `\n#define STEPS ${T.steps * 2}\n#define QV ${T.QUAL + 2}`; p.storm = x.program('storm', FST, S.STORM_FS, sd); p.back = x.program('storm-tlo', FST, S.STORM_FS, sd + '\n#define BG'); p.wind = x.program('wind', S.GRAIN_VS, S.WIND_FS, D); this.w = new Pool(x, 260 + T.QUAL * 220); this.g = new Pool(x, T.grains); this.d = new Pool(x, T.dust); this.k = T.grains / 9000; this.kd = T.dust / 620; }
   grain(x, y, s, t, vx, vy, vs, sz, life, k = .25, g = 20, m = rn() * .98) { this.g.add(x, y, s, t, vx, vy, vs, sz, life, k, g, m); }
   dust(x, y, s, t, vx, vy, vs, sz, life, grow, a, m = rn() * .98) { this.d.add(x, y, s, t, vx, vy, vs, sz, life, grow, a, m); }
   // Ciągła emisja wzdłuż styku ciała z piaskiem
@@ -39,8 +39,10 @@ export class Fx {
   update(r, v) { const e = v.cam.eye; if (this.pe && v.dt > 1e-4) { const k = 1 / v.dt; this.cv = [(e[0] - this.pe[0]) * k, (e[1] - this.pe[1]) * k, -(e[2] - this.pe[2]) * k]; if (Math.hypot(...this.cv) > 200) this.cv = [0, 0, 0]; } this.pe = e.slice(); this.g.flush(); this.d.flush(); this.w.flush(); }
   opaque(r, v) { const x = this.x, gl = x.gl; x.use(this.p.grain, { uCv: [...this.cv, .0125] }); gl.bindVertexArray(this.g.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.g.n); }
   glow(r, v) { const x = this.x, gl = x.gl; x.use(this.p.wind, { uCv: [...this.cv, .022] }); gl.bindVertexArray(this.w.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.w.n); }
+  // Burza na tle nieba, liczona przed sceną; volume dokłada ją tylko przed geometrią.
+  backdrop(r, v) { const gap = v.cam.eye[2] - v.stormS, fw = v.cam.at[2] >= v.cam.eye[2], arm = clamp((820 - gap) / 560, 0, 1); const op = clamp((gap - 20) / 90, 0, 1); this.on = !v.noStorm && op > .01 && (!fw || arm > 0) ? 1 : 0; this.uA = [arm * arm * (3 - 2 * arm) * (1 - v.env.ins * .8), this.on, op, v.stormPad || 0]; if (!this.on) return false; this.x.use(this.p.back, { uA: this.uA }); this.x.tri(); return true; }
   volume(r, v) {
-    const x = this.x, gl = x.gl, gap = v.cam.eye[2] - v.stormS, fw = v.cam.at[2] >= v.cam.eye[2]; const arm = clamp((820 - gap) / 560, 0, 1), on = v.noStorm ? 0 : (!fw || arm > 0 || gap < 200) ? 1 : 0; if (on || v.env.ins > .02) { x.use(this.p.storm, { uA: [arm * arm * (3 - 2 * arm) * (1 - v.env.ins * .8), on, 0, v.stormPad || 0] }); x.tri(); }
+    const x = this.x, gl = x.gl; if (this.on || v.env.ins > .02) { x.use(this.p.storm, { uA: this.uA }); x.tri(); }
     x.use(this.p.dust, { uStB2: [r.vol.w, r.vol.h] }); gl.bindVertexArray(this.d.v); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, this.d.n);
   }
 }

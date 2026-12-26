@@ -49,9 +49,9 @@ vec3 fog(vec3 c,vec3 wp){
 export const SHADOW = `
 uniform sampler2DShadow tSh0,tSh1;
 float shadowAt(vec3 wp,vec3 n){
- vec3 q=(uSh0*vec4(wp+n*.22,1.)).xyz*.5+.5;
+ float px=1./float(textureSize(tSh0,0).x);vec3 q=(uSh0*vec4(wp+n*(.03+px*140.),1.)).xyz*.5+.5;
  if(all(lessThan(abs(q.xy-.5),vec2(.485)))&&q.z<1.){
-  float px=1./float(textureSize(tSh0,0).x),s=0.;q.z-=.0007;
+  float s=0.;q.z-=.00005+px*.16;
   #if QUAL>1
   for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)s+=texture(tSh0,vec3(q.xy+vec2(i,j)*px*1.35,q.z));
   return s/9.;

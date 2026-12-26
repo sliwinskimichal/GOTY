@@ -18,6 +18,7 @@ void main(){
  if(T>0.){float tl=i4.w,t=min(T,tl);P+=i3.xyz*t;P.y-=11.*t*t;float ra=length(i4.xyz),an=ra*t;
   if(T>tl){float u=T-tl,e=1.-exp(-u*2.4);P.xz+=i3.xz*.16*e;P.y=i5.x+max(0.,i5.y*u-11.*u*u)-i5.z*smoothstep(.4,5.,u);an+=ra*.16*(1.-exp(-u*4.));}
   vec3 ax=i4.xyz/max(ra,1e-4);vec4 q=vec4(ax*sin(an*.5),cos(an*.5));w=qr(q,w);nn=qr(q,nn);}
+ if(T>0.)w*=smoothstep(1.,8.,distance(P+uOff,uCam.xyz)-length(i1.xyz)); // lecący głaz nie zasłoni kamery
  vP=P+uOff+w;vN=nn;vQ=vec4(mat,sd,vP.y-i5.w,T>0.?1.:0.);gl_Position=PROJ(vP);}`;
 export const ROCKF = `
 uniform sampler2D tRock,tSand;
@@ -28,13 +29,13 @@ export const BLK_FS = FRAME + SKY + SHADOW + LIGHT + ROCKF + `in vec3 vP,vN,vL,v
 void main(){vec3 N=normalize(vN),V=normalize(uCam.xyz-vP),G=N,dn;float D=length(uCam.xyz-vP);vec4 r=rk(vL+vQ.y*37.,vM,vQ.x==1.?.16:.105,dn);
  N=normalize(N+dn*(vQ.x==1.?.6:1.)*smoothstep(900.,120.,D));vec3 c;float ro=.72,sp=.5;float ao=.45+.55*r.y;
  if(vQ.x<.5){c=mix(vec3(.300,.158,.066),vec3(.640,.400,.196),smoothstep(.15,.85,r.x))*(.78+.40*vQ.y);c=mix(c,vec3(.42,.225,.120),smoothstep(.5,.9,texture(tNoise,vL.xy*.05+vQ.y).r)*.4);}
- else if(vQ.x<1.5){c=mix(vec3(.030,.025,.026),vec3(.135,.108,.096),r.x*r.x)*(.65+.8*vQ.y);c*=.80+.35*smoothstep(-.2,.9,sin(vL.y*1.9+vQ.y*30.)*.5+.5);c+=vec3(.050,.032,.022)*smoothstep(.86,1.,max(abs(vM.x),abs(vM.z)))*r.x;ro=.46;sp=1.4;ao=max(ao,.72);}
+ else if(vQ.x<1.5){c=mix(vec3(.046,.040,.042),vec3(.185,.152,.138),r.x*r.x)*(.70+.7*vQ.y);c*=.80+.35*smoothstep(-.2,.9,sin(vL.y*1.9+vQ.y*30.)*.5+.5);c+=vec3(.050,.032,.022)*smoothstep(.86,1.,max(abs(vM.x),abs(vM.z)))*r.x;ro=.46;sp=1.4;ao=max(ao,.86);}
  else if(vQ.x<2.5){c=mix(vec3(.22,.145,.080),vec3(.70,.57,.40),smoothstep(.2,.8,r.x));ro=.5;sp=.8;}
  else{c=mix(vec3(.38,.230,.115),vec3(.76,.555,.330),smoothstep(.15,.85,r.x))*(.85+.25*vQ.y);}
  // Piasek na poziomych powierzchniach i przy gruncie
  float n=texture(tNoise,vP.xz*.11).r;float s=smoothstep(.55,.85,G.y+(n-.5)*.7)*.85;s=max(s,smoothstep(2.2,-.4,vQ.z+(n-.5)*2.6)*(1.-vQ.w));c=mix(c,vec3(.600,.335,.132)*(.85+.3*n),s*(vQ.x==1.?.82:.9));ro=mix(ro,.8,s);
  ao*=mix(1.,.55+.45*smoothstep(-.5,5.,vQ.z),1.-vQ.w);float sh=shadowAt(vP,G);vec3 l=lit(c,N,V,sh,ao,ro,sp*(1.-s),.02);
- float rim=pow(1.-sat(dot(N,V)),3.);l+=(c+.02)*uSunC.rgb*rim*sat(dot(-V,uSun.xyz)+.1)*sh*.7;
+ float rim=pow(1.-sat(dot(N,V)),3.);l+=(c+.02)*uSunC.rgb*rim*sat(dot(-V,uSun.xyz)+.1)*sh*.7;if(vQ.x==1.)l+=skyBase(reflect(-V,N))*(.025+.30*rim)*ao*(1.-s);
  o=vec4(fog(l,vP),1.);}`;
 // Ostańce i Wrota: siatka z normalnymi, skała liczona trójpłaszczyznowo w świecie
 export const MESA_VS = FRAME + OUT + `layout(location=0) in vec3 aP;layout(location=1) in vec3 aN;layout(location=2) in vec4 iA;layout(location=3) in vec4 iB;uniform vec3 uOff;out vec3 vP,vN;out vec4 vQ;

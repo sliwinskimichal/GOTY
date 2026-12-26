@@ -48,7 +48,7 @@ void main(){vec3 p=vec3(vU,uZ);float w=(1.-w3(p*4.,4,1))*.6+(1.-w3(p*8.,8,3))*.2
  float v=vn(p*5.,5,9)*.5+vn(p*10.,10,12)*.28+vn(p*20.,20,15)*.15+vn(p*40.,40,18)*.07;o=vec4(clamp((w-.18)*1.5,0.,1.),v,0.,1.);}`;
 
 // Niebo na dalekiej płaszczyźnie.
-export const SKY_FS = FRAME + SKY + `in vec2 vU;out vec4 o;
+export const SKY_FS = FRAME + SKY + `in vec2 vU;out vec4 o;uniform sampler2D tB;uniform float uBk;
 float rng(float a,float k,float s){return texture(tNoise,vec2(a*k+s,s*.37)).r;}
 void main(){
  vec2 n=vU*2.-1.;vec3 d=normalize(uCamF.xyz+uCamR.xyz*n.x*uCamF.w*uCamR.w+uCamU.xyz*n.y*uCamF.w);
@@ -66,10 +66,11 @@ void main(){
  float az=atan(d.x,-d.z)-atan(uGate.y-uCam.x,max(uGate.z+2600.,1700.));float sc=2600.*2.1/max(uGate.z+2600.,1700.);
  float x=az/sc;float pr=(.105+.075*rng(x,.11,.21)+.05*rng(x,.43,.6)+.018*rng(x,1.7,.9))*smoothstep(1.9,.35,abs(x));
  pr*=1.-.80*smoothstep(.115,.03,abs(x));float el=d.y/max(length(d.xz),.001);float hh=pr*sc-.004;
- float mk=smoothstep(.0012,-.0012,el-hh);
+ float mk=smoothstep(.0012,-.0012,el-hh)*smoothstep(-20.,160.,uGate.z);
  if(mk>0.){float rk=rng(x+el*2.,2.4,.33)*.6+rng(x-el*3.,7.,.71)*.4;vec3 mc=mix(vec3(.12,.075,.06),vec3(.30,.18,.12),rk)*(uAmb.rgb*1.1+uSunC.rgb*.16);
   float fd=1.-exp(-(max(uGate.z,0.)+1500.)*uHaze.w*.62);c=mix(c,mix(mc,fogCol(d),clamp(fd,0.,.84)),mk);}
  c+=vec3(.55,.62,.9)*uCamU.w*.5;
+ if(uBk>.5){vec4 b=texture(tB,vU);c=c*(1.-b.a)+b.rgb;} // burza jako tło, dzięki temu krawędzie wygładza MSAA
  o=vec4(max(c,0.),1.);}`;
 
 export const TERRAIN_VS = FRAME + TERR + `
@@ -136,6 +137,16 @@ export const UP_FS = `in vec2 vU;out vec4 o;uniform sampler2D tA;uniform vec2 uP
  c+=(texture(tA,vU+vec2(-1,1)*uPx).rgb+texture(tA,vU+vec2(1,1)*uPx).rgb+texture(tA,vU+vec2(-1,-1)*uPx).rgb+texture(tA,vU+vec2(1,-1)*uPx).rgb)*2.;o=vec4(c/12.,1.);}`;
 // Złożenie: scena + objętości (pół rozdzielczości) + rozmycie kamery tylko dla świata, nie dla czerwia.
 export const COMP_FS = FRAME + `in vec2 vU;out vec4 o;uniform sampler2D tA,tB,tDepth;uniform vec4 uBlur;
+float linZ(float z){return 7200./(9000.4-(z*2.-1.)*8999.6);}
+// Powiększa objętości, nie mieszając próbek z różnych głębokości.
+vec4 vol(vec2 u){
+ #if QUAL>0
+ float z=linZ(texture(tDepth,u).r);if(z>8500.)return texture(tB,u);vec2 s=vec2(textureSize(tB,0)),D=vec2(textureSize(tDepth,0)),p=u*s-.5,f=fract(p);ivec2 i=ivec2(floor(p)),m=ivec2(s)-1;vec4 r=vec4(0);float w=0.;
+ for(int k=0;k<4;k++){ivec2 q=ivec2(k&1,k>>1),a=clamp(i+q,ivec2(0),m);float d=(linZ(texelFetch(tDepth,ivec2((vec2(a)+.5)/s*D),0).r)-z)/z;vec2 g=mix(1.-f,f,vec2(q));float e=(g.x*g.y+.004)/(1.+120.*d*d);r+=texelFetch(tB,a,0)*e;w+=e;}return r/w;
+ #else
+ return texture(tB,u);
+ #endif
+}
 void main(){vec4 c=texture(tA,vU);
  #if QUAL>0
  float z=texture(tDepth,vU).r;vec4 p=uIVP*vec4(vU*2.-1.,z*2.-1.,1.);p/=p.w;vec4 q=uPVP*vec4(p.xyz,1.);vec2 v=(vU-(q.xy/q.w*.5+.5))*uBlur.x;
@@ -143,7 +154,7 @@ void main(){vec4 c=texture(tA,vU);
  if(c.a>.02&&l>.0008){const int N=QUAL>1?9:5;float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5;vec3 s=c.rgb;float w=1.;
   for(int i=1;i<=N;i++){float k=(float(i)+j)/float(N)-.5;vec4 e=texture(tA,vU+v*k);float m=e.a;s+=e.rgb*m;w+=m;}c.rgb=mix(c.rgb,s/w,c.a);}
  #endif
- vec4 f=texture(tB,vU);c.rgb=c.rgb*(1.-f.a)+f.rgb;o=vec4(c.rgb,1.);}`;
+ vec4 f=vol(vU);c.rgb=c.rgb*(1.-f.a)+f.rgb;o=vec4(c.rgb,1.);}`;
 export const FINAL_FS = FRAME + `in vec2 vU;out vec4 o;uniform sampler2D tA,tB;uniform vec4 uG,uTint;uniform float uFade;
 vec3 aces(vec3 c){c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=(c*(c+.0245786)-.000090537)/(c*(.983729*c+.4329510)+.238081);
  return clamp(mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c,0.,1.);}

@@ -16,7 +16,7 @@ const FRAME_FLOATS = 5 * 16 + 19 * 4;
 export class Renderer {
   constructor(canvas) {
     this.cv = canvas; this.x = new GLX(canvas); this.gl = this.x.gl; this.fd = new Float32Array(FRAME_FLOATS); this.mods = []; this.tier = null; this.scaleK = 1;
-    this.V = m4.make(); this.P = m4.make(); this.VP = m4.make(); this.IVP = m4.make(); this.PVP = m4.make(); this.S0 = m4.make(); this.S1 = m4.make(); this.first = true; this.org = 0; this.W = 0; this.H = 0; this.trail = { cx: null, cs: null };
+    this.V = m4.make(); this.P = m4.make(); this.VP = m4.make(); this.IVP = m4.make(); this.PVP = m4.make(); this.S0 = m4.make(); this.S1 = m4.make(); this.first = true; this.org = 0; this.po = 0; this.W = 0; this.H = 0; this.trail = { cx: null, cs: null };
     const gl = this.gl; this.ubo = gl.createBuffer(); gl.bindBuffer(gl.UNIFORM_BUFFER, this.ubo); gl.bufferData(gl.UNIFORM_BUFFER, this.fd.byteLength, gl.DYNAMIC_DRAW); gl.bindBufferBase(gl.UNIFORM_BUFFER, 0, this.ubo);
   }
   setTier(i) {
@@ -59,14 +59,14 @@ export class Renderer {
   resize(w, h) {
     const T = this.tier, dpr = Math.min(window.devicePixelRatio || 1, T.dpr), k = dpr * T.scale * this.scaleK; let W0 = Math.max(160, Math.round(w * k)), H0 = Math.max(160, Math.round(h * k)); const cap = T.QUAL > 1 ? 2.6e6 : T.QUAL ? 1.7e6 : 1.05e6, a = W0 * H0; if (a > cap) { const q = Math.sqrt(cap / a); W0 = Math.round(W0 * q); H0 = Math.round(H0 * q); }
     W0 &= ~1; H0 &= ~1; if (W0 === this.W && H0 === this.H) return; const x = this.x; this.W = W0; this.H = H0; this.cv.width = W0; this.cv.height = H0;
-    for (const r of [this.scene, this.vol, this.comp, ...(this.bl || [])]) x.free(r); const gl = this.gl;
-    this.scene = x.rt(W0, H0, { depth: true, samples: Math.min(T.ms, x.maxSamples) }); this.vol = x.rt(Math.max(2, Math.round(W0 * T.vol)), Math.max(2, Math.round(H0 * T.vol))); const F = this.x.cbf ? [gl.R11F_G11F_B10F, gl.RGB, gl.HALF_FLOAT] : undefined;
+    for (const r of [this.scene, this.vol, this.back, this.comp, ...(this.bl || [])]) x.free(r); const gl = this.gl;
+    this.scene = x.rt(W0, H0, { depth: true, samples: Math.min(T.ms, x.maxSamples) }); this.vol = x.rt(Math.max(2, Math.round(W0 * T.vol)), Math.max(2, Math.round(H0 * T.vol))); this.back = x.rt(this.vol.w, this.vol.h); const F = this.x.cbf ? [gl.R11F_G11F_B10F, gl.RGB, gl.HALF_FLOAT] : undefined;
     this.comp = x.rt(W0, H0, { fmt: F }); this.bl = []; let a1 = W0 >> 1, b1 = H0 >> 1; for (let i = 0; i < T.bloom && a1 > 4 && b1 > 4; i++) { this.bl.push(x.rt(a1, b1, { fmt: F })); a1 >>= 1; b1 >>= 1; } this.first = true;
   }
   loc(p) { return [p[0], p[1], this.org - p[2]]; } // (x, y, s) -> lokalnie (x, y, z)
 
   camera(c) {
-    const org = Math.floor(c.eye[2] / 2048) * 2048, shift = org - this.org; if (shift && !this.first) { const T = m4.make(); T[14] = -shift; m4.mul(this.PVP, this.PVP.slice(), T); } this.org = org;
+    const org = this.org, shift = org - this.po; /* początek układu ustala scena, ten sam dla krzywych i kamery */ if (shift && !this.first) { const T = m4.make(); T[14] = -shift; m4.mul(this.PVP, this.PVP.slice(), T); } this.po = org;
     const e = this.loc(c.eye), t = this.loc(c.at), f = v3.norm(v3.sub(t, e)); let up = [0, 1, 0]; const r0 = v3.norm(v3.cross(f, up)), u0 = v3.cross(r0, f), cr = Math.cos(c.roll || 0), sr = Math.sin(c.roll || 0); const u = [u0[0] * cr + r0[0] * sr, u0[1] * cr + r0[1] * sr, u0[2] * cr + r0[2] * sr], r = v3.cross(f, u);
     m4.look(this.V, e, v3.add(e, f), u); const asp = this.W / this.H; m4.persp(this.P, c.fov, asp, .4, 9000); m4.mul(this.VP, this.P, this.V); m4.inv(this.IVP, this.VP); if (this.first) { this.PVP.set(this.VP); this.first = false; }
     this.e = e; this.f = f; this.r = r; this.u = u; this.th = Math.tan(c.fov / 2); this.asp = asp;
@@ -111,10 +111,11 @@ export class Renderer {
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4); gl.disable(gl.CULL_FACE);
     x.target(this.sh0); gl.clear(gl.DEPTH_BUFFER_BIT); this.pass = 1; for (const m of this.mods) if (m.shadow) m.shadow(this, v, 0, this.S0);
     x.target(this.sh1); gl.clear(gl.DEPTH_BUFFER_BIT); for (const m of this.mods) if (m.shadow) m.shadow(this, v, 1, this.S1); gl.disable(gl.POLYGON_OFFSET_FILL);
-    // Scena
+    // Tło burzy, potem scena
+    let bk = 0; gl.disable(gl.DEPTH_TEST); x.target(this.back); for (const m of this.mods) if (m.backdrop && m.backdrop(this, v)) bk = 1; gl.enable(gl.DEPTH_TEST);
     x.target(this.scene, true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK); for (const m of this.mods) if (m.opaque) m.opaque(this, v);
     const n = this.terrainNodes(); gl.bindBuffer(gl.ARRAY_BUFFER, this.nodeB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.nodes, 0, n * 4); gl.disable(gl.CULL_FACE); x.use(P.terrain, { uPatch: this.pn }); gl.bindVertexArray(this.pv); gl.drawElementsInstanced(gl.TRIANGLES, this.pc, gl.UNSIGNED_SHORT, 0, n);
-    x.use(P.sky); x.tri(); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); for (const m of this.mods) if (m.glow) m.glow(this, v); gl.disable(gl.BLEND); x.resolve(this.scene);
+    x.bind(UNIT.tB, this.back.tex); x.use(P.sky, { uBk: bk }); x.tri(); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); for (const m of this.mods) if (m.glow) m.glow(this, v); gl.disable(gl.BLEND); x.resolve(this.scene);
     // Objętości
     gl.disable(gl.DEPTH_TEST); x.target(this.vol); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); x.bind(UNIT.tDepth, this.scene.dep); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); for (const m of this.mods) if (m.volume) m.volume(this, v); gl.disable(gl.BLEND);
     // Złożenie i poświata
