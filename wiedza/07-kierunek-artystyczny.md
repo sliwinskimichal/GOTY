@@ -113,3 +113,37 @@ Każdy gracz na pewno zobaczy jeden kadr: ten z pierwszej sekundy. Na 68 map 43 
 - Pociski w równych odstępach wyglądają jak koraliki na sznurku. To samo dotyczy każdego powtarzanego efektu.
 - Znak naklejony na tkaninę wygląda jak naklejka, dopóki nie odkształca się razem z nią.
 - Po siedmiu rundach średnia 5,6 → 7,0 na 10. Najszybciej rosło to, co miało najniższą ocenę, a najwolniej postacie.
+- Starcie dwóch dużych rzeczy ma zajmować 30–35 % wysokości kadru z niską kamerą. Szeroki plan z obiektami na 15–25 % przegrywał w każdej rundzie, choć pokazywał więcej.
+- Rozmycie tła i przodu wzięte za mocno zamienia statek w zabawkę. Woda i piasek przy kamerze muszą zostać namalowane i ostre, głębia ma prowadzić wzrok, a nie zmiękczać wszystko.
+- Każdy próg uszkodzeń co 25 % ma być widoczny na samym obiekcie, a nie tylko na pasku.
+
+## Siedem reguł, którym podlega każdy kadr (Hushfall) **[K]**
+
+1. **Jedno światło na kadr.** Oświetlone miejsce ma jasny środek, półton i ciemny brzeg. Najjaśniejszy stopień należy do rzeczy, które świecą, nigdy do ściany ani podłogi.
+2. **Podłoga ciemniejsza od ściany, ściana ciemniejsza od nieba.** Postać jest drugą najjaśniejszą masą na tym tle i ma własny odcień.
+3. **Trzy materiały na miejsce:** podstawa, obramowanie, jeden akcent.
+4. **Rzecz przy kamerze stoi w świetle świata** i nie zajmuje ćwiartki ekranu.
+5. **Zapowiedź ataku to zmiana sylwetki i zmiana gorącego akcentu naraz.**
+6. **Boss jest wystawiony jak na scenie:** podświetlony od tyłu, co najmniej 18 % wysokości kadru w chwili odsłonięcia, z zasięgiem narysowanym na ziemi.
+7. **Środek ekranu należy do walki.** Napisy i powiadomienia poza osią.
+
+Obok reguł autor trzyma listę rzeczy, których **nie wolno zmieniać**, bo już są dobre. Bez niej każda poprawka psuje coś udanego.
+
+## Rzecz, na którą gracz patrzy cały czas (Hushfall, przegląd i poprawka) **[K]**
+
+- Autor uznał za największą wadę całej gry nie poziomy, lecz **jeden przedmiot widoczny w każdej sekundzie**: broń wyglądała jak klocek. Kolejność prac po tym przeglądzie zaczynała się od niej. U nas tym przedmiotem jest grzbiet i głowa czerwia z jeźdźcem.
+- **Bohater w pełnej rozdzielczości, świat w niższej.** Przedmiot przy kamerze rysowany jest do własnego bufora w rozdzielczości ekranu i nakładany na powiększony świat. Oko siedzi na nim, więc cały obraz wydaje się ostry. Dobra sztuczka na telefon.
+- Ta sama broń po zmianie jest mniejsza i niżej z boku. Ma obramowywać scenę, a nie ją zasłaniać.
+- Wynik dziesięciu poprawek na 27 kadrach: kontrast lokalny 9,0 → 11,6, rozrzut ciepłe–zimne 31 → 38, a średnia jasność bez zmian (62 → 65). Obraz zrobił się bogatszy, choć nie zrobił się jaśniejszy. To te dwie liczby warto śledzić obok czterech podłóg z rozdziału 12.
+- Światło: ogólne w dół (0,84–0,88), lampy w górę (1,32), plama światła namalowana pod każdą lampą. Kałuże światła i ciemniej między nimi.
+- Barwa: cień i światło odsunięte od szarości 1,5 raza mocniej, żeby światło miało temperaturę.
+- Strzał oświetla na moment **świat**, a nie tylko broń. Trafienie świeci na krawędzi ekranu po stronie, z której przyszło, nigdy na środku.
+- Mgła warstwowa była w planie i autor z niej zrezygnował, gdy obraz został zaakceptowany: zmienia światło wszystkich miejsc naraz, więc jest najszybszym sposobem na zepsucie czegoś udanego.
+
+## Gramatyka świata (Hushfall) **[K]**
+
+- Każdy kształt pochodzi z jednej z kilku rodzin wziętych z pomysłu na świat (u nich: dzwon, piszczałka, bęben, kamerton). Różne istoty to różne rodziny, a nie kapelusz na tym samym ciele.
+- Ruch też ma rodzinę: u nich wszystko drży jak struna, a zapowiedź ataku to podwojony obrys.
+- Barwa ma znaczenie i jest zarezerwowana. Jeden kolor należy tylko do wroga, drugi tylko do ocalałych.
+- Próg czytelności policzony z kamery: część, która ma **definiować sylwetkę**, musi mieć co najmniej 5 pikseli z odległości walki. Znak cieńszy niż 1,2 piksela albo rzadszy niż co 6 pikseli ginie.
+- Lampa pomocnicza ustawiona w środku modelu oszukiwała w każdym próbnym obrazie. Światło do oceny modelu ma stać tam, gdzie stoi w grze.

@@ -84,3 +84,15 @@ Mierzone na samym świecie: interfejs, broń i minimapa zasłonięte. Jasność 
 - **To podłoga, a nie nagroda.** Najbrzydszy kadr zestawu miał rozpiętość 173 dzięki bladoszaremu niebu. Liczby wyłapują kandydatów, a decyduje oko.
 - Dwa typowe odcienie: policzyć, jaki udział barwnych pikseli mają dwa najczęstsze z dwunastu koszyków. Brak pary ciepły–zimny to sygnał do zmiany lamp.
 - Czytelność przeciwnika mierzyć jako różnicę jasności między nim a pierścieniem tła wokół. Bohater w barwie tła odróżnia się odcieniem, a nie jasnością, i to też trzeba sprawdzić.
+
+## Wady, które wracały na 29 mapach jednej gry (Hushfall, 581 klatek zmierzonych) **[K]**
+
+- **Podłoga.** Ściany i niebo niosły szczegół, a grunt był jednym tonem albo równym prążkiem. Najsłabsze kadry były słabe prawie zawsze z tego powodu. Lekarstwo: drugi ton w dużej skali, ślady użycia, mokre lub ciemniejsze plamy pod światłem.
+- **Przedmiot przy kamerze poza światłem miejsca.** Broń miała jasność 109–116 w czarnych katakumbach i na białym nabrzeżu. Korelacja z jasnością otoczenia 0,22, po poprawce 0,83. To da się policzyć: jasność bohatera i pierścienia wokół niego w kilkudziesięciu kadrach.
+- **Czerwony błysk niezależny od siły ciosu.** 45 na 45 trafień za 2–8 punktów malowało ekran na 52–100 %. Po poprawce mediana 14 %.
+- **Prześwietlenie zamiast blasku.** Udział pikseli powyżej 230 w najjaśniejszych salach spadł z 14,6 % do 3 % dzięki łagodniejszemu ramieniu krzywej tonów. Samo lekkie zmiękczenie nic nie dało, pięć krzywych trzeba było porównać na tych samych kadrach.
+- **Ciemność nie była wadą.** Najlepszy kadr zestawu był w 43 % czarny, ale miał oświetlony środek. Wadą jest ciemność bez środka.
+- Boss mały w kadrze i zasłonięty własnym paskiem życia. Stos powiadomień na środku ekranu w każdej walce. Jeden materiał na każdej ścianie, nawet najładniejszy, robi z pokoju tapetę.
+- Niebo z kolorowymi drobinami na nieruchomym obrazie wygląda jak szum. Ruchu nie da się ocenić ze zdjęcia, trzeba dwóch klatek obok siebie.
+- **Miara też bywa brudna.** Pierwszy prostokąt na broni obejmował tło i pokazał korelację 0,71 zamiast 0,22. Każdą miarę sprawdzić najpierw na kadrze, którego wynik z góry się zna.
+- Bot, który przechodzi mapę i robi zdjęcie w ustalonych stanach gry (start, pierwsza walka, trafienie, boss, wyjście), daje porównywalne kadry przed i po. Ręczne zrzuty nie dają.

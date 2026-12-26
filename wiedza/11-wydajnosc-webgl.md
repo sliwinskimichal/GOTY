@@ -103,3 +103,22 @@ Do tego:
 - 120 000 punktów kształtu zapisanych w losowej kolejności: telefon czyta sam początek pliku i też ma cały kształt, tylko rzadszy.
 - Cztery stopnie jakości wybierane po nazwie układu, automatyczne schodzenie w dół i **zapamiętany wynik** na następną wizytę. Na Galaxy A54 wyszło 50–60 klatek.
 - Metoda: zmierz każdy efekt, wyłącz go, oceń okiem, co znika, i dopiero wtedy zdecyduj.
+
+## Rozdzielczość i równe tempo jako jeden układ (Tides of Fortune) **[K]**
+
+Licencja kodu nie pozwala go kopiować, więc tu są tylko reguły i progi.
+
+- **Sufit = mniejsza z dwóch liczb:** limit poziomu jakości i budżet pikseli (2,2 / 2,8 / 3,7 / 8,3 Mpx od najniższego do najwyższego). Sam `devicePixelRatio` nic nie mówi o koszcie na dużym ekranie.
+- **Okres ekranu zmierzyć, zanim gra cokolwiek narysuje.** Pierwsze 24 odświeżenia puste (0,2–0,4 s pod ekranem ładowania). Potem najkrótsza grupa przedziałów, w której jest co najmniej 5 % próbek, a z niej średnia. Wynik w granicach 3 % od typowej częstotliwości przyciągnąć do niej. Zmiana dopiero po czterech zgodnych odczytach.
+- Gdy wszystkie klatki się spóźniają, odczyt pokazuje wielokrotność okresu. Wielokrotność 2–4 znanego okresu to nadal ten sam ekran.
+- **Decyzja raz na sekundę i na percentylu, nie na średniej.** 60. percentyl powyżej 1,08 okresu: krok w dół. Osobno: więcej niż jedna klatka na dziesięć powyżej 1,3 okresu też daje krok w dół, bo nierówne tempo widać mocniej niż miększy obraz.
+- W górę przy 0,78 okresu albo po 4 s w normie. Skala, która zawiodła, jest zablokowana na 20 s, potem na 40 i tak do 5 minut. Bez tego gra co chwilę sama sobie robi szarpnięcie.
+- **Każda zmiana skali przydziela na nowo wszystkie bufory, czyli sama jest zacięciem.** Dlatego dwie sekundy po starcie bez żadnej decyzji, a przedziały dłuższe niż 250 ms nie są klatkami.
+- **Zapamiętać skalę, która wytrzymała 10 s**, razem z rozmiarem okna i poziomem. Następna sesja zaczyna od niej, a nie od zgadywania. Nie zapisywać niczego w przeglądarce sterowanej automatem.
+- Szybki ekran (od 75 Hz): najpierw piksele w dół do 0,8, dopiero potem co druga klatka, nigdy poniżej 48 klatek na sekundę. Co 45 s dwusekundowa próba powrotu, po trzech nieudanych koniec prób.
+- Krok symulacji zaokrąglić do pełnych odświeżeń, gdy różnica nie przekracza 25 %. Resztę oddawać po 5 % na klatkę, wtedy czas gry nie odjeżdża od prawdziwego, a ruch nie drży.
+- Mocniejszy albo słabszy poziom gra **proponuje jednym zdaniem i tylko raz**. Nie przełącza go sama w środku zabawy.
+- **Mniejszy obraz leczy tylko wolny obraz.** Druga gra (Hushfall) oceniała 95. percentyl i niepotrzebnie zeszła z 640 na 400 pikseli, bo zacięcia robiła symulacja, a nie piksele. Dlatego ocenia się typową klatkę, a skoki zostawia się innym narzędziom.
+- Drugi stopień ratunku, gdy piksele są już na podłodze: po kolei gasić efekty. Najpierw ślady na podłożu i cienie kontaktowe, potem liczbę świateł. Efekty wracają **przed** rozdzielczością.
+- Dziennik na urządzeniu: histogram czasów klatek z całej próby (50., 95. i 99. percentyl), końcowa skala i nazwa układu graficznego, z przyciskiem „kopiuj”. Nic nie jest wysyłane, a testujący może przesłać liczby zamiast wrażenia „tnie”.
+- Test długiej gry: 16 minut nieśmiertelnego gracza w niekończącej się walce i porównanie rozmiaru wszystkiego, co świat przechowuje, w pierwszej i ostatniej tercji. Łapie wycieki, których nie widać w krótkich próbach.

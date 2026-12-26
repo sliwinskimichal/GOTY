@@ -152,3 +152,14 @@ Druga lekcja z tego wykładu: technika, której nie da się wygodnie ustawiać, 
 - Zmiana samego rysunku ma dowód: skrót trasy bota przed i po musi być identyczny.
 - Po trzech uczciwych próbach bez skutku zatrzymać się i to powiedzieć.
 - Dokument projektu ma mówić, czego **nie** relearnować: krótka lista „czego nauczyły nas pierwsze kadry” oszczędza następnej sesji tych samych błędów.
+
+## Surowy przegląd własnej gry (Hushfall, 68 map w cztery tygodnie z Claude) **[K]**
+
+- **Dowody mówiły, że nic nie jest zepsute, a milczały o tym, czy cokolwiek jest dobre.** Zielone testy na 68 mapach i zero map przejrzanych przez człowieka. Potrzebne są dwa osobne liczniki: „działa” i „ktoś powiedział, że dobre”.
+- **Zakres mierzony liczbą map, a nie jakością,** nagradza kończenie. Autor wprost radzi: jedna część na poziom docelowy, potem dopiero reszta, i mniej map niż planowano.
+- Mechaniki dodane po to, żeby odhaczyć listę, sam nazwał odhaczaniem listy i wskazał do wycięcia.
+- Liczby trudności strojone pod bota dowodzą, że mapę da się skończyć. Nie mówią, czy walka jest napięta, uczciwa czy nudna.
+- Siatka bezpieczeństwa, która przy każdej zmianie wymaga 90 minut dowodów, zabija dopracowywanie. Potrzebny jest szybki tor (testy logiki i jeden przejazd prawdziwej strony) i pełny dopiero przy wydaniu.
+- Dokument z zasadami urósł do 125 KB i każda nowa sesja płaciła za historię. Zasady na kilka stron, historia osobno.
+- Testy sprawdzające, czy plik **zawiera napis**, psują się przy porządkach i przepuszczają prawdziwe błędy.
+- Tekst w grze wykonywał pracę poziomu: tłumaczył, gdzie iść i co jest osłoną. Gdy miejsce uczy samo, takie kwestie się wycina.

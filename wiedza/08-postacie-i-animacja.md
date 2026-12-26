@@ -62,3 +62,8 @@
 - Twarz mająca 25–50 pikseli to dwie kropki i broda. Albo kamera bliżej, albo jasne światło tylko na postaci i zimny brzeg od tyłu.
 - Obrys tuszem na jednych, a na sąsiadach nie, robi z nich naklejki. Obrys dostają wszyscy albo nikt.
 - Jeden ciepły kolor twarzy i jaśniejsza głowa wystarczą na 20 m. Zmarszczki nie.
+- Głowa sklejona z kul to „ziemniak”. Lepiej jedna gęsta kula, z której kości policzkowe, broda, skronie i nos są **wypchnięte**, a barwa policzków, ust i brwi leży na wierzchołkach.
+- Dwie rury spotykające się w łokciu zawsze dadzą szczelinę albo kulkę. Zagęścić przekroje do ok. 14 pierścieni i rozłożyć skórę na dwie kości przy barku, łokciu, biodrze i kolanie.
+- Dłoń, która coś trzyma, ma być zamkniętą pięścią wokół uchwytu. Otwarta dłoń równoległa do przedmiotu od razu zdradza oszustwo.
+- Skóra z miękkim, zawijanym światłem: miękkość tylko w części rozproszonej. W odblasku musi zostać prawdziwy kąt padania, inaczej przy świetle z tyłu twarze świecą na biało.
+- Poprawki twarzy i dłoni było widać w zbliżeniach, a z odległości walki prawie wcale. Najpierw zmierzyć, ile pikseli ma postać w prawdziwym kadrze, potem decydować, co rzeźbić.
