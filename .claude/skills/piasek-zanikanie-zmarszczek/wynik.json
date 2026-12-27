@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy zmarszczki znikają w oddali tak, jak uśredniłoby je oko, bez mrowienia i bez utraty z bliska?",
+ "miary": [
+  {
+   "n": "błąd względem wzorca w oddali",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "siła zmarszczek z bliska względem wzorca",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "mrowienie w oddali (zmiana błędu między klatkami)",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "bez zanikania": [
+   40.44,
+   111.5,
+   12.29
+  ],
+  "zanikanie od odległości 20–60 m": [
+   29.25,
+   111.5,
+   9.374
+  ],
+  "przepis": [
+   11.38,
+   105.3,
+   4.401
+  ]
+ },
+ "skrot": "ab6aa5f8a3",
+ "ok": true
+}

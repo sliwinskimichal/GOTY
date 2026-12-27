@@ -1,0 +1,9 @@
+import { WZORY } from '../piasek-klocki-wzorow/kod.mjs';
+import { ZMARSZCZKI } from '../piasek-zmarszczki-wiatrowe/kod.mjs';
+import { BRUZDA } from './kod.mjs';
+import { relief, kadr } from '../../warsztat/sceny/relief.mjs';
+const DOL = 'vec2 bruzda(float d, float r, float g){ return vec2(-g*(1.-smoothstep(0.,r,abs(d))),0.); }\nfloat grudki(float s,float d,float r){ return 1.; }\n';
+const mierz = async (lab, G) => { const N = 4000, d = await lab.licz(WZORY + G + 'void main(){ float x=(gl_FragCoord.x/R.x*2.-1.)*8.; o=vec4(bruzda(x,2.4,1.4),0,1); }', { w: N, h: 1 }); let row = 0, wal = 0, st = 0, sk = 0; const dx = 16 / N; for (let i = 0; i < N; i++) { const h = d[i * 4]; if (h < 0) row -= h; else wal += h; if (i) { const s = Math.abs(h - d[i * 4 - 4]) / dx; st = Math.max(st, s); } if (i > 1) sk = Math.max(sk, Math.abs(h - 2 * d[i * 4 - 4] + d[i * 4 - 8]) / dx); } return [100 * wal / row, Math.atan(st) * 180 / Math.PI]; };
+const scena = (G) => relief({ wys: ZMARSZCZKI + G + 'float os(vec2 p){ return p.x-3.2*sin(p.y*.13)-1.; } float wys(vec2 p){ float d=os(p); vec2 b=bruzda(d,2.4,1.4); float h=b.x>0.?b.x*grudki(p.y,d,2.4):b.x; return .5*szum(p*.09)+h+zmarszczki(p,vec2(.8,.6),smoothstep(3.,5.5,abs(d))).x; }' });
+export default { pytanie: 'Czy piasek wyciśnięty z rowu gdzieś leży, a ściany są tak strome, jak pozwala piasek?', miary: [{ n: 'piasek w wałach względem piasku wyjętego z rowu', j: '%', cel: '>', prog: 55 }, { n: 'najstromsza ściana', j: '°', cel: '<', prog: 35 }], warianty: { 'samo wgniecenie': async (lab) => mierz(lab, DOL), 'przepis': async (lab) => mierz(lab, BRUZDA) },
+  async obraz(lab) { const q = { w: 412, h: 300, u: kadr({ z: [-1, 5.2, -4], na: [2, -1, 9], az: 80, el: 16, zasieg: 120, mgla: .006 }) }; lab.arkusz(lab.dir + '/wynik.webp', [{ plik: await lab.rysuj(scena(DOL), q), podpis: 'samo wgniecenie' }, { plik: await lab.rysuj(scena(BRUZDA), q), podpis: 'przepis' }], { limit: 45000 }); } };

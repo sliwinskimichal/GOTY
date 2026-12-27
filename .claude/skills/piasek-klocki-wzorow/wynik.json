@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy losowość nie psuje się 14 km od początku świata i czy pochodna jest dokładna?",
+ "miary": [
+  {
+   "n": "powtórzone liczby daleko od początku",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "nierówność rozkładu",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "błąd pochodnej",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  }
+ ],
+ "warianty": {
+  "fract(sin(dot(p)))": [
+   99.95,
+   102.7,
+   70.66
+  ],
+  "przepis": [
+   0.769,
+   3.906,
+   0.00878
+  ]
+ },
+ "skrot": "78d07c98c0",
+ "ok": true
+}

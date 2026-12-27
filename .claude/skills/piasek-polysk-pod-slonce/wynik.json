@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek lśni pod słońce, a z góry i ze słońcem za plecami pozostaje matowy?",
+ "miary": [
+  {
+   "n": "jasność pod słońce względem jasności ze słońcem",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.35
+  },
+  {
+   "n": "zmiana przy patrzeniu z góry",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "najjaśniejsze miejsce (powyżej 2,2 to już lód)",
+   "j": "×",
+   "cel": "<",
+   "prog": 2.2
+  },
+  {
+   "n": "jasność z boku względem jasności ze słońcem",
+   "j": "×",
+   "cel": "<",
+   "prog": 1.1
+  }
+ ],
+ "warianty": {
+  "bez połysku": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "przepis": [
+   1.67,
+   0.001499,
+   1.828,
+   1
+  ]
+ },
+ "skrot": "a8e339c40b",
+ "ok": true
+}

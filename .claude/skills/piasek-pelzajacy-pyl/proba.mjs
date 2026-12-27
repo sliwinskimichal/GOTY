@@ -1,0 +1,10 @@
+import { WZORY } from '../piasek-klocki-wzorow/kod.mjs';
+import { ZMARSZCZKI } from '../piasek-zmarszczki-wiatrowe/kod.mjs';
+import { PYL } from './kod.mjs';
+import { relief, kadr } from '../../warsztat/sceny/relief.mjs';
+const SZUM = 'float pyl(vec2 p, vec2 w, float t, float v){ return smoothstep(.05,.5,fbm(p*.6+t*vec2(.3,.4),4)); }\nfloat pylWarstwy(vec2 p, vec3 V, vec2 w, float t, float v){ return pyl(p,w,t,v)*.6; }\n';
+const F = (G) => WZORY + G + 'uniform float uT; void main(){ o=vec4(pyl(gl_FragCoord.xy*.15,vec2(1,0),uT,8.),0,0,1); }';
+const mierz = async (lab, G) => { const q = { w: 420 }, E = [], V = [], M = []; for (const t of [2, 11, 23]) { const A = lab.o.kanal(await lab.licz(F(G), { ...q, u: { uT: t } })), B = lab.o.kanal(await lab.licz(F(G), { ...q, u: { uT: t + .3 } })); E.push(lab.o.dlugosc(A, 1, 0, 150) / lab.o.dlugosc(A, 0, 1, 150)); V.push(lab.o.przesuniecie(A, B, 40) * .15 / .3); M.push(100 * [...A].filter((x) => x > .3).length / A.length); } return [lab.srednia(E), 100 * Math.abs(lab.srednia(V) / 8 - 1), lab.srednia(M)]; };
+const scena = (G) => relief({ wys: ZMARSZCZKI + G + 'const vec2 W=vec2(.93,.37); float wys(vec2 p){ return .8*szum(p*.05+3.)+zmarszczki(p,W,1.).x*.7; }', kroki: 160, mat: 'void material(vec3 p, vec3 V, float t, float px, inout Mat m){ float d=pylWarstwy(p.xz,V,W,12.,8.); float co=max(dot(-V,uS),0.); m.dod=vec3(1.9,1.42,.95)*d*(.42+.8*co*co)*.55; m.alb*=1.-d*.75; }' });
+export default { pytanie: 'Czy pył pełznie długimi wężami z prędkością wiatru?', miary: [{ n: 'długość smugi względem szerokości', j: '×', cel: '>', prog: 4 }, { n: 'błąd prędkości względem wiatru', j: '%', cel: '<', prog: 10 }, { n: 'pokrycie ziemi', j: '%', cel: '<', prog: 45 }], warianty: { 'przesuwany szum': async (lab) => mierz(lab, SZUM), 'przepis': async (lab) => mierz(lab, PYL) },
+  async obraz(lab) { const q = { w: 412, h: 300, u: kadr({ z: [0, 1.9, 0], na: [2, .4, 14], az: -38, el: 10, zasieg: 140, mgla: .007, pole: 54 }) }; lab.arkusz(lab.dir + '/wynik.webp', [{ plik: await lab.rysuj(scena(SZUM), q), podpis: 'przesuwany szum' }, { plik: await lab.rysuj(scena(PYL), q), podpis: 'przepis' }], { limit: 45000 }); } };

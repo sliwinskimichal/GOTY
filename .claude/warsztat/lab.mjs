@@ -6,6 +6,8 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { WARSZTAT } from './wspolne.mjs';
 import { M } from './miary.mjs';
+import { GL } from './glsl.mjs';
+import { O } from './obrazy.mjs';
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')); let ucho = null, kolejka = [], przegladarka = null, nr = 0;
 
@@ -20,7 +22,7 @@ export function widmo(x, od = 0, n = 0) {
   const o = new Float64Array(n >> 1); for (let i = 0; i < o.length; i++) o[i] = Math.hypot(re[i], im[i]); return o;
 }
 export const lab = {
-  tmp: TMP, widmo, ...M(widmo),
+  tmp: TMP, widmo, ...M(widmo), o: O,
   // wyrównanie szczytu, żeby porównywać brzmienie, a nie głośność
   norm(x, s = .7) { let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); const o = new Float32Array(x.length); for (let i = 0; i < x.length; i++) o[i] = x[i] / (m || 1) * s; return o; },
   async wav(L, R = L, nazwa = 'n' + nr++) { const { wav } = await import('../skills/dzwiek-klocki/kod.mjs'); const p = path.join(TMP, nazwa + '.wav'); fs.writeFileSync(p, wav(L, R)); return p; },
@@ -31,3 +33,6 @@ export const lab = {
   arkusz(plik, obrazy, o = {}) { const j = JSON.stringify({ plik, obrazy, szer: o.szer || 420, kol: o.kol || obrazy.length, limit: o.limit || 78000 }); const r = spawnSync('python3', ['-I', path.join(WARSZTAT, 'arkusz.py')], { input: j, encoding: 'utf8' }); if (r.status) throw new Error(r.stderr); return r.stdout.trim(); },
   async koniec() { if (ucho) ucho.stdin.end(); if (przegladarka) await przegladarka.close(); fs.rmSync(TMP, { recursive: true, force: true }); },
 };
+// losowość z ziarnem: ten sam wynik przy każdym uruchomieniu
+lab.los = (z = 1) => () => { z = (z + 0x6D2B79F5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+Object.assign(lab, GL(lab));

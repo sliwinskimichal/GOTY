@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy powierzchnię łamią smugi od wiatru, a nie kolorowe grochy?",
+ "miary": [
+  {
+   "n": "długość smugi względem szerokości",
+   "j": "×",
+   "cel": ">",
+   "prog": 2.2
+  },
+  {
+   "n": "różnica jasności barwy",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "wygładzenie zmarszczek w smudze",
+   "j": "%",
+   "cel": ">",
+   "prog": 45
+  },
+  {
+   "n": "pokrycie",
+   "j": "%",
+   "cel": "<",
+   "prog": 28
+  }
+ ],
+ "warianty": {
+  "ciemniejsze plamy": [
+   0.9286,
+   11.21,
+   0,
+   34.75
+  ],
+  "przepis": [
+   4.25,
+   1.478,
+   62,
+   22.22
+  ]
+ },
+ "skrot": "97669aae1a",
+ "ok": true
+}

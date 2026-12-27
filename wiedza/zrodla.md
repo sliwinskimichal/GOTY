@@ -145,3 +145,10 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 - [Avatar: Frontiers of Pandora](https://www.gamedeveloper.com/audio/deep-dive-sound-design-for-the-living-world-in-avatar-frontiers-of-pandora), [podstawy projektowania](https://www.gamedeveloper.com/audio/sound-design-for-video-games-a-primer), [War Robots](https://www.gamedeveloper.com/audio/how-to-record-a-giant-mech-recording-sound-design-with-war-robots), [Monster Hunter](https://www.gamedeveloper.com/game-platforms/interview-behind-the-music-of-i-monster-hunter-i-)
 - [Jak powstał dźwięk czerwi w filmie Dune](https://musicradar.com/news/dune-sound-designer-reveal-how-created-sound-of-sandworms) (streszczenie)
 - [ZzFX](https://github.com/KilledByAPixel/ZzFX) i [ZzFXM](https://github.com/keithclark/ZzFXM) (MIT): dźwięki i muzyka z listy liczb
+
+## Piasek (rozdział 04 i skille `piasek-*`)
+
+- [directed-games/directed-desert](https://github.com/directed-games/directed-desert) (MIT): światło pustyni, symulacja wydm, drgające powietrze.
+- [dgreenheck/tidewater](https://github.com/dgreenheck/tidewater) (MIT): cieniowanie terenu, zanikanie skal według piksela.
+- [Wyspa z „Cast Away” w UE4](https://80.lv/articles/003qxl-recreating-island-from-cast-away-in-ue4), [stylizowana pustynia w UE5](https://80.lv/articles/designing-a-stylized-desert-environment-in-ue5-zbrush-substance), [stylizowana pustynia w Unity](https://80.lv/articles/working-on-a-stylized-desert-scene-in-unity), [pustynia z modułów](https://80.lv/articles/building-a-desert-scene-with-modular-kit-trim-sheets).
+- Z drugiej ręki **[S]**: losowanie PCG (Jarzynski, Olano, JCGT 2020), łamanie powtarzalności (Heitz, Neyret 2018; Mikkelsen 2022), mokre powierzchnie (Lekner, Dorf 1988).

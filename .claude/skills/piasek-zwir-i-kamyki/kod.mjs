@@ -1,0 +1,5 @@
+// Kamienie i żwir: cztery wielkości, skupiska, graniaste obrysy, częściowo zakopane, z ciemnym stykiem z piaskiem. Jedno zapytanie na wielkość.
+export const KAMYKI = `
+// ile 0…1; zwraca (wysokość w m, cień styku 0…1, odcień −1…1)
+vec3 kamyki(vec2 p, float ile){ vec3 o=vec3(0); float sk=smoothstep(-.12,.50,szum(p*.31+3.)+.35*szum(p*1.07)), c=.92; for(int k=0;k<4;k++){ float fk=float(k), a=fk*.9+.3; vec2 g=mat2(cos(a),sin(a),-sin(a),cos(a))*p/c+fk*19.7, i=floor(g), f=g-i; vec3 r=los3(i+fk*101.), q=los3(i+fk*101.+53.); float szansa=ile*(k==0?.50*sk*sk:mix(.015,.62+.1*fk,sk*sk)); if(r.z<szansa){ float u=.13+.28*q.x*q.x; vec2 e=f-.5-(r.xy-.5)*(1.-2.3*u); float b=6.2832*q.y; e=mat2(cos(b),sin(b),-sin(b),cos(b))*e; e.y/=.66+.3*q.z; float th=atan(e.y,e.x), R=length(e)/(u*(1.-.11*sin(th*3.+q.x*9.)-.07*sin(th*5.+q.z*20.))); float h=c*u*(min(.78*sqrt(max(1.-R*R,0.)),.44+.2*q.z+.25*dot(e,vec2(q.x-.5,q.z-.5))/u)-.16); if(h>o.x) o=vec3(h,o.y,2.*q.z-1.); o.y=max(o.y,(1.-smoothstep(.9,1.6,R))*smoothstep(.7,.95,R)); } c*=.46; } return o; }
+`;

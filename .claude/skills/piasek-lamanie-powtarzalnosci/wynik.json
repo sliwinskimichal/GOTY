@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy na dużej powierzchni widać powtarzający się kafel?",
+ "miary": [
+  {
+   "n": "zgodność z sąsiednim kaflem",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "zachowany kontrast",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "zmiana średniej jasności",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  }
+ ],
+ "warianty": {
+  "zwykły kafel": [
+   100,
+   100,
+   0
+  ],
+  "przepis": [
+   2.488,
+   96.15,
+   0.1633
+  ]
+ },
+ "skrot": "5b14cd5752",
+ "ok": true
+}

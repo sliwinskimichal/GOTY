@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy wydma ma ostrą krawędź, stromy stok za wiatrem i łagodny od wiatru?",
+ "miary": [
+  {
+   "n": "stok za wiatrem",
+   "j": "°",
+   "cel": ">",
+   "prog": 28
+  },
+  {
+   "n": "stok od wiatru",
+   "j": "°",
+   "cel": "<",
+   "prog": 17
+  },
+  {
+   "n": "szerokość zaokrąglenia grani",
+   "j": "m",
+   "cel": "<",
+   "prog": 0.6
+  }
+ ],
+ "warianty": {
+  "suma sinusów": [
+   17.81,
+   20.75,
+   8
+  ],
+  "przepis": [
+   30.64,
+   7.846,
+   0.2
+  ]
+ },
+ "skrot": "138c368ba4",
+ "ok": true
+}

@@ -1,0 +1,9 @@
+import { WZORY } from '../piasek-klocki-wzorow/kod.mjs';
+import { ZMARSZCZKI } from './kod.mjs';
+import { relief, kadr } from '../../warsztat/sceny/relief.mjs';
+const SINUS = 'vec3 zmarszczki(vec2 p, vec2 w, float s){ float f=dot(p,w)/.42*6.2831853; return .014*s*vec3(1.+sin(f), cos(f)*w/.42*6.2831853); }\n';
+// wzór 12×12 m z góry, punkt co 4 cm; wiatr wzdłuż osi x
+const mierz = async (lab, G) => { const a = await lab.licz(WZORY + G + 'void main(){ vec3 z=zmarszczki(gl_FragCoord.xy*.04,vec2(1,0),1.); o=vec4(z,1); }', { w: 300 }), h = lab.o.kanal(a, 0), s = lab.o.kanal(a, 1); let up = 0, dn = 0; for (const v of s) { if (v > 0) up++; else dn++; } let powt = 0; for (let k = 45; k <= 60; k++) powt = Math.max(powt, lab.o.autokor(h, k, 0)); const g = lab.o.kierunek(h); return [up / dn, 100 * powt, 100 * g.sila, Math.atan(-lab.o.percentyl(s, .02)) * 180 / Math.PI]; };
+const scena = (G) => relief({ wys: G + 'float wys(vec2 p){ return .5*szum(p*.12)+zmarszczki(p,vec2(.8,.6),1.).x; }' });
+export default { pytanie: 'Czy zmarszczki są niesymetryczne i nieregularne jak po wietrze, a nie jak blacha falista?', miary: [{ n: 'długość stoku od wiatru względem stoku za wiatrem', j: '×', cel: '>', prog: 1.4 }, { n: 'powtarzalność po pięciu falach', j: '%', cel: '<', prog: 55 }, { n: 'zgodność kierunku', j: '%', cel: '>', prog: 70 }, { n: 'nachylenie stoku za wiatrem', j: '°', cel: '>', prog: 12 }], warianty: { 'sinus': async (lab) => mierz(lab, SINUS), 'przepis': async (lab) => mierz(lab, ZMARSZCZKI) },
+  async obraz(lab) { const u = kadr({ z: [0, 1.7, 0], na: [1.2, 0, 5], az: 70, el: 11, zasieg: 90, mgla: .012 }), q = { w: 412, h: 300, u }; lab.arkusz(lab.dir + '/wynik.webp', [{ plik: await lab.rysuj(scena(SINUS), q), podpis: 'sinus' }, { plik: await lab.rysuj(scena(ZMARSZCZKI), q), podpis: 'przepis' }], { limit: 45000 }); } };

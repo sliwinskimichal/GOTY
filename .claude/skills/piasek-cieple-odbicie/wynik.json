@@ -1,0 +1,44 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy spód obiektu świeci ciepłym światłem od piasku tam, gdzie powinien?",
+ "miary": [
+  {
+   "n": "średni błąd względem 1600 promieni",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "największy błąd (100 = pełne światło ziemi)",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "czerwień względem błękitu",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "najostrzejszy skok jasności na obwodzie",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "stałe światło otoczenia": [
+   61.02,
+   73.87,
+   1,
+   0
+  ],
+  "przepis": [
+   3.186,
+   21.29,
+   7.228,
+   1.558
+  ]
+ },
+ "skrot": "a6427600ff",
+ "ok": true
+}

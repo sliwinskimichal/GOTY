@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek wyciśnięty z rowu gdzieś leży, a ściany są tak strome, jak pozwala piasek?",
+ "miary": [
+  {
+   "n": "piasek w wałach względem piasku wyjętego z rowu",
+   "j": "%",
+   "cel": ">",
+   "prog": 55
+  },
+  {
+   "n": "najstromsza ściana",
+   "j": "°",
+   "cel": "<",
+   "prog": 35
+  }
+ ],
+ "warianty": {
+  "samo wgniecenie": [
+   0,
+   41.19
+  ],
+  "przepis": [
+   69.98,
+   33.47
+  ]
+ },
+ "skrot": "c820705eaf",
+ "ok": true
+}

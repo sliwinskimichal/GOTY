@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy mokry piasek ma głębszą barwę i połysk, a nie jest po prostu przyciemniony?",
+ "miary": [
+  {
+   "n": "wzrost nasycenia po zmoczeniu",
+   "j": "%",
+   "cel": ">",
+   "prog": 15
+  },
+  {
+   "n": "jasność mokrego względem suchego",
+   "j": "%",
+   "cel": "<",
+   "prog": 60
+  },
+  {
+   "n": "jasność odbicia słońca względem suchego",
+   "j": "×",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "postrzępienie granicy wody",
+   "j": "cm",
+   "cel": ">",
+   "prog": 1.5
+  }
+ ],
+ "warianty": {
+  "barwa razy 0,5": [
+   -3.109e-13,
+   50,
+   1,
+   0
+  ],
+  "przepis": [
+   51.43,
+   51.46,
+   16.86,
+   3.149
+  ]
+ },
+ "skrot": "35047ac363",
+ "ok": true
+}

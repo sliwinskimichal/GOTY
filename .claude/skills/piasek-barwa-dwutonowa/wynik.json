@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy słońce i cień na piasku to dwie różne barwy, a nie jedna przyciemniona?",
+ "miary": [
+  {
+   "n": "różnica odcienia między światłem a cieniem",
+   "j": "°",
+   "cel": ">",
+   "prog": 18
+  },
+  {
+   "n": "jasność światła względem cienia",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "nasycenie cienia",
+   "j": "%",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "miejsca, gdzie jaśniejsze światło daje ciemniejszy piasek",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "ta sama barwa, tylko ciemniej": [
+   0.00000389,
+   7.702,
+   9.78,
+   0
+  ],
+  "przepis": [
+   20.08,
+   6.386,
+   10.52,
+   0
+  ]
+ },
+ "skrot": "082ae100dc",
+ "ok": true
+}

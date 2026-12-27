@@ -1,0 +1,54 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek zsuwa się wąskimi jęzorami tylko po stronie zawietrznej i w prawdziwym tempie?",
+ "miary": [
+  {
+   "n": "długość jęzora względem szerokości",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "ruch po stronie nawietrznej",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "prędkość czoła",
+   "j": "m/s",
+   "cel": "<",
+   "prog": 0.7
+  },
+  {
+   "n": "pokrycie stoku",
+   "j": "%",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "równe odstępy między jęzorami",
+   "j": "%",
+   "cel": "<",
+   "prog": 35
+  }
+ ],
+ "warianty": {
+  "szum przesuwany w dół": [
+   1,
+   23.49,
+   1.6,
+   36.31,
+   5.993
+  ],
+  "przepis": [
+   3.583,
+   0,
+   0.4,
+   14.78,
+   32.33
+  ]
+ },
+ "skrot": "62603d51df",
+ "ok": true
+}

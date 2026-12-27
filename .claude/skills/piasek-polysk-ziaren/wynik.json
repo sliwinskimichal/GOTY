@@ -1,0 +1,44 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy iskier jest tyle samo z bliska i z daleka, czy nie migoczą i czy znikają w cieniu?",
+ "miary": [
+  {
+   "n": "gęstość iskier: najgęściej względem najrzadziej",
+   "j": "×",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "wahanie jasności między klatkami",
+   "j": "%",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "iskry na 1000 punktów ekranu",
+   "cel": ">",
+   "prog": 0.8
+  },
+  {
+   "n": "iskry w cieniu",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "stała siatka 5 cm": [
+   3.924,
+   94.18,
+   0.03853,
+   37
+  ],
+  "przepis": [
+   2.636,
+   6.135,
+   1.233,
+   0
+  ]
+ },
+ "skrot": "aa71cbb1df",
+ "ok": true
+}

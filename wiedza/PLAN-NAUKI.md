@@ -16,29 +16,29 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 48, odrzucone po próbie 0, zostało 546 z 594.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 72, odrzucone po próbie 0, zostało 523 z 595.** Nauka: otwarta, kod gry zamknięty.
 
-### Następny etap: Piasek
+### Następny etap: Obiekty, skały, architektura
 
-- [ ] **barwa-dwutonowa**: słońce i cień piasku to dwa różne odcienie, a nie jeden przyciemniony
-- [ ] **miekki-terminator**: rozproszenie, przez które wydma nie wygląda jak plastik
-- [ ] **zmarszczki-wiatrowe**: niesymetryczne zmarszczki ułożone w poprzek wiatru
-- [ ] **cien-w-zmarszczkach**: zagłębienia ciemnieją nisko pod słońcem
-- [ ] **zanikanie-zmarszczek**: brak mrowienia w oddali
-- [ ] **daleka-powierzchnia**: utracone nierówności zamieniają się w szorstkość
-- [ ] **polysk-ziaren**: pojedyncze ziarna błyskają pod słońce i nie migoczą
-- [ ] **polysk-pod-slonce**: jasna tafla na grzbiecie przy niskim słońcu
-- [ ] **smugi-nawiewu**: plamy świeżego piasku łamią jednolitą powierzchnię
-- [ ] **ostra-gran**: krawędź wydmy ostra po jednej stronie, miękka po drugiej
-- [ ] **osypywanie**: języki piasku zsuwające się po stoku
-- [ ] **bruzda-z-walami**: ślad ciężkiego ciała z obwałowaniem
+- [ ] **skala-warstwy**: skała osadowa z warstwami, które ścierają się nierówno
+- [ ] **skala-pekniecia**: siatka pęknięć zgodna z ułożeniem bryły
+- [ ] **wietrzenie-krawedzi**: jasne starte krawędzie i ciemne zagłębienia
+- [ ] **kamien-trzyplaszczyznowy**: tekstura bez rozciągnięć na dowolnej bryle
+- [ ] **pole-odleglosci**: rzeźbienie brył z kodu przez składanie prostych kształtów
+- [ ] **siatka-z-pola**: siatka bez dziur z pola odległości
+- [ ] **luk-skalny**: brama z kamienia, przez którą widać następny cel
+- [ ] **slupy-bazaltu**: sześciokątne kolumny o różnej wysokości
+- [ ] **osypisko**: stożek gruzu pod każdą ścianą
+- [ ] **gruz-rozsypany**: odłamki w trzech wielkościach, gęsto przy źródle
+- [ ] **posag-kolos**: olbrzym czytelny z sylwetki
+- [ ] **wielka-glowa**: twarz w piasku, która działa z profilu i w świetle
 
-Do przeczytania: gdcvault.com/play/1017742 (streszczenia); 80.lv recreating-island-from-cast-away; 80.lv designing-a-stylized-desert-environment; github directed-games/directed-desert, dgreenheck/tidewater
+Do przeczytania: github img2threejs/img2threejs (geometria, materiały); xr843/insect-world (budowniczowie); 80.lv building-a-desert-scene-with-modular-kit; 80.lv journey-to-houdini-mastery; 80.lv shadow-of-the-colossus-style-world; tiny-jain/build-for-curiosity
 
 
 ### Kolejka
 
-Piasek (23, 2 etapy) → Obiekty, skały, architektura (38, 4 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Obiekty, skały, architektura (38, 4 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -46,7 +46,7 @@ Piasek (23, 2 etapy) → Obiekty, skały, architektura (38, 4 etapy) → Postać
 |---|--:|--:|--:|--:|--:|--:|---|
 | Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
 | Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
-| Piasek | 23 | 0 | 0 | 0 | 23 | 0 | 04 |
+| Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
 | Obiekty, skały, architektura | 38 | 0 | 0 | 0 | 38 | 0 | 05, 04 |
 | Postać: jeździec | 25 | 0 | 0 | 0 | 25 | 0 | 08 |
 | Stworzenie: czerw | 26 | 0 | 0 | 0 | 26 | 0 | 08 |

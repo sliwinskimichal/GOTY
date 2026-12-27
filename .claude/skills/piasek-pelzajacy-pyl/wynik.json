@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pył pełznie długimi wężami z prędkością wiatru?",
+ "miary": [
+  {
+   "n": "długość smugi względem szerokości",
+   "j": "×",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "błąd prędkości względem wiatru",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "pokrycie ziemi",
+   "j": "%",
+   "cel": "<",
+   "prog": 45
+  }
+ ],
+ "warianty": {
+  "przesuwany szum": [
+   1,
+   106.3,
+   22.48
+  ],
+  "przepis": [
+   8.556,
+   0,
+   9.897
+  ]
+ },
+ "skrot": "f5c65323ae",
+ "ok": true
+}

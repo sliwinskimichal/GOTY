@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy tani cień w bruzdach zgadza się z cieniem policzonym dokładnie?",
+ "miary": [
+  {
+   "n": "źle oświetlone punkty",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "błąd średniej jasności",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "bez cienia": [
+   24.08,
+   24.08
+  ],
+  "przepis": [
+   3.552,
+   2.193
+  ]
+ },
+ "skrot": "b844545837",
+ "ok": true
+}

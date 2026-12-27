@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy zmarszczki są niesymetryczne i nieregularne jak po wietrze, a nie jak blacha falista?",
+ "miary": [
+  {
+   "n": "długość stoku od wiatru względem stoku za wiatrem",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.4
+  },
+  {
+   "n": "powtarzalność po pięciu falach",
+   "j": "%",
+   "cel": "<",
+   "prog": 55
+  },
+  {
+   "n": "zgodność kierunku",
+   "j": "%",
+   "cel": ">",
+   "prog": 70
+  },
+  {
+   "n": "nachylenie stoku za wiatrem",
+   "j": "°",
+   "cel": ">",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "sinus": [
+   1.098,
+   95.55,
+   100,
+   11.7
+  ],
+  "przepis": [
+   1.979,
+   15.34,
+   92.34,
+   17.16
+  ]
+ },
+ "skrot": "cc88f37e73",
+ "ok": true
+}

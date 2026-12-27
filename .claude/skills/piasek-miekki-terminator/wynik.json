@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy światło przechodzi w cień miękko i ciepło, jak na piasku, a nie ostrą linią jak na plastiku?",
+ "miary": [
+  {
+   "n": "ostrość załamania na granicy (×1000)",
+   "cel": "<",
+   "prog": 9
+  },
+  {
+   "n": "zmiana całkowitej jasności",
+   "j": "%",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "czerwień względem błękitu na granicy",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.5
+  }
+ ],
+ "warianty": {
+  "zwykłe dot(N, L)": [
+   19.63,
+   0.002049,
+   1
+  ],
+  "przepis": [
+   3.956,
+   1.411,
+   2.149
+  ]
+ },
+ "skrot": "b5a92695ea",
+ "ok": true
+}

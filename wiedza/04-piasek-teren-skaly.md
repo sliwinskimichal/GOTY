@@ -139,3 +139,31 @@ Bryła podobna do elipsoidy rzuca na płaski grunt **dokładnie elipsę**. Nie p
 - Iskry: jedna na komórkę 0,25 m, tylko 20 % komórek, mały krążek, mruganie `pow(0,5+0,5·sin(t·(2,5+6r)+30r), 8)`, wygaszone między 120 a 340 m. **Cień słońca gasi iskry**, inaczej świecą w cieniu i kłamstwo wychodzi na jaw.
 - Przy bardzo niskim słońcu brakuje odbić od nieba: podłoga `albedo·0,40` zastępuje je i bryły nie robią się czarne.
 - Czas i współrzędne świata zawijać do małego zakresu, zanim trafią do `float32`. Po kilku kilometrach iskry i fale zaczynają skakać.
+
+## Co wyszło w 24 próbach piasku
+
+Każdy element stał najpierw sam: zwykła wersja przeciw przepisowi, z miarą i obrazkiem. Potem wszystkie razem w jednym kadrze (`proby/pary/caly-piasek/`). Gotowe przepisy: `skille.mjs polka tresc piasek`.
+
+1. **[Z]** Największą różnicę robią cztery rzeczy, w tej kolejności: dwa odcienie zamiast jednego (cień różni się odcieniem o 20°, nie samą jasnością), ostra grań ze stokiem 31°, zmarszczki z rozwidleniami, klin piasku za każdym obiektem. Od nich zaczynaj, gdy brakuje czasu.
+2. **[Z]** Dobra miara nie wystarcza. Jęzory osypującego się piasku przeszły wszystkie progi, a na obrazku nie było ich widać (pokrycie 3%). Dopiero oglądanie arkusza to wykryło. Każdy element ma więc liczbę i obrazek.
+3. **[Z]** Element dobry osobno potrafi zepsuć całość. Smugi nawiewu wygładziły cały pierwszy plan, a pył wyglądał jak pasy na jezdni. Próba w całości obniżyła siłę obu o jedną trzecią.
+4. **[Z]** Cień na piasku nie może mieć stałej jasności. Niebo świeci mocniej od strony słońca, więc do udziału nieba dodaj `.42 · dot(N.xz, stronaSłońca)`. Zmarszczki w cieniu wracają.
+5. **[Z]** Pułapki telefonu: `pow` z ujemną podstawą daje NaN (czarne plamy), losowość z `sin` powtarza się daleko od początku świata, pochodne `dFdx` mylą się na krawędziach. Stanowisko próbne wyłapuje dwie pierwsze samo.
+6. **[Z]** Zmarszczki w oddali: wygaszenie ich bez korekty jasności myli się średnio o 58%, a pod światło ponad dwukrotnie. Daleki piasek trzeba rozjaśnić lub przyciemnić zależnie od kierunku słońca.
+7. **[Z]** Bilans masy wygląda prawdziwie: to, co wyjęte z rowu, leży w wałach (70%), a w odcisku stopy ok. 65%. Zaspa, wał i jęzor mają ściany pod kątem zsypu, nigdy bardziej strome.
+8. **[Z]** Wszystko, co niesie wiatr, licz w układzie jadącym z wiatrem (`x − v·t`). Wtedy prędkość pyłu, pióropusza i smug zgadza się sama, bez strojenia.
+
+## Światło na pustyni (directed-desert, tidewater, MIT) **[K]**
+
+- Zacieniona ściana wydmy ma ok. jednej trzeciej jasności nasłonecznionej. Niskie słońce jest bursztynowe (1, .72, .5), nie czerwone. Tarcza ma mały, biały środek i poświatę.
+- Ciepło w stronę słońca dają mgła i snopy światła, a nie filtr na cały kadr. Winiety na każdej klatce nie ma.
+- Wygładzanie z poprzednich klatek migocze na linii wydm. Czterokrotne próbkowanie krawędzi (MSAA) jest tam spokojne.
+- Drgające powietrze: falowanie w mierze kątowej, a nie w pikselach. Miraż to kilka przerywanych plam tuż pod horyzontem, a nie równy pas.
+- Nachylenia z mapy szczegółów ogranicz do ok. 55°, bo stromsze dają czarne kropki. Skała ma trzy skale szczegółu (27, 6,1 i 1,3 m), a każda gaśnie według rozmiaru piksela.
+- Skała: pasy warstw na stromych ścianach, pionowe zacieki, rdzawe plamy na ok. 18% powierzchni.
+
+## Trzy rady z 80.lv o piasku w scenie **[K]**
+
+- Trzy materiały zamiast jednego: nietknięty, zdeptany, mokry.
+- Piasek musi mieć powód: nawiany przez okno, zebrany pod ścianą, rozdeptany w przejściu. Bez powodu wygląda na rozsypany.
+- Podstawa obiektów łapie barwę piasku. To zmiękcza linię styku lepiej niż przezroczystość.

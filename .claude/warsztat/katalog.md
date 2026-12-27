@@ -58,6 +58,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - menu-i-finalu | 7 | temat na wejście i na zakończenie
 
 ## piasek | Piasek | 04 | 3
+- klocki-wzorow | 3,8,10 | losowość, szum z pochodną i ślad piksela: wspólna podstawa wzorów w shaderze
 - barwa-dwutonowa | 3,8 | słońce i cień piasku to dwa różne odcienie, a nie jeden przyciemniony
 - miekki-terminator | 3,8 | rozproszenie, przez które wydma nie wygląda jak plastik
 - zmarszczki-wiatrowe | 3,8 | niesymetryczne zmarszczki ułożone w poprzek wiatru

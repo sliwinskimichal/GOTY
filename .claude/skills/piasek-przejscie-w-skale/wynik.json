@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek wchodzi najpierw w szczeliny skały, a nie nakłada się na nią jak półprzezroczysta mgła?",
+ "miary": [
+  {
+   "n": "zgodność piasku z zagłębieniami",
+   "j": "%",
+   "cel": ">",
+   "prog": 60
+  },
+  {
+   "n": "półprzezroczyste punkty w strefie przejścia",
+   "j": "%",
+   "cel": "<",
+   "prog": 35
+  }
+ ],
+ "warianty": {
+  "zwykłe mieszanie": [
+   -9.914,
+   100
+  ],
+  "przepis": [
+   77.6,
+   9.972
+  ]
+ },
+ "skrot": "a908db4d62",
+ "ok": true
+}

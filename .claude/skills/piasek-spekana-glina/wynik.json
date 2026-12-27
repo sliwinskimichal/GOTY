@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy glina pęka na płyty różnej wielkości z podwiniętymi brzegami, a nie na równe komórki?",
+ "miary": [
+  {
+   "n": "duże płyty względem małych (powierzchnia)",
+   "j": "×",
+   "cel": ">",
+   "prog": 6
+  },
+  {
+   "n": "podniesienie brzegu płyty",
+   "j": "mm",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "powierzchnia pęknięć",
+   "j": "%",
+   "cel": "<",
+   "prog": 14
+  },
+  {
+   "n": "płyt na metr kwadratowy"
+  }
+ ],
+ "warianty": {
+  "zwykłe komórki Woronoja": [
+   5.701,
+   -0.06587,
+   12.47,
+   3.16
+  ],
+  "przepis": [
+   52.53,
+   3.468,
+   10.56,
+   3.457
+  ]
+ },
+ "skrot": "75ea566576",
+ "ok": true
+}

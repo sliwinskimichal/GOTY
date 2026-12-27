@@ -34,7 +34,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 180 linii. **3** Trzy drogi, od najdroższej do najtańszej · **9** Przepis A: chmury z szumu i mapy pogody · **20** Przepis B: chmura rzeźbiona z elipsoid · **35** Jak chmury mają wyglądać · **46** Burza i ściana pyłu · **53** Chmury z gradacją od warstwy do kłębu · **64** Chmury wypiekane na karcie graficznej w przeglądarce · **73** Błyskawica w chmurze i do ziemi · **85** Mgła jako jedno powietrze · **92** Chmury ze zdjęć zamiast z obliczeń · **100** Chmury z Horizona, trzy wykłady autora · **127** Superburza z Horizon Forbidden West · **136** Niebo w Ghost of Tsushima · **145** Mgła wysokościowa jednym wzorem · **152** Mgła w bryle widzenia · **163** Niebo z fotografii, które przechodzi z pory w porę · **176** Góry na horyzoncie z trzech wycinanek
 
 **[04 Piasek, teren i skały](04-piasek-teren-skaly.md)**: Wydmy, zmarszczki, brokat piasku, warstwy skał.\
-142 linie. **3** Piasek · **15** Skały · **24** Ślady, które żyją · **32** Skąd się bierze ruch piasku · **38** Składanie powierzchni sypkiej z kilku skal · **49** Kopanie w piasku na siatce · **57** Stos z tysięcy lekkich rzeczy · **64** Cieniowanie piasku pod światło · **74** Wydmy, które nie wyglądają jak sztruks · **81** Góry na horyzoncie · **88** Płynący wzór na powierzchni: mapa przepływu · **98** Szum i góry · **105** Teren w Call of Duty · **115** Cień terenu za zasięgiem mapy cieni · **123** Dokładny cień skały jedną elipsą · **136** Powierzchnia śniegu i piasku w ruchu
+170 linii. **3** Piasek · **15** Skały · **24** Ślady, które żyją · **32** Skąd się bierze ruch piasku · **38** Składanie powierzchni sypkiej z kilku skal · **49** Kopanie w piasku na siatce · **57** Stos z tysięcy lekkich rzeczy · **64** Cieniowanie piasku pod światło · **74** Wydmy, które nie wyglądają jak sztruks · **81** Góry na horyzoncie · **88** Płynący wzór na powierzchni: mapa przepływu · **98** Szum i góry · **105** Teren w Call of Duty · **115** Cień terenu za zasięgiem mapy cieni · **123** Dokładny cień skały jedną elipsą · **136** Powierzchnia śniegu i piasku w ruchu · **143** Co wyszło w 24 próbach piasku · **156** Światło na pustyni · **165** Trzy rady z 80.lv o piasku w scenie
 
 **[05 Modele i tekstury bez grafika i bez generatora](05-modele-i-tekstury.md)**: Darmowe skany i tekstury, rzeźbienie z pola odległości, pakowanie siatek do jednego pliku.\
 60 linii. **3** Darmowe źródła, które da się pobrać z samego GitHuba · **13** Rzeźbienie z pola odległości · **28** Mapy detalu w jednym pliku HTML · **33** Czego nie brać · **37** Kiedy model wygląda na zrobiony byle jak · **46** Słownik brył i kolejność pracy · **53** Drzewo na jednej karcie
@@ -76,14 +76,15 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 110 linii. **5** Etapy w skrócie · **19** Przedprodukcja decyduje o wyniku · **32** Przebiegi zamiast „zrób poziom” · **48** Kiedy cała gra ma być w środku · **61** Szlif · **68** Kiedy wchodzi która dziedzina · **93** Kamienie milowe, które mają sens · **101** Co z tego wynika dla pracy z agentem · **107** Źródła
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-148 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka
+155 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek
 
 ## Skille
 
-Łącznie 48 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 72 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
+- [Piasek](../.claude/skills/dyrygent/regaly/piasek.md): 24 z 24
 
 ## Próby większe niż jeden skill
 

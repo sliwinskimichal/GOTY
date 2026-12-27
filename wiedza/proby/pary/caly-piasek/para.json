@@ -1,0 +1,7 @@
+{
+  "nazwa": "Cały piasek w jednym kadrze",
+  "data": "2026-12-27",
+  "skille": ["piasek-klocki-wzorow", "piasek-zmarszczki-wiatrowe", "piasek-cien-w-zmarszczkach", "piasek-zanikanie-zmarszczek", "piasek-daleka-powierzchnia", "piasek-barwa-dwutonowa", "piasek-miekki-terminator", "piasek-polysk-pod-slonce", "piasek-polysk-ziaren", "piasek-smugi-nawiewu", "piasek-ostra-gran", "piasek-osypywanie", "piasek-zaspa-za-obiektem", "piasek-pioropusz-z-grani", "piasek-pelzajacy-pyl", "piasek-cieple-odbicie"],
+  "ok": true,
+  "wniosek": "Ten sam kadr z wersji zwykłych i z przepisów to dwie różne gry. Próba wykryła cztery zgrzyty, których nie było widać solo: smugi gasiły zmarszczki w całym pierwszym planie (osłabienie 88% → 62%, pokrycie 31% → 22%), pył wyglądał jak pasy na jezdni (krycie 55% → 38%, w cieniu × 0,3), jęzory szły w równych odstępach (dodany nieregularny podział), a cień był martwy (światło nieba zależy teraz od kierunku)."
+}

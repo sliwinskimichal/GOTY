@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek z grani jest niesiony przez wiatr włóknami, a nie wisi jak obłok?",
+ "miary": [
+  {
+   "n": "długość włókien względem grubości",
+   "j": "×",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "błąd prędkości względem wiatru",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "gęstość 27 m za granią względem początku",
+   "j": "%",
+   "cel": "<",
+   "prog": 30
+  }
+ ],
+ "warianty": {
+  "obłok z szumu": [
+   1.653,
+   100,
+   19.42
+  ],
+  "przepis": [
+   9.604,
+   0,
+   23.2
+  ]
+ },
+ "skrot": "9bfc49bee1",
+ "ok": true
+}

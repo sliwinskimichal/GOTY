@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy odcisk wygląda jak stopa w piasku, a nie jak owalna dziura?",
+ "miary": [
+  {
+   "n": "piasek wypchnięty na brzeg względem wgniecionego",
+   "j": "%",
+   "cel": ">",
+   "prog": 35
+  },
+  {
+   "n": "różnica między lewą a prawą stopą",
+   "j": "%",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "długość względem szerokości",
+   "j": "×",
+   "cel": ">",
+   "prog": 2.2
+  },
+  {
+   "n": "nachylenie ścian",
+   "j": "°",
+   "cel": "<",
+   "prog": 48
+  }
+ ],
+ "warianty": {
+  "owalne wgniecenie": [
+   0,
+   1.429,
+   2.685,
+   63.68
+  ],
+  "przepis": [
+   64.92,
+   37.69,
+   2.953,
+   41.64
+  ]
+ },
+ "skrot": "e0f47399c0",
+ "ok": true
+}

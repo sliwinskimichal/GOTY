@@ -1,0 +1,44 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ślad znika tak samo przy 30 i 120 klatkach i od właściwej strony?",
+ "miary": [
+  {
+   "n": "różnica między 30, 60 a 120 klatkami",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "przybyło piasku pod zawietrzną ścianą względem przeciwnej",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.4
+  },
+  {
+   "n": "najstromsza ściana",
+   "j": "°",
+   "cel": "<",
+   "prog": 35
+  },
+  {
+   "n": "zostało ze śladu po 2,5 s",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "mnożenie przez 0,985 w każdej klatce": [
+   31.12,
+   1,
+   3.859,
+   10.36
+  ],
+  "przepis": [
+   0,
+   7.403,
+   31.63,
+   97.09
+  ]
+ },
+ "skrot": "65b1995786",
+ "ok": true
+}

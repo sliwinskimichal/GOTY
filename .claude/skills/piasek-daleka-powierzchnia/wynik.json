@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy daleki piasek ma taką jasność, jaką dałyby prawdziwe, niewidoczne już zmarszczki?",
+ "miary": [
+  {
+   "n": "średni błąd jasności w dziewięciu ustawieniach słońca i kamery",
+   "j": "%",
+   "cel": "<",
+   "prog": 14
+  },
+  {
+   "n": "największy błąd",
+   "j": "%",
+   "cel": "<",
+   "prog": 35
+  }
+ ],
+ "warianty": {
+  "gładka powierzchnia": [
+   57.74,
+   240.4
+  ],
+  "przepis": [
+   10.83,
+   24.1
+  ]
+ },
+ "skrot": "3e15238347",
+ "ok": true
+}

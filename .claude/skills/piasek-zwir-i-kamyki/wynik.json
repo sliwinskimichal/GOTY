@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy kamienie mają różne wielkości i leżą w skupiskach, a nie równo jak kropki?",
+ "miary": [
+  {
+   "n": "największe względem typowych",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "zróżnicowanie zagęszczenia",
+   "cel": ">",
+   "prog": 0.6
+  },
+  {
+   "n": "kamieni na metr kwadratowy"
+  },
+  {
+   "n": "największy promień",
+   "j": "cm"
+  }
+ ],
+ "warianty": {
+  "równa siatka półkul": [
+   1.01,
+   0.2666,
+   4.771,
+   8.236
+  ],
+  "przepis": [
+   5.515,
+   0.8616,
+   26.69,
+   37.14
+  ]
+ },
+ "skrot": "4ecea500a8",
+ "ok": true
+}

@@ -1,0 +1,6 @@
+// Jęzory piasku zsuwające się po stoku zawietrznym: wąskie, z grubszym czołem, ruszają co kilkanaście sekund, zastygają i zostają na stoku.
+export const OSYP = `
+// s – metry w dół stoku od grani, y – metry wzdłuż grani, dl – długość stoku, t – sekundy; zwraca (grubość w m, świeżość 0…1)
+vec2 osyp(float s, float y, float dl, float t){ if(s<0.||s>dl) return vec2(0); vec2 o=vec2(0); for(int k=0;k<3;k++){ float fk=float(k), c=1.25, yy=y+fk*.42+1.5*szum(vec2(y*.23+fk*5.,fk))+.6*szum(vec2(y*.71,fk*3.+2.))+.20*sin(s*.7+fk*2.1)+.07*szum(vec2(s*1.9,y*.9+fk*7.)), i=floor(yy/c); vec3 r=los3(vec2(i,fk*31.)); float T=19.+9.*r.x, tt=t/T+r.y*7., n=floor(tt), a=(tt-n)*T; vec3 q=los3(vec2(i+n*57.,fk*31.+9.)); if(q.x>.78) continue; float s0=1.8*q.y*q.y, L=min(3.+5.5*q.z,dl*.92-s0), v=.38+.18*r.z, sf=s0+min(v*a,L), b=.24+.26*q.y, x=clamp((s-s0)/max(sf-s0,.05),0.,1.), cz=max((s-(sf-b*1.3))/(b*1.3),0.), sz=b*(.34+.66*x)*sqrt(max(1.-cz*cz,0.)), d=(yy/c-i-.5)*c, u=abs(d)/max(sz,.01), m=(1.-smoothstep(.55,1.,u))*step(s0,s)*step(s,sf)*smoothstep(0.,.4,s-s0+.1);
+  float zan=1.-smoothstep(T-4.,T,a), brzeg=.75+.35*smoothstep(.3,.7,u); vec2 w=vec2(.055*(.35+.75*x*x)*brzeg,1.)*m*zan; o=max(o,w); } return o; }
+`;

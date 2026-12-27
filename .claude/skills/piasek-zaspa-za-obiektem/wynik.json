@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek układa się za obiektem w klin i wymywa rów z przodu, czy tylko robi kopiec dookoła?",
+ "miary": [
+  {
+   "n": "zasięg zaspy za obiektem względem zasięgu przed nim",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.8
+  },
+  {
+   "n": "głębokość rowu z przodu względem połowy szerokości",
+   "j": "%",
+   "cel": ">",
+   "prog": 15
+  },
+  {
+   "n": "długość zaspy w szerokościach obiektu",
+   "j": "×",
+   "cel": ">",
+   "prog": 2.2
+  },
+  {
+   "n": "najstromsza ściana",
+   "j": "°",
+   "cel": "<",
+   "prog": 37
+  }
+ ],
+ "warianty": {
+  "okrągły kopiec": [
+   0.9912,
+   0,
+   1.12,
+   16.1
+  ],
+  "przepis": [
+   1.889,
+   26.72,
+   3.06,
+   32.8
+  ]
+ },
+ "skrot": "afa56c97f8",
+ "ok": true
+}
