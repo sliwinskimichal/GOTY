@@ -1,0 +1,49 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Które ustawienia są naprawdę potrzebne i jak szybko gracz znajdzie to, którego szuka?",
+ "miary": [
+  {
+   "n": "skargi bez odpowiedzi na ekranie i w samej grze",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "czytanie, zanim gracz trafi na swoją opcję",
+   "j": "s",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "treść poza ekranem na najgorszym z trzech ekranów",
+   "j": "px",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "opcji"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   17.5,
+   2.372,
+   0,
+   6
+  ],
+  "wszystko, co się da": [
+   0,
+   6.946,
+   504,
+   16
+  ],
+  "przepis": [
+   0,
+   1.186,
+   0,
+   5
+  ]
+ },
+ "skrot": "932d0f576a",
+ "ok": true
+}

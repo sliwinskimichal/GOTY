@@ -1,0 +1,49 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile dotknięć ekranu tytułowego naprawdę zaczyna grę, bez pomyłek przy małych przyciskach i z działającym dźwiękiem?",
+ "miary": [
+  {
+   "n": "dotknięcia bez skutku (w przycisk, w przycisk przed końcem ładowania, w obraz, tam gdzie leży kciuk)",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "gra rusza, choć palec celował w Ustawienia lub Sterowanie",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "przy pierwszym dotknięciu wolno włączyć dźwięk (100 = tak)",
+   "cel": ">",
+   "prog": 99
+  },
+  {
+   "n": "nietrafione Ustawienia i Sterowanie",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   76.25,
+   5,
+   100,
+   6.25
+  ],
+  "cały ekran od przyłożenia": [
+   25,
+   100,
+   0,
+   6.25
+  ],
+  "przepis": [
+   0.625,
+   0,
+   100,
+   0
+  ]
+ },
+ "skrot": "94c38d83e1",
+ "ok": true
+}

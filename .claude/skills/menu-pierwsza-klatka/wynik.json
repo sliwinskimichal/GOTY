@@ -1,0 +1,50 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Po ilu sekundach od otwarcia widać gotowy, ładny obraz i czy zamiana na żywą scenę jest niewidoczna?",
+ "miary": [
+  {
+   "n": "obraz tytułowy na ekranie, łącze 10 Mb/s",
+   "j": "s",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "to samo na słabym łączu 1,6 Mb/s",
+   "j": "s",
+   "cel": "<",
+   "prog": 2.5
+  },
+  {
+   "n": "cokolwiek na ekranie, słabe łącze",
+   "j": "s"
+  },
+  {
+   "n": "postać przeskakuje przy zamianie na żywą scenę",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   8.436,
+   11.49,
+   2.376,
+   null
+  ],
+  "obraz w danych gry": [
+   0.6813,
+   3.853,
+   2.386,
+   44.5
+  ],
+  "przepis": [
+   0.1055,
+   0.3808,
+   0.3808,
+   0.0757
+  ]
+ },
+ "skrot": "6b72452b89",
+ "ok": true
+}

@@ -1,0 +1,58 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile gracz musi przeczytać, żeby wiedzieć, jak mu poszło, i ruszyć od nowa?",
+ "miary": [
+  {
+   "n": "słów i liczb na ekranie",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "czas czytania",
+   "j": "s"
+  },
+  {
+   "n": "treść poza ekranem na najgorszym z trzech ekranów",
+   "j": "px",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "od nasady kciuka do przycisku „jeszcze raz”",
+   "j": "mm",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "najgorszy kontrast (przeliczony na próg 4,5)",
+   "j": ":1",
+   "cel": ">",
+   "prog": 4.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   37,
+   12.94,
+   7.156,
+   45.78,
+   9.427
+  ],
+  "tabela na przyciemnionym tle": [
+   33,
+   11.57,
+   10,
+   70.8,
+   4.221
+  ],
+  "przepis": [
+   9,
+   3.337,
+   0,
+   13.92,
+   10.8
+  ]
+ },
+ "skrot": "31ddf4d4bd",
+ "ok": true
+}

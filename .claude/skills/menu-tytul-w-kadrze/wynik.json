@@ -1,0 +1,50 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Gdzie i jak duży ma być tytuł, żeby był czytelny na każdym kadrze, nawet w miniaturze zrzutu, i nie zasłaniał postaci?",
+ "miary": [
+  {
+   "n": "najgorszy kontrast na czterech kadrach i w kołysaniu",
+   "j": ":1",
+   "cel": ">",
+   "prog": 4.5
+  },
+  {
+   "n": "najmniejsza miniatura telefonu, na której tytuł da się odczytać",
+   "j": "px szerokości",
+   "cel": "<",
+   "prog": 60
+  },
+  {
+   "n": "zasłonięta postać",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "szerokość tytułu w pionowym kadrze",
+   "j": "% ekranu"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   3.488,
+   49.03,
+   0,
+   65.09
+  ],
+  "duży na środku": [
+   1.398,
+   36.27,
+   63.71,
+   87.98
+  ],
+  "przepis": [
+   5.436,
+   43.99,
+   0.5714,
+   72.57
+  ]
+ },
+ "skrot": "cf9473fdb3",
+ "ok": true
+}

@@ -194,3 +194,21 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 **Tkaniny.** Pełna symulacja tylko dla szala na zbliżeniu i w grze przy jeźdźcu. Proporce, pasażerowie i dalecy jeźdźcy: wstążka z fal. Duży sztandar we Wrotach: nagranie 12 KB. Trawy, lampiony i drobne ozdoby kołysze karta graficzna.
 
 **Małe i dalekie postacie** dostają pozy przesadzone, tym mocniej, im są mniejsze (do 1,9 raza przy 27 pikselach).
+
+## Menu i ekrany (po 12 próbach)
+
+**Kolejność w pliku.** Na początku mały obraz jeźdźca i napis „Przed burzą” jako ścieżka, potem reszta. Kroje pisma na końcu pliku, a nie w stylu przed treścią.
+
+**Tytuł.** Napis w miejscu policzonym z kadru, nie w rogu. Linia z rekordem na ciemniejszym tle, bo dziś ma kontrast 3,4. Grę zaczyna cały ekran, a małe przyciski mają 14 px zapasu.
+
+**Start.** Bez cięcia i bez czarnego ekranu, ster po 1,2 s zamiast 2,6. Pasek ładowania korzysta z czasów poprzedniego uruchomienia.
+
+**Pauza.** Scena zostaje widoczna. „Jedź dalej” na dole, na całą szerokość, „Zakończ” daleko od niego. Powrót: gra stoi, aż palec wróci na ster, najwyżej 3 s, potem rozpędza się przez 0,55 s.
+
+**Upadek.** Bez panelu. Gra co sekundę pamięta bezpieczną chwilę i wraca do ostatniej, około 2–3 s przed przeszkodą, a nie na początek aktu. Decyzja, ile to ma kosztować (punkty, bliższa burza), należy do etapu zasad.
+
+**Wynik.** Jedna liczba, jedno zdanie, „Jeszcze raz”. Osiem wierszy tabeli pod „Szczegóły”.
+
+**Ustawienia.** Wstrząsy i błyski (jedna opcja, wartość z systemu), ster, dźwięk, muzyka, wibracje. Czułości steru dziś nie ma, a gracze o nią proszą. Jakość obrazu schodzi z pierwszego miejsca, bo nikt o nią nie pytał. Czy w ogóle zostaje, rozstrzygnie próba wyboru jakości.
+
+**Wszystkie opcje** mają nazwane wartości i haczyk przy wybranej, bez samych gałek.

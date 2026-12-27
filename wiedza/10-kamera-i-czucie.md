@@ -96,3 +96,8 @@ Większość liczb zebrał projekt `m4bwav/game-juice` (MIT) z książek i wykł
 - Nigdy nie wygładzać położenia w świecie. Filtr na poruszającym się obiekcie spóźnia się o prędkość podzieloną przez tempo (3,2 m przy pełnym zjeździe). Wygładza się tylko mały odstęp od ciała.
 - Kąt widzenia rośnie z prędkością, a przechył to dziesiąta część przechyłu postaci.
 - Krótkie opuszczenie wzroku przy przyspieszaniu, najwyżej 0,06 rad, z powrotem do zera przy stałej prędkości.
+
+## Mdłości od kamery (Hacker News, policzone ręcznie) **[Z]**
+
+- 15 z 1320 osób pod 27 grami 3D napisało, że robi im się niedobrze. Jedenaście z nich w jednej grze, w której kamera najpierw spóźnia się za graczem, a potem doskakuje. Pozostałe skargi dotyczą nagłych skrętów o 90°.
+- To więcej skarg niż na czułość steru, dźwięk i pełny ekran razem. Kamera bez skoków jest ważniejsza niż jakakolwiek opcja w ustawieniach.

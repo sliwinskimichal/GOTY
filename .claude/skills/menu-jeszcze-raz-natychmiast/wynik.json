@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Po upadku gracz chce grać dalej. Ile czasu mu zabieramy i czy wraca tam, gdzie był?",
+ "miary": [
+  {
+   "n": "od upadku do steru, gdy gracz od razu stuka",
+   "j": "s",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "od upadku do powrotu w to samo miejsce trasy",
+   "j": "s",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "przyczyna widoczna, zanim obraz się zmieni",
+   "j": "s",
+   "cel": ">",
+   "prog": 0.4
+  },
+  {
+   "n": "druga próba bota bez błędów udana",
+   "j": "%",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "zapis jednej chwili",
+   "j": "ms"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   3.59,
+   32.43,
+   2.7,
+   100,
+   0
+  ],
+  "natychmiast od początku aktu": [
+   0.25,
+   29.09,
+   0.25,
+   100,
+   0
+  ],
+  "przepis": [
+   0.8,
+   7.045,
+   0.7,
+   100,
+   0.1007
+  ]
+ },
+ "skrot": "735369f47e",
+ "ok": true
+}

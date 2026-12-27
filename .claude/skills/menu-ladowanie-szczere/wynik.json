@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Skąd pasek ma wiedzieć, ile zostało, i co zrobić, żeby nie stał, gdy kod jest zablokowany?",
+ "miary": [
+  {
+   "n": "średnie odstępstwo paska od prawdziwego upływu czasu",
+   "j": "pkt proc.",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "najdłuższy bezruch paska",
+   "j": "s",
+   "cel": "<",
+   "prog": 0.6
+  },
+  {
+   "n": "skok na samym końcu",
+   "j": "pkt proc."
+  },
+  {
+   "n": "odstępstwo przy pierwszym wczytaniu, bez pamięci",
+   "j": "pkt proc."
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   18.5,
+   3.825,
+   2.913,
+   18.5
+  ],
+  "udawany postęp": [
+   16.29,
+   3.742,
+   62.14,
+   16.29
+  ],
+  "przepis": [
+   2.211,
+   0.2624,
+   5.097,
+   9.496
+  ]
+ },
+ "skrot": "240d7d1205",
+ "ok": true
+}

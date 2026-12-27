@@ -1,0 +1,49 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak ułożyć pauzę, żeby dało się wrócić do jazdy jednym ruchem kciuka i nie zgubić tego, co działo się na ekranie?",
+ "miary": [
+  {
+   "n": "od nasady kciuka do „Jedź dalej” na najgorszym ekranie",
+   "j": "mm",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "zatrzymana scena widoczna bez zmian",
+   "j": "% ekranu",
+   "cel": ">",
+   "prog": 40
+  },
+  {
+   "n": "palec w pośpiechu kończy przejazd zamiast trafić w sąsiada",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "przycisków na ekranie"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   82.23,
+   3.325,
+   2.282,
+   5
+  ],
+  "lista na środku, czarne tło": [
+   80.5,
+   0.03952,
+   3.89,
+   5
+  ],
+  "przepis": [
+   10.32,
+   58.59,
+   0.0001534,
+   4
+  ]
+ },
+ "skrot": "fb3b7d5418",
+ "ok": true
+}

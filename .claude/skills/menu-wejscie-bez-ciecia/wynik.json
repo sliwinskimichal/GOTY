@@ -1,0 +1,57 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak przejść z tytułu do jazdy bez cięcia i oddać ster wcześniej, nie kręcąc kamerą za szybko?",
+ "miary": [
+  {
+   "n": "czas od dotknięcia do działającego steru",
+   "j": "s",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "największy skok kierunku patrzenia między klatkami",
+   "j": "°",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "najszybszy obrót kamery",
+   "j": "°/s",
+   "cel": "<",
+   "prog": 130
+  },
+  {
+   "n": "czas z postacią poza kadrem",
+   "j": "% wejścia"
+  },
+  {
+   "n": "kamera dojechała na miejsce",
+   "j": "s"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   2.608,
+   0.8096,
+   97.15,
+   0,
+   3.942
+  ],
+  "ściemnienie i cięcie": [
+   0.725,
+   151.3,
+   null,
+   0,
+   0.3333
+  ],
+  "przepis": [
+   1.208,
+   0.8617,
+   103.4,
+   0,
+   1.933
+  ]
+ },
+ "skrot": "d54e6bd2af",
+ "ok": true
+}

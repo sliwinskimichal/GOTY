@@ -16,29 +16,25 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 180, odrzucone po próbie 3, zostało 415 z 598.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 192, odrzucone po próbie 3, zostało 403 z 598.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Menu i ekrany
 
-- [ ] **tytul-w-kadrze**: napis zajmuje miejsce zaplanowane w kompozycji
-- [ ] **znak-gry**: własny krój i znak czytelny w miniaturze
-- [ ] **start-jednym-dotknieciem**: od otwarcia do ruchu jedno dotknięcie
-- [ ] **wejscie-bez-ciecia**: menu przechodzi w grę jednym ruchem kamery
-- [ ] **pierwsza-klatka**: coś ładnego widać, zanim wczyta się reszta
-- [ ] **ladowanie-szczere**: postęp, który nie kłamie
-- [ ] **pauza**: zatrzymanie, które nie karze
-- [ ] **powrot-z-odliczaniem**: trzy sekundy na przygotowanie
-- [ ] **ekran-wyniku**: jedna liczba, jeden rekord, jeden przycisk
-- [ ] **jeszcze-raz-natychmiast**: od porażki do gry poniżej sekundy
-- [ ] **ustawienia-minimum**: tylko te opcje, których ktoś szuka
-- [ ] **stan-opcji-widoczny**: zawsze widać, co jest włączone
+- [ ] **wybor-jakosci**: poziomy grafiki zrozumiałe bez technicznych nazw
+- [ ] **kroj-i-hierarchia**: trzy wielkości pisma i nic więcej
+- [ ] **ruch-w-menu**: menu żyje, ale nie odciąga od przycisku
+- [ ] **przejscia-ekranow**: ekrany wynikają z siebie
+- [ ] **tworcy-i-licencje**: autorzy cudzych zasobów podpisani w grze
+- [ ] **gest-wstecz**: systemowe „wstecz” działa jak w aplikacji
+- [ ] **powrot-z-tla**: gra wraca dokładnie tam, gdzie była
+- [ ] **jezyk-i-teksty**: krótkie teksty w jednym miejscu, gotowe do tłumaczenia
 
 Do przeczytania: https://www.gamedeveloper.com/design/first-five-minutes-how-tutorials-make-or-break-your-social-game; https://www.pocketgamer.biz/first-impressions-count-creating-the-ultimate-first-time-user-experience/; github op7418/guizang-game-skill (tylko pomysły)
 
 
 ### Kolejka
 
-Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Menu i ekrany (8, 1 etap) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -51,7 +47,7 @@ Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsz
 | Postać: jeździec | 25 | 22 | 3 | 0 | 0 | 17 | 08 |
 | Stworzenie: czerw | 26 | 26 | 0 | 0 | 0 | 19 | 08 |
 | Animacja | 20 | 20 | 0 | 0 | 0 | 8 | 08 |
-| Menu i ekrany | 20 | 0 | 0 | 0 | 20 | 0 | 14 |
+| Menu i ekrany | 20 | 12 | 0 | 0 | 8 | 0 | 14 |
 | Interfejs w czasie gry | 25 | 0 | 0 | 0 | 25 | 0 | 14 |
 | Pierwsze minuty | 10 | 0 | 0 | 0 | 10 | 0 | 09, 14 |
 | Teren i wydmy | 17 | 0 | 0 | 0 | 17 | 0 | 04 |

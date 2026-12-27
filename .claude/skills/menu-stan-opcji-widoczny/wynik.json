@@ -1,0 +1,47 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy jednym spojrzeniem widać, która opcja jest włączona, także bez barw?",
+ "miary": [
+  {
+   "n": "niezależne znaki stanu (miejsce, wypełnienie, nazwa stanu, haczyk)",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "wysokość wiersza, przy której stan widać kątem oka",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "to samo bez odróżniania czerwieni od zieleni",
+   "j": "px CSS"
+  },
+  {
+   "n": "to samo w szarości",
+   "j": "px CSS"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   2,
+   8.937,
+   8.937,
+   8.937
+  ],
+  "napis zmieniający treść": [
+   0,
+   31.81,
+   31.81,
+   31.81
+  ],
+  "przepis": [
+   4,
+   4.173,
+   4.173,
+   4.173
+  ]
+ },
+ "skrot": "9695a79545",
+ "ok": true
+}

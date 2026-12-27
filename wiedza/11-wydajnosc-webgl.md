@@ -122,3 +122,11 @@ Licencja kodu nie pozwala go kopiować, więc tu są tylko reguły i progi.
 - Drugi stopień ratunku, gdy piksele są już na podłodze: po kolei gasić efekty. Najpierw ślady na podłożu i cienie kontaktowe, potem liczbę świateł. Efekty wracają **przed** rozdzielczością.
 - Dziennik na urządzeniu: histogram czasów klatek z całej próby (50., 95. i 99. percentyl), końcowa skala i nazwa układu graficznego, z przyciskiem „kopiuj”. Nic nie jest wysyłane, a testujący może przesłać liczby zamiast wrażenia „tnie”.
 - Test długiej gry: 16 minut nieśmiertelnego gracza w niekończącej się walce i porównanie rozmiaru wszystkiego, co świat przechowuje, w pierwszej i ostatniej tercji. Łapie wycieki, których nie widać w krótkich próbach.
+
+## Droga od otwarcia pliku do pierwszego obrazu **[Z]**
+
+- Plik gry ma 715 KB, z czego 444 KB to kroje pisma zapisane w stylu przed `<body>`. Przeglądarka nie pokaże niczego, dopóki ich nie pobierze: 2,4 s czerni przy łączu 1,6 Mb/s.
+- Kolejność bajtów jest ważniejsza niż ich liczba. Mały obraz i napis zapisany jako ścieżka (2,5 KB zamiast kroju 221 KB) na początku pliku dają pierwszy obraz po 0,11 s przy 10 Mb/s i 0,38 s przy 1,6 Mb/s. Dziś 8,4 i 11,5 s.
+- Pasek postępu liczony według kroków dochodzi do 97% po jednej trzeciej czasu, a potem stoi do 3,8 s. Pasek oparty na zapamiętanych czasach poprzedniego ładowania myli się o 2 punkty zamiast 18.
+- Animacja `transform` z CSS albo WAAPI płynie także wtedy, gdy wątek główny stoi (87 klatek w czasie blokady 1,5 s). Ta sama zmiana z JavaScriptu stoi.
+- Pierwsze użycie dźwięku go dekoduje, a pierwsza cząsteczka kompiluje swój shader. Autorzy gier z forum wskazują to jako przyczynę zacięć w pierwszej minucie, więc wszystko trzeba wywołać raz przed startem. **[K]**

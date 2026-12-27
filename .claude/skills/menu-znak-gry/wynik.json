@@ -1,0 +1,44 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jaki znak poznasz kątem oka wśród innych ikon, gdy ma tylko kilkanaście pikseli?",
+ "miary": [
+  {
+   "n": "najmniejsza ikona rozpoznawana w 80% bez pomyłek",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 24
+  },
+  {
+   "n": "to samo w jednej barwie na zdjęciu",
+   "j": "px CSS"
+  },
+  {
+   "n": "waga ikony",
+   "j": "B"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   16.29,
+   6.226,
+   60270
+  ],
+  "litera P": [
+   20.33,
+   10.84,
+   2916
+  ],
+  "kadr na pelerynie": [
+   11.68,
+   6.226,
+   58680
+  ],
+  "przepis": [
+   11.68,
+   8.685,
+   557
+  ]
+ },
+ "skrot": "04f9a0c474",
+ "ok": true
+}

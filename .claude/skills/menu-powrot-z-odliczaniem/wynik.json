@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak wznowić grę, żeby pauza nie kończyła się zderzeniem, ale też nie kazała czekać?",
+ "miary": [
+  {
+   "n": "uderzenia w 4 s po pauzie ponad to, co i tak by się zdarzyło",
+   "j": "pkt proc.",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "od zamknięcia menu do pełnego tempa",
+   "j": "s",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "wciśnięcia z menu, które przechodzą do gry"
+  },
+  {
+   "n": "to samo u początkującego gracza (opóźnienie 0,22 s)",
+   "j": "pkt proc."
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   8.75,
+   0.01667,
+   1,
+   5.625
+  ],
+  "odliczanie 3, 2, 1": [
+   6.25,
+   3.033,
+   1,
+   5.625
+  ],
+  "odliczanie, które przyjmuje trzymane przyciski": [
+   0,
+   3.033,
+   1,
+   0
+  ],
+  "od razu, ale gra trzyma ster za gracza": [
+   10.63,
+   0.01667,
+   1,
+   6.875
+  ],
+  "przepis": [
+   0,
+   1.592,
+   0,
+   0.625
+  ]
+ },
+ "skrot": "424dc6a99c",
+ "ok": true
+}

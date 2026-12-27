@@ -46,3 +46,53 @@
 - Przyciski znikają po użyciu myszy, klawiatury albo pada.
 - iPhone nie ma pełnego ekranu w karcie. Zamiast przycisku pokazać krótką podpowiedź „dodaj do ekranu początkowego” i mieć plik manifestu.
 - Blokada obrotu działa tylko w pełnym ekranie i nie wszędzie, więc gra musi przeżyć obrót.
+
+## Menu jako część gry (rozmowy, wykłady, artykuły)
+
+- Menu to pierwszy rozdział. W „Mega Man X” wybór zatwierdza strzał bohatera, w „Dragon Age: Inquisition” nowa gra wysadza samo menu, w „Chest Quest” kamera odrywa się od menu i leci w tunel. (Pears 2016) **[K]**
+- Cięcia i wygaszanie między menu a grą dezorientują. „Lost Odyssey” pokazuje menu wewnątrz ruchu kamery, a Rockstar przestał ściemniać obraz między sceną a grą. (Koncewicz 2010, GamesBeat) **[K]**
+- Tablice z logo trwają: w „Dishonored” i „Borderlands 2” do gry dochodzi się po około 40 s, w „Volgarr the Viking” po 5 s. Loga należą do napisów końcowych. (2016) **[K]**
+- Pierwsze uruchomienie bez warstw menu. W „Limbo” wystarczy jedno wciśnięcie. (Lovato 2015) **[K]**
+- Przy ładowaniu dłuższym niż 4 s potrzebny jest wskaźnik postępu. Bez porad i bez urywanych zdań. Pięć sekund bez reakcji po „Nowa gra” wszyscy testujący uznali za awarię. (2009, 2021) **[K]**
+- Ekran wyniku, który opóźnia następny mecz, gracze opuszczają. (152 osoby w 16 meczach „Overwatch”, 2018) **[K]**
+- Pole uwagi: na skraju wzroku działa jasność i duży kształt, a nie szczegół. Kolejność spostrzegania: kształt, barwa, treść. Najwyżej 7 pozycji i 3 poziomy w głąb, margines 10%, najwyżej dwa kroje, 60–120 znaków w wierszu, 40% zapasu na tłumaczenia. Dźwięk to połowa wrażenia z interfejsu. (Younas, GDC 2018) **[K]**
+- Gracze, którzy skończyli „Prince of Persia: The Lost Crown”: poziom domyślny 44%, łatwy 19%, własny 19%, trudny 15%, bardzo trudny 3%. Niedoskonałe ułatwienie jest lepsze niż żadne. (Boutin, GDC 2025) **[K]**
+- Największa skarga na dostępność to nieczytelny tekst. Ustawienia, których nie da się użyć, nie istnieją, a najważniejsze mają być dostępne przed startem. (Stevens, GDC Summer 2020) **[K]**
+
+## Menu „Przed burzą” w liczbach **[Z]**
+
+- Jedyny napis poniżej progu to rekord na tytule: kontrast 3,4 zamiast 4,5. Panele mają powyżej 8.
+- Do przeczytania: tytuł 7 s, pauza 4 s, ustawienia 7,5 s, upadek 7 s, wynik 13 s (37 słów).
+- Od nasady kciuka: „Jedź dalej” 82 mm, a „Zakończ przejazd” jest najbliżej. Po zmianie układu 10 mm.
+- Ekran tytułowy: grę zaczyna 6% powierzchni. Steruje się po 2,6 s od startu, a można po 1,2 s.
+- Po pauzie gra rusza natychmiast. Kosztuje to 8,8% dodatkowych zderzeń w 160 próbach. Gdy gra czeka na palec i pamięta trzymane przyciski, 0%.
+- Po upadku ster wraca po 3,6 s, ale do miejsca upadku trzeba jechać 32 s, bo gra cofa na początek aktu. Pamięć chwil skraca to do 7 s.
+- Napis zmieniający treść („Włącz”, „Wyłącz”) wymaga czterokrotnie większego wiersza niż zwykły przełącznik, żeby oko odróżniło stan.
+
+## O co proszą gracze gier 3D w przeglądarce (policzone ręcznie) **[Z]**
+
+27 wątków Hacker News, 1953 komentarze, 1320 osób. Liczba osób, z błędem jednej lub dwóch:
+
+| Skarga albo prośba | Osób |
+|---|---|
+| klawisze: inny układ liter (9), własne klawisze (7) | 16 |
+| mdłości i zawroty głowy, z tego 11 w jednej grze z kamerą, która się spóźnia, a potem skacze | 15 |
+| zacinanie się obrazu | około 14 |
+| za czuły albo za tępy ster | 7 |
+| pełny ekran i ekran poziomy | 5 |
+| odwrócona oś | 3 |
+| głośność, natrętna muzyka | 2 |
+| cofnięcie po porażce w miejscu porażki | 2 |
+| wybór jakości grafiki | 0 |
+
+- Automatyczne liczenie słów myliło się w połowie trafień, dlatego każde zdanie zostało przeczytane.
+- To głównie komputery i ludzie techniczni. Na telefonie prośba o klawisze znika, a zostają ster, mdłości i zacinanie.
+
+## Dotyk w liczbach
+
+- Bez istotnej różnicy w błędach od 9,6 mm przy pojedynczym celu i 7,7 mm przy serii. (Parhi 2006) **[S]**
+- 120 milionów dotknięć z 91 tysięcy instalacji: poprawka na stałe przesunięcie palca usuwa 7,8% błędów. (Henze 2011) **[S]**
+- 49% ludzi trzyma telefon jedną ręką, 36% podpiera drugą, 15% używa obu kciuków. Bez wysiłku sięga się około jednej trzeciej ekranu, na dole. (Hoober 2013) **[S]**
+- Model używany w próbach: rozrzut palca 1,9 mm w spokoju i 2,8 mm w pośpiechu, 1 px CSS = 0,165 mm. To założenie zgodne z powyższym, a nie pomiar. **[Z]**
+- `pointerdown` nie pozwala włączyć dźwięku, `pointerup` pozwala. Test automatyczny sam daje takie pozwolenie na 5 s, więc trzeba odczekać. **[Z]**
+- Czytanie po polsku: 173–176 słów na minutę, czyli około 345 ms na słowo. (Moździerz) **[S]**

@@ -56,10 +56,10 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 121 linii. **13** Uczenie i pomoc · **19** Zagrożenia · **26** Biegacze · **32** Testy z ludźmi (Steve Bromley) z notatek z wykładu · **38** Pierwsze sekundy · **44** Co gracze chwalą i co karzą · **65** Przepływ jako drogowskaz · **69** Rytm biegacza z klocków · **85** Mieszanka ręcznej roboty i losowania · **92** Prowadzenie bez strzałek · **97** Miara zabawy w dziesięciu punktach · **113** Test na trzech obcych osobach
 
 **[10 Kamera i czucie gry: liczby](10-kamera-i-czucie.md)**: Kamera, reakcja, wstrząs, stop-klatka: konkretne liczby.\
-99 linii. **5** Reakcja · **11** Uderzenie · **26** Kamera · **34** Poczucie prędkości · **40** Sterowanie na telefonie · **47** Trzy stopnie odpowiedzi · **60** Kontakt z terenem przy szybkiej jeździe · **68** Kamera za plecami: częste błędy i naprawy · **78** Co wysusza grę · **85** Wstrząs od wybuchu · **91** Kamera z tyłu na stoku
+104 linie. **5** Reakcja · **11** Uderzenie · **26** Kamera · **34** Poczucie prędkości · **40** Sterowanie na telefonie · **47** Trzy stopnie odpowiedzi · **60** Kontakt z terenem przy szybkiej jeździe · **68** Kamera za plecami: częste błędy i naprawy · **78** Co wysusza grę · **85** Wstrząs od wybuchu · **91** Kamera z tyłu na stoku · **100** Mdłości od kamery
 
 **[11 Wydajność: WebGL2 i telefon](11-wydajnosc-webgl.md)**: Telefon, budżet klatki, skalowanie obrazu, pułapki WebGL2.\
-125 linii. **3** Ostrość na telefonie · **10** Kafelkowe układy graficzne · **16** Automatyczna jakość · **25** Pułapki · **38** Budżety i upraszczanie z cudzych pomiarów · **48** Pomiary i pułapki z cudzych gier · **62** Silnik pod telefon od zera · **72** Telefony w liczbach · **81** Cztery pułapki telefonów z jednej dużej strony · **96** Światło z pieca w przeglądarce · **107** Rozdzielczość i równe tempo jako jeden układ
+133 linie. **3** Ostrość na telefonie · **10** Kafelkowe układy graficzne · **16** Automatyczna jakość · **25** Pułapki · **38** Budżety i upraszczanie z cudzych pomiarów · **48** Pomiary i pułapki z cudzych gier · **62** Silnik pod telefon od zera · **72** Telefony w liczbach · **81** Cztery pułapki telefonów z jednej dużej strony · **96** Światło z pieca w przeglądarce · **107** Rozdzielczość i równe tempo jako jeden układ · **126** Droga od otwarcia pliku do pierwszego obrazu
 
 **[12 Diagnoza obrazu: co jest nie tak i czym to naprawić](12-diagnoza-obrazu.md)**: Objaw i przyczyna, dopasowanie do wzorca, szarpanie, wiarygodny pomiar.\
 99 linii. **5** Zasada kolejności · **13** Tabela objawów · **26** Dopasowanie do obrazu wzorcowego · **35** Polowanie na usterkę · **52** Szarpanie ruchu · **60** Pomiar szybkości, któremu można wierzyć · **67** Zanim powiesz „nic się nie zmieniło” · **73** Cztery liczby, które łapią płaski kadr · **88** Wady, które wracały na 29 mapach jednej gry
@@ -68,7 +68,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 92 linie. **5** Szyny i głośność · **12** Muzyka, która reaguje · **18** Projektowanie efektu dźwiękowego · **23** Wiatr i jazda z samego szumu · **32** Journey: dźwięk, który opowiada · **42** Stworzenia i uderzenia · **50** Miks · **58** Muzyka i cisza · **64** Czego nauczyły próby · **77** Audyt dźwięku gry „Przed burzą”, wersja z grudnia 2026 · **89** Pomysł: pustynia śpiewa
 
 **[14 Interfejs i telefon](14-interfejs-i-telefon.md)**: Układ na telefonie, interfejs bez ramek, pierwsza klatka.\
-49 linii. **3** Układ na telefonie · **11** Interfejs, który nie wygląda jak interfejs · **20** Pierwsza klatka · **25** Skargi z telefonów · **33** Napisy na żywym obrazie · **42** Dotyk w grze z widokiem z oczu
+99 linii. **3** Układ na telefonie · **11** Interfejs, który nie wygląda jak interfejs · **20** Pierwsza klatka · **25** Skargi z telefonów · **33** Napisy na żywym obrazie · **42** Dotyk w grze z widokiem z oczu · **50** Menu jako część gry · **62** Menu „Przed burzą” w liczbach · **72** O co proszą gracze gier 3D w przeglądarce · **91** Dotyk w liczbach
 
 **[15 Frontlines w Robloksie: jak powstał i dlaczego działa na telefonie](15-frontlines-roblox.md)**: Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki.\
 118 linii. **7** Oś czasu · **27** Zespół i warsztat · **40** Praktyka widoczna w postach zespołu · **51** Wydajność według autorów · **57** Co wiadomo o silniku · **98** Co z tego brać do gry w przeglądarce · **112** Źródła
@@ -83,11 +83,11 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 142 linie. **9** Tabela: jedno spojrzenie · **25** Jak wybierać · **33** Jolt Physics · **43** meshoptimizer · **57** FastNoise Lite i FastNoise2 · **73** Effekseer · **85** Recast Navigation, recast-navigation-js, navcat · **93** ozz-animation · **100** Material Maker · **107** Terrain3D · **119** Voxel Tools · **130** Praca z agentem: antialgorithm, feature-dev, claude-md-management · **137** Czego nie udało się sprawdzić
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-221 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja
+234 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja · **222** Menu i ekrany
 
 ## Skille
 
-Łącznie 180 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 192 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
@@ -96,6 +96,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 - [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 22 z 25
 - [Stworzenie: czerw](../.claude/skills/dyrygent/regaly/stworzenie.md): 26 z 26
 - [Animacja](../.claude/skills/dyrygent/regaly/animacja.md): 20 z 20
+- [Menu i ekrany](../.claude/skills/dyrygent/regaly/menu.md): 12 z 20
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka: cudze zbiory
@@ -113,5 +114,5 @@ Leżą poza `.claude/skills/`, więc nic nie ładuje się samo. Zasady: [bibliot
 ## Decyzje o samej grze
 
 **[decyzje.md](../sandworm/studia/decyzje.md)**\
-197 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia · **153** Ruch i otoczenie czerwia · **171** Ruch
+215 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia · **153** Ruch i otoczenie czerwia · **171** Ruch · **198** Menu i ekrany
 <!-- auto: koniec -->
