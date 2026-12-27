@@ -167,3 +167,21 @@ Każdy element stał najpierw sam: zwykła wersja przeciw przepisowi, z miarą i
 - Trzy materiały zamiast jednego: nietknięty, zdeptany, mokry.
 - Piasek musi mieć powód: nawiany przez okno, zebrany pod ścianą, rozdeptany w przejściu. Bez powodu wygląda na rozsypany.
 - Podstawa obiektów łapie barwę piasku. To zmiękcza linię styku lepiej niż przezroczystość.
+
+## Skały: jak je robią studia i co wyszło w próbach
+
+**Skąd bierze się kształt [K]** (Skidmore, Gunfire Games; Von Berg; Zwikker; Vejzovic; forum three.js, 100 tys. skał)
+- Kolejność: bryła i skala, potem przesunięcie szumem komórkowym tylko w poziomie, potem cięcie na ławice, na końcu drobny szum. Przesuwanie wzdłuż normalnych rozmywa krawędzie.
+- Każdą ławicę skaluje się osobno o 0,8–1,2. To daje półki bez rzeźbienia.
+- Najpierw obrys, i to dobry z każdej strony. Dwie wielkie skały zakrywają 60% sceny, trzy średnie i trzy małe resztę. Duża skała ma więcej krzywizn i szczegółu niż mała.
+- Na całą scenę wystarcza 5–6 modeli po 500–5000 trójkątów z mocnym obrysem i dużymi spokojnymi płaszczyznami.
+- Sto tysięcy skał to osiem kształtów w czterech poziomach szczegółu. Odmiana sztuki: skala, spłaszczenie, obrót, kolor, wilgotność, chropowatość. Mapa cieni odświeżana co 4 metry ruchu kamery.
+
+**Co wyszło u nas [Z]**
+- Jedna lista ławic dla całego świata sprawia, że osobne skały pasują do siebie pasami.
+- Skała z samych ławic wygląda jak piramida schodkowa. Dopiero pionowe filary i żleby robią z niej ścianę.
+- Szczeliny mają odstępy zbliżone do grubości ławicy i kończą się na jej granicy. Bez tego wygląda to na losowe rysy.
+- Stożki gruzu pod ścianą i głazy, które stoczyły się najdalej, dają więcej prawdy niż kolejny szczegół na ścianie.
+- Ściana z pola ma 438 tys. trójkątów. Sama redukcja daje kolce. Działa podział ról: siatka niesie filary i półki (6 tys.), a jedna płytka 32 × 48 m, przyłożona według wysokości, niesie bloki i szczeliny wszystkich skał świata.
+- Pierwsza płytka z równymi blokami wyglądała jak mur z cegły. Trzeba zamknąć co trzecią szczelinę, część rozewrzeć i pochylić ściany bloków.
+- Lakier pustynny jest ciemny, a wiatr go zdziera: jasna strona nawietrzna, ciemna zawietrzna, zacieki pod półkami.

@@ -1,0 +1,58 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy sześć tysięcy trójkątów i wspólna płytka oddają ścianę, która ma ich pół miliona?",
+ "miary": [
+  {
+   "n": "inny rysunek krawędzi niż na wzorcu",
+   "j": "%",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "gładkie płaty bez rysunku (wzorzec: 1%)",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "odchyłka obrysu",
+   "j": "cm",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "trójkątów",
+   "cel": "<",
+   "prog": 8000
+  },
+  {
+   "n": "waga jednej skały po spakowaniu",
+   "j": "KB"
+  }
+ ],
+ "warianty": {
+  "samo odchudzenie": [
+   11.12,
+   11.72,
+   35.8,
+   20650,
+   79.74
+  ],
+  "gładka bryła z płytką kamienia": [
+   22.42,
+   21.91,
+   23.06,
+   6000,
+   26.43
+  ],
+  "przepis": [
+   6.245,
+   2.248,
+   20.99,
+   6000,
+   23.56
+  ]
+ },
+ "skrot": "dbc6321be8",
+ "ok": true
+}

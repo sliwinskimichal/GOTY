@@ -16,7 +16,7 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 110, odrzucone po próbie 0, zostało 485 z 595.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 111, odrzucone po próbie 0, zostało 485 z 596.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Postać: jeździec
 
@@ -47,7 +47,7 @@ Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacj
 | Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
 | Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
 | Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
-| Obiekty, skały, architektura | 38 | 38 | 0 | 0 | 0 | 0 | 05, 04 |
+| Obiekty, skały, architektura | 39 | 39 | 0 | 0 | 0 | 25 | 05, 04 |
 | Postać: jeździec | 25 | 0 | 0 | 0 | 25 | 0 | 08 |
 | Stworzenie: czerw | 26 | 0 | 0 | 0 | 26 | 0 | 08 |
 | Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |

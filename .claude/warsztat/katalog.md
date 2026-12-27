@@ -110,6 +110,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - zuzycie-od-przyczyny | 7,8 | brud i ubytki mają powód
 - zakopanie-w-piasku | 5,7 | obiekt wyrasta z ziemi, a nie na niej stoi
 - skan-do-gry | 3,7 | z darmowego skanu do lekkiej siatki
+- skala-do-gry | 7,10 | ściana skalna z mapą spękań zamiast setek tysięcy trójkątów
 - uproszczenie-siatki | 7,10 | mniej trójkątów przy tej samej sylwetce
 - mapa-cienia-i-normalnych | 7 | szczegół ze skanu wypalony do tekstury
 - pakowanie-siatek | 7,10 | modele w jednym pliku HTML

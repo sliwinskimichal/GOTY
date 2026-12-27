@@ -29,6 +29,7 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 05, 04.
 | [obiekty-zuzycie-od-przyczyny](../../obiekty-zuzycie-od-przyczyny/SKILL.md) | brud i ubytki mają powód | Treść, Uroda | starcie od strony wiatru względem osłoniętej (×): 1 → 62,4 |
 | [obiekty-zakopanie-w-piasku](../../obiekty-zakopanie-w-piasku/SKILL.md) | obiekt wyrasta z ziemi, a nie na niej stoi | Układ, Treść | rozpiętość linii styku (m): 0 → 2,1 |
 | [obiekty-skan-do-gry](../../obiekty-skan-do-gry/SKILL.md) | z darmowego skanu do lekkiej siatki | Wycinek, Treść | waga w pliku gry (KB): 12 160 → 183 |
+| [obiekty-skala-do-gry](../../obiekty-skala-do-gry/SKILL.md) | ściana skalna z mapą spękań zamiast setek tysięcy trójkątów | Treść, Stabilność | inny rysunek krawędzi niż na wzorcu (%): 11,1 → 6,2 |
 | [obiekty-uproszczenie-siatki](../../obiekty-uproszczenie-siatki/SKILL.md) | mniej trójkątów przy tej samej sylwetce | Treść, Stabilność | różnica obrysu przy 220 pikselach (%): 4,6 → 1,1 |
 | [obiekty-mapa-cienia-i-normalnych](../../obiekty-mapa-cienia-i-normalnych/SKILL.md) | szczegół ze skanu wypalony do tekstury | Treść | różnica obrazu od skanu w trzech światłach (%): 7,5 → 2,2 |
 | [obiekty-pakowanie-siatek](../../obiekty-pakowanie-siatek/SKILL.md) | modele w jednym pliku HTML | Treść, Stabilność | bajtów na trójkąt po deflate: 12,5 → 4,1 |

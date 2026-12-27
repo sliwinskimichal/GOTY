@@ -147,3 +147,36 @@ Obok reguł autor trzyma listę rzeczy, których **nie wolno zmieniać**, bo ju�
 - Barwa ma znaczenie i jest zarezerwowana. Jeden kolor należy tylko do wroga, drugi tylko do ocalałych.
 - Próg czytelności policzony z kamery: część, która ma **definiować sylwetkę**, musi mieć co najmniej 5 pikseli z odległości walki. Znak cieńszy niż 1,2 piksela albo rzadszy niż co 6 pikseli ginie.
 - Lampa pomocnicza ustawiona w środku modelu oszukiwała w każdym próbnym obrazie. Światło do oceny modelu ma stać tam, gdzie stoi w grze.
+
+## Obiekty w kadrze: czego nauczyły próby **[Z]**
+
+- **Skala to liczba części o znanej wielkości.** Zabawka powiększona pięć razy czyta się jako 27 m, budowla 120 m z prawdziwymi drzwiami, stopniami i oknami jako 123 m. Posąg bez podziałki to figurka: rzędy ciosów, schody i drzwi w cokole robią z niego gmach. Poniżej 40 m wysokości ciosy działają odwrotnie.
+- **Człowiek w każdym kadrze**, w którym wielkość ma znaczenie.
+- **Obrys przed szczegółem.** Portyk, kopuła i wieża mają prawie ten sam prostokątny obrys. Ratuje je dziura, wieża albo ułamany róg.
+- **Kopie zdradza sylwetka.** Obrót i skala zmieniają obrys o 3%, dopiero wkopanie, cokoły i uszkodzone odmiany dają 38%. Algorytm bez zasady kompozycji zostawi same kikuty: pierwsza i ostatnia para muszą stać całe.
+- **Kultura to kilka powtarzanych liczb:** pochylenie ściany, kształt otworu, zwieńczenie, pas, rytm. Dwa ludy rozpoznaje się po skosach i łukach, zanim widać kolor.
+- **Wielka rzecz rusza się wolno.** Dotyczy ognia, flag i olbrzymów. To darmowy znak skali.
+- **Ciepłe światło w chłodnym cieniu** i wzór gwiazd z ażurowej latarni to najmocniejszy tani efekt całego etapu. Biały ogień zabija kolor.
+- **Pionowy ekran** pokazuje około ±15 stopni. Co stoi szerzej, tego nie ma.
+- **Cała scena w cieniu jest płaska.** Jedna przerwa w ścianie, która rzuca plamę słońca pod nogi postaci, podnosi rozpiętość z 61 do 88.
+- **Złoto tylko w zagłębieniach** wygląda jak kamuflaż. Zaspy widać tylko w świetle bocznym.
+- **Historia bez słów:** ułamana głowa z pęknięciem, na wpół zasypana. Nie trzeba nic dopisywać.
+
+## Język otoczenia (Emilia Schatz, Naughty Dog) **[K]**
+
+- Gotowa grafika musi czytać się tak samo jak klocki. Jeśli po dołożeniu szczegółu gracz pyta „czy da się tam wejść”, szczegół jest zły.
+- Kształty mówią same: prostokąt to rzecz solidna i używalna, okrąg to spokój i tło, skos i szpic to zagrożenie albo „tu nie wejdziesz”.
+- Rzecz używalna niech będzie jedynym prostokątem wśród skosów.
+- Zostaw pas buforowy w liczbach. W Uncharted 4 półka do 3,5 m jest do złapania, więc nic nie ma krawędzi między 3,25 a 4 m. Stok do 35 stopni jest do przejścia, więc nic nie ma nachylenia 30–45 stopni.
+- Jedna drabina, po której nie da się wejść, psuje zaufanie do wszystkich drabin.
+- Zakaz musi być wiarygodny: postrzępiona krawędź, słabszy kontrast, zasłonięty obrys, a nie niewidzialna ściana.
+- Sprawdzaj własny poziom, grając „źle”.
+
+## Skala i cel wnętrz oraz budowli (Presley, Rife, Domjan, Sims, Pearce) **[K]**
+
+- Wielkość bierze się z porównania i śladu człowieka: schodów, poręczy, drobnych świateł przy podłodze. Światło pokazuje odległość.
+- Podłogi, ściany i sufity mają różną jasność. Bez tego przestrzeń się zlewa.
+- Bez funkcji nie ma szczegółu. Większość mapy jest prosta, szczegół skupia się przy drodze i celu.
+- Przy posągu pytaj: ile ma lat, kto go zrobił, z czego i jak zręcznie. Szczegóły pogrub, bo z daleka znikają.
+- Zestaw modułowy: długości w potęgach dwójki, uszkodzone odmiany dachu i podłogi, piasek tylko tam, gdzie mógł go nanieść wiatr. Wzór z natury: Kolmanskop w Namibii.
+- Cywilizację poznaje się po krótkiej liście powtórzeń i jednym kierunku (u Warhammera pion). Wszystkie czaszki to odmiany jednego modelu.

@@ -57,3 +57,29 @@ Wynik: 13 modeli z dwoma poziomami szczegółów, ok. 1,28 MB tekstu w pliku, ro
 - Maluje się **szkielet**: pień, okółki, opadające gałęzie, a igły i śnieg idą wzdłuż gałęzi. Rozrzucone kępki bez osi zawsze wyglądają jak mech.
 - Wiatr z kwadratem wysokości, a faza z rozmiaru, nie z położenia, bo przy przesuwaniu początku świata położenie skacze.
 - To samo podejście pasuje do dalekich wież, minaretów i kolumn.
+
+## Od skanu i pola odległości do gry: droga, która się sprawdziła **[Z]**
+
+1. **Rzeźba ze skanu** wygrywa z rzeźbą z pola odległości: twarz i fałdy są prawdziwe. Pole odległości zostaje dla skał, architektury, czaszki i wraku.
+2. **Odchudzenie do 5000 trójkątów**, dopiero potem nowa mapa z 84 dużych płatów. Automatyczna mapa skanu ma ponad 1500 płatów i prawie każdy wierzchołek leży na szwie.
+3. **Normalne w układzie płata**, a nie wierzchołka. Światło jest wtedy takie samo na każdym poziomie szczegółu i nawet 900–1600 trójkątów trzyma twarz z 17 metrów.
+4. **Wersja daleka na tej samej mapie.** Posąg: 25 KB bliska, 12 KB daleka, 146 KB mapa.
+5. **Pakowanie:** 4,1 bajta na trójkąt. Surowe tablice binarne pakują się gorzej niż tekst JSON (15,7 wobec 12,5), dopiero różnice między sąsiadami i kolejność wierzchołków robią różnicę.
+6. **Podmiana modelu:** odległość z błędu w pikselach, rozproszenie przez 0,3 s i jeden stały cień. Z 44% skaczących pikseli zostaje 0,5%.
+
+Mapa normalnych prawie dorównuje prawdziwej głębi w świetle bocznym (73 wobec 82%), ale w najgorszym świetle zawodzi (20 wobec 43%). Relief, który ma być widoczny zawsze, musi być w siatce.
+
+## Pułapki, które kosztowały najwięcej czasu przy obiektach **[Z]**
+
+- **Miara może kłamać.** „2% zmienionych pikseli” dostała ściana zamieniona w kolce. Dwa razy pomiar czytał obraz o innym rozmiarze, niż zakładał. Zanim uwierzysz liczbie, porównaj wzorzec z nim samym i z jego sąsiadem, a potem obejrzyj obraz.
+- **Pudełko siatki** zgadnięte z głowy obcina bryłę. Licz je z pola.
+- **Okruchy** po odchudzaniu wiszą w powietrzu. Usuwaj wyspy mniejsze niż 3% siatki.
+- **Przełomy kawałków** prześwitują przez linie cięcia. Rysuj je dopiero, gdy kawałek ruszy.
+- **Dwie siatki w mapie cieni** podczas podmiany robią plamy. Cień niech rzuca zawsze ta sama, lekka i cofnięta.
+- **Gałązka cieńsza niż piksel** migocze, a poszerzona robi z krzewu czarną kulę. Poszerzaj do piksela i o tyle samo zmniejszaj krycie.
+- **Tkanina na sinusie** rozciąga się o 42%. Zginaj nić o stałej długości, wtedy zostaje 1,6%.
+- **Drewno w kolorze piasku** znika. Musi być dwa, trzy razy ciemniejsze.
+
+## Rzuty tekstury bez UV (Inigo Quilez) **[K]**
+
+Dwa odczyty zamiast trzech („biplanar”): bierze się dwie osie najbardziej prostopadłe do powierzchni i pochodne liczone przed wyborem osi (`textureGrad`), inaczej na styku widać kreskę. Różnica odległości do dwóch najbliższych komórek nie jest odległością do granicy: prawdziwą daje rzut na symetralną w drugim przejściu.

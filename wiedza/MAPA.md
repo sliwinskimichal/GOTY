@@ -34,16 +34,16 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 180 linii. **3** Trzy drogi, od najdroższej do najtańszej · **9** Przepis A: chmury z szumu i mapy pogody · **20** Przepis B: chmura rzeźbiona z elipsoid · **35** Jak chmury mają wyglądać · **46** Burza i ściana pyłu · **53** Chmury z gradacją od warstwy do kłębu · **64** Chmury wypiekane na karcie graficznej w przeglądarce · **73** Błyskawica w chmurze i do ziemi · **85** Mgła jako jedno powietrze · **92** Chmury ze zdjęć zamiast z obliczeń · **100** Chmury z Horizona, trzy wykłady autora · **127** Superburza z Horizon Forbidden West · **136** Niebo w Ghost of Tsushima · **145** Mgła wysokościowa jednym wzorem · **152** Mgła w bryle widzenia · **163** Niebo z fotografii, które przechodzi z pory w porę · **176** Góry na horyzoncie z trzech wycinanek
 
 **[04 Piasek, teren i skały](04-piasek-teren-skaly.md)**: Wydmy, zmarszczki, brokat piasku, warstwy skał.\
-170 linii. **3** Piasek · **15** Skały · **24** Ślady, które żyją · **32** Skąd się bierze ruch piasku · **38** Składanie powierzchni sypkiej z kilku skal · **49** Kopanie w piasku na siatce · **57** Stos z tysięcy lekkich rzeczy · **64** Cieniowanie piasku pod światło · **74** Wydmy, które nie wyglądają jak sztruks · **81** Góry na horyzoncie · **88** Płynący wzór na powierzchni: mapa przepływu · **98** Szum i góry · **105** Teren w Call of Duty · **115** Cień terenu za zasięgiem mapy cieni · **123** Dokładny cień skały jedną elipsą · **136** Powierzchnia śniegu i piasku w ruchu · **143** Co wyszło w 24 próbach piasku · **156** Światło na pustyni · **165** Trzy rady z 80.lv o piasku w scenie
+188 linii. **3** Piasek · **15** Skały · **24** Ślady, które żyją · **32** Skąd się bierze ruch piasku · **38** Składanie powierzchni sypkiej z kilku skal · **49** Kopanie w piasku na siatce · **57** Stos z tysięcy lekkich rzeczy · **64** Cieniowanie piasku pod światło · **74** Wydmy, które nie wyglądają jak sztruks · **81** Góry na horyzoncie · **88** Płynący wzór na powierzchni: mapa przepływu · **98** Szum i góry · **105** Teren w Call of Duty · **115** Cień terenu za zasięgiem mapy cieni · **123** Dokładny cień skały jedną elipsą · **136** Powierzchnia śniegu i piasku w ruchu · **143** Co wyszło w 24 próbach piasku · **156** Światło na pustyni · **165** Trzy rady z 80.lv o piasku w scenie · **171** Skały: jak je robią studia i co wyszło w próbach
 
 **[05 Modele i tekstury bez grafika i bez generatora](05-modele-i-tekstury.md)**: Darmowe skany i tekstury, rzeźbienie z pola odległości, pakowanie siatek do jednego pliku.\
-60 linii. **3** Darmowe źródła, które da się pobrać z samego GitHuba · **13** Rzeźbienie z pola odległości · **28** Mapy detalu w jednym pliku HTML · **33** Czego nie brać · **37** Kiedy model wygląda na zrobiony byle jak · **46** Słownik brył i kolejność pracy · **53** Drzewo na jednej karcie
+86 linii. **3** Darmowe źródła, które da się pobrać z samego GitHuba · **13** Rzeźbienie z pola odległości · **28** Mapy detalu w jednym pliku HTML · **33** Czego nie brać · **37** Kiedy model wygląda na zrobiony byle jak · **46** Słownik brył i kolejność pracy · **53** Drzewo na jednej karcie · **61** Od skanu i pola odległości do gry: droga, która się sprawdziła · **72** Pułapki, które kosztowały najwięcej czasu przy obiektach · **83** Rzuty tekstury bez UV
 
 **[06 Efekty](06-efekty.md)**: Siedem cech gotowego efektu, czasy uderzenia, kurz, rozpad, pióropusze piasku.\
 188 linii. **3** Siedem cech gotowego efektu · **15** Budowa pojedynczego efektu · **23** Kurz i dym · **29** Rozpad budowli · **34** Bezpieczeństwo · **38** Fala spod olbrzyma: siatka, a nie cząstki · **55** Dym i ogień · **61** Czytelność · **66** Uderzenie w ziemię krok po kroku (60 kl./s) · **84** Dym i pył z bliska · **94** Wzory do przeniesienia · **103** Piorun · **107** Jasność a poświata · **111** Najczęstsze powody odrzucenia · **115** Czas i warstwy efektu, uzupełnienie · **128** Łamiąca się fala z jednego przekroju · **141** Rozbita ściana w pięciu warstwach · **150** Dym objętościowy w produkcji · **160** Trzydzieści układów cząstek naraz · **167** Efekt w scenie, a nie na czarnym tle · **174** Pióropusz spod nart bez drugiego renderowania sceny
 
 **[07 Kierunek artystyczny](07-kierunek-artystyczny.md)**: Kompozycja, skala, punkty widokowe, scenariusz barwny.\
-150 linii. **3** Skala · **9** Kompozycja i prowadzenie wzroku · **19** Scenariusz barwny · **25** Architektura i świat · **33** Świecący olbrzym · **38** Skala w Shadow of the Colossus · **60** Ruch też buduje skalę · **65** Pustynia, która nie jest pusta · **73** Co naprawdę podniosło obraz: jeden projekt, pomiar przed i po · **97** Pierwszy obraz każdego odcinka · **108** Co wraca w każdej rundzie krytyki · **120** Siedem reguł, którym podlega każdy kadr · **132** Rzecz, na którą gracz patrzy cały czas · **143** Gramatyka świata
+183 linie. **3** Skala · **9** Kompozycja i prowadzenie wzroku · **19** Scenariusz barwny · **25** Architektura i świat · **33** Świecący olbrzym · **38** Skala w Shadow of the Colossus · **60** Ruch też buduje skalę · **65** Pustynia, która nie jest pusta · **73** Co naprawdę podniosło obraz: jeden projekt, pomiar przed i po · **97** Pierwszy obraz każdego odcinka · **108** Co wraca w każdej rundzie krytyki · **120** Siedem reguł, którym podlega każdy kadr · **132** Rzecz, na którą gracz patrzy cały czas · **143** Gramatyka świata · **151** Obiekty w kadrze: czego nauczyły próby · **165** Język otoczenia · **175** Skala i cel wnętrz oraz budowli
 
 **[08 Postacie i animacja](08-postacie-i-animacja.md)**: Olbrzymy, ciężar, ruch wtórny.\
 70 linii. **3** Olbrzymy · **11** Skóra potwora · **18** Ruch wtórny · **30** Ruch budowany wokół zatrzymania · **37** Ciężar olbrzyma, uzupełnienie · **48** Sylwetki policzone zamiast ocenionych · **57** Ludzie z kodu: lista wad z jedenastu rund
@@ -73,19 +73,19 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 96 linii. **7** Styk dwóch brył · **16** Sylwetka zamiast wielokątów · **24** Poświata i światło, które tylko udaje objętość · **37** Dym, ogień i wybuch · **49** Woda, wodospad, piasek spływający · **56** Skrzenie · **61** Tkanina, skrzydła, chorągwie · **67** Niebo i dal · **73** Światło ustawione pod obraz · **79** Czytelność · **84** Zmiana poziomu szczegółowości · **89** Lekcja z małej gry skończonej w 650 godzin
 
 **[21 Proces produkcji gry](21-proces-produkcji.md)**: Etapy produkcji, zakazy na każdym z nich, kiedy wchodzi która dziedzina, warunki przejścia dalej.\
-110 linii. **5** Etapy w skrócie · **19** Przedprodukcja decyduje o wyniku · **32** Przebiegi zamiast „zrób poziom” · **48** Kiedy cała gra ma być w środku · **61** Szlif · **68** Kiedy wchodzi która dziedzina · **93** Kamienie milowe, które mają sens · **101** Co z tego wynika dla pracy z agentem · **107** Źródła
+115 linii. **5** Etapy w skrócie · **19** Przedprodukcja decyduje o wyniku · **32** Przebiegi zamiast „zrób poziom” · **48** Kiedy cała gra ma być w środku · **61** Szlif · **68** Kiedy wchodzi która dziedzina · **93** Kamienie milowe, które mają sens · **101** Co z tego wynika dla pracy z agentem · **107** Źródła · **111** Dwie lekcje o zmianach w połowie drogi
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-155 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek
+166 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura
 
 ## Skille
 
-Łącznie 110 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 111 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
 - [Piasek](../.claude/skills/dyrygent/regaly/piasek.md): 24 z 24
-- [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 38 z 38
+- [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 39 z 39
 
 ## Próby większe niż jeden skill
 

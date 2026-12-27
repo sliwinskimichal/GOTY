@@ -107,3 +107,8 @@ Skąd poszczególne wiersze:
 ## Źródła
 
 M. Cerny i M. John, „Method” (Game Developer, czerwiec 2002) i rozmowa z Cernym (GDC Europe); B. Hoyt (GDC 2022); J. Burgess (GDC 2014); G. McAllister (GDC China 2014); R. Bridgett (Game Developer, styczeń 2008; „Getting Game Audio Right”); B. Rebouche (GDC 2022, relacja); R. Boutin (GDC 2025); M. Rose (GDC Summer 2020); T. Reisenegger (GDC 2018); A. Parizeau (GDC 2011); M. DeMarle (GDC Online 2011); B. Florencio (2022); J. McGowan (80.lv, 2017); „The Art of Game Polish”; „Milestones and Glass Houses”; „Why We Should Stop Saying Vertical Slices”; „Iterative Narrative Design”. Adresy: [zrodla.md](zrodla.md).
+
+## Dwie lekcje o zmianach w połowie drogi
+
+- **„Zmieniamy tylko grafikę” to największe kłamstwo remaku** (Dalton, Bluepoint, Shadow of the Colossus, GDC 2019) **[K]**. Nowe modele zmieniły kolizje i ścieżki. Pierwszą rzeczą, którą zbudowano, były testy porównujące nową wersję ze starą. U nas: boty z powtórkami przejazdów muszą dać te same wyniki po każdej wymianie modelu.
+- **Element sprawdzony sam nie jest sprawdzony** **[Z]**. Próba wspólna 25 obiektów wykryła siedem zgrzytów, których nie było widać osobno: 80% trójkątów w skałach, płaski cień, rzeczy uciekające z pionowego kadru, wiszące okruchy. Po każdej dziedzinie rób jeden kadr ze wszystkim naraz i licz jego koszt.
