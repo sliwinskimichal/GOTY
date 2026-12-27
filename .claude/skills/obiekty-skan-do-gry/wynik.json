@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile może ważyć rzeźba ze skanu, żeby z drogi nikt nie zauważył różnicy?",
+ "miary": [
+  {
+   "n": "waga w pliku gry",
+   "j": "KB",
+   "cel": "<",
+   "prog": 260
+  },
+  {
+   "n": "wersja bliska z 17 m: różnica obrazu",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "wersja daleka z 80 m: różnica obrazu",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "trójkątów z bliska"
+  },
+  {
+   "n": "trójkątów z daleka"
+  }
+ ],
+ "warianty": {
+  "pliki ze skanu": [
+   12160,
+   0,
+   0,
+   21000,
+   21000
+  ],
+  "przepis": [
+   182.9,
+   2.75,
+   3.847,
+   5000,
+   1600
+  ]
+ },
+ "skrot": "183057f1ac",
+ "ok": true
+}

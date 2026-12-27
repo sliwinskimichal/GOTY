@@ -1,0 +1,49 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy siatka prawie dziewięć razy lżejsza ma ten sam obrys i te same palce?",
+ "miary": [
+  {
+   "n": "różnica obrysu przy 220 pikselach",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "średnia odchyłka powierzchni",
+   "j": "cm",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "odchyłka na palcach",
+   "j": "cm",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "zlepianie do kratki": [
+   4.621,
+   6.702,
+   9.039,
+   1781
+  ],
+  "kwadryki bez ochrony": [
+   0.8857,
+   1.887,
+   2.096,
+   1800
+  ],
+  "przepis": [
+   1.055,
+   1.522,
+   1.489,
+   1800
+  ]
+ },
+ "skrot": "32829b52f1",
+ "ok": true
+}

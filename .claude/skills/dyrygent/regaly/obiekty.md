@@ -28,7 +28,11 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 05, 04.
 | [obiekty-zloto-starte](../../obiekty-zloto-starte/SKILL.md) | złoto tylko tam, gdzie nie sięgały ręce | Treść, Uroda | złoto w zagłębieniach minus na wypukłościach (pp): 0,016 → 50,7 |
 | [obiekty-zuzycie-od-przyczyny](../../obiekty-zuzycie-od-przyczyny/SKILL.md) | brud i ubytki mają powód | Treść, Uroda | starcie od strony wiatru względem osłoniętej (×): 1 → 62,4 |
 | [obiekty-zakopanie-w-piasku](../../obiekty-zakopanie-w-piasku/SKILL.md) | obiekt wyrasta z ziemi, a nie na niej stoi | Układ, Treść | rozpiętość linii styku (m): 0 → 2,1 |
+| [obiekty-skan-do-gry](../../obiekty-skan-do-gry/SKILL.md) | z darmowego skanu do lekkiej siatki | Wycinek, Treść | waga w pliku gry (KB): 12 160 → 183 |
+| [obiekty-uproszczenie-siatki](../../obiekty-uproszczenie-siatki/SKILL.md) | mniej trójkątów przy tej samej sylwetce | Treść, Stabilność | różnica obrysu przy 220 pikselach (%): 4,6 → 1,1 |
+| [obiekty-mapa-cienia-i-normalnych](../../obiekty-mapa-cienia-i-normalnych/SKILL.md) | szczegół ze skanu wypalony do tekstury | Treść | różnica obrazu od skanu w trzech światłach (%): 7,5 → 2,2 |
+| [obiekty-pakowanie-siatek](../../obiekty-pakowanie-siatek/SKILL.md) | modele w jednym pliku HTML | Treść, Stabilność | bajtów na trójkąt po deflate: 12,5 → 4,1 |
 | [obiekty-sylwetka-najpierw](../../obiekty-sylwetka-najpierw/SKILL.md) | obiekt musi działać jako czarna plama | Wycinek, Układ | różnica najbardziej podobnej pary obrysów (%): 2,2 → 43,3 |
 | [obiekty-zestaw-klockow](../../obiekty-zestaw-klockow/SKILL.md) | kilka modułów składanych w wiele budowli | Wycinek, Treść | geometria na trzy budowle (KB): 1179 → 144 |
 
-Jeszcze bez skilla (12): skan-do-gry, uproszczenie-siatki, mapa-cienia-i-normalnych, pakowanie-siatek, poziomy-szczegolu, powielanie-bez-kopii, rozpad-na-kawalki, proporcje-budowli, proporce-i-tkaniny, krzewy-i-suche-galezie, latarnie-i-ogien, styl-jednej-kultury.
+Jeszcze bez skilla (8): poziomy-szczegolu, powielanie-bez-kopii, rozpad-na-kawalki, proporcje-budowli, proporce-i-tkaniny, krzewy-i-suche-galezie, latarnie-i-ogien, styl-jednej-kultury.

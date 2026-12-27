@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile bajtów naprawdę kosztuje trójkąt, gdy cała gra ma być jednym plikiem?",
+ "miary": [
+  {
+   "n": "bajtów na trójkąt po deflate",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "największy błąd położenia",
+   "j": "mm",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "rozpakowanie 100 tys. trójkątów",
+   "j": "ms"
+  }
+ ],
+ "warianty": {
+  "JSON w kodzie strony": [
+   12.47,
+   0.115,
+   203.7
+  ],
+  "surowe tablice binarne": [
+   15.7,
+   0,
+   0
+  ],
+  "przepis": [
+   4.14,
+   2.396,
+   110.5
+  ]
+ },
+ "skrot": "f89b9d3d48",
+ "ok": true
+}

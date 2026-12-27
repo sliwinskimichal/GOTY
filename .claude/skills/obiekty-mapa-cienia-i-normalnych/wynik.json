@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pięć tysięcy trójkątów z własną mapą wygląda jak dwadzieścia jeden tysięcy ze skanu?",
+ "miary": [
+  {
+   "n": "różnica obrazu od skanu w trzech światłach",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "wierzchołków w pamięci karty",
+   "cel": "<",
+   "prog": 4000
+  },
+  {
+   "n": "płatów na mapie",
+   "cel": "<",
+   "prog": 200
+  },
+  {
+   "n": "siatka i mapa po spakowaniu",
+   "j": "KB"
+  }
+ ],
+ "warianty": {
+  "sama lekka siatka": [
+   7.525,
+   2498,
+   0,
+   18.39
+  ],
+  "lekka ze starą mapą": [
+   4.655,
+   7200,
+   1554,
+   249.9
+  ],
+  "przepis": [
+   2.232,
+   3474,
+   84,
+   164.9
+  ]
+ },
+ "skrot": "bad1aac1b9",
+ "ok": true
+}

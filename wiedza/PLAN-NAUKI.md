@@ -16,14 +16,10 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 98, odrzucone po próbie 0, zostało 497 z 595.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 102, odrzucone po próbie 0, zostało 493 z 595.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Obiekty, skały, architektura
 
-- [ ] **skan-do-gry**: z darmowego skanu do lekkiej siatki
-- [ ] **uproszczenie-siatki**: mniej trójkątów przy tej samej sylwetce
-- [ ] **mapa-cienia-i-normalnych**: szczegół ze skanu wypalony do tekstury
-- [ ] **pakowanie-siatek**: modele w jednym pliku HTML
 - [ ] **poziomy-szczegolu**: wymiana modelu bez przeskoku
 - [ ] **powielanie-bez-kopii**: to samo użyte sto razy i nikt nie widzi
 - [ ] **rozpad-na-kawalki**: budowla przygotowana do zawalenia
@@ -38,7 +34,7 @@ Do przeczytania: github img2threejs/img2threejs (geometria, materiały); xr843/i
 
 ### Kolejka
 
-Obiekty, skały, architektura (12, 1 etap) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Obiekty, skały, architektura (8, 1 etap) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -47,7 +43,7 @@ Obiekty, skały, architektura (12, 1 etap) → Postać: jeździec (25, 3 etapy) 
 | Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
 | Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
 | Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
-| Obiekty, skały, architektura | 38 | 26 | 0 | 0 | 12 | 0 | 05, 04 |
+| Obiekty, skały, architektura | 38 | 30 | 0 | 0 | 8 | 0 | 05, 04 |
 | Postać: jeździec | 25 | 0 | 0 | 0 | 25 | 0 | 08 |
 | Stworzenie: czerw | 26 | 0 | 0 | 0 | 26 | 0 | 08 |
 | Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |
