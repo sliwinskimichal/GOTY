@@ -43,7 +43,7 @@ try {
   const n = we.tool_name || '', t = we.tool_input || {}, nauka = json(path.join(CLAUDE, 'warsztat', 'nauka.json'), { otwarta: false, chronione: [] }), log = path.join(DZ, (we.session_id || 'sesja').replace(/[^\w-]/g, '') + '.json');
   if (zd === 'start') {
     await odswiezMapy(); const { meldunek } = await import('../warsztat/skille.mjs');
-    wypisz(`[Warsztat gier] ${meldunek()}\nZadanie o grze: skill „dyrygent”. Gdzie co leży: wiedza/MAPA.md. Zadania o portalu GOTY tego nie dotyczą.\n`);
+    wypisz(`[Warsztat gier] ${meldunek()}\nZadanie o grze: skill „dyrygent”. Gdzie co leży: wiedza/MAPA.md. Gra na Robloksa to inny projekt: biblioteka/roblox/README.md. Zadania o portalu GOTY tego nie dotyczą.\n`);
   } else if (zd === 'przed' && nauka.otwarta) {
     const w = path.join(KORZEN, '/'), wzgl = (p) => String(p || '').startsWith(w) ? String(p).slice(w.length) : String(p || ''); let zle = false;
     if (['Write', 'Edit', 'NotebookEdit'].includes(n)) zle = nauka.chronione.some((c) => wzgl(t.file_path || t.notebook_path).startsWith(c));

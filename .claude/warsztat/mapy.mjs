@@ -109,6 +109,12 @@ ${linia(path.join(W.WIEDZA, 'zrodla.md'))}
 
 ${S.K.filter((d) => d.elementy.some((e) => e.stan === 'umiany')).map((d) => `- [${d.tytul}](../.claude/skills/dyrygent/regaly/${d.slug}.md): ${d.elementy.filter((e) => e.stan === 'umiany').length} z ${d.elementy.length}`).join('\n') || '- na razie żaden nie przeszedł próby'}
 
+## Biblioteka na inne projekty
+
+Cudze zbiory, zapisane na później. **W tym repozytorium się ich nie używa.** Zasady: [biblioteka/README.md](../biblioteka/README.md).
+
+${W.zbiory().map((b) => `- **[${b.tytul}](../biblioteka/${b.nazwa}/README.md)** (${b.skilli} ${odm(b.skilli, 'skill', 'skille', 'skilli')}): ${b.opis} Kiedy używać: ${b.kiedy}`).join('\n') || '- pusta'}
+
 ## Próby większe niż jeden skill
 
 ${PR.map((f) => `- [${f}](proby/${f}/README.md): ${(W.czytaj(path.join(pr, f, 'README.md')).match(/^# (.+)/m) || [, f])[1]}`).join('\n') || '- brak'}

@@ -85,6 +85,19 @@ export function bledy(nazwa, K) {
 // Próby w parze: wiedza/proby/pary/<nazwa>/para.json {skille:[…], ok:true, wniosek}
 export function pary() { const P = path.join(WIEDZA, 'proby', 'pary'), S = new Set(); if (jest(P)) for (const f of fs.readdirSync(P)) { const j = JSON.parse(czytaj(path.join(P, f, 'para.json')) || 'null'); if (j && j.ok) j.skille.forEach((s) => S.add(s)); } return S; }
 
+// Biblioteka: cudze zbiory na inne projekty, poza .claude/skills, więc nic nie ładuje się samo
+export const BIBLIOTEKA = path.join(KORZEN, 'biblioteka');
+const ileSkilli = (p) => fs.readdirSync(p, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? ileSkilli(path.join(p, e.name)) : e.name === 'SKILL.md' ? 1 : 0), 0);
+export function zbiory() {
+  if (!jest(BIBLIOTEKA)) return [];
+  return fs.readdirSync(BIBLIOTEKA, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => {
+    const dir = path.join(BIBLIOTEKA, e.name), t = czytaj(path.join(dir, 'README.md')) || '', pole = (n) => (t.match(new RegExp(`\\*\\*${n}:\\*\\* (.+)`)) || [, ''])[1], pod = fs.readdirSync(dir, { withFileTypes: true }).filter((x) => x.isDirectory()).map((x) => path.join(dir, x.name));
+    const E = ['W jednym zdaniu', 'Kiedy używać', 'Źródło', 'Wersja'].filter((n) => !pole(n)).map((n) => `README bez linii „${n}”`);
+    if (!jest(path.join(dir, 'LICENSE')) && !(pod.length && pod.every((p) => jest(path.join(p, 'LICENSE'))))) E.push('brak pliku LICENSE');
+    return { nazwa: e.name, tytul: (t.match(/^# (.+)/m) || [, e.name])[1], opis: pole('W jednym zdaniu'), kiedy: pole('Kiedy używać'), skilli: ileSkilli(dir), bledy: E };
+  });
+}
+
 // Stan całej nauki liczony z plików
 export function stan() {
   const K = katalog(), F = new Set(foldery()), P = pary();

@@ -16,6 +16,7 @@ Jeden plik, od którego się zaczyna. Mówi, gdzie co leży, żeby nie czytać w
 | uruchomić próbę, zmierzyć dźwięk albo złożyć porównanie obrazów | `.claude/warsztat/` (`node .claude/warsztat/skille.mjs` wypisze polecenia) |
 | naprawić coś, co „wygląda źle, ale nie wiem czemu” | [12-diagnoza-obrazu.md](12-diagnoza-obrazu.md) |
 | ukryć brak budżetu albo umiejętności | [16-maskowanie-brakow.md](16-maskowanie-brakow.md) |
+| zrobić grę na **Robloksa** (inny projekt, tylko na prośbę) | [biblioteka/roblox](../biblioteka/roblox/README.md) |
 
 Znaczniki w rozdziałach: **[Z]** zmierzone tutaj, **[K]** przeczytane wprost u autora, **[S]** z drugiej ręki, do sprawdzenia przed użyciem.
 
@@ -87,6 +88,13 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 - [Piasek](../.claude/skills/dyrygent/regaly/piasek.md): 24 z 24
 - [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 39 z 39
 - [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 11 z 25
+
+## Biblioteka na inne projekty
+
+Cudze zbiory, zapisane na później. **W tym repozytorium się ich nie używa.** Zasady: [biblioteka/README.md](../biblioteka/README.md).
+
+- **[Sposób pracy z Claude Code](../biblioteka/agent/README.md)** (2 skille): trzy zbiory o tym, jak pracuje agent: ucieczka od banalnych pomysłów, prowadzenie większej funkcji krok po kroku, porządek w `CLAUDE.md`. Kiedy używać: gdy zakładasz nowy projekt z Claude Code, planujesz większą funkcję w istniejącym kodzie albo pomysły wychodzą nijakie. W tym repozytorium te zadania prowadzą własne skille: `dyrygent`, `plan-nauki` i `przeglad-skilla`.
+- **[Skille do gier na Robloksa](../biblioteka/roblox/README.md)** (40 skilli): 40 krótkich instrukcji prowadzących grę na Robloksa od pomysłu, przez kod w Luau i ekonomię, po wydanie i aktualizacje. Kiedy używać: tylko gdy osoba prowadząca projekt prosi o grę na Robloksa. Do gier w przeglądarce, w tym „Przed burzą”, nie bierz stąd niczego.
 
 ## Próby większe niż jeden skill
 

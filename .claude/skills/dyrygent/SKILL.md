@@ -15,6 +15,8 @@ Produkcja gry to dwanaście pokoi. W każdym robi się co innego i na półkach 
 2. Przeczytaj [gdzie-jestesmy.md](gdzie-jestesmy.md). Jeśli opis nie zgadza się z tym, co widać w plikach, popraw go najpierw.
 3. Jeżeli nauka trwa (`node .claude/warsztat/skille.mjs nauka`), nie zmieniaj kodu gry. Zadania z gry przyjmuj jako materiał do prób i użyj skilla `plan-nauki`.
 
+**Gra na Robloksa to inny projekt.** Nie prowadź jej przez te pokoje i nie mieszaj jej skilli z tutejszymi. Otwórz [biblioteka/roblox](../../../biblioteka/roblox/README.md), a do „Przed burzą” nic stamtąd nie bierz.
+
 ## Obieg pracy
 
 1. **Nazwij zadanie jednym zdaniem** i po czym poznasz, że jest zrobione.
