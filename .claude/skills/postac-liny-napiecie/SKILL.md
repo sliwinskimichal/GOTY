@@ -1,6 +1,6 @@
 ---
 name: postac-liny-napiecie
-description: Lina stałej długości między dłonią a hakiem: zwisa, gdy luźna, prostuje się i drży, gdy napięta. Sięgnij, gdy lina, wodze, most linowy lub kabel zmienia długość w ruchu albo wygląda jak sztywny pręt.
+description: "Lina stałej długości między dłonią a hakiem: zwisa, gdy luźna, prostuje się i drży, gdy napięta. Sięgnij, gdy lina, wodze, most linowy lub kabel zmienia długość w ruchu albo wygląda jak sztywny pręt."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

@@ -1,6 +1,6 @@
 ---
 name: piasek-osypywanie
-description: Jęzory piasku zsuwające się po stromym stoku wydmy: wąskie, z grubszym czołem, 0,4 m na sekundę, zostają jako ślad. Sięgnij, gdy stok zawietrzny jest martwy albo coś ma strącić piasek z krawędzi.
+description: "Jęzory piasku zsuwające się po stromym stoku wydmy: wąskie, z grubszym czołem, 0,4 m na sekundę, zostają jako ślad. Sięgnij, gdy stok zawietrzny jest martwy albo coś ma strącić piasek z krawędzi."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek

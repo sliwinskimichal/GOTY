@@ -1,6 +1,6 @@
 ---
 name: obiekty-wrak
-description: Wrak statku na pustyni: zdarte klepki, wręgi na tle nieba, złamany maszt, przechył i wydma po jednej burcie. Sięgnij, gdy świat ma opowiadać, że kiedyś było tu morze, albo gdy wrak wygląda jak nowa łódka postawiona na piasku.
+description: "Wrak statku na pustyni: zdarte klepki, wręgi na tle nieba, złamany maszt, przechył i wydma po jednej burcie. Sięgnij, gdy świat ma opowiadać, że kiedyś było tu morze, albo gdy wrak wygląda jak nowa łódka postawiona na piasku."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

@@ -1,6 +1,6 @@
 ---
 name: dzwiek-spiewajaca-wydma
-description: Niski, falujący pomruk wydmy słyszalny także na telefonie. Sięgnij, gdy potrzebny jest długi niski ton w tle: pustynia, jaskinia, statek, obecność czegoś ogromnego.
+description: "Niski, falujący pomruk wydmy słyszalny także na telefonie. Sięgnij, gdy potrzebny jest długi niski ton w tle: pustynia, jaskinia, statek, obecność czegoś ogromnego."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

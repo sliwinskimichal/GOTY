@@ -1,6 +1,6 @@
 ---
 name: postac-dlonie-i-chwyt
-description: Zaciśnięta pięść trzymająca uchwyt na końcu liny: nadgarstek zostaje prosty, a drążek leży w otworze palców. Sięgnij, gdy postać trzyma linę, drążek, włócznię lub ster, a dłoń przenika przedmiot albo skręca się pod dziwnym kątem.
+description: "Zaciśnięta pięść trzymająca uchwyt na końcu liny: nadgarstek zostaje prosty, a drążek leży w otworze palców. Sięgnij, gdy postać trzyma linę, drążek, włócznię lub ster, a dłoń przenika przedmiot albo skręca się pod dziwnym kątem."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

@@ -1,6 +1,6 @@
 ---
 name: obiekty-rozpad-na-kawalki
-description: Podział posągu, wieży albo skały na zamknięte kamienne bryły gotowe do zawalenia: drobne przy uderzeniu, wielkie dalej, z listą styków między sąsiadami. Sięgnij, gdy coś ma się rozbić, runąć albo odłamać i musi mieć środek, a nie pustą skorupę.
+description: "Podział posągu, wieży albo skały na zamknięte kamienne bryły gotowe do zawalenia: drobne przy uderzeniu, wielkie dalej, z listą styków między sąsiadami. Sięgnij, gdy coś ma się rozbić, runąć albo odłamać i musi mieć środek, a nie pustą skorupę."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty
@@ -22,7 +22,7 @@ Najprostszy podział rozrywa powierzchnię na płaty. W locie widać puste skoru
 4. Każdy kawałek ma środek ciężkości, objętość, promień i listę styków z polem. Styki wykorzysta fizyka: bryła bez podparcia spada później niż ta uderzona.
 5. Trójkąty starej powierzchni są na początku listy (`nP` indeksów), przełomy na końcu. Przełomy rysuj dopiero, gdy kawałek ruszy. Wcześniej prześwitują na liniach cięcia przez niedokładność głębi.
 6. Przełom ma UV = −1. Materiał daje mu jaśniejszy, chropowaty kamień bez patyny: oko od razu widzi świeże pęknięcie.
-7. Prędkość kawałka maleje z odległością od uderzenia i z pierwiastkiem trzeciego stopnia z objętości. Dalsze ruszają z opóźnieniem 50 ms na metr.
+7. Ruch dużej budowli bierz z nagrania: skill `fizyka-rozpad-z-podporami`. Wzór „każda bryła leci sama, im dalej od uderzenia, tym później” zostaw drobnym i dalekim obiektom, bo przy posągu 37 m 80% brył wchodzi w siebie.
 
 ## Kod
 

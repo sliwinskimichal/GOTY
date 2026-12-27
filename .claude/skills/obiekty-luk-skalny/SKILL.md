@@ -1,6 +1,6 @@
 ---
 name: obiekty-luk-skalny
-description: Naturalny łuk skalny z cienkiej ściany z ławic: lekki zwornik, ciężkie i nierówne filary, otwór o zarysie odwróconego łańcucha. Sięgnij, gdy trasa ma przejść przez bramę skalną albo kadr potrzebuje ramy dla dalekiego celu.
+description: "Naturalny łuk skalny z cienkiej ściany z ławic: lekki zwornik, ciężkie i nierówne filary, otwór o zarysie odwróconego łańcucha. Sięgnij, gdy trasa ma przejść przez bramę skalną albo kadr potrzebuje ramy dla dalekiego celu."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

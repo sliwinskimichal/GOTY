@@ -1,6 +1,6 @@
 ---
 name: obiekty-skala-pekniecia
-description: Spękania skały zgodne z jej warstwami: rzadkie w grubych ławicach, gęste w cienkich, urwane na granicy. Sięgnij, gdy skała z warstw ma za duże, gładkie ściany albo gdy spękania wyglądają jak potłuczona mozaika.
+description: "Spękania skały zgodne z jej warstwami: rzadkie w grubych ławicach, gęste w cienkich, urwane na granicy. Sięgnij, gdy skała z warstw ma za duże, gładkie ściany albo gdy spękania wyglądają jak potłuczona mozaika."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

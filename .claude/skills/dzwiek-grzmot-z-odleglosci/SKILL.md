@@ -1,6 +1,6 @@
 ---
 name: dzwiek-grzmot-z-odleglosci
-description: Grzmot liczony z kształtu kanału pioruna: bliski trzaska, daleki dudni i się spóźnia. Sięgnij, gdy w grze jest burza, wybuch na horyzoncie albo salwa z daleka.
+description: "Grzmot liczony z kształtu kanału pioruna: bliski trzaska, daleki dudni i się spóźnia. Sięgnij, gdy w grze jest burza, wybuch na horyzoncie albo salwa z daleka."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

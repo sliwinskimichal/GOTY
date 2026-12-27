@@ -1,6 +1,6 @@
 ---
 name: piasek-barwa-dwutonowa
-description: Piasek w dwóch odcieniach: bursztyn w słońcu i fiołkowy brąz w cieniu, ze złotym pasem na granicy. Sięgnij, gdy pustynia wygląda żółto i płasko albo cień to tylko ściemniony piasek.
+description: "Piasek w dwóch odcieniach: bursztyn w słońcu i fiołkowy brąz w cieniu, ze złotym pasem na granicy. Sięgnij, gdy pustynia wygląda żółto i płasko albo cień to tylko ściemniony piasek."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek

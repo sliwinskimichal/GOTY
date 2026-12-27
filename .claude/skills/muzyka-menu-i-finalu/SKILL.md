@@ -1,6 +1,6 @@
 ---
 name: muzyka-menu-i-finalu
-description: Dwa gotowe utwory z jednego motywu: ciche menu w pętli bez szwu i finał z pełną orkiestrą, oraz mały dyrygent do składania następnych. Sięgnij, gdy potrzebna jest muzyka na ekran tytułowy, zakończenie albo własny utwór z gotowych instrumentów.
+description: "Dwa gotowe utwory z jednego motywu: ciche menu w pętli bez szwu i finał z pełną orkiestrą, oraz mały dyrygent do składania następnych. Sięgnij, gdy potrzebna jest muzyka na ekran tytułowy, zakończenie albo własny utwór z gotowych instrumentów."
 disable-model-invocation: true
 metadata:
   dziedzina: muzyka

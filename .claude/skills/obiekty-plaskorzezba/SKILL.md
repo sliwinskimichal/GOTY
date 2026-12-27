@@ -1,6 +1,6 @@
 ---
 name: obiekty-plaskorzezba
-description: Fryz z własną opowieścią świata, wykuty z prawdziwą głębią: cofnięte tło, wypukłe postacie, podcięty kontur. Sięgnij, gdy ściana ma coś opowiedzieć albo gdy ornament z tekstury znika w każdym świetle poza jednym.
+description: "Fryz z własną opowieścią świata, wykuty z prawdziwą głębią: cofnięte tło, wypukłe postacie, podcięty kontur. Sięgnij, gdy ściana ma coś opowiedzieć albo gdy ornament z tekstury znika w każdym świetle poza jednym."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

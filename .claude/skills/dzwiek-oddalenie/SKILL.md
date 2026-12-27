@@ -1,6 +1,6 @@
 ---
 name: dzwiek-oddalenie
-description: Odległość słyszalna w barwie, spóźnieniu i pogłosie, a nie tylko w głośności. Sięgnij, gdy źródło dźwięku bywa blisko i daleko: burza, drugie stworzenie, walący się posąg.
+description: "Odległość słyszalna w barwie, spóźnieniu i pogłosie, a nie tylko w głośności. Sięgnij, gdy źródło dźwięku bywa blisko i daleko: burza, drugie stworzenie, walący się posąg."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

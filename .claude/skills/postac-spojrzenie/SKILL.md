@@ -1,6 +1,6 @@
 ---
 name: postac-spojrzenie
-description: Głowa wyprzedza skręt o ponad pół sekundy i wraca do ważnych miejsc: wież, przeciwnika, burzy. Sięgnij, gdy gracz ma wyczytać z postaci, co zaraz się stanie, albo gdy postać wygląda na nieprzytomną.
+description: "Głowa wyprzedza skręt o ponad pół sekundy i wraca do ważnych miejsc: wież, przeciwnika, burzy. Sięgnij, gdy gracz ma wyczytać z postaci, co zaraz się stanie, albo gdy postać wygląda na nieprzytomną."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

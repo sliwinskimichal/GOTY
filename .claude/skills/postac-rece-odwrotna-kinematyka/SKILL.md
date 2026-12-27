@@ -1,6 +1,6 @@
 ---
 name: postac-rece-odwrotna-kinematyka
-description: Ręka, która trzyma ruchomy punkt: miękki wyprost, łokieć odchylony w stałą stronę i brak szarpnięć przy pełnym zasięgu. Sięgnij, gdy dłoń trzyma linę, wodze, ster albo uchwyt, a ciało się kołysze.
+description: "Ręka, która trzyma ruchomy punkt: miękki wyprost, łokieć odchylony w stałą stronę i brak szarpnięć przy pełnym zasięgu. Sięgnij, gdy dłoń trzyma linę, wodze, ster albo uchwyt, a ciało się kołysze."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

@@ -1,6 +1,6 @@
 ---
 name: obiekty-pole-odleglosci
-description: Pole odległości, które nie kłamie: bryły, miękkie łączenie, szum, komórki i rzeźba powierzchni w czystym JavaScripcie. Sięgnij, gdy rzeźbisz kodem skałę, posąg albo budowlę i potrzebujesz pola do siatki lub do marszu po promieniu.
+description: "Pole odległości, które nie kłamie: bryły, miękkie łączenie, szum, komórki i rzeźba powierzchni w czystym JavaScripcie. Sięgnij, gdy rzeźbisz kodem skałę, posąg albo budowlę i potrzebujesz pola do siatki lub do marszu po promieniu."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

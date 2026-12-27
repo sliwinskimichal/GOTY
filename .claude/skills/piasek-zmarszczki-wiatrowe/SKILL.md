@@ -1,6 +1,6 @@
 ---
 name: piasek-zmarszczki-wiatrowe
-description: Zmarszczki na piasku jak po prawdziwym wietrze: długi stok od wiatru, krótki stromy za nim, kręte grzbiety i rozwidlenia. Sięgnij, gdy piasek z bliska wygląda jak blacha falista albo jak gładki plastik.
+description: "Zmarszczki na piasku jak po prawdziwym wietrze: długi stok od wiatru, krótki stromy za nim, kręte grzbiety i rozwidlenia. Sięgnij, gdy piasek z bliska wygląda jak blacha falista albo jak gładki plastik."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek

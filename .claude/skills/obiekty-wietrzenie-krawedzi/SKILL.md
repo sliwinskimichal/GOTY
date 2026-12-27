@@ -1,6 +1,6 @@
 ---
 name: obiekty-wietrzenie-krawedzi
-description: Zużycie krawędzi kamienia: odpryski w samej bryle oraz jaśniejsze, starte miejsca w materiale. Sięgnij, gdy blok, mur, cokół albo posąg wygląda jak świeżo wydrukowany lub ma krawędzie obrysowane równą jasną kreską.
+description: "Zużycie krawędzi kamienia: odpryski w samej bryle oraz jaśniejsze, starte miejsca w materiale. Sięgnij, gdy blok, mur, cokół albo posąg wygląda jak świeżo wydrukowany lub ma krawędzie obrysowane równą jasną kreską."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

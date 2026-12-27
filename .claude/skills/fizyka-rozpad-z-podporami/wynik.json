@@ -1,0 +1,62 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy posąg wysoki na 37 metrów może runąć tak, żeby żadna bryła nie wisiała w powietrzu i nie wchodziła w inną, a gra nie liczyła przy tym fizyki?",
+ "miary": [
+  {
+   "n": "niefizyczne bryły (wiszą albo wchodzą w inne)",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "w tym wiszące bez podparcia",
+   "j": "%"
+  },
+  {
+   "n": "w tym wbite w inne lub w ziemię",
+   "j": "%"
+  },
+  {
+   "n": "masa spadająca w jednym kawałku po sekundzie",
+   "j": "%"
+  },
+  {
+   "n": "nagranie",
+   "j": "KB",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "odczyt pozy 60 brył w klatce",
+   "j": "µs"
+  }
+ ],
+ "warianty": {
+  "każda bryła leci sama": [
+   80.47,
+   0.8333,
+   79.84,
+   4.482,
+   0,
+   37.5
+  ],
+  "wszystkie spadają naraz": [
+   89.74,
+   0,
+   89.74,
+   4.482,
+   0,
+   23.66
+  ],
+  "przepis": [
+   0.2083,
+   0.2083,
+   0,
+   88.64,
+   21.93,
+   5.114
+  ]
+ },
+ "skrot": "ee506bdaa2",
+ "ok": true
+}

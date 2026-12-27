@@ -1,6 +1,6 @@
 ---
 name: postac-poza-dosiadu
-description: Poza jeźdźca liczona z sił: tułów odchyla się dokładnie tyle, żeby ciąg lin i ciężar przeszły przez stopy. Sięgnij, gdy postać ciągnie, holuje, trzyma wodze albo stoi na czymś ruchomym i wygląda, jakby liny nic nie ważyły.
+description: "Poza jeźdźca liczona z sił: tułów odchyla się dokładnie tyle, żeby ciąg lin i ciężar przeszły przez stopy. Sięgnij, gdy postać ciągnie, holuje, trzyma wodze albo stoi na czymś ruchomym i wygląda, jakby liny nic nie ważyły."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

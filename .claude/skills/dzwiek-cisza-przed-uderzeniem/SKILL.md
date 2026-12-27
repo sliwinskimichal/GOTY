@@ -1,6 +1,6 @@
 ---
 name: dzwiek-cisza-przed-uderzeniem
-description: Tło gaśnie na ułamek sekundy przed dużym uderzeniem, które dzięki temu wydaje się większe. Sięgnij, gdy nadchodzi jedno najważniejsze zdarzenie sceny: wynurzenie, upadek kolosa, zamknięcie wrót.
+description: "Tło gaśnie na ułamek sekundy przed dużym uderzeniem, które dzięki temu wydaje się większe. Sięgnij, gdy nadchodzi jedno najważniejsze zdarzenie sceny: wynurzenie, upadek kolosa, zamknięcie wrót."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

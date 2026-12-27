@@ -1,6 +1,6 @@
 ---
 name: postac-siatka-z-pola-postaci
-description: Cała postać w ubraniu wyrzeźbiona kodem: warstwy materiału z fałdami liczone polem odległości, potem lekka siatka i własna mapa szczegółów. Sięgnij, gdy postać z kodu wygląda jak manekin z gładkich brył albo gdy trzeba jeźdźca, przewodnika lub strażnika bez cudzego modelu.
+description: "Cała postać w ubraniu wyrzeźbiona kodem: warstwy materiału z fałdami liczone polem odległości, potem lekka siatka i własna mapa szczegółów. Sięgnij, gdy postać z kodu wygląda jak manekin z gładkich brył albo gdy trzeba jeźdźca, przewodnika lub strażnika bez cudzego modelu."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

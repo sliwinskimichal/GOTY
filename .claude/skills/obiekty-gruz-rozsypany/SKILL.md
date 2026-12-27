@@ -1,6 +1,6 @@
 ---
 name: obiekty-gruz-rozsypany
-description: Kanciaste okruchy skał i ich rozkład: kilka wielkich brył, drobnica skupiona przy nich, nic nie wisi w powietrzu. Sięgnij, gdy wokół ruiny, posągu albo skały leżą kamienie podobnej wielkości, rozsiane jak konfetti.
+description: "Kanciaste okruchy skał i ich rozkład: kilka wielkich brył, drobnica skupiona przy nich, nic nie wisi w powietrzu. Sięgnij, gdy wokół ruiny, posągu albo skały leżą kamienie podobnej wielkości, rozsiane jak konfetti."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

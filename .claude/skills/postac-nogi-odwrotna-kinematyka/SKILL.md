@@ -1,6 +1,6 @@
 ---
 name: postac-nogi-odwrotna-kinematyka
-description: Stopy stoją na ruchomym, nierównym podłożu: szukają płaskiego miejsca, trzymają je i przestawiają się pojedynczo. Sięgnij, gdy stopy ślizgają się, wiszą nad ziemią albo wbijają w nią na grzbiecie zwierzęcia, schodach czy wydmie.
+description: "Stopy stoją na ruchomym, nierównym podłożu: szukają płaskiego miejsca, trzymają je i przestawiają się pojedynczo. Sięgnij, gdy stopy ślizgają się, wiszą nad ziemią albo wbijają w nią na grzbiecie zwierzęcia, schodach czy wydmie."
 disable-model-invocation: true
 metadata:
   dziedzina: postac

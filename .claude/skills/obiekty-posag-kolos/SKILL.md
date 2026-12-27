@@ -1,6 +1,6 @@
 ---
 name: obiekty-posag-kolos
-description: Zamienia rzeźbę w budowlę wysokości kilkudziesięciu metrów: rzędy ciosów, cokół ze schodami i drzwiami na ludzką miarę, powiększona góra. Sięgnij, gdy wielki posąg w kadrze wygląda jak figurka postawiona blisko kamery.
+description: "Zamienia rzeźbę w budowlę wysokości kilkudziesięciu metrów: rzędy ciosów, cokół ze schodami i drzwiami na ludzką miarę, powiększona góra. Sięgnij, gdy wielki posąg w kadrze wygląda jak figurka postawiona blisko kamery."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

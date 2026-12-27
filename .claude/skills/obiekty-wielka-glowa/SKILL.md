@@ -1,6 +1,6 @@
 ---
 name: obiekty-wielka-glowa
-description: Oderwana głowa kolosa leżąca w piasku: chropowaty przełom, pęknięcie przez twarz, przechył i wkopanie. Sięgnij, gdy trzeba jednym obiektem opowiedzieć, że ten świat miał wielką przeszłość, albo gdy głowa stoi prosto jak wazon.
+description: "Oderwana głowa kolosa leżąca w piasku: chropowaty przełom, pęknięcie przez twarz, przechył i wkopanie. Sięgnij, gdy trzeba jednym obiektem opowiedzieć, że ten świat miał wielką przeszłość, albo gdy głowa stoi prosto jak wazon."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

@@ -29,12 +29,15 @@ export function katalog() {
 }
 
 // Karta skilla: prosty podzbiór YAML (klucz: wartość, jeden poziom pod metadata)
+// Wartości nagłówka w poprawnym YAML: dwukropek ze spacją, krzyżyk albo znak specjalny na początku wymagają cudzysłowu. Bez tego czytnik odrzuca cały nagłówek i skill traci opis
+const WYMAGA = /^[\s@`%&*!|>'"[\]{}#,?-]|:(\s|$)|\s#/;
+export const yaml = (v) => (WYMAGA.test(v) ? JSON.stringify(v) : v), zYaml = (v) => { if (!v.startsWith('"')) return v; try { return JSON.parse(v); } catch { return v; } };
 export function karta(nazwa) {
   const dir = path.join(SKILLE, nazwa), t = czytaj(path.join(dir, 'SKILL.md')); if (t === null) return null;
   const m = t.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/); if (!m) return { nazwa, dir, zle: 'brak nagłówka' };
-  const pola = {}, meta = {}; let w = false;
-  for (const l of m[1].split('\n')) { const q = l.match(/^(\s*)([\w-]+):\s*(.*)$/); if (!q) continue; if (q[1]) { if (w) meta[q[2]] = q[3].trim(); } else { w = q[2] === 'metadata'; if (!w) pola[q[2]] = q[3].trim(); } }
-  return { nazwa, dir, pola, meta, cialo: m[2], tekst: t, wynik: JSON.parse(czytaj(path.join(dir, 'wynik.json')) || 'null') };
+  const pola = {}, meta = {}, zlyYaml = []; let w = false;
+  for (const l of m[1].split('\n')) { const q = l.match(/^(\s*)([\w-]+):\s*(.*)$/); if (!q) continue; if (q[1]) { const v = q[3].trim(); if (WYMAGA.test(v) && !(v.startsWith('"') && zYaml(v) !== v)) zlyYaml.push(q[2]); if (w) meta[q[2]] = zYaml(v); } else { w = q[2] === 'metadata'; const v = q[3].trim(); if (WYMAGA.test(v) && !(v.startsWith('"') && zYaml(v) !== v)) zlyYaml.push(q[2]); if (!w) pola[q[2]] = zYaml(v); } }
+  return { nazwa, dir, pola, meta, zlyYaml, cialo: m[2], tekst: t, wynik: JSON.parse(czytaj(path.join(dir, 'wynik.json')) || 'null') };
 }
 export const foldery = () => fs.readdirSync(SKILLE, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.name.startsWith('_')).map((e) => e.name).sort();
 
@@ -65,7 +68,7 @@ export const DZIALY = ['Problem', 'Przepis', 'Próba', 'Odrzucone', 'Odbiór', '
 // Lista zastrzeżeń do skilla; pusta oznacza „umiany”
 export function bledy(nazwa, K) {
   const k = karta(nazwa); if (!k) return ['brak SKILL.md']; if (k.zle) return [k.zle];
-  const E = []; const opis = k.pola.description || '';
+  const E = []; const opis = k.pola.description || ''; if (k.zlyYaml.length) E.push(`nagłówek nie jest poprawnym YAML (${k.zlyYaml.join(', ')}): wartość z dwukropkiem ujmij w cudzysłów`);
   if (k.pola.name !== nazwa || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nazwa) || nazwa.length > 64) E.push('nazwa w nagłówku różna od folderu albo zły zapis');
   if (opis.length < 40 || opis.length > 500) E.push(`opis ma ${opis.length} znaków, a powinien 40–500`);
   if (MODELE.test(k.tekst)) E.push('nazwa modelu w treści'); if (POCZTA.test(k.tekst)) E.push('adres e-mail w treści');

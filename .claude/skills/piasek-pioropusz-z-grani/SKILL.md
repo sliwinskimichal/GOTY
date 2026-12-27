@@ -1,6 +1,6 @@
 ---
 name: piasek-pioropusz-z-grani
-description: Piasek zrywany wiatrem z grani wydmy: włóknista smuga, która płynie z prędkością wiatru, przychodzi porywami i świeci pod słońce. Sięgnij, gdy wydma ma żyć albo gdy trzeba pokazać siłę i kierunek wiatru bez słów.
+description: "Piasek zrywany wiatrem z grani wydmy: włóknista smuga, która płynie z prędkością wiatru, przychodzi porywami i świeci pod słońce. Sięgnij, gdy wydma ma żyć albo gdy trzeba pokazać siłę i kierunek wiatru bez słów."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek

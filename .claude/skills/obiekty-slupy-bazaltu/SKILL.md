@@ -1,6 +1,6 @@
 ---
 name: obiekty-slupy-bazaltu
-description: Kępa bazaltowych słupów: nierówny plaster z wielokątów, wysokości schodzące stopniami, poprzeczne spękania. Sięgnij, gdy teren potrzebuje ciemnej skały wulkanicznej, naturalnych schodów albo przeszkody innej niż piaskowiec.
+description: "Kępa bazaltowych słupów: nierówny plaster z wielokątów, wysokości schodzące stopniami, poprzeczne spękania. Sięgnij, gdy teren potrzebuje ciemnej skały wulkanicznej, naturalnych schodów albo przeszkody innej niż piaskowiec."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

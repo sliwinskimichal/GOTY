@@ -1,6 +1,6 @@
 ---
 name: obiekty-mur-z-blokow
-description: Mur ułożony z osobnych bloków: nierówne rzędy, fugi mijające się między rzędami, wyszczerbiona korona i brakujące bloki u podnóża. Sięgnij, gdy ściana wygląda jak karton z naklejoną teksturą cegieł.
+description: "Mur ułożony z osobnych bloków: nierówne rzędy, fugi mijające się między rzędami, wyszczerbiona korona i brakujące bloki u podnóża. Sięgnij, gdy ściana wygląda jak karton z naklejoną teksturą cegieł."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

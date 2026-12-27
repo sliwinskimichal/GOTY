@@ -1,6 +1,6 @@
 ---
 name: obiekty-poziomy-szczegolu
-description: Podmiana posągu lub skały na lżejszy model na oczach gracza bez widocznego skoku: odległość liczona z błędu w pikselach, zapas przeciw drganiom, rozproszenie przez 0,3 s i jeden stały cień. Sięgnij, gdy obiekt ma więcej niż jedną wersję szczegółu albo gdy coś „wskakuje” w oddali.
+description: "Podmiana posągu lub skały na lżejszy model na oczach gracza bez widocznego skoku: odległość liczona z błędu w pikselach, zapas przeciw drganiom, rozproszenie przez 0,3 s i jeden stały cień. Sięgnij, gdy obiekt ma więcej niż jedną wersję szczegółu albo gdy coś „wskakuje” w oddali."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

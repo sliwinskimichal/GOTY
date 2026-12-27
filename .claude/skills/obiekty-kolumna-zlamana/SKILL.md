@@ -1,6 +1,6 @@
 ---
 name: obiekty-kolumna-zlamana
-description: Złamana kolumna z bębnów: ukośny przełom, a reszta leży w kierunku upadku w kolejności, w jakiej stała. Sięgnij, gdy ruina ma ucięte kolumny, a brakującej połowy nigdzie nie widać.
+description: "Złamana kolumna z bębnów: ukośny przełom, a reszta leży w kierunku upadku w kolejności, w jakiej stała. Sięgnij, gdy ruina ma ucięte kolumny, a brakującej połowy nigdzie nie widać."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

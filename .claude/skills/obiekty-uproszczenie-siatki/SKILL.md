@@ -1,6 +1,6 @@
 ---
 name: obiekty-uproszczenie-siatki
-description: Zdejmuje z siatki trójkąty, których nikt nie zauważy: obrys, palce i szwy tekstury zostają na miejscu. Sięgnij, gdy model z pola odległości albo skanu ma za dużo trójkątów lub gdy potrzebna jest wersja daleka.
+description: "Zdejmuje z siatki trójkąty, których nikt nie zauważy: obrys, palce i szwy tekstury zostają na miejscu. Sięgnij, gdy model z pola odległości albo skanu ma za dużo trójkątów lub gdy potrzebna jest wersja daleka."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

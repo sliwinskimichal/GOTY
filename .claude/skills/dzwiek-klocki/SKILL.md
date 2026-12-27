@@ -1,6 +1,6 @@
 ---
 name: dzwiek-klocki
-description: Wspólna podstawa dźwięków liczonych w kodzie: szum z ziarnem, filtr odporny na szarpanie, krzywe, zapis WAV. Sięgnij, gdy tworzysz nowe brzmienie bez nagrań albo potrzebujesz identycznego dźwięku przy każdym uruchomieniu.
+description: "Wspólna podstawa dźwięków liczonych w kodzie: szum z ziarnem, filtr odporny na szarpanie, krzywe, zapis WAV. Sięgnij, gdy tworzysz nowe brzmienie bez nagrań albo potrzebujesz identycznego dźwięku przy każdym uruchomieniu."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

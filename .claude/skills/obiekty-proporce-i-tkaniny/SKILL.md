@@ -1,6 +1,6 @@
 ---
 name: obiekty-proporce-i-tkaniny
-description: Flagi, proporce i zasłony falujące w shaderze wierzchołków bez rozciągania: nić ma stałą długość, mocowanie się nie rusza, a wielka tkanina faluje wolniej od małej. Sięgnij, gdy na budowli, maszcie albo jeźdźcu ma wisieć materiał lub gdy scena stoi i potrzebuje wiatru.
+description: "Flagi, proporce i zasłony falujące w shaderze wierzchołków bez rozciągania: nić ma stałą długość, mocowanie się nie rusza, a wielka tkanina faluje wolniej od małej. Sięgnij, gdy na budowli, maszcie albo jeźdźcu ma wisieć materiał lub gdy scena stoi i potrzebuje wiatru."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

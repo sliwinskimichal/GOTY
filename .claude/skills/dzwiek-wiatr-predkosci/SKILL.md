@@ -1,6 +1,6 @@
 ---
 name: dzwiek-wiatr-predkosci
-description: Wiatr liczony z szumu, którego jasność, siła i gwizdy idą za prędkością. Sięgnij, gdy gracz ma czuć prędkość uchem: jazda, lot, spadanie, burza.
+description: "Wiatr liczony z szumu, którego jasność, siła i gwizdy idą za prędkością. Sięgnij, gdy gracz ma czuć prędkość uchem: jazda, lot, spadanie, burza."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

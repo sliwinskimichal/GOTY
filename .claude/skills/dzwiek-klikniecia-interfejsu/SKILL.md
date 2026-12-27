@@ -1,6 +1,6 @@
 ---
 name: dzwiek-klikniecia-interfejsu
-description: Cztery ciche gesty menu z drewna i rogu: dotyk, wybór, wstecz, błąd. Sięgnij, gdy robisz menu, ustawienia, przyciski albo potwierdzenia.
+description: "Cztery ciche gesty menu z drewna i rogu: dotyk, wybór, wstecz, błąd. Sięgnij, gdy robisz menu, ustawienia, przyciski albo potwierdzenia."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

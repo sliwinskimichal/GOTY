@@ -1,6 +1,6 @@
 ---
 name: obiekty-sylwetka-najpierw
-description: Test czarnej plamy: liczy obrys modelu z dwunastu stron, wybiera najlepszy obrót i wskazuje obiekty, które się mylą. Sięgnij, gdy zaczynasz nowy obiekt, zanim powstanie choć jeden detal, albo gdy z daleka wszystko wygląda tak samo.
+description: "Test czarnej plamy: liczy obrys modelu z dwunastu stron, wybiera najlepszy obrót i wskazuje obiekty, które się mylą. Sięgnij, gdy zaczynasz nowy obiekt, zanim powstanie choć jeden detal, albo gdy z daleka wszystko wygląda tak samo."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

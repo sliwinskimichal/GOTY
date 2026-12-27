@@ -1,6 +1,6 @@
 ---
 name: obiekty-proporcje-budowli
-description: Budowla, która wygląda na tyle metrów, ile ma: drzwi, stopnie, okna i balustrady w prawdziwych wymiarach, a wielkość bierze się z ich liczby. Sięgnij, gdy wieża, brama albo gmach ma robić wrażenie ogromu, gdy coś wygląda jak makieta albo gdy powiększasz gotowy model.
+description: "Budowla, która wygląda na tyle metrów, ile ma: drzwi, stopnie, okna i balustrady w prawdziwych wymiarach, a wielkość bierze się z ich liczby. Sięgnij, gdy wieża, brama albo gmach ma robić wrażenie ogromu, gdy coś wygląda jak makieta albo gdy powiększasz gotowy model."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

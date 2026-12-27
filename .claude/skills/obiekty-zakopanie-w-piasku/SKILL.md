@@ -1,6 +1,6 @@
 ---
 name: obiekty-zakopanie-w-piasku
-description: Osadza dowolny obiekt w pustyni: rów wymyty od wiatru, zaspa z tyłu, przechył i piasek wchodzący na ściany. Sięgnij, gdy budowla lub posąg stoi na piasku jak figura na stole albo gdy linia styku jest prosta.
+description: "Osadza dowolny obiekt w pustyni: rów wymyty od wiatru, zaspa z tyłu, przechył i piasek wchodzący na ściany. Sięgnij, gdy budowla lub posąg stoi na piasku jak figura na stole albo gdy linia styku jest prosta."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

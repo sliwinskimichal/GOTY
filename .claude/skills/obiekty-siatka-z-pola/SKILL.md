@@ -1,6 +1,6 @@
 ---
 name: obiekty-siatka-z-pola
-description: Zamienia pole odległości w siatkę trójkątów bez dziur i z ostrymi krawędziami, także gdy bryła stoi krzywo do oczek. Użyj, gdy z rzeźby opisanej kodem ma powstać model do gry: skała, posąg, mur, statek.
+description: "Zamienia pole odległości w siatkę trójkątów bez dziur i z ostrymi krawędziami, także gdy bryła stoi krzywo do oczek. Użyj, gdy z rzeźby opisanej kodem ma powstać model do gry: skała, posąg, mur, statek."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

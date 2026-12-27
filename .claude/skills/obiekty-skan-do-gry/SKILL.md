@@ -1,6 +1,6 @@
 ---
 name: obiekty-skan-do-gry
-description: Jedno polecenie zamienia darmowy skan muzealny w rzeźbę do gry: 183 KB zamiast 12 MB, z wersją bliską i daleką. Sięgnij, gdy w scenie ma stanąć prawdziwa rzeźba albo gdy własna wygląda jak ulepiona z plasteliny.
+description: "Jedno polecenie zamienia darmowy skan muzealny w rzeźbę do gry: 183 KB zamiast 12 MB, z wersją bliską i daleką. Sięgnij, gdy w scenie ma stanąć prawdziwa rzeźba albo gdy własna wygląda jak ulepiona z plasteliny."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

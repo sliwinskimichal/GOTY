@@ -1,6 +1,6 @@
 ---
 name: obiekty-zuzycie-od-przyczyny
-description: Brud i starcie liczone z przyczyn: wiatr z jednej strony, zacieki pod okapem, piasek przy ziemi, ślady dłoni. Sięgnij, gdy budowla jest równo pobrudzona szumem i nic z tego nie wynika.
+description: "Brud i starcie liczone z przyczyn: wiatr z jednej strony, zacieki pod okapem, piasek przy ziemi, ślady dłoni. Sięgnij, gdy budowla jest równo pobrudzona szumem i nic z tego nie wynika."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

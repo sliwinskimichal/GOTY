@@ -1,6 +1,6 @@
 ---
 name: obiekty-latarnie-i-ogien
-description: Ogień w misach i ażurowe latarnie, które rzucają na ściany wzór gwiazd: tempo migotania z wielkości ognia, barwny płomień bez przepalenia i ciepła plama światła w chłodnym cieniu. Sięgnij, gdy scena jest w cieniu, o zmierzchu lub we wnętrzu albo gdy trzeba przyciągnąć wzrok do wejścia.
+description: "Ogień w misach i ażurowe latarnie, które rzucają na ściany wzór gwiazd: tempo migotania z wielkości ognia, barwny płomień bez przepalenia i ciepła plama światła w chłodnym cieniu. Sięgnij, gdy scena jest w cieniu, o zmierzchu lub we wnętrzu albo gdy trzeba przyciągnąć wzrok do wejścia."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

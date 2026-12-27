@@ -1,6 +1,6 @@
 ---
 name: dzwiek-rozpad-kamienia
-description: Walący się kamień z setek osobnych uderzeń: rzadkie wielkie bryły, gęste okruchy i kamyki spadające na końcu. Sięgnij, gdy wali się ściana, posąg, skała albo sypie się gruz.
+description: "Walący się kamień z setek osobnych uderzeń: rzadkie wielkie bryły, gęste okruchy i kamyki spadające na końcu. Sięgnij, gdy wali się ściana, posąg, skała albo sypie się gruz."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

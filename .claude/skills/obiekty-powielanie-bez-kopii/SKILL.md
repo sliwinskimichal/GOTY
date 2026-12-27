@@ -1,6 +1,6 @@
 ---
 name: obiekty-powielanie-bez-kopii
-description: Wiele posągów, głazów albo słupów z jednego modelu tak, żeby nikt nie zauważył powtórki: uszkodzone odmiany, różne wkopanie i cokoły, a obsada wybierana według różnicy obrysów w kadrze. Sięgnij, gdy ustawiasz aleję, szpaler, pole głazów albo kilka takich samych budowli obok siebie.
+description: "Wiele posągów, głazów albo słupów z jednego modelu tak, żeby nikt nie zauważył powtórki: uszkodzone odmiany, różne wkopanie i cokoły, a obsada wybierana według różnicy obrysów w kadrze. Sięgnij, gdy ustawiasz aleję, szpaler, pole głazów albo kilka takich samych budowli obok siebie."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

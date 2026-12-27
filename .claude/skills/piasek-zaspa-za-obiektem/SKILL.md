@@ -1,6 +1,6 @@
 ---
 name: piasek-zaspa-za-obiektem
-description: Piasek ułożony przez wiatr wokół kamienia, posągu lub słupa: podkowa wymyta z przodu i długi klin z tyłu. Sięgnij, gdy obiekt wygląda na postawiony na piasku, a nie stojący tam od wieków.
+description: "Piasek ułożony przez wiatr wokół kamienia, posągu lub słupa: podkowa wymyta z przodu i długi klin z tyłu. Sięgnij, gdy obiekt wygląda na postawiony na piasku, a nie stojący tam od wieków."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek

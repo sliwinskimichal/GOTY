@@ -1,6 +1,6 @@
 ---
 name: obiekty-szkielet-olbrzyma
-description: Szkielet olbrzyma, przez który przejeżdża się jak przez nawę: żebra jako tunel, kręgi nad głową, czaszka jako brama na końcu. Sięgnij, gdy potrzebny jest odcinek z rytmem i skalą albo gdy żebra wyglądają jak rząd obręczy.
+description: "Szkielet olbrzyma, przez który przejeżdża się jak przez nawę: żebra jako tunel, kręgi nad głową, czaszka jako brama na końcu. Sięgnij, gdy potrzebny jest odcinek z rytmem i skalą albo gdy żebra wyglądają jak rząd obręczy."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

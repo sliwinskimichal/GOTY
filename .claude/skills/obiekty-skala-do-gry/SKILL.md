@@ -1,6 +1,6 @@
 ---
 name: obiekty-skala-do-gry
-description: Ściany kanionu, łuki i iglice w kilku tysiącach trójkątów: w siatce tylko filary i półki, a bloki i szczeliny na jednej płytce wspólnej dla całego świata, przyłożonej według wysokości. Sięgnij, gdy skała z pola odległości ma trafić do gry albo gdy skały zjadają budżet trójkątów.
+description: "Ściany kanionu, łuki i iglice w kilku tysiącach trójkątów: w siatce tylko filary i półki, a bloki i szczeliny na jednej płytce wspólnej dla całego świata, przyłożonej według wysokości. Sięgnij, gdy skała z pola odległości ma trafić do gry albo gdy skały zjadają budżet trójkątów."
 disable-model-invocation: true
 metadata:
   dziedzina: obiekty

@@ -1,6 +1,6 @@
 ---
 name: piasek-spekana-glina
-description: Wyschnięte, spękane dno z dużymi płytami, drobniejszą siatką w części z nich i podwiniętymi brzegami. Sięgnij, gdy potrzebujesz odpoczynku od piasku: dna doliny, wyschniętego jeziora, brzegu oazy.
+description: "Wyschnięte, spękane dno z dużymi płytami, drobniejszą siatką w części z nich i podwiniętymi brzegami. Sięgnij, gdy potrzebujesz odpoczynku od piasku: dna doliny, wyschniętego jeziora, brzegu oazy."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek

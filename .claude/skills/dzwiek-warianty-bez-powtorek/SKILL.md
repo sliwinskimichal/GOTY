@@ -1,6 +1,6 @@
 ---
 name: dzwiek-warianty-bez-powtorek
-description: Kolejka nagrań tego samego zdarzenia bez powtórek, z drobną zmianą stroju, siły i początku. Sięgnij, gdy zdarzenie powtarza się częściej niż co kilka sekund: kroki, uderzenia, kliknięcia, ziarna.
+description: "Kolejka nagrań tego samego zdarzenia bez powtórek, z drobną zmianą stroju, siły i początku. Sięgnij, gdy zdarzenie powtarza się częściej niż co kilka sekund: kroki, uderzenia, kliknięcia, ziarna."
 disable-model-invocation: true
 metadata:
   dziedzina: dzwiek

@@ -1,6 +1,6 @@
 ---
 name: piasek-mokry-piasek
-description: Mokry piasek: ciemniejszy, ale bardziej nasycony, gładszy i z połyskiem, z postrzępioną linią zasięgu wody. Sięgnij, gdy pojawia się oaza, brzeg, krew, rosa albo deszcz.
+description: "Mokry piasek: ciemniejszy, ale bardziej nasycony, gładszy i z połyskiem, z postrzępioną linią zasięgu wody. Sięgnij, gdy pojawia się oaza, brzeg, krew, rosa albo deszcz."
 disable-model-invocation: true
 metadata:
   dziedzina: piasek
