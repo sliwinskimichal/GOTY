@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy gałązka cieńsza niż piksel może nie migotać i nie grubieć?",
+ "miary": [
+  {
+   "n": "migotanie przy ruchu kamery",
+   "j": "% kontrastu",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "krzew za gruby lub za rzadki",
+   "j": "%",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "odcinków w krzewie"
+  }
+ ],
+ "warianty": {
+  "gałązki w prawdziwej grubości": [
+   21.25,
+   0.2469,
+   759
+  ],
+  "poszerzone do piksela": [
+   10.81,
+   371.1,
+   759
+  ],
+  "przepis": [
+   2.973,
+   0.04836,
+   759
+  ]
+ },
+ "skrot": "fa1afc516d",
+ "ok": true
+}

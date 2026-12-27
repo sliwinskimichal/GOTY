@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy czternastu strażników z jednej rzeźby może wyglądać na czternaście rzeźb?",
+ "miary": [
+  {
+   "n": "najbardziej podobna para obrysów w jednym kadrze",
+   "j": "% różnicy",
+   "cel": ">",
+   "prog": 20
+  },
+  {
+   "n": "siatek do narysowania"
+  },
+  {
+   "n": "map"
+  },
+  {
+   "n": "dodatkowe trójkąty w pliku"
+  }
+ ],
+ "warianty": {
+  "ta sama kopia": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "losowy obrót i skala": [
+   3.329,
+   1,
+   1,
+   0
+  ],
+  "przepis": [
+   37.46,
+   3,
+   1,
+   2914
+  ]
+ },
+ "skrot": "39b83942da",
+ "ok": true
+}

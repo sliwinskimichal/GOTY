@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy proporzec może łopotać na wietrze i nie rozciągać się jak guma?",
+ "miary": [
+  {
+   "n": "największe rozciągnięcie nici",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "ruch przypiętego brzegu",
+   "j": "cm",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "zamach wolnego końca",
+   "j": "cm",
+   "cel": ">",
+   "prog": 60
+  }
+ ],
+ "warianty": {
+  "sinus na płaskiej siatce": [
+   42.28,
+   39,
+   77.94
+  ],
+  "sinus z naprężeniem": [
+   53.75,
+   0,
+   89.93
+  ],
+  "przepis": [
+   1.617,
+   0,
+   148.5
+  ]
+ },
+ "skrot": "b4c0765b20",
+ "ok": true
+}

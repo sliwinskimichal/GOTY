@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy da się podmienić posąg na trzy razy lżejszy na oczach gracza?",
+ "miary": [
+  {
+   "n": "piksele posągu, które skoczyły w jednej klatce",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "trójkątów na klatkę podczas przejazdu",
+   "cel": "<",
+   "prog": 5000
+  },
+  {
+   "n": "wymian przy kołyszącej się kamerze",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "odległość wymiany",
+   "j": "m"
+  }
+ ],
+ "warianty": {
+  "podmiana w stałej odległości": [
+   43.65,
+   2110,
+   12,
+   40
+  ],
+  "wspólna mapa, próg z błędu": [
+   8.266,
+   2518,
+   12,
+   92.6
+  ],
+  "przepis": [
+   0.5134,
+   2507,
+   0,
+   92.6
+  ]
+ },
+ "skrot": "13b262385d",
+ "ok": true
+}

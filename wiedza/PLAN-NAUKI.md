@@ -16,25 +16,29 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 102, odrzucone po próbie 0, zostało 493 z 595.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 110, odrzucone po próbie 0, zostało 485 z 595.** Nauka: otwarta, kod gry zamknięty.
 
-### Następny etap: Obiekty, skały, architektura
+### Następny etap: Postać: jeździec
 
-- [ ] **poziomy-szczegolu**: wymiana modelu bez przeskoku
-- [ ] **powielanie-bez-kopii**: to samo użyte sto razy i nikt nie widzi
-- [ ] **rozpad-na-kawalki**: budowla przygotowana do zawalenia
-- [ ] **proporcje-budowli**: drzwi, stopnie i poręcze mówią, jak duże jest całe
-- [ ] **proporce-i-tkaniny**: ruch w martwej architekturze
-- [ ] **krzewy-i-suche-galezie**: rzadkie życie, które daje skalę
-- [ ] **latarnie-i-ogien**: ciepły punkt w zimnym cieniu
-- [ ] **styl-jednej-kultury**: trzy kształty powtarzane w każdej budowli
+- [ ] **sylwetka-w-trzech-plamach**: postać poznawalna w kilku pikselach
+- [ ] **proporcje-do-kadru**: głowa, barki i dłonie powiększone do wielkości na ekranie
+- [ ] **wielkosc-w-kadrze**: ile wysokości ekranu zajmuje postać
+- [ ] **szata-warstwy**: ubiór z kilku warstw o różnej grubości
+- [ ] **szal-symulacja**: szal, który ciągnie za sobą wiatr
+- [ ] **kaptur-i-twarz**: cień kaptura zamiast trudnej twarzy
+- [ ] **dlonie-i-chwyt**: dłonie zaciśnięte na linie
+- [ ] **poza-dosiadu**: ciężar w biodrach, nogi na zewnątrz
+- [ ] **cialo-reaguje**: przechył i ugięcie zgodne z ruchem zwierzęcia
+- [ ] **liny-napiecie**: liny napinają się i zwisają zgodnie z siłą
+- [ ] **material-tkaniny**: mat z miękką jasną krawędzią
+- [ ] **material-skory**: skóra, pasy i sprzączki z przetarciem
 
-Do przeczytania: github img2threejs/img2threejs (geometria, materiały); xr843/insect-world (budowniczowie); 80.lv building-a-desert-scene-with-modular-kit; 80.lv journey-to-houdini-mastery; 80.lv shadow-of-the-colossus-style-world; tiny-jain/build-for-curiosity
+Do przeczytania: github wolffe/three.js-skills (character-kit, character-model); hh-hang/three-player-controller; media.gdcvault.com …/gdc2017/Presentations/Copenhaver_Jacob_ItsAllIn.pdf; https://www.gamedeveloper.com/design/adding-weight-to-your-game-design-part-2-anticipation; https://www.gamedeveloper.com/programming/deep-dive-physics-based-animation-in-gibbon-beyond-the-trees
 
 
 ### Kolejka
 
-Obiekty, skały, architektura (8, 1 etap) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -43,7 +47,7 @@ Obiekty, skały, architektura (8, 1 etap) → Postać: jeździec (25, 3 etapy) �
 | Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
 | Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
 | Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
-| Obiekty, skały, architektura | 38 | 30 | 0 | 0 | 8 | 0 | 05, 04 |
+| Obiekty, skały, architektura | 38 | 38 | 0 | 0 | 0 | 0 | 05, 04 |
 | Postać: jeździec | 25 | 0 | 0 | 0 | 25 | 0 | 08 |
 | Stworzenie: czerw | 26 | 0 | 0 | 0 | 26 | 0 | 08 |
 | Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |

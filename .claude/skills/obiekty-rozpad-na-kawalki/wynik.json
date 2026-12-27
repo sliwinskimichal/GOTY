@@ -1,0 +1,56 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy posąg da się podzielić na pełne kamienne bryły tak, żeby przed uderzeniem nikt nie zauważył podziału?",
+ "miary": [
+  {
+   "n": "brakująca objętość",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "zmienione piksele przed uderzeniem",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.3
+  },
+  {
+   "n": "bryły daleko od uderzenia są większe",
+   "j": "×",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "trójkątów po podziale"
+  },
+  {
+   "n": "czas podziału",
+   "j": "ms"
+  }
+ ],
+ "warianty": {
+  "sama powierzchnia w płatach": [
+   100,
+   0,
+   0,
+   5000,
+   1243
+  ],
+  "równe komórki": [
+   1.844e-7,
+   0.02,
+   0.8576,
+   20420,
+   2123
+  ],
+  "przepis": [
+   3.414e-13,
+   0.02083,
+   3.871,
+   20190,
+   1293
+  ]
+ },
+ "skrot": "0a014aae69",
+ "ok": true
+}

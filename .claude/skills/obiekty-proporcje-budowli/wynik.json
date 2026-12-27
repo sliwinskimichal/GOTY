@@ -1,0 +1,60 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy gmach wysoki na 120 m wygląda na 120 m, a nie na powiększoną zabawkę?",
+ "miary": [
+  {
+   "n": "błąd wysokości odczytanej z rytmu fasady",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "odczytana wysokość",
+   "j": "m"
+  },
+  {
+   "n": "prawdziwych wskaźników skali z 30 m"
+  },
+  {
+   "n": "ze 150 m",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "z 600 m",
+   "cel": ">",
+   "prog": 0
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "mała budowla powiększona 5×": [
+   77.67,
+   26.79,
+   0,
+   0,
+   0,
+   16890
+  ],
+  "gładka bryła": [
+   78.59,
+   25.7,
+   0,
+   0,
+   0,
+   132
+  ],
+  "przepis": [
+   2.857,
+   123.4,
+   5,
+   4,
+   3,
+   85970
+  ]
+ },
+ "skrot": "890f606ff5",
+ "ok": true
+}

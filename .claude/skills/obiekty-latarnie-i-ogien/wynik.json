@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ogień ma skalę, barwę i oddech, a nie jest migającą białą plamą?",
+ "miary": [
+  {
+   "n": "błąd tempa migotania dla ognia 10 cm, 55 cm i 3 m",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "różnica barwy światła i cienia",
+   "cel": ">",
+   "prog": 9
+  },
+  {
+   "n": "najjaśniejsze miejsca przepalone do bieli",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  }
+ ],
+ "warianty": {
+  "sinus i biały ogień": [
+   833.7,
+   5.848,
+   97.4
+  ],
+  "losowe skoki": [
+   450.6,
+   5.848,
+   97.4
+  ],
+  "przepis": [
+   2.48,
+   10.31,
+   0
+  ]
+ },
+ "skrot": "5b6455c5b2",
+ "ok": true
+}
