@@ -35,6 +35,7 @@ Pełna lista źródeł z licencjami: [zrodla.md](zrodla.md).
 | [15-frontlines-roblox.md](15-frontlines-roblox.md) | Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki |
 | [16-maskowanie-brakow.md](16-maskowanie-brakow.md) | Katalog oszustw z wydanych gier: styki brył, sylwetki, poświaty, dym, tkaniny, niebo, zmiana szczegółowości |
 | [21-proces-produkcji.md](21-proces-produkcji.md) | Etapy produkcji, zakazy na każdym z nich, kiedy wchodzi która dziedzina, warunki przejścia dalej |
+| [22-narzedzia-i-silniki.md](22-narzedzia-i-silniki.md) | Jolt, meshoptimizer, FastNoise, Effekseer, Recast, ozz, Material Maker, Terrain3D, Voxel Tools: do czego, licencja, co zmierzono, kiedy brać |
 
 ## Zasada nadrzędna
 

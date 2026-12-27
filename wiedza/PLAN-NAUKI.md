@@ -16,7 +16,7 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 123, odrzucone po próbie 0, zostało 473 z 596.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 123, odrzucone po próbie 0, zostało 474 z 597.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Postać: jeździec
 
@@ -38,7 +38,7 @@ Do przeczytania: github wolffe/three.js-skills (character-kit, character-model);
 
 ### Kolejka
 
-Postać: jeździec (14, 2 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Postać: jeździec (14, 2 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -54,7 +54,7 @@ Postać: jeździec (14, 2 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacj
 | Menu i ekrany | 20 | 0 | 0 | 0 | 20 | 0 | 14 |
 | Interfejs w czasie gry | 25 | 0 | 0 | 0 | 25 | 0 | 14 |
 | Pierwsze minuty | 10 | 0 | 0 | 0 | 10 | 0 | 09, 14 |
-| Teren i wydmy | 16 | 0 | 0 | 0 | 16 | 0 | 04 |
+| Teren i wydmy | 17 | 0 | 0 | 0 | 17 | 0 | 04 |
 | Efekty | 30 | 0 | 0 | 0 | 30 | 0 | 06 |
 | Światło i cień | 25 | 0 | 0 | 0 | 25 | 0 | 02 |
 | Obraz końcowy | 20 | 0 | 0 | 0 | 20 | 0 | 02, 12 |

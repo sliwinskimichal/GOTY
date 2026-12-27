@@ -34,7 +34,7 @@ const autorstwo = (n, t) => { const S = new Set(); if (n === 'Write' || n === 'E
 async function odswiezMapy() {
   const znak = path.join(DZ, 'mapa'), t0 = fs.existsSync(znak) ? fs.statSync(znak).mtimeMs : 0; let nowe = 0;
   const patrz = (p) => { const s = fs.statSync(p); if (s.isDirectory()) { for (const f of fs.readdirSync(p)) if (!f.startsWith('_')) patrz(path.join(p, f)); } else nowe = Math.max(nowe, s.mtimeMs); };
-  for (const p of ['skills', 'warsztat/katalog.md', 'warsztat/nauka.json', '../wiedza', '../sandworm/studia']) { const q = path.join(CLAUDE, p); if (fs.existsSync(q)) patrz(q); }
+  for (const p of ['skills', 'warsztat/katalog.md', 'warsztat/nauka.json', '../wiedza', '../sandworm/studia', '../biblioteka']) { const q = path.join(CLAUDE, p); if (fs.existsSync(q)) patrz(q); }
   if (nowe <= t0) return []; const { zbuduj } = await import('../warsztat/mapy.mjs'), z = zbuduj(false); fs.mkdirSync(DZ, { recursive: true }); fs.writeFileSync(znak, ''); return z;
 }
 

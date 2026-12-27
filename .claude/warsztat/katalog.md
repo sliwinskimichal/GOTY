@@ -284,6 +284,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - kanion | 5,7 | ściany, które prowadzą i zwężają
 - plaskowyz-i-ostance | 5,7 | pionowe akcenty między wydmami
 - erozja | 7 | woda i wiatr rzeźbią siatkę wysokości
+- szum-bez-kratki | 3,10 | wydmy i skały nie zdradzają ukrytej siatki szumu
 - kraj-swiata | 5,8 | koniec mapy nie wygląda jak koniec
 - dalekie-gory | 5,8 | tanie warstwy na horyzoncie
 > czytaj: advances.realtimerendering.com Terrain Tessellation 2021; github red-reddington/web-demos (dune-relief)

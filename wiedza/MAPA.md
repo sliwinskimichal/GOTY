@@ -16,6 +16,7 @@ Jeden plik, od którego się zaczyna. Mówi, gdzie co leży, żeby nie czytać w
 | uruchomić próbę, zmierzyć dźwięk albo złożyć porównanie obrazów | `.claude/warsztat/` (`node .claude/warsztat/skille.mjs` wypisze polecenia) |
 | naprawić coś, co „wygląda źle, ale nie wiem czemu” | [12-diagnoza-obrazu.md](12-diagnoza-obrazu.md) |
 | ukryć brak budżetu albo umiejętności | [16-maskowanie-brakow.md](16-maskowanie-brakow.md) |
+| wybrać gotowe narzędzie albo silnik (fizyka, teren, efekty, szukanie drogi, tekstury) | [22-narzedzia-i-silniki.md](22-narzedzia-i-silniki.md) |
 | zrobić grę na **Robloksa** (inny projekt, tylko na prośbę) | [biblioteka/roblox](../biblioteka/roblox/README.md) |
 
 Znaczniki w rozdziałach: **[Z]** zmierzone tutaj, **[K]** przeczytane wprost u autora, **[S]** z drugiej ręki, do sprawdzenia przed użyciem.
@@ -76,8 +77,11 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 **[21 Proces produkcji gry](21-proces-produkcji.md)**: Etapy produkcji, zakazy na każdym z nich, kiedy wchodzi która dziedzina, warunki przejścia dalej.\
 115 linii. **5** Etapy w skrócie · **19** Przedprodukcja decyduje o wyniku · **32** Przebiegi zamiast „zrób poziom” · **48** Kiedy cała gra ma być w środku · **61** Szlif · **68** Kiedy wchodzi która dziedzina · **93** Kamienie milowe, które mają sens · **101** Co z tego wynika dla pracy z agentem · **107** Źródła · **111** Dwie lekcje o zmianach w połowie drogi
 
+**[22 Gotowe narzędzia i silniki: co wziąć, kiedy i dlaczego](22-narzedzia-i-silniki.md)**: Jolt, meshoptimizer, FastNoise, Effekseer, Recast, ozz, Material Maker, Terrain3D, Voxel Tools: do czego, licencja, co zmierzono, kiedy brać.\
+142 linie. **9** Tabela: jedno spojrzenie · **25** Jak wybierać · **33** Jolt Physics · **43** meshoptimizer · **57** FastNoise Lite i FastNoise2 · **73** Effekseer · **85** Recast Navigation, recast-navigation-js, navcat · **93** ozz-animation · **100** Material Maker · **107** Terrain3D · **119** Voxel Tools · **130** Praca z agentem: antialgorithm, feature-dev, claude-md-management · **137** Czego nie udało się sprawdzić
+
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-166 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura
+182 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka na inne projekty
 
 ## Skille
 

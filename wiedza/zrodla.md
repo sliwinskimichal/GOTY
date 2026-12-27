@@ -163,3 +163,19 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 - Tkaniny, ogień: [plakaty jak tkanina, Codrops](https://tympanus.net/codrops/2026/10/22/juan-mora-romero-portfolio/), [Nepali Snow](https://80.lv/articles/nepali-snow-crafting-an-animated-stylized-scene-in-ue4), [ognisko w UE4](https://80.lv/articles/creating-a-campfire-vfx-in-ue4)
 - Rzuty i szczeliny: [biplanar](https://iquilezles.org/articles/biplanar/), [Voronoi lines](https://iquilezles.org/articles/voronoilines/)
 - Z opisów, bez dostępu do całości **[S]**: [SIGGRAPH 2012, cienkie przewody](https://advances.realtimerendering.com/s2012/index.html), [włosy Frostbite 2019](https://advances.realtimerendering.com/s2019/hair_presentation_final.pdf)
+
+## Gotowe narzędzia i silniki (rozdział 22)
+
+- Fizyka: [JoltPhysics](https://github.com/jrouwe/JoltPhysics) i [JoltPhysics.js](https://github.com/jrouwe/JoltPhysics.js) (MIT). Kodu nie skopiowano; skill `fizyka-rozpad-z-podporami` buduje go z oryginalnego repozytorium.
+- Siatki: [meshoptimizer](https://github.com/zeux/meshoptimizer) (MIT), tylko do porównania wyników.
+- Szum: [FastNoise Lite](https://github.com/Auburn/FastNoiseLite), [FastNoise2](https://github.com/Auburn/FastNoise2) (MIT), tylko do porównania.
+- Efekty: [Effekseer](https://github.com/effekseer/Effekseer), [EffekseerForWebGL](https://github.com/effekseer/EffekseerForWebGL), [EffekseerForWeb](https://github.com/effekseer/EffekseerForWeb), [effekseer-vfx-skill](https://github.com/kanaworksai-hue/effekseer-vfx-skill) (MIT).
+- Szukanie drogi: [Recast Navigation](https://github.com/recastnavigation/recastnavigation) (Zlib), [recast-navigation-js](https://github.com/isaac-mason/recast-navigation-js), [navcat](https://github.com/isaac-mason/navcat) (MIT).
+- Animacja: [ozz-animation](https://github.com/guillaumeblanc/ozz-animation) (MIT).
+- Tekstury: [Material Maker](https://github.com/RodZill4/material-maker) (MIT).
+- Teren w Godocie: [Terrain3D](https://github.com/TokisanGames/Terrain3D), [Voxel Tools](https://github.com/Zylann/godot_voxel) (MIT).
+- Praca z agentem: [antialgorithm](https://github.com/mankidev/antialgorithm) (MIT), [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (Apache-2.0).
+
+## Biblioteka na inne projekty
+
+- Roblox: [AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) (MIT, skopiowane do `biblioteka/roblox/`), [wtyczka agenta do Roblox Studio](https://github.com/Roblox/roblox-studio-agent-plugin), [poradnik Robloksa o pracy z agentem](https://github.com/Roblox/creator-docs/blob/main/content/en-us/ai/coding-harness.md).
