@@ -83,3 +83,12 @@ Mapa normalnych prawie dorównuje prawdziwej głębi w świetle bocznym (73 wobe
 ## Rzuty tekstury bez UV (Inigo Quilez) **[K]**
 
 Dwa odczyty zamiast trzech („biplanar”): bierze się dwie osie najbardziej prostopadłe do powierzchni i pochodne liczone przed wyborem osi (`textureGrad`), inaczej na styku widać kreskę. Różnica odległości do dwóch najbliższych komórek nie jest odległością do granicy: prawdziwą daje rzut na symetralną w drugim przejściu.
+
+## Drobne rzeczy z etapu obiektów **[K]**
+
+- W scenie zawsze stoi człowiek i pudełka 1, 2 i 3 m. Moduły sprawdza się w silniku od razu po bryłach. (Sychov)
+- Bryły bez szczegółu mają już wyglądać dobrze z najważniejszych punktów widzenia. (Brizitskiy)
+- Sto tysięcy skał: szum w normalnych wyłączony w połowie odległości drugiego poziomu szczegółu oszczędza 12 odczytów na piksel. Pełne odrzucanie w każdej klatce wygrało z rozkładaniem go na raty.
+- Zacienienie i wypukłość wydobywają rzeźbę kolumny bardziej niż kolor.
+- Widzisz podmianę poziomu szczegółu? Przesuń próg dalej, zamiast upiększać przejście.
+- Ze stojącego posągu w długiej szacie da się zrobić siedzący: ugięcie w biodrach i kolanach o 80° rozciąga krawędzie o 2,2 cm przy wzroście 1,8 m. Dwa posągi z jednego skanu. **[Z]**, tylko sprawdzone, bez próby wyglądu w scenie.

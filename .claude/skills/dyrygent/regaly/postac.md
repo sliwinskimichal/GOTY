@@ -27,9 +27,8 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 08.
 | [postac-poziomy-szczegolu-postaci](../../postac-poziomy-szczegolu-postaci/SKILL.md) | mniej wierzchołków z daleka bez zmiany sylwetki | Stabilność | wierzchołków, przy których obrys rusza się o mniej niż piksel (postać 45 px): 3187 → 551 |
 | [postac-tlum-z-kopii](../../postac-tlum-z-kopii/SKILL.md) | wiele postaci jednym rysowaniem | Treść | różnica obrysów najbardziej podobnej pary sąsiadów (%): 0 → 33,5 |
 
-Jeszcze bez skilla (1): postac-ze-skanu.
-
 Sprawdzone i odrzucone:
 
 - proporcje-do-kadru: powiększona głowa, barki i dłonie nie dają mierzalnej różnicy z kamery gry (najmniejsza czytelna postać 35–40 px przy szumie pomiaru 3 px); czytelność robią trzy plamy jasności i wielkość w kadrze
+- postac-ze-skanu: posąg zgina się w siad bez rozdarć (2,2 cm), ale nogi ma zrośnięte w jedną spódnicę i brakuje mu ręki, więc nie usiądzie okrakiem ani nie pójdzie
 - krawedz-swiatla: stały jasny brzeg zostawia 43% zlanego obrysu (bez niego 49%) i robi z tkaniny glinę, a odpychanie barwy tła od sylwetki daje brzydkie plamy; trzy plamy jasności wystarczają od 37 px

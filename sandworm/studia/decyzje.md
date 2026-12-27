@@ -124,3 +124,20 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 - Grzmot z pozornej odległości 300–900 m, spóźniony, bliski trzaska.
 - Wszystko poniżej 150 Hz przez wielokrotności, bo telefon tego nie zagra.
 - Do sprawdzenia z człowiekiem: brzmienie ryku, chóru i finału.
+
+## Jeździec (po 25 próbach, rozdział 08)
+
+- Jasny lniany kaptur i peleryna, ciemna indygowa szata, karminowy szal `[.72,.028,.045]` z jasnym brzegiem `[.62,.55,.42]`. Dla osób nierozróżniających czerwieni i zieleni ultramaryna `[.045,.030,.55]`. Karminu nie ma nikt i nic poza graczem.
+- 107–110 pikseli CSS wysokości w każdym ustawieniu telefonu. W poziomie kamera bliżej, w ostateczności skala postaci do 1,7.
+- Skręt zapowiada cały tułów. Gogle świecą tylko w zbliżeniach.
+- Dłonie, liny i nogi liczone z sił, szal i szata jako rzadkie klatki tkaniny, cień kontaktowy z pięciu kapsuł.
+- Kurz rośnie z drogą: buty i przód nóg jaśnieją, granatowy dół zostaje ciemny.
+- Daleki plan i mapa cienia: wersja 551 wierzchołków zamiast 8251. Tłum, jeśli będzie, dwoma rysowaniami.
+- Obrys zlewa się z grzbietem w 33–49%. Bez świecącej kreski: spróbować jasnego pyłu przy stopach w dziale efektów.
+
+## Wielkie zawalenia
+
+- Kolos i wieża rozpadają się z nagrania policzonego wcześniej silnikiem Jolt: ok. 22 KB na scenę, jedno rysowanie, tekstura 2 × 60 liczb.
+- Nagranie trzeba upiec na prawdziwym kształcie terenu pod posągiem, bo inaczej kawałki wiszą albo toną.
+- Kurz i wstrząs kamery w chwilach uderzeń z nagrania, a nie z zegara.
+- Dwa ujęcia: „obalenie” i „rozsypanie”.

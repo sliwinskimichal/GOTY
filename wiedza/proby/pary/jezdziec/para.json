@@ -1,0 +1,7 @@
+{
+  "nazwa": "Cały jeździec na grzbiecie",
+  "data": "2026-12-27",
+  "skille": ["postac-siatka-z-pola-postaci", "postac-szkielet-kosci", "postac-rece-odwrotna-kinematyka", "postac-poza-dosiadu", "postac-dlonie-i-chwyt", "postac-liny-napiecie", "postac-cialo-reaguje", "postac-szal-symulacja", "postac-szata-warstwy", "postac-sylwetka-w-trzech-plamach", "postac-kolor-wyroznik", "postac-material-tkaniny", "postac-przeswit-tkaniny", "postac-material-skory", "postac-kaptur-i-twarz", "postac-kurz-na-ubraniu", "postac-cien-kontaktowy"],
+  "ok": true,
+  "wniosek": "Siedemnaście skilli w jednym kadrze. Z kamery gry postać czyta się od razu: jasna góra, ciemny dół, karminowy szal. Cały ruch razem (siły, ciało, liny, szal, szata) kosztuje 0,84 ms na klatkę na procesorze stanowiska. Trzy rzeczy wyszły dopiero razem. Po mapowaniu barw różnica jasności góry i dołu spada z 0,42 do 0,29, a z pełnym kurzem do 0,26, więc sprawdzaj ją w gotowym obrazie, a nie na samych kolorach. Do zbliżeń 9000 trójkątów to za mało, bo dłonie i rękawy są kanciaste: na ekran tytułowy i finał przygotuj siatkę ok. 30 000. Rąbek peleryny na piersi przecina szatę i robi zęby: widać to tylko z przodu i z bliska, do poprawy przy ekranie tytułowym."
+}

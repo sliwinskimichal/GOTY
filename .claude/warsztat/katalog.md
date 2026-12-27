@@ -148,7 +148,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - rece-odwrotna-kinematyka | 6,7 | dłonie trzymają punkt mimo ruchu ciała
 - nogi-odwrotna-kinematyka | 6,7 | stopy przyklejone do podłoża
 - spojrzenie | 9 | głowa wyprzedza skręt i patrzy na cel
-- postac-ze-skanu | 7 | darmowy skan w roli postaci
+- postac-ze-skanu | 7 | darmowy skan w roli postaci | odrzucone: posąg zgina się w siad bez rozdarć (2,2 cm), ale nogi ma zrośnięte w jedną spódnicę i brakuje mu ręki, więc nie usiądzie okrakiem ani nie pójdzie
 - poziomy-szczegolu-postaci | 10 | mniej wierzchołków z daleka bez zmiany sylwetki
 - tlum-z-kopii | 7 | wiele postaci jednym rysowaniem
 - krawedz-swiatla | 8 | jasny obrys odcina postać od tła | odrzucone: stały jasny brzeg zostawia 43% zlanego obrysu (bez niego 49%) i robi z tkaniny glinę, a odpychanie barwy tła od sylwetki daje brzydkie plamy; trzy plamy jasności wystarczają od 37 px

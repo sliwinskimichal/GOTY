@@ -179,3 +179,16 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 ## Biblioteka: cudze zbiory
 
 - Roblox: [AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) (MIT, skopiowane do `biblioteka/roblox/`), [wtyczka agenta do Roblox Studio](https://github.com/Roblox/roblox-studio-agent-plugin), [poradnik Robloksa o pracy z agentem](https://github.com/Roblox/creator-docs/blob/main/content/en-us/ai/coding-harness.md).
+
+## Postać (rozdział 08 i skille `postac-*`)
+
+- [Kształt i czytelność postaci](https://80.lv/articles/character-design-shape-language-and-readability), Riot
+- [Team Fortress 2 a Overwatch](https://80.lv/articles/comparing-team-fortress-2-and-overwatch-art-direction)
+- [Estetyka „Journey” według jej autora](https://www.gamedeveloper.com/art/journeys-art-director-just-broke-down-the-title-s-timeless-aesthetic-in-glorious-detail), [Matt Nava o „Abzu”](https://gamesbeat.com/how-journey-art-director-moved-on-from-sand-to-underwater-world-in-abzu-interview/), [jak powstało „Journey”](https://gamesbeat.com/kellee-santiago-describes-the-making-of-thatgamecompanys-journey/2/)
+- [Zapowiedź i ciężar](https://www.gamedeveloper.com/design/adding-weight-to-your-game-design-part-2-anticipation), [fizyka zamiast animacji w „Gibbon”](https://www.gamedeveloper.com/programming/deep-dive-physics-based-animation-in-gibbon-beyond-the-trees), [szczegóły ruchu postaci](https://80.lv/articles/animation-details-in-character-movements)
+- [Konie w „Red Dead Redemption 2”, GDC 2021](https://media.gdcvault.com/GDC+2021/making_horses_gdc2021.pdf), [ręce i kontakt w „Lone Echo”, GDC 2017](https://media.gdcvault.com/gdc2017/Presentations/Copenhaver_Jacob_ItsAllIn.pdf) (do slajdu 22)
+- [Postać i tkanina w produkcji](https://80.lv/articles/003qxl-004adk-character-cloth-production-tips), [tkaniny w UE4](https://80.lv/articles/001agt-working-on-the-fabric-materials-for-ue4), [ubranie i włókna w „Outlaw”](https://80.lv/articles/outlaw-clothes-production-fluff-material), [suknia w three.js](https://tympanus.net/codrops/discover/three-drape/), [liny w stylu „Returnal”](https://80.lv/articles/how-to-create-dynamic-tentacle-and-rope-simulation-inspired-by-returnal)
+- [Zasłonięcie nieba przez kulę](https://iquilezles.org/articles/sphereao/), [ręka z dwóch kości bez trygonometrii](https://iquilezles.org/articles/simpleik/)
+- [Game Developer Magazine, październik 2002](https://media.gdcvault.com/GD_Mag_Archives/GDM_October_2002.pdf): odległość kamery z udziału w ekranie
+- Kod: [wolffe/three.js-skills](https://github.com/wolffe/three.js-skills) (MIT), [img2threejs](https://github.com/img2threejs/img2threejs), [Tides of Fortune](https://github.com/silvestroz/tides-of-fortune) (PolyForm, tylko pomysły)
+- Tekstury do pomiarów: `rough_linen` i `brown_leather` z Poly Haven (CC0)

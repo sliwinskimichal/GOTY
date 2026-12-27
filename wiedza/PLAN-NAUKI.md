@@ -16,18 +16,29 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 134, odrzucone po próbie 2, zostało 462 z 598.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 134, odrzucone po próbie 3, zostało 461 z 598.** Nauka: otwarta, kod gry zamknięty.
 
-### Następny etap: Postać: jeździec
+### Następny etap: Stworzenie: czerw
 
-- [ ] **postac-ze-skanu**: darmowy skan w roli postaci
+- [ ] **luski-plytki**: osobne płytki zamiast wytłoczonej tekstury
+- [ ] **segmenty**: rytm pierścieni, który pokazuje zgięcie
+- [ ] **kolce-i-grzebien**: linia grzbietu czytelna pod słońce
+- [ ] **paszcza**: otwarcie, warstwy zębów i głębia
+- [ ] **wnetrze-paszczy**: mokre, ciemne, z jednym światłem
+- [ ] **polysk-rogu**: róg lśni inaczej niż kamień
+- [ ] **przeswit-krawedzi**: cienkie końce łusek świecą pod słońce
+- [ ] **starzenie-i-blizny**: ubytki, blade płytki, naloty
+- [ ] **ruch-falowy**: cielsko płynie po krzywej bez łamania
+- [ ] **opoznienie-segmentow**: tył robi to samo co przód, tylko później
+- [ ] **falowanie-lusek**: łuski unoszą się falą przy wysiłku
+- [ ] **wynurzenie**: piasek pęka, unosi się, dopiero potem widać grzbiet
 
-Do przeczytania: github wolffe/three.js-skills (character-kit, character-model); hh-hang/three-player-controller; media.gdcvault.com …/gdc2017/Presentations/Copenhaver_Jacob_ItsAllIn.pdf; https://www.gamedeveloper.com/design/adding-weight-to-your-game-design-part-2-anticipation; https://www.gamedeveloper.com/programming/deep-dive-physics-based-animation-in-gibbon-beyond-the-trees
+Do przeczytania: github silvestroz/tides-of-fortune docs/CREATURES.md (tylko pomysły); https://media.gdcvault.com/gdc10/slides/Nilsson_Andreas_PhysicsMeetsAnimation.pdf; https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf; 80.lv testing-cricket-like-creature-animation; gamedeveloper serie Shadow of the Colossus 1–3, 5, 6
 
 
 ### Kolejka
 
-Postać: jeździec (1, 1 etap) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -37,7 +48,7 @@ Postać: jeździec (1, 1 etap) → Stworzenie: czerw (26, 3 etapy) → Animacja 
 | Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
 | Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
 | Obiekty, skały, architektura | 39 | 39 | 0 | 0 | 0 | 25 | 05, 04 |
-| Postać: jeździec | 25 | 22 | 2 | 0 | 1 | 0 | 08 |
+| Postać: jeździec | 25 | 22 | 3 | 0 | 0 | 17 | 08 |
 | Stworzenie: czerw | 26 | 0 | 0 | 0 | 26 | 0 | 08 |
 | Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |
 | Menu i ekrany | 20 | 0 | 0 | 0 | 20 | 0 | 14 |
