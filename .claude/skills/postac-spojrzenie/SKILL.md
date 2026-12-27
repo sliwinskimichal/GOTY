@@ -17,9 +17,9 @@ Głowa przyklejona do tułowia nic nie zapowiada, a zwykła sprężyna za skręt
 ## Przepis
 
 1. Patrz w punkt trasy położony o 0,65–1,15 s do przodu (w ciasnym zakręcie bliżej), a nie w kierunek ruchu. `naTrasie(trasa,s,v,krzywizna)` go wyznacza.
-2. Z tyłu obrót głowy ledwo widać, więc przesadź go 1,7 raza, ale nie dalej niż 66 stopni.
+2. Z kamery gry nie licz na samą głowę: żeby widać było z tyłu, dokąd patrzy, postać musiałaby mieć co najmniej 141 px, a ma około 110. Skręt zapowiadaj całym tułowiem razem z głową, wtedy wystarcza 74 px. W zbliżeniu przesadź obrót głowy 1,7 raza, ale nie dalej niż 66 stopni.
 3. Dodaj punkty ważniejsze od trasy, z wagą malejącą z odległością: przeszkoda, przeciwnik, cel. Wzrok nie przeskakuje częściej niż co 0,35 s, a na prostej dodaje drobne zerknięcia co 1,4–3,6 s.
-4. Ruch głowy to szybki skok i zatrzymanie, a nie ciągłe płynięcie. Barki idą za nią wolniej i z czwartą częścią kąta.
+4. Ruch głowy to szybki skok i zatrzymanie, a nie ciągłe płynięcie. W zbliżeniu barki idą za nią wolniej i z czwartą częścią kąta. Z kamery gry daj tułowiowi pełny skręt: połowa skrętu potrzebuje już 109 px.
 5. Skręt głowy pokaż czymś niesymetrycznym: paskiem gogli z klamrą i wiszącym końcem na tyle kaptura.
 
 ## Kod
@@ -41,12 +41,13 @@ Sprawdzone 2026-12-27, powtórka: `node .claude/warsztat/skille.mjs proba postac
 
 ## Odrzucone
 
-Sprężyna za bieżącym skrętem: spóźnia się. Patrzenie w najbliższą przeszkodę bez wag: głowa skacze między słupami.
+Sprężyna za bieżącym skrętem: spóźnia się. Patrzenie w najbliższą przeszkodę bez wag: głowa skacze między słupami. Znak malowany na tyle kaptura, żeby z kamery gry było widać kierunek głowy: najlepszy wariant potrzebuje 141 px, zwykły kaptur ponad 170.
 
 ## Odbiór
 
 - [ ] Głowa wyprzedza skręt ciała o 350 do 800 ms.
 - [ ] Przyspieszenie kątowe głowy poniżej 1500°/s².
+- [ ] Z kamery gry skręt zapowiada tułów, a nie sama głowa.
 - [ ] Na prostej głowa nigdy nie stoi nieruchomo dłużej niż 4 s.
 
 ## Granice

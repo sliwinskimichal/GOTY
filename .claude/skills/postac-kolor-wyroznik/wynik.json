@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy kolor zarezerwowany dla gracza odcina się od wszystkiego w każdym miejscu trasy?",
+ "miary": [
+  {
+   "n": "odstęp od najbliższej barwy w najgorszym miejscu trasy",
+   "j": "ΔE",
+   "cel": ">",
+   "prog": 7
+  },
+  {
+   "n": "to samo dla oczu bez czerwieni lub zieleni",
+   "j": "ΔE"
+  },
+  {
+   "n": "po włączeniu zamiennika",
+   "j": "ΔE"
+  },
+  {
+   "n": "różnica jasności szala i brzegu",
+   "j": ""
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.7978,
+   0.4539,
+   0.4539,
+   0
+  ],
+  "czerwień z dotychczasowej gry": [
+   3.535,
+   0.8556,
+   0.8556,
+   0
+  ],
+  "przepis": [
+   7.895,
+   0.7495,
+   8.491,
+   23.58
+  ]
+ },
+ "skrot": "a40cbccde6",
+ "ok": true
+}

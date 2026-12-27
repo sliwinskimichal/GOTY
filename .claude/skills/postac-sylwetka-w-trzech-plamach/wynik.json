@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak mała może być postać, żeby jednym rzutem oka odróżnić jej sześć póz na każdym tle?",
+ "miary": [
+  {
+   "n": "najmniejsza czytelna wysokość postaci",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 50
+  },
+  {
+   "n": "trafne rozpoznania przy 70 px",
+   "j": "%"
+  },
+  {
+   "n": "różnica jasności góry i dołu",
+   "j": ""
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   170,
+   64.44,
+   0
+  ],
+  "każda część w innym średnim odcieniu": [
+   170,
+   66.67,
+   0.06809
+  ],
+  "przepis": [
+   36.64,
+   99.44,
+   0.4222
+  ]
+ },
+ "skrot": "fdc94b7cd5",
+ "ok": true
+}

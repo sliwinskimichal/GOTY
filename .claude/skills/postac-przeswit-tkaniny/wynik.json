@@ -1,0 +1,25 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy materiał pod światło świeci jak prawdziwy, zamiast być czarną plamą albo lampą?",
+ "miary": [
+  {
+   "n": "błąd światła na pofałdowanej zasłonie wobec wzorca",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   45.37
+  ],
+  "stałe świecenie od tyłu": [
+   31.69
+  ],
+  "przepis": [
+   7.763
+  ]
+ },
+ "skrot": "b050940839",
+ "ok": true
+}

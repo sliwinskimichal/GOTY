@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy skóra z kodu odpowiada na światło jak skan prawdziwej?",
+ "miary": [
+  {
+   "n": "różnica od skanu w czterech światłach (budowa + jasność)",
+   "j": "",
+   "cel": "<",
+   "prog": 45
+  },
+  {
+   "n": "sama budowa",
+   "j": ""
+  },
+  {
+   "n": "sama jasność",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   97.74,
+   48.48,
+   49.25
+  ],
+  "komórki z ciemnymi pęknięciami": [
+   71.95,
+   42.48,
+   29.47
+  ],
+  "przepis": [
+   41.65,
+   32.92,
+   8.726
+  ]
+ },
+ "skrot": "e097e7abe2",
+ "ok": true
+}

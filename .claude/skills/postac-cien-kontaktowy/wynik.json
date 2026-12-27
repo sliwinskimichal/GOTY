@@ -1,0 +1,25 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ziemia pod postacią ciemnieje tak, jak pod prawdziwą bryłą, w każdej pozie?",
+ "miary": [
+  {
+   "n": "błąd przyciemnienia ziemi w najgorszej z pięciu póz",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   100
+  ],
+  "okrągła plama": [
+   55.42
+  ],
+  "przepis": [
+   19.88
+  ]
+ },
+ "skrot": "b628cabb0a",
+ "ok": true
+}

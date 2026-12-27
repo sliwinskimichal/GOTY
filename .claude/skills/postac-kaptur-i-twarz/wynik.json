@@ -1,0 +1,32 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy bez modelowania twarzy widać, dokąd patrzy postać, i to z dalszego planu?",
+ "miary": [
+  {
+   "n": "najmniejsza postać, przy której widać kierunek patrzenia",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 200
+  },
+  {
+   "n": "trafne odczytania przy 180 px",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   480,
+   55.33
+  ],
+  "gogle zawsze z jasnym odblaskiem": [
+   190.3,
+   80
+  ],
+  "przepis": [
+   136.7,
+   82
+  ]
+ },
+ "skrot": "8850dc677b",
+ "ok": true
+}

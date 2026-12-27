@@ -1,0 +1,24 @@
+// Próba: cztery ustawienia słońca. Wzorcem jest skan prawdziwej skóry (Poly Haven, brown_leather, CC0) oświetlony tak samo; w pliku zostają tylko jego liczby.
+import { bryly, kopia, grunt } from '../../warsztat/sceny/bryly.mjs';
+import { WZORY } from '../piasek-klocki-wzorow/kod.mjs';
+import { cechy, roznica } from '../../warsztat/faktura.mjs';
+import { postac, POZY6 } from '../../warsztat/sceny/jezdziec.mjs';
+import { PALETA3 } from '../postac-sylwetka-w-trzech-plamach/kod.mjs';
+import { SKORA } from './kod.mjs';
+const n = 512, SLONCA = [[0, 25], [90, 25], [45, 50], [200, 12]].map(([a, e]) => { const A = a * Math.PI / 180, E = e * Math.PI / 180; return [Math.sin(A) * Math.cos(E), Math.cos(A) * Math.cos(E), Math.sin(E)]; });
+// udział siedmiu wielkości wzoru, kierunkowość, skośność, kurtoza i jasność (5, 25, 50, 75, 95 procent pikseli) skanu w każdym świetle
+const SKAN = [{b:[0.009,0.007,0.007,0.027,0.25,0.318,0.351,0.032],an:[-0.42,0.35,0.08,0.07,0.67,0.49,0.42,0.35],sk:1.49,ku:5.73,p:[0.035,0.044,0.053,0.064,0.088]},{b:[0.004,0.007,0.005,0.022,0.243,0.33,0.36,0.029],an:[0.35,0.56,0.08,0.24,0.82,0.76,0.67,0.48],sk:1.13,ku:3.11,p:[0.03,0.042,0.052,0.068,0.097]},{b:[0.01,0.01,0.009,0.034,0.242,0.287,0.365,0.042],an:[-0.37,0.37,0.08,-0.02,0.54,0.29,0.25,0.23],sk:1.14,ku:24.64,p:[0.062,0.081,0.096,0.111,0.135]},{b:[0.006,0.007,0.004,0.024,0.248,0.326,0.356,0.029],an:[0.21,0.06,0.1,0.14,0.77,0.69,0.6,0.44],sk:1.78,ku:5.86,p:[0.023,0.029,0.035,0.044,0.066]}];
+const SW = `const vec3 SLO=vec3(3.35,2.45,1.42), NIE=vec3(.35,.38,.58); uniform vec3 uS;
+float lsn(vec3 a, vec3 N, float r){ vec3 V=vec3(0,0,1), H=normalize(uS+V); float A=max(r*r,.02), nh=max(dot(N,H),0.), nl=max(dot(N,uS),0.), D=A*A/(3.1416*kw(nh*nh*(A*A-1.)+1.)), F=.04+.96*pow(1.-dot(H,V),5.), k=kw(r+1.)/8., G=nl/(nl*(1.-k)+k); vec3 c=SLO*(a*nl+D*F*G*.25*nl)+NIE*(a*.9+.03*(1.-r)); return dot(c,vec3(.2126,.7152,.0722)); }`;
+const BAZA = 'vec3(.0800,.0254,.0042)', ZW = `vec2 u=gl_FragCoord.xy/512.*.094; vec3 a=${BAZA}, N=vec3(0,0,1); float r=.66;`;
+// zwykła: brąz z szumem; druga: komórki z ciemnymi pęknięciami, jak robi się je z pamięci
+const F = { szum: `${ZW} vec2 q=u*400.; float h=fbm(q,4); N=normalize(vec3(h-fbm(q+vec2(.08,0),4),h-fbm(q+vec2(0,.08),4),.12)); a*=.7+.6*h;`, ciemne: `${ZW} vec2 q=u*vec2(480.,200.); float k=1.-smoothstep(0.,.3,komS(q).y), kx=1.-smoothstep(0.,.3,komS(q+vec2(.12,0)).y), ky=1.-smoothstep(0.,.3,komS(q+vec2(0,.05)).y); N=normalize(vec3(kx-k,ky-k,1.4)); a*=1.-.7*k; r=.55;`, przepis: `${ZW} vec2 g; skora(u,.005,.094/512.,${BAZA},.5,1.,0.,a,r,g); N=normalize(vec3(-g,1.));` };
+const blad = async (lab, f) => { let b = 0, j = 0; for (let i = 0; i < 4; i++) { const d = await lab.licz(`${WZORY}${SKORA}${SW} void main(){ ${f} o=vec4(lsn(a,N,r),0,0,1); }`, { w: n, h: n, u: { uS: SLONCA[i] } }), h = new Float32Array(n * n); for (let k = 0; k < h.length; k++) h[k] = d[k * 4]; const s = Float32Array.from(h).sort(), W = SKAN[i]; b += roznica(cechy(h, n), W) / 4; j += W.p.reduce((q, v, k) => q + Math.abs(Math.log(s[Math.floor([.05, .25, .5, .75, .95][k] * (s.length - 1))] / v)), 0) / 5 * 25; } return [b + j, b, j]; };
+export default {
+  pytanie: 'Czy skóra z kodu odpowiada na światło jak skan prawdziwej?',
+  miary: [{ n: 'różnica od skanu w czterech światłach (budowa + jasność)', j: '', cel: '<', prog: 45 }, { n: 'sama budowa', j: '' }, { n: 'sama jasność', j: '%' }],
+  warianty: { 'zwykła wersja': (lab) => blad(lab, F.szum), 'komórki z ciemnymi pęknięciami': (lab) => blad(lab, F.ciemne), przepis: (lab) => blad(lab, F.przepis) },
+  async obraz(lab) { const M = postac(POZY6.jazda), o = [], mat = (t) => `${PALETA3}${SKORA} void kamien(vec3 p, vec3 pw, vec4 e, vec4 los, vec2 uv, inout Mt m){ int k=int(e.z+.5); m.alb=paleta(k,m)*mix(.72,1.22,e.y); if(k!=3) return; vec3 a=abs(m.N), T=normalize(cross(vec3(0,1,0),m.N+vec3(1e-3,0,0))), B=cross(m.N,T); vec2 u=a.y>.7?p.xz:vec2(dot(p,T),p.y); float px=length(uC-pw)*uF/700.; vec3 b=vec3(.10,.05,.025); vec2 g=vec2(0.);
+    ${['vec2 q=u*400.; float h=fbm(q,4); m.alb=b*(.7+.6*h); m.szor=.66; g=vec2(h-fbm(q+vec2(.08,0),4),h-fbm(q+vec2(0,.08),4))*-6.;', 'vec2 q=u*vec2(480.,200.); float c=1.-smoothstep(0.,.3,komS(q).y); g=vec2(c-1.+smoothstep(0.,.3,komS(q+vec2(.12,0)).y),c-1.+smoothstep(0.,.3,komS(q+vec2(0,.05)).y))*.7; m.alb=b*(1.-.7*c); m.szor=.55;', 'skora(u,.006,px,b,e.y,m.ao,0.,m.alb,m.szor,g);'][t]} m.N=normalize(m.N-T*g.x-B*g.y); }`;
+    for (const [z, na] of [[[.95, 1.15, -1.25], [.10, .74, -.30]], [[-.95, .75, .75], [-.26, .16, .10]]]) for (const t of [0, 1, 2]) o.push({ plik: (await bryly(lab, { czesci: [{ M, miejsca: [kopia(0, 0, 0)] }], ziemia: grunt((x) => -.05 * x * x, { r: 30, n: 60 }), mat: mat(t), z, na, pole: 24, az: 205, el: 30, w: 270, h: 220, ss: 3, mgla: .003 })).plik, podpis: ['szum', 'ciemne pęknięcia', 'przepis'][t] }); lab.arkusz(lab.dir + '/wynik.webp', o, { szer: 270, kol: 3 }); },
+};

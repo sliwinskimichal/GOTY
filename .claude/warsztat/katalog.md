@@ -128,7 +128,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 
 ## postac | Postać: jeździec | 08 | 5
 - sylwetka-w-trzech-plamach | 3 | postać poznawalna w kilku pikselach
-- proporcje-do-kadru | 3,7 | głowa, barki i dłonie powiększone do wielkości na ekranie
+- proporcje-do-kadru | 3,7 | głowa, barki i dłonie powiększone do wielkości na ekranie | odrzucone: powiększona głowa, barki i dłonie nie dają mierzalnej różnicy z kamery gry (najmniejsza czytelna postać 35–40 px przy szumie pomiaru 3 px); czytelność robią trzy plamy jasności i wielkość w kadrze
 - wielkosc-w-kadrze | 3,5 | ile wysokości ekranu zajmuje postać
 - szata-warstwy | 7 | ubiór z kilku warstw o różnej grubości
 - szal-symulacja | 3,7 | szal, który ciągnie za sobą wiatr

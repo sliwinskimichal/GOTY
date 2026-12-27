@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><title>Droga Twojej prośby</title>
+<meta name="claude:search" content="Mapa bazy wiedzy narysowana jak plan budynku: wejście, dyrygent, dwanaście pokoi, archiwum i warsztat. Wybiera się przykładową prośbę, a żółta linia pokazuje, którędy idzie agent, jakie pliki otwiera i gdzie są puste regały. Niżej lista pokoi, trzydziestu regałów i rozdziałów wiedzy.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111110,#f3f3ef);--beton:light-dark(#d8d8d4,#474743);--szary:light-dark(#55554f,#b5b5ae);--droga:#ffe600;--brzeg:light-dark(#111110,#1a1a19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:auto;padding:22px max(4vw,16px) 56px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:500;margin:0 0 10px;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.1;font-weight:500;margin:56px 0 6px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+code{font:500 13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;color:var(--szary)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+button{font:500 16px/1.2 inherit;font-family:inherit;min-height:44px;padding:9px 14px;border:2px solid var(--ink);border-radius:0;background:none;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--droga);color:#111110;border-color:var(--brzeg)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.para{display:grid;gap:24px 44px;align-items:start}
+@media(min-width:760px){.para{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+@media(min-width:760px) and (min-height:720px){figure{position:sticky;top:12px}figure svg{max-height:calc(100vh - 24px)}}
+figure{margin:0}svg{display:block;width:100%;max-width:520px;height:auto;margin:auto}
+svg text{fill:var(--ink);font:400 14px "Hanken Grotesk",system-ui,sans-serif}svg .n{font-size:16px;font-weight:700}svg .c{fill:var(--bg);font-size:13px;font-weight:700;text-anchor:middle}
+ol{list-style:none;margin:0;padding:0}ol.kroki li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:0 0 20px}
+ol.kroki b.nr{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:14px}
+ol.kroki strong{display:block;font-size:18px;line-height:1.3;font-weight:700}ol.kroki img{display:block;width:100%;margin-top:10px}
+.pusty{background:var(--droga);color:#111110;padding:0 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.pokoje{display:grid;gap:0 44px;margin-top:14px}@media(min-width:760px){.pokoje{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pokoje li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 8px;padding:12px 0;border-top:2px solid var(--ink)}.pokoje li p{grid-column:2/4;margin:0;color:var(--szary)}
+.reg{display:grid;gap:4px 44px;margin-top:14px}@media(min-width:760px){.reg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reg li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--ink);isolation:isolate}.reg i{position:absolute;inset:0 auto 0 0;background:var(--beton);z-index:-1}
+.roz{columns:2 300px;column-gap:44px;margin-top:14px}.roz li{break-inside:avoid;padding:5px 0;display:grid;grid-template-columns:34px 1fr}
+</style></head><body><main>
+<h1>Droga Twojej prośby</h1>
+<p id="wstep"></p>
+<nav id="prosby" aria-label="Przykładowe prośby"></nav>
+<div class="para"><figure><svg id="plan" viewBox="0 0 400 836" role="img" aria-label="Plan budynku: wejście, dyrygent, dwanaście pokoi po obu stronach korytarza, archiwum, warsztat i wyjście. Żółta linia to droga agenta."></svg></figure>
+<ol class="kroki" id="kroki"></ol></div>
+<h2>Dwanaście pokoi</h2><p>Pokój to etap pracy nad grą. Agent wchodzi do jednego i czyta tylko jego kartkę. Szare pole na planie pokazuje, ile przepisów w pokoju jest już gotowych.</p><ol class="pokoje" id="lpok"></ol>
+<h2>Trzydzieści regałów</h2><p>Regał to jedna dziedzina, a na nim małe przepisy, każdy po próbie z pomiarem. Ten sam przepis może być potrzebny w kilku pokojach.</p><ol class="reg" id="lreg"></ol>
+<h2>Archiwum</h2><p>Rozdziały wiedzy z internetu i z własnych prób. Agent sięga tu wtedy, gdy regał jest pusty. Numerów 17–20 jeszcze brakuje: fizyka, zasady, fabuła, sceny.</p><ol class="roz" id="lroz"></ol>
+<p id="stopka" style="margin-top:36px;color:var(--szary)"></p>
+</main>
+<script>{
+const D=/*DANE*/null,$=i=>document.getElementById(i),r=s=>D.regaly.find(x=>x.s===s),puste=D.regaly.filter(x=>!x.a).length;
+const kod=t=>'<br><code>'+t+'</code>',POK=i=>({x:i%2?254:146,y:233+(i>>1)*74});
+const WEJ={m:'wejscie',t:'Wejście',o:'Agent zawsze zaczyna od jednej krótkiej kartki. Rozpoznaje, czy chodzi o grę, portal czy Robloksa.'+kod('AGENTS.md')};
+const DYR=o=>({m:'dyrygent',t:'Dyrygent',o:o+kod('dyrygent/mapa.md, gdzie-jestesmy.md')});
+const STR={m:'straznik',t:'Strażnik nauki',o:`Liczy z plików: ${D.um} z ${D.wsz} przepisów gotowych. Dopóki trwa nauka, kod gry jest zamknięty, więc prośba staje się próbą, a nie zmianą w grze.`+kod('skille.mjs nauka')};
+const PRZ={m:'przeglad',t:'Przegląd przepisu',o:'Recenzent zapisuje, co w przepisie zawiodło. Poprawka zostaje tylko wtedy, gdy wygra próbę ze starą wersją.'+kod('przeglad-skilla')};
+const KON=o=>({m:'wynik',t:'Wynik dla Ciebie',o:o+' Do gry trafi dopiero po Twoim „kończymy naukę”.'});
+const pokoj=(i,s,o)=>({m:i,t:`Pokój ${i+1}: ${D.pokoje[i].n}, regał „${r(s).n}”`,o:o+kod('pokoje/'+D.pokoje[i].f+', regaly/'+s+'.md')});
+const stos=(s)=>`<span class="pusty">Regał ma ${r(s).a} z ${r(s).b} przepisów.</span> `;
+const P=[
+ {n:'Ładniejsze skały',k:[WEJ,DYR('Skały to treść gry, więc wybiera pokój 7. Zapisuje jednym zdaniem, po czym poznamy, że jest dobrze.'),STR,pokoj(6,'obiekty',`Regał jest pełny: ${r('obiekty').a} z ${r('obiekty').b}. Agent bierze najwyżej pięć przepisów, tutaj trzy: skala-do-gry, skala-pekniecia, przejscie-w-skale.`),{m:'warsztat',t:'Warsztat',o:'Uruchamia próbę przepisu: zwykła wersja przeciw najlepszej, z liczbą i zdjęciem.'+kod('skille.mjs proba obiekty-skala-do-gry')+(D.ob.skaly?`<img src="${D.ob.skaly}" width="606" height="364" alt="Po lewej skała po zwykłym odchudzeniu, po prawej z przepisu. Obie mają sześć tysięcy trójkątów.">`:'')},PRZ,KON('Dostajesz obraz i liczbę: skała z 438 tysięcy trójkątów zmieszczona w 6 tysiącach.')]},
+ {n:'Piasek jak prawdziwy',k:[WEJ,DYR('Wygląd piasku to uroda, więc wybiera pokój 8. Pozostałych jedenastu nie otwiera.'),STR,pokoj(7,'piasek',`Regał jest pełny: ${r('piasek').a} z ${r('piasek').b}. Bierze na przykład zmarszczki-wiatrowe, barwa-dwutonowa i polysk-ziaren.`),{m:'warsztat',t:'Warsztat',o:'Sprawdza przepisy razem, na jednym kadrze wydmy, bo osobno dobre potrafią się kłócić.'+kod('wiedza/proby/pary/caly-piasek')+(D.ob.piasek?`<img src="${D.ob.piasek}" alt="Wydma złożona z szesnastu przepisów na piasek.">`:'')},PRZ,KON('Dostajesz obraz wydmy z szesnastu przepisów naraz.')]},
+ {n:'Lepsze menu',k:[WEJ,DYR('Ekran do zrobienia to treść, więc wybiera pokój 7.'),STR,pokoj(6,'menu',stos('menu')+'Agent nie zgaduje z pamięci, tylko schodzi do archiwum.'),{m:'archiwum',t:'Archiwum: rozdział 14',o:'Czyta „Interfejs i telefon”, a czego brakuje, szuka na GitHubie i u autorów gier.'+kod('wiedza/MAPA.md, 14-interfejs…')},{m:'warsztat',t:'Warsztat',o:'Buduje małą próbę tylko dla menu. Wersja, która wygra pomiar, staje się nowym przepisem na regale.'+kod('skille.mjs proba, skille.mjs karta')},PRZ,KON('Dostajesz wynik próby, ale później: najpierw trzeba się tego nauczyć.')]},
+ {n:'Gra przycina',k:[WEJ,DYR('Działanie na telefonie to stabilność, więc wybiera pokój 10.'),STR,pokoj(9,'wydajnosc',stos('wydajnosc')+'Znowu droga przez archiwum.'),{m:'archiwum',t:'Archiwum: rozdziały 11 i 15',o:'Czyta „Wydajność: WebGL2 i telefon” oraz jak zrobił to Frontlines na Robloksie.'+kod('wiedza/MAPA.md, 11-…, 15-…')},{m:'warsztat',t:'Warsztat',o:'Mierzy każdy pomysł osobno. Szybkości prawdziwego telefonu nie da się tu sprawdzić, więc ta próba potrzebuje Twojego urządzenia.'+kod('skille.mjs proba')},PRZ,KON('Dostajesz listę zysków z liczbami.')]},
+ {n:'Gra na Robloksa',k:[WEJ,{m:'roblox',t:'Biblioteka Roblox',o:`Osobny magazyn: ${D.rob} skilli do gier na Robloksa. Agent nie wchodzi do pokoi i niczego stąd nie bierze do „Przed burzą”.`+kod('biblioteka/roblox/README.md')},{m:'powrot',t:'Wynik dla Ciebie',o:'Plan, zasady i skrypty. Do złożenia gry potrzebny jest komputer z Roblox Studio, z samego telefonu się nie da.'}]},
+ {n:'Ile nauki zostało?',k:[WEJ,{m:'straznik',t:'Strażnik nauki',o:`Liczy z plików, a nie z pamięci: gotowe ${D.um}, zostało ${D.wsz-D.um}. Podaje też następny etap.`+kod('plan-nauki, skille.mjs nauka')},{m:'powrot',t:'Wynik dla Ciebie',o:'Jedna liczba i najbliższy etap. Bez wchodzenia do pokoi.'}]}];
+const M={wejscie:[200,80],dyrygent:[200,156],straznik:[97,156],roblox:[94,80],portal:[306,80],archiwum:[146,664],warsztat:[254,697],przeglad:[254,758],wynik:[200,820],powrot:[212,18]};
+const gdzie=m=>typeof m==='number'?[POK(m).x,POK(m).y]:M[m];
+// droga: korytarzem w dół, do pokoju wejście i wyjście obok siebie
+const sciezka=k=>{let d='M200 6',y=6;for(const s of k){const[x,Y]=gdzie(s.m);if(s.m==='powrot'){d+=` H212 V10`;continue}if(x===200){d+=` V${Y}`;y=Y;continue}d+=` V${Y-7} H${x} V${Y+7} H200`;y=Y+7}return d};
+const w=(x,y,a,b)=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="none" stroke="var(--ink)" stroke-width="3"/>`,dz=(x,y,poz)=>`<path d="M${poz?x-15:x} ${poz?y:y-15}${poz?'h30':'v30'}" stroke="var(--bg)" stroke-width="5"/>`,tx=(x,y,t,c='',e=0)=>`<text x="${x}" y="${y}" class="${c}"${e?' text-anchor="end"':''}>${t}</text>`;
+let plan='';D.pokoje.forEach((p,i)=>{const l=i%2,x=l?224:8,y=196+(i>>1)*74,s=p.a/p.b*168;plan+=`<rect x="${l?392-s:8}" y="${y}" width="${s}" height="74" fill="var(--beton)"/>`+w(x,y,168,74)});
+plan+=w(8,44,102,72)+w(110,44,180,72)+w(290,44,102,72)+w(8,116,102,80)+w(110,116,282,80)+w(8,640,168,80)+w(224,640,168,80)+w(8,720,168,76)+w(224,720,168,76)+'<path d="M176 640v156M224 640v156M176 796h48" stroke="var(--ink)" stroke-width="3"/>';
+D.pokoje.forEach((p,i)=>{plan+=dz(i%2?224:176,POK(i).y,0)});
+plan+=dz(200,44,1)+dz(200,116,1)+dz(200,196,1)+dz(110,80,0)+dz(290,80,0)+dz(110,156,0)+dz(176,664,0)+dz(224,697,0)+dz(224,758,0)+dz(200,796,1)+'<path d="M176 741v34" stroke="var(--ink)" stroke-width="9"/>';
+D.pokoje.forEach((p,i)=>{const l=i%2,x=l?384:17,y=POK(i).y;plan+=tx(x,y-3,`${i+1} ${p.n}`,'n',l)+tx(x,y+16,`${p.a} z ${p.b}`,'',l)});
+plan+=tx(16,77,'Roblox','n')+tx(16,96,D.rob+' skilli')+tx(118,77,'Wejście','n')+tx(118,96,'kartka')+tx(384,77,'Portal','n',1)+tx(384,96,'GOTY','',1)+tx(16,153,'Strażnik','n')+tx(16,172,`${D.um}/${D.wsz}`)+tx(118,137,'Dyrygent','n')+tx(384,148,'mapa pokoi','',1)+tx(384,167,'stan gry: pokój 3','',1)+tx(384,186,'lista „później”','',1)+tx(17,678,'Archiwum','n')+tx(17,697,D.rozdzialy.length+' rozdziałów')+tx(384,678,'Warsztat','n',1)+tx(384,697,'próby','',1)+tx(17,746,'Kod gry','n')+tx(17,765,'zamknięty do słów')+tx(17,783,'„kończymy naukę”')+tx(384,755,'Przegląd','n',1)+tx(384,774,'przepisu','',1)+tx(184,20,'Twoja prośba','n',1)+tx(184,826,'Wynik dla Ciebie','n',1)+'<g id="droga"></g>';
+$('plan').innerHTML=plan;
+$('wstep').textContent=`Wybierz prośbę, a żółta linia pokaże, którędy idzie agent i po co sięga. Gotowych jest ${D.um} z ${D.wsz} przepisów, a ${puste} z ${D.regaly.length} regałów stoi pustych. Tam agent musi się najpierw nauczyć.`;
+$('prosby').innerHTML=P.map((p,i)=>`<button type="button" id="p${i}" aria-pressed="false">${p.n}</button>`).join('');
+let ruch=0;const wolno=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pokaz=(i,anim)=>{const p=P[i];P.forEach((_,j)=>$('p'+j).setAttribute('aria-pressed',j===i));
+ const d=sciezka(p.k),lin=(k,s)=>`<path d="${d}" fill="none" stroke="${k}" stroke-width="${s}" stroke-linejoin="round" stroke-linecap="round"/>`,st=p.k.map((s,j)=>{const[x,y]=gdzie(s.m);return`<circle cx="${x}" cy="${y}" r="11" fill="var(--ink)"/><text class="c" x="${x}" y="${y+4.6}">${j+1}</text>`}).join('');
+ $('droga').innerHTML=lin('var(--brzeg)',11)+lin('var(--droga)',8)+(p.k.some(s=>s.m==='wynik')?'<path d="M200 758h-18" stroke="var(--brzeg)" stroke-width="7"/><path d="M200 758h-18" stroke="var(--droga)" stroke-width="4" stroke-dasharray="5 4"/>':'')+st+'<circle id="ja" r="7" fill="var(--droga)" stroke="var(--brzeg)" stroke-width="3" opacity="0"/>';
+ $('kroki').innerHTML=p.k.map((s,j)=>`<li><b class="nr">${j+1}</b><div><strong>${s.t}</strong>${s.o}</div></li>`).join('');
+ const moj=++ruch,li=$('droga').firstChild,ja=$('ja'),L=li.getTotalLength();if(!anim||!wolno)return;const t0=performance.now(),T=1800+L*2;ja.setAttribute('opacity',1);
+ const krok=t=>{if(moj!==ruch)return;const u=Math.min(1,(t-t0)/T),q=li.getPointAtLength(u*L);ja.setAttribute('cx',q.x);ja.setAttribute('cy',q.y);u<1?requestAnimationFrame(krok):ja.setAttribute('opacity',0)};requestAnimationFrame(krok)};
+P.forEach((_,i)=>$('p'+i).addEventListener('click',()=>pokaz(i,1)));
+$('lpok').innerHTML=D.pokoje.map((p,i)=>`<li><b>${i+1}</b><b>${p.n}</b><span>${p.a} z ${p.b}</span><p>${p.z}</p></li>`).join('');
+$('lreg').innerHTML=D.regaly.map(x=>`<li><i style="width:${x.a/x.b*100}%"></i><span>${x.n}</span><span>${x.a?x.a+' z '+x.b:'pusty, '+x.b+' do nauki'}</span></li>`).join('');
+$('lroz').innerHTML=D.rozdzialy.map(x=>`<li><b>${x.nr}</b>${x.t}</li>`).join('');
+$('stopka').textContent=`Policzone z plików repozytorium, ${D.dzien}. Drogi są opisane w instrukcjach dla agentów. Żadnej nie przeszedł jeszcze od początku do końca nowy agent z prośbą z zewnątrz.`;
+pokaz(0,1);
+}</script></body></html>

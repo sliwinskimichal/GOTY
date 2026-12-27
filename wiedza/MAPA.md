@@ -10,6 +10,7 @@ Jeden plik, od którego się zaczyna. Mówi, gdzie co leży, żeby nie czytać w
 | gotowego, sprawdzonego przepisu na jedną małą rzecz | regał dziedziny, lista niżej w dziale „Skille” |
 | zrozumieć temat, zanim wybiorę rozwiązanie | rozdział z listy „Rozdziały” |
 | wiedzieć, co jest już poznane, a co nie | [PLAN-NAUKI.md](PLAN-NAUKI.md) |
+| pokazać człowiekowi, którędy agent idzie z prośbą | `node .claude/warsztat/widok.mjs <plik.html>` rysuje plan z pokojami i regałami z aktualnych plików |
 | sprawdzić, skąd pochodzi twierdzenie i czy wolno użyć kodu | [zrodla.md](zrodla.md) |
 | zobaczyć, co postanowiono w tej grze i czego nie wolno zepsuć | [decyzje.md](../sandworm/studia/decyzje.md) |
 | ustalić, co robi się na którym etapie produkcji | [21-proces-produkcji.md](21-proces-produkcji.md) |
@@ -85,13 +86,13 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 
 ## Skille
 
-Łącznie 123 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 131 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
 - [Piasek](../.claude/skills/dyrygent/regaly/piasek.md): 24 z 24
 - [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 39 z 39
-- [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 11 z 25
+- [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 19 z 25
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka na inne projekty

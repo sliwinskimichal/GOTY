@@ -1,0 +1,32 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy len wygląda jak miękki materiał, a nie jak glina, w każdym ustawieniu słońca?",
+ "miary": [
+  {
+   "n": "błąd światła na fałdzie wobec policzonej warstwy włókien",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "różnica budowy splotu od skanu lnu (dwie części tego samego skanu: 5)",
+   "j": ""
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   30.79,
+   35.1
+  ],
+  "świecąca krawędź": [
+   34.78,
+   45.21
+  ],
+  "przepis": [
+   1.104,
+   17.13
+  ]
+ },
+ "skrot": "bdf17b852f",
+ "ok": true
+}

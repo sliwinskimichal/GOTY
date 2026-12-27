@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy na każdym ekranie, pionowo i poziomo, z samej postaci widać pozę i zapowiedź skrętu?",
+ "miary": [
+  {
+   "n": "trafne odczytania gorszego z dwóch sygnałów na najgorszym z czterech ekranów",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "najmniejsza postać",
+   "j": "px CSS"
+  },
+  {
+   "n": "największa część wysokości ekranu",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   36,
+   34.76,
+   8.437
+  ],
+  "stałe 12% wysokości ekranu": [
+   48,
+   49.44,
+   12
+  ],
+  "przepis": [
+   90.67,
+   107.3,
+   26.04
+  ]
+ },
+ "skrot": "843b5079fd",
+ "ok": true
+}
