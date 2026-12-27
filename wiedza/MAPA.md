@@ -18,7 +18,8 @@ Jeden plik, od którego się zaczyna. Mówi, gdzie co leży, żeby nie czytać w
 | naprawić coś, co „wygląda źle, ale nie wiem czemu” | [12-diagnoza-obrazu.md](12-diagnoza-obrazu.md) |
 | ukryć brak budżetu albo umiejętności | [16-maskowanie-brakow.md](16-maskowanie-brakow.md) |
 | wybrać gotowe narzędzie albo silnik (fizyka, teren, efekty, szukanie drogi, tekstury) | [22-narzedzia-i-silniki.md](22-narzedzia-i-silniki.md) |
-| zrobić grę na **Robloksa** (inny projekt, tylko na prośbę) | [biblioteka/roblox](../biblioteka/roblox/README.md) |
+| zrobić grę na **Robloksa** | [skill dyrygent](../.claude/skills/dyrygent/SKILL.md), dział „Gra na Robloksa”: te same pokoje, a obok naszych przepisów kandydaci z [biblioteka/roblox](../biblioteka/roblox/README.md) |
+| sprawdzić, co lepiej rozwiązało zadanie: nasz przepis czy skill ze zbioru | [porownania.md](../biblioteka/porownania.md) |
 
 Znaczniki w rozdziałach: **[Z]** zmierzone tutaj, **[K]** przeczytane wprost u autora, **[S]** z drugiej ręki, do sprawdzenia przed użyciem.
 
@@ -82,25 +83,25 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 142 linie. **9** Tabela: jedno spojrzenie · **25** Jak wybierać · **33** Jolt Physics · **43** meshoptimizer · **57** FastNoise Lite i FastNoise2 · **73** Effekseer · **85** Recast Navigation, recast-navigation-js, navcat · **93** ozz-animation · **100** Material Maker · **107** Terrain3D · **119** Voxel Tools · **130** Praca z agentem: antialgorithm, feature-dev, claude-md-management · **137** Czego nie udało się sprawdzić
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-182 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka na inne projekty
+182 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory
 
 ## Skille
 
-Łącznie 131 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 134 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
 - [Piasek](../.claude/skills/dyrygent/regaly/piasek.md): 24 z 24
 - [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 39 z 39
-- [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 19 z 25
+- [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 22 z 25
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
-## Biblioteka na inne projekty
+## Biblioteka: cudze zbiory
 
-Cudze zbiory, zapisane na później. **W tym repozytorium się ich nie używa.** Zasady: [biblioteka/README.md](../biblioteka/README.md).
+Leżą poza `.claude/skills/`, więc nic nie ładuje się samo. Zasady: [biblioteka/README.md](../biblioteka/README.md). Zapis, co lepiej rozwiązało zadanie, nasz przepis czy skill ze zbioru: [porownania.md](../biblioteka/porownania.md).
 
 - **[Sposób pracy z Claude Code](../biblioteka/agent/README.md)** (2 skille): trzy zbiory o tym, jak pracuje agent: ucieczka od banalnych pomysłów, prowadzenie większej funkcji krok po kroku, porządek w `CLAUDE.md`. Kiedy używać: gdy zakładasz nowy projekt z Claude Code, planujesz większą funkcję w istniejącym kodzie albo pomysły wychodzą nijakie. W tym repozytorium te zadania prowadzą własne skille: `dyrygent`, `plan-nauki` i `przeglad-skilla`.
-- **[Skille do gier na Robloksa](../biblioteka/roblox/README.md)** (40 skilli): 40 krótkich instrukcji prowadzących grę na Robloksa od pomysłu, przez kod w Luau i ekonomię, po wydanie i aktualizacje. Kiedy używać: tylko gdy osoba prowadząca projekt prosi o grę na Robloksa. Do gier w przeglądarce, w tym „Przed burzą”, nie bierz stąd niczego.
+- **[Skille do gier na Robloksa](../biblioteka/roblox/README.md)** (40 skilli): 40 krótkich instrukcji do gry na Robloksa: od pomysłu, przez kod w Luau i ekonomię, po wydanie i aktualizacje. Kiedy używać: przy grze na Robloksa, w pokojach podanych w spisie, jako dodatkowi kandydaci obok naszych przepisów. Co wziąć, rozstrzyga próba na tym samym zadaniu. Przy „Przed burzą” zbiór na razie leży nieużywany.
 
 ## Próby większe niż jeden skill
 

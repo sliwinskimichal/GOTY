@@ -22,10 +22,10 @@ Plik tworzy `skille.mjs mapa`. Opisy pokoi zmieniaj w `pokoje/`, a przypisanie s
 | 4 | [Plan](pokoje/04-plan.md) | Zapisujesz całą grę na papierze i liczysz, ile kosztuje. | Cała gra mieści się na jednej karcie, każdy odcinek ma listę potrzebnych rzeczy, suma czasu jest mniejsza od dostępnego, a lista cięć leży gotowa. | 2/39 |
 | 5 | [Układ](pokoje/05-uklad.md) | Cała trasa stoi w szarych bryłach i da się ją przejechać od początku do końca. | Program i człowiek przejeżdżają całość, rytm odcinków zgadza się z krzywą napięcia, a w każdym miejscu widać, dokąd jechać. | 7/56 |
 | 6 | [Rozgrywka](pokoje/06-rozgrywka.md) | Dodajesz zasady, przeszkody i przeciwników, aż brzydka gra zaczyna bawić. | Gra bawi mimo braku grafiki, boty o różnej wprawie kończą tam, gdzie powinny, a każdy odcinek czegoś uczy albo coś sprawdza. | 7/101 |
-| 7 | [Treść](pokoje/07-tresc.md) | Wszystko, co ma być w grze, już w niej jest, nawet jeśli jeszcze nie lśni. | Lista rzeczy tymczasowych jest pusta. Grę dałoby się oddać, choć ze wstydem. | 81/228 |
-| 8 | [Uroda](pokoje/08-uroda.md) | Światło, powietrze, efekty, kompozycja i miks zamieniają komplet w obraz. | Alfa: wszystkie funkcje i cała treść są w środku, kadry z każdego odcinka mieszczą się w liczbach i wygrywają w ciemno z poprzednią wersją. | 48/155 |
-| 9 | [Szlif](pokoje/09-szlif.md) | Usuwasz wszystko, co wybija z gry, w kolejności od największego zysku do najmniejszego. | Nowa osoba przechodzi pierwsze minuty bez pomocy, żadne miejsce nie odstaje od reszty, a na liście zostały tylko drobiazgi. | 13/136 |
-| 10 | [Stabilność](pokoje/10-stabilnosc.md) | Zamykasz zmiany i pilnujesz, żeby gra działała wszędzie, zawsze i długo. | Kandydat: pełne przejście bez błędu na każdym docelowym urządzeniu, wydajność trzymana przez dziesięć minut, lista odbioru odhaczona dowodami. | 13/114 |
+| 7 | [Treść](pokoje/07-tresc.md) | Wszystko, co ma być w grze, już w niej jest, nawet jeśli jeszcze nie lśni. | Lista rzeczy tymczasowych jest pusta. Grę dałoby się oddać, choć ze wstydem. | 82/229 |
+| 8 | [Uroda](pokoje/08-uroda.md) | Światło, powietrze, efekty, kompozycja i miks zamieniają komplet w obraz. | Alfa: wszystkie funkcje i cała treść są w środku, kadry z każdego odcinka mieszczą się w liczbach i wygrywają w ciemno z poprzednią wersją. | 49/155 |
+| 9 | [Szlif](pokoje/09-szlif.md) | Usuwasz wszystko, co wybija z gry, w kolejności od największego zysku do najmniejszego. | Nowa osoba przechodzi pierwsze minuty bez pomocy, żadne miejsce nie odstaje od reszty, a na liście zostały tylko drobiazgi. | 14/136 |
+| 10 | [Stabilność](pokoje/10-stabilnosc.md) | Zamykasz zmiany i pilnujesz, żeby gra działała wszędzie, zawsze i długo. | Kandydat: pełne przejście bez błędu na każdym docelowym urządzeniu, wydajność trzymana przez dziesięć minut, lista odbioru odhaczona dowodami. | 14/114 |
 | 11 | [Wydanie](pokoje/11-wydanie.md) | Sprawiasz, że obca osoba chce kliknąć, a po kliknięciu od razu gra. | Ktoś spoza projektu otwiera link na czystym telefonie i gra po kilku sekundach, a strona, obrazek linku, numer wersji i podpisy autorów są na miejscu. | 0/18 |
 | 12 | [Po wydaniu](pokoje/12-po-wydaniu.md) | Naprawiasz to, co widać dopiero u ludzi, i zapisujesz, czego nauczył cię projekt. | Najczęstsze skargi są zamknięte, wnioski trafiły do skilli, a decyzja o dalszym ciągu jest zapisana. | 0/6 |
 
@@ -38,6 +38,7 @@ Plik tworzy `skille.mjs mapa`. Opisy pokoi zmieniaj w `pokoje/`, a przypisanie s
 5. Przez drzwi przechodzi się z dowodem, czyli liczbą, zrzutem albo próbą, a nie z przekonaniem.
 6. Cofnąć się wolno zawsze. Powód wpisz do `gdzie-jestesmy.md`.
 7. Puste miejsce na półce oznacza, że nikt tego u nas nie sprawdził. Zajrzyj do rozdziału wiedzy i potraktuj temat jak próbę.
+8. Gra na Robloksa idzie tymi samymi pokojami. Ostatnia linia półek podaje dodatkowych kandydatów, a kolejność kroków jest w [SKILL.md](SKILL.md), dział „Gra na Robloksa”.
 
 ## Korytarz
 

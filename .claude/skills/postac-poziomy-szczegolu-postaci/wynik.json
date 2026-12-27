@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile wierzchołków potrzebuje postać z daleka, żeby nikt nie zauważył podmiany?",
+ "miary": [
+  {
+   "n": "wierzchołków, przy których obrys rusza się o mniej niż piksel (postać 45 px)",
+   "cel": "<",
+   "prog": 650
+  },
+  {
+   "n": "trójkątów"
+  },
+  {
+   "n": "przesunięcie obrysu w najgorszej z trzech póz",
+   "j": "px",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "piksele postaci, których jasność skacze przy podmianie",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  }
+ ],
+ "warianty": {
+  "z tą samą teksturą": [
+   3187,
+   2430,
+   1.211,
+   8.154
+  ],
+  "bez tekstury, wszystkie części": [
+   736,
+   1383,
+   0.9818,
+   10.43
+  ],
+  "przepis": [
+   551,
+   948,
+   0.9832,
+   10.31
+  ]
+ },
+ "skrot": "c854687b06",
+ "ok": true
+}

@@ -1,0 +1,60 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy 48 osób może być dwoma rysowaniami i nie wyglądać jak 48 kopii?",
+ "miary": [
+  {
+   "n": "różnica obrysów najbardziej podobnej pary sąsiadów",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "czas procesora na klatkę",
+   "j": "ms",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "liczba rysowań",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "poza w shaderze wobec procesora",
+   "j": "cm",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "najmniejszy odstęp barw tłumu od szala gracza",
+   "j": "ΔE",
+   "cel": ">",
+   "prog": 15
+  }
+ ],
+ "warianty": {
+  "klony": [
+   0,
+   18.14,
+   48,
+   0,
+   19.74
+  ],
+  "losowy obrót i wzrost": [
+   0,
+   11.56,
+   48,
+   0,
+   19.74
+  ],
+  "przepis": [
+   33.46,
+   0.002204,
+   2,
+   0.00002476,
+   19.74
+  ]
+ },
+ "skrot": "8001513eaa",
+ "ok": true
+}

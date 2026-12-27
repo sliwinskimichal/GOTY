@@ -43,7 +43,7 @@ Telefon ma budżet milisekund, a agent budżet godzin. Przy każdym efekcie najp
 
 ## Jak użyć w innym projekcie
 
-1. Skopiuj foldery `wiedza/` i `.claude/` do repozytorium projektu.
+1. Skopiuj foldery `wiedza/` i `.claude/` do repozytorium projektu. Do gry na Robloksa weź też `biblioteka/`, resztę opisuje [README zbioru](../biblioteka/roblox/README.md).
 2. W pliku instrukcji projektu (`AGENTS.md` albo `CLAUDE.md`) dopisz jedno zdanie: „Zanim zaczniesz pracę nad grą, otwórz `wiedza/MAPA.md`”.
 3. W `.claude/warsztat/nauka.json` zmień chronione ścieżki albo ustaw `"otwarta": false`. Inaczej hook będzie blokował kod gry.
 4. Wyczyść `.claude/skills/dyrygent/gdzie-jestesmy.md`: opisuje ten projekt.

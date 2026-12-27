@@ -9,7 +9,7 @@ const odm = (n, a, b, c) => n === 1 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100
 const pole = (t, n) => (t.match(new RegExp(`\\*\\*${n}:\\*\\* (.+)`)) || [, ''])[1];
 
 export function zbuduj(naSucho) {
-  const S = W.stan(), wy = new Map(), pok = {};
+  const S = W.stan(), wy = new Map(), pok = {}, BIB = '../../../../biblioteka/', KAN = W.kandydaci('roblox');
 
   // 1. Regały: jeden plik na dziedzinę, tabela skilli z najważniejszą liczbą z próby
   for (const d of S.K) {
@@ -21,12 +21,12 @@ export function zbuduj(naSucho) {
     wy.set(path.join(W.DYR, 'regaly', d.slug + '.md'), t.trim() + '\n');
   }
 
-  // 2. Pokoje: ręczny opis zostaje, półki są przeliczane
+  // 2. Pokoje: ręczny opis zostaje, półki są przeliczane. Ostatnia linia to kandydaci ze zbioru, dobrani po numerze pokoju ze spisu w jego README
   for (let i = 1; i <= 12; i++) {
-    const p = path.join(W.DYR, 'pokoje', `${W.nn(i)}-${W.POKOJE[i]}.md`), t = W.czytaj(p); if (t === null) throw new Error('brak pokoju ' + p); const L = [], B = []; let g = 0, z = 0;
+    const p = path.join(W.DYR, 'pokoje', `${W.nn(i)}-${W.POKOJE[i]}.md`), t = W.czytaj(p); if (t === null) throw new Error('brak pokoju ' + p); const L = [], B = [], R = KAN.filter((k) => k.pokoje.includes(i)).map((k) => `[${k.nazwa}](${BIB}roblox/skills/${k.nazwa}/SKILL.md) (${k.regal})`); let g = 0, z = 0;
     for (const d of S.K) { const E = d.elementy.filter((e) => e.pokoje.includes(i) && !e.odrzucone), u = E.filter((e) => e.stan === 'umiany'), r = E.filter((e) => e.stan !== 'umiany'); g += u.length; z += E.length; if (u.length) L.push(`- **[${d.tytul}](../regaly/${d.slug}.md)** (${u.length}): ${u.map((e) => e.krotko).join(', ')}`); if (r.length) B.push(`${d.slug} (${r.map((e) => e.krotko).join(', ')})`); }
     pok[i] = { g, z, zd: pole(t, 'W jednym zdaniu'), drzwi: pole(t, 'Drzwi dalej') };
-    wy.set(p, wstaw(t, `Gotowe: ${g} z ${z}. Pełna nazwa skilla to \`dziedzina-nazwa\`, plik leży w \`.claude/skills/<pełna nazwa>/SKILL.md\`.\n\n${L.length ? L.join('\n') : 'Na razie żaden skill z tego pokoju nie przeszedł próby.'}\n${B.length ? `\n**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z \`wiedza/\`): ${B.join('; ')}.` : ''}`));
+    wy.set(p, wstaw(t, [`Gotowe: ${g} z ${z}. Pełna nazwa skilla to \`dziedzina-nazwa\`, plik leży w \`.claude/skills/<pełna nazwa>/SKILL.md\`.`, L.join('\n') || 'Na razie żaden skill z tego pokoju nie przeszedł próby.', B.length && `**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z \`wiedza/\`): ${B.join('; ')}.`, R.length && `**Dodatkowi kandydaci przy grze na Robloksa:** ${R.join('; ')}. W nawiasie nasz regał do porównania. Zacznij od [zapisu porównań](${BIB}porownania.md).`].filter(Boolean).join('\n\n')));
   }
 
   // 3. Mapa pokoi dla orkiestratora
@@ -60,6 +60,7 @@ ${Array.from({ length: 12 }, (_, i) => rz(i + 1)).join('\n')}
 5. Przez drzwi przechodzi się z dowodem, czyli liczbą, zrzutem albo próbą, a nie z przekonaniem.
 6. Cofnąć się wolno zawsze. Powód wpisz do \`gdzie-jestesmy.md\`.
 7. Puste miejsce na półce oznacza, że nikt tego u nas nie sprawdził. Zajrzyj do rozdziału wiedzy i potraktuj temat jak próbę.
+8. Gra na Robloksa idzie tymi samymi pokojami. Ostatnia linia półek podaje dodatkowych kandydatów, a kolejność kroków jest w [SKILL.md](SKILL.md), dział „Gra na Robloksa”.
 
 ## Korytarz
 
@@ -109,9 +110,9 @@ ${linia(path.join(W.WIEDZA, 'zrodla.md'))}
 
 ${S.K.filter((d) => d.elementy.some((e) => e.stan === 'umiany')).map((d) => `- [${d.tytul}](../.claude/skills/dyrygent/regaly/${d.slug}.md): ${d.elementy.filter((e) => e.stan === 'umiany').length} z ${d.elementy.length}`).join('\n') || '- na razie żaden nie przeszedł próby'}
 
-## Biblioteka na inne projekty
+## Biblioteka: cudze zbiory
 
-Cudze zbiory, zapisane na później. **W tym repozytorium się ich nie używa.** Zasady: [biblioteka/README.md](../biblioteka/README.md).
+Leżą poza \`.claude/skills/\`, więc nic nie ładuje się samo. Zasady: [biblioteka/README.md](../biblioteka/README.md). Zapis, co lepiej rozwiązało zadanie, nasz przepis czy skill ze zbioru: [porownania.md](../biblioteka/porownania.md).
 
 ${W.zbiory().map((b) => `- **[${b.tytul}](../biblioteka/${b.nazwa}/README.md)** (${b.skilli} ${odm(b.skilli, 'skill', 'skille', 'skilli')}): ${b.opis} Kiedy używać: ${b.kiedy}`).join('\n') || '- pusta'}
 

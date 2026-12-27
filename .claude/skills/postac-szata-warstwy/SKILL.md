@@ -37,7 +37,7 @@ Czy szata i peleryna układają się na zgiętych nogach i ramionach, zamiast pr
 |---|--:|--:|--:|---|
 | część materiału schowana w ciele albo w ziemi, najgorsza z czterech póz (%) | 10,4 | 10,9 | 2,8 | < 4 |
 | największe rozciągnięcie (%) | 0 | 3,4 | 40,3 |  |
-| czas liczenia jednej klatki (serwer) (µs) | 0 | 424 | 471 |  |
+| czas liczenia jednej klatki (serwer) (µs) | 0 | 374 | 437 |  |
 | różnica między shaderem a procesorem (mm) | 0 | 0 | 0,00045 |  |
 
 Sprawdzone 2026-12-27, powtórka: `node .claude/warsztat/skille.mjs proba postac-szata-warstwy`. Szata przybita do kości, a obok ta sama szata w luzie, mocnym ciągu i nurkowaniu: układa się na udach, a z tyłu faluje.

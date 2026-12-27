@@ -36,6 +36,8 @@ Gotowe: 0 z 26. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/
 Na razie żaden skill z tego pokoju nie przeszedł próby.
 
 **Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): kamera (podazanie-ze-sprezyna); sterowanie (jeden-palec, przytrzymanie-i-puszczenie, odpowiedz-natychmiast, zapis-i-odtworzenie); czucie (pierwsza-reakcja); fizyka (staly-krok, skok-zaprojektowany, ruch-po-krzywej, powtarzalnosc, ped-i-hamowanie, strojenie-na-zywo); poziom (miary-swiata, szare-klocki); zasady (petla-podstawowa, jeden-czasownik, ryzyko-i-nagroda, zasob-do-zarzadzania); testy (playtest-bez-podpowiedzi, pytania-po-probie); produkcja (lista-ryzyk, pytanie-do-prototypu, prototyp-do-kosza, kryterium-zabawy, drzwi-dalej-albo-stop); agent (krotka-petla).
+
+**Dodatkowi kandydaci przy grze na Robloksa:** [roblox-studio-workflow](../../../../biblioteka/roblox/skills/roblox-studio-workflow/SKILL.md) (agent); [roblox-world-level-design](../../../../biblioteka/roblox/skills/roblox-world-level-design/SKILL.md) (poziom, samouczek); [roblox-playtest-qa](../../../../biblioteka/roblox/skills/roblox-playtest-qa/SKILL.md) (testy). W nawiasie nasz regał do porównania. Zacznij od [zapisu porównań](../../../../biblioteka/porownania.md).
 <!-- auto: koniec -->
 
 ## Skąd to wiadomo

@@ -176,6 +176,6 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 - Teren w Godocie: [Terrain3D](https://github.com/TokisanGames/Terrain3D), [Voxel Tools](https://github.com/Zylann/godot_voxel) (MIT).
 - Praca z agentem: [antialgorithm](https://github.com/mankidev/antialgorithm) (MIT), [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) (Apache-2.0).
 
-## Biblioteka na inne projekty
+## Biblioteka: cudze zbiory
 
 - Roblox: [AshExplained/roblox-skills](https://github.com/AshExplained/roblox-skills) (MIT, skopiowane do `biblioteka/roblox/`), [wtyczka agenta do Roblox Studio](https://github.com/Roblox/roblox-studio-agent-plugin), [poradnik Robloksa o pracy z agentem](https://github.com/Roblox/creator-docs/blob/main/content/en-us/ai/coding-harness.md).

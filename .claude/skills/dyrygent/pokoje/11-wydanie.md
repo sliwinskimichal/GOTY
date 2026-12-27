@@ -35,6 +35,8 @@ Gotowe: 0 z 18. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/
 Na razie żaden skill z tego pokoju nie przeszedł próby.
 
 **Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): menu (tworcy-i-licencje); interfejs (ukryj-interfejs); obraz (miniatura); kamera (tryb-zdjecia); zasady (wynik-do-pokazania); sceny (ciecie-na-takt, lista-ujec, zwiastun-pierwsze-sekundy, zwiastun-budowa, nagranie-z-gry, zrzuty-do-pokazania, karta-udostepniania, krotka-petla, wersja-pionowa); testy (numer-wersji); produkcja (strona-gry, premiera-lista); agent (raport-szczery).
+
+**Dodatkowi kandydaci przy grze na Robloksa:** [roblox-policy-compliance](../../../../biblioteka/roblox/skills/roblox-policy-compliance/SKILL.md) (brak); [roblox-publishing-discovery](../../../../biblioteka/roblox/skills/roblox-publishing-discovery/SKILL.md) (produkcja, sceny); [roblox-growth-marketing](../../../../biblioteka/roblox/skills/roblox-growth-marketing/SKILL.md) (sceny, produkcja); [roblox-release-operations](../../../../biblioteka/roblox/skills/roblox-release-operations/SKILL.md) (produkcja). W nawiasie nasz regał do porównania. Zacznij od [zapisu porównań](../../../../biblioteka/porownania.md).
 <!-- auto: koniec -->
 
 ## Skąd to wiadomo

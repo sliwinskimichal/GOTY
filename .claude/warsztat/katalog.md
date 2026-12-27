@@ -151,7 +151,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - postac-ze-skanu | 7 | darmowy skan w roli postaci
 - poziomy-szczegolu-postaci | 10 | mniej wierzchołków z daleka bez zmiany sylwetki
 - tlum-z-kopii | 7 | wiele postaci jednym rysowaniem
-- krawedz-swiatla | 8 | jasny obrys odcina postać od tła
+- krawedz-swiatla | 8 | jasny obrys odcina postać od tła | odrzucone: stały jasny brzeg zostawia 43% zlanego obrysu (bez niego 49%) i robi z tkaniny glinę, a odpychanie barwy tła od sylwetki daje brzydkie plamy; trzy plamy jasności wystarczają od 37 px
 > czytaj: github wolffe/three.js-skills (character-kit, character-model); hh-hang/three-player-controller; media.gdcvault.com …/gdc2017/Presentations/Copenhaver_Jacob_ItsAllIn.pdf; https://www.gamedeveloper.com/design/adding-weight-to-your-game-design-part-2-anticipation; https://www.gamedeveloper.com/programming/deep-dive-physics-based-animation-in-gibbon-beyond-the-trees
 
 ## stworzenie | Stworzenie: czerw | 08 | 6
@@ -311,6 +311,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - znajdzka-blyszczy | 6,7 | cel zbierania widoczny z daleka
 - zebranie | 7,9 | nagroda leci do licznika
 - przejscie-portal | 7 | wejście w inną przestrzeń
+- pyl-przy-stopach | 7,8 | jasny pył z głębią oddziela ciemny dół postaci od ziemi
 - odciski-na-powierzchni | 7,8 | ślady, pęknięcia i plamy na terenie
 - czas-zycia | 7,10 | krótkie efekty czyta się lepiej
 - kolor-w-czasie | 7,8 | barwa stygnie wraz z energią

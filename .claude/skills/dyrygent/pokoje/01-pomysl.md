@@ -37,6 +37,8 @@ Gotowe: 0 z 16. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/
 Na razie żaden skill z tego pokoju nie przeszedł próby.
 
 **Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): kompozycja (tablica-wzorcow); zasady (petla-podstawowa, petla-w-trzech-skalach, jeden-czasownik); fabula (jedno-zdanie, fantazja-gracza, wlasny-swiat, przeciwnik-bez-twarzy, nazwy); produkcja (filary, lista-ryzyk, dziennik-decyzji); agent (przyklad-przed-opisem, szukanie-zrodel, sprawdzanie-faktow, brief-od-klienta).
+
+**Dodatkowi kandydaci przy grze na Robloksa:** [roblox-game-ideas](../../../../biblioteka/roblox/skills/roblox-game-ideas/SKILL.md) (zasady, fabula); [roblox-genre-patterns](../../../../biblioteka/roblox/skills/roblox-genre-patterns/SKILL.md) (zasady); [roblox-policy-compliance](../../../../biblioteka/roblox/skills/roblox-policy-compliance/SKILL.md) (brak). W nawiasie nasz regał do porównania. Zacznij od [zapisu porównań](../../../../biblioteka/porownania.md).
 <!-- auto: koniec -->
 
 ## Skąd to wiadomo

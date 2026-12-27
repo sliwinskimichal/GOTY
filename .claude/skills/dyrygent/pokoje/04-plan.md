@@ -38,6 +38,8 @@ Gotowe: 2 z 39. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/
 - **[Muzyka](../regaly/muzyka.md)** (1): cisza-jako-stan
 
 **Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): niebo (niebo-jako-emocja); burza (ramiona-kleszcze); kompozycja (cel-na-horyzoncie, rytm-kadrow); przeciwnicy (rezyser-napiecia); poziom (karta-taktow, krzywa-napiecia, lekcja-proba-mistrzostwo, jedna-rzecz-na-odcinek, odpoczynek, zapowiedz-i-nagroda, kulminacja, przejscie-aktow, dlugosc, przejscia-warstwami); zasady (petla-w-trzech-skalach, trudnosc-do-wyboru, cel-krotki-i-dlugi, odblokowania, odkrywanie); fabula (swiat-bez-tekstu, luk-emocji, przeciwnik-bez-twarzy, final-ze-znaczeniem, tajemnica, kanon); produkcja (drzwi-dalej-albo-stop, makro-na-piec-stron, karta-makro, lista-zasobow, szacowanie-z-wycinka, cztery-dzwignie, ciecie-zakresu, przebiegi-w-odstepach, dziennik-decyzji); agent (stan-na-dysku, brief-od-klienta).
+
+**Dodatkowi kandydaci przy grze na Robloksa:** [roblox-game-development-lifecycle](../../../../biblioteka/roblox/skills/roblox-game-development-lifecycle/SKILL.md) (produkcja); [roblox-to-prd](../../../../biblioteka/roblox/skills/roblox-to-prd/SKILL.md) (produkcja); [roblox-to-issues](../../../../biblioteka/roblox/skills/roblox-to-issues/SKILL.md) (produkcja); [roblox-triage](../../../../biblioteka/roblox/skills/roblox-triage/SKILL.md) (produkcja, testy); [roblox-retention-monetization](../../../../biblioteka/roblox/skills/roblox-retention-monetization/SKILL.md) (zasady); [handoff](../../../../biblioteka/roblox/skills/handoff/SKILL.md) (agent). W nawiasie nasz regał do porównania. Zacznij od [zapisu porównań](../../../../biblioteka/porownania.md).
 <!-- auto: koniec -->
 
 ## Skąd to wiadomo
