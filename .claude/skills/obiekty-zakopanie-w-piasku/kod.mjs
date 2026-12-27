@@ -1,0 +1,12 @@
+// Osadzenie obiektu: wymyty rów od wiatru, wał po bokach, długa zaspa z tyłu, przechył w stronę podmytą. Ta sama funkcja wysokości dla siatki, fizyki i cienia.
+const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, kw = (x) => x * x;
+// bliźniak GLSL `zaspa` z piasek-zaspa-za-obiektem: r – połowa szerokości, H – wysokość, w – kierunek wiatru
+export function zaspa(x, z, w, r, H) { const u = (x * w[0] + z * w[1]) / r, v = (-x * w[1] + z * w[0]) / r, a = Math.hypot(u, v); if (a > 9) return 0; const s = Math.min(H / r, 1.3), c = u / Math.max(a, .001), row = -.21 * s * Math.exp(-kw((a - 1.18) / .40)) * ss(.75, -.35, c), echo = .10 * s * Math.exp(-kw((u + 2.5) / .75) - kw(v / 1.6)), L = 3.2 + 2.6 * s, q = Math.max(0, Math.min(1, (u - .35) / L)), b = 1.02 * (1 - q) * (.86 + .14 * s), k = .10; let kl = .60 * (b - Math.abs(v + .10 * Math.sin(u * .9))); kl = kl > k ? kl : kl > -k ? kw(kl + k) / (4 * k) : 0; return r * (row + echo + kl * ss(-.2, .75, u) * (u < L + .5 ? 1 : 0)); }
+// obiekt o połowie szerokości r i wysokości H: ile zakopać, jak przechylić i jaka jest ziemia wokół. sila 0…1 – jak długo tu stoi
+export function osadz({ r, H, wiatr = [.93, .36], sila = 1, x0 = 0, z0 = 0, grunt = () => 0 } = {}) { const l = Math.hypot(...wiatr), w = wiatr.map((v) => v / l), pod = -(w[0] * .9), ob = -(w[1] * .9), kat = .045 + .075 * sila; return { ziemia: (x, z) => grunt(x, z) + sila * zaspa(x - x0, z - z0, w, r, H) + .22 * r * sila * Math.exp(-kw(((x - x0) * -w[1] + (z - z0) * w[0] - r * 1.3) / (r * .9)) - kw(((x - x0) * w[0] + (z - z0) * w[1] - r * .4) / (r * 1.8))), glebia: r * (.55 + .5 * sila), pz: -pod * -kat, px: ob * kat }; }
+// linia styku: wysokości piasku wokół obrysu; prostokąt a×b (połówki)
+export const styk = (ziemia, a, b, n = 64) => Array.from({ length: n }, (_, i) => { const t = i / n * 4, s = Math.floor(t), f = (t - s) * 2 - 1, [x, z] = [[f * a, b], [a, -f * b], [-f * a, -b], [-a, f * b]][s]; return ziemia(x * 1.02, z * 1.02); });
+// GLSL: piasek wchodzi na obiekt. h – wysokość nad piaskiem w metrach, zas – strona zawietrzna 0…1. Zwraca udział piasku i przyciemnia dół
+export const PRZYPIASEK = `
+float przypiasek(vec3 p, vec3 N, float h, float ao){ float n=fbm3(p*vec3(1.3,2.6,1.3),4), pas=smoothstep(.75,.0,h+n*1.1), pol=smoothstep(.45,.85,N.y+n*.35)*smoothstep(5.,.5,h), rowek=smoothstep(.75,.35,ao)*smoothstep(3.,.2,h); return clamp(max(pas,max(pol*.9,rowek*.7)),0.,1.); }
+`;

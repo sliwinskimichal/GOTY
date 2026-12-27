@@ -16,11 +16,19 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 05, 04.
 | [obiekty-gruz-rozsypany](../../obiekty-gruz-rozsypany/SKILL.md) | odłamki w trzech wielkościach, gęsto przy źródle | Treść, Uroda | udział największej dziesiątej części w zakrytym polu (%): 17,5 → 76,3 |
 | [obiekty-posag-kolos](../../obiekty-posag-kolos/SKILL.md) | olbrzym czytelny z sylwetki | Treść | drobny szczegół, który zdradza skalę (pp): 7,2 → 15,5 |
 | [obiekty-wielka-glowa](../../obiekty-wielka-glowa/SKILL.md) | twarz w piasku, która działa z profilu i w świetle | Treść | kontrast rysów w najgorszym z sześciu świateł (%): 6,2 → 12,2 |
+| [obiekty-wielka-dlon](../../obiekty-wielka-dlon/SKILL.md) | dłoń jako brama i punkt widokowy | Treść | drobny szczegół w świetle (pp): 1,7 → 3,6 |
 | [obiekty-kolumna-zlamana](../../obiekty-kolumna-zlamana/SKILL.md) | kolumna z bębnów, przełom i kawałki obok | Treść | kamień, który został w kadrze (%): 49,2 → 93,8 |
 | [obiekty-mur-z-blokow](../../obiekty-mur-z-blokow/SKILL.md) | mur z osobnych bloków, a nie z tekstury | Treść | fugi trafiające na fugę niżej (%): 100 → 0 |
 | [obiekty-swiatynia](../../obiekty-swiatynia/SKILL.md) | rytm kolumn, próg, ciemne wejście | Treść | jasność lica względem wejścia (×): 14 → 324 |
 | [obiekty-kopula-i-minaret](../../obiekty-kopula-i-minaret/SKILL.md) | pionowe znaki na horyzoncie | Treść | zmiany szerokości obrysu przy 30 pikselach: 1 → 7 |
+| [obiekty-wrak](../../obiekty-wrak/SKILL.md) | szkielet statku lub maszyny z czytelną historią | Treść | elementy konstrukcji widoczne na tle nieba: 1 → 12 |
+| [obiekty-szkielet-olbrzyma](../../obiekty-szkielet-olbrzyma/SKILL.md) | żebra jako tunel, czaszka jako brama | Treść | zróżnicowanie wysokości żeber wzdłuż ciała (%): 2,8e−14 → 15,2 |
+| [obiekty-plaskorzezba](../../obiekty-plaskorzezba/SKILL.md) | relief z głębią w cieniu | Treść, Uroda | kontrast znaku z tłem w bocznym słońcu (%): 21,3 → 82 |
+| [obiekty-glazura-turkusowa](../../obiekty-glazura-turkusowa/SKILL.md) | jeden chłodny kolor na ciepłej pustyni | Treść, Uroda | zróżnicowanie jasności między kaflami (%): 2,9 → 9,3 |
+| [obiekty-zloto-starte](../../obiekty-zloto-starte/SKILL.md) | złoto tylko tam, gdzie nie sięgały ręce | Treść, Uroda | złoto w zagłębieniach minus na wypukłościach (pp): 0,016 → 50,7 |
+| [obiekty-zuzycie-od-przyczyny](../../obiekty-zuzycie-od-przyczyny/SKILL.md) | brud i ubytki mają powód | Treść, Uroda | starcie od strony wiatru względem osłoniętej (×): 1 → 62,4 |
+| [obiekty-zakopanie-w-piasku](../../obiekty-zakopanie-w-piasku/SKILL.md) | obiekt wyrasta z ziemi, a nie na niej stoi | Układ, Treść | rozpiętość linii styku (m): 0 → 2,1 |
 | [obiekty-sylwetka-najpierw](../../obiekty-sylwetka-najpierw/SKILL.md) | obiekt musi działać jako czarna plama | Wycinek, Układ | różnica najbardziej podobnej pary obrysów (%): 2,2 → 43,3 |
 | [obiekty-zestaw-klockow](../../obiekty-zestaw-klockow/SKILL.md) | kilka modułów składanych w wiele budowli | Wycinek, Treść | geometria na trzy budowle (KB): 1179 → 144 |
 
-Jeszcze bez skilla (20): wielka-dlon, wrak, szkielet-olbrzyma, plaskorzezba, glazura-turkusowa, zloto-starte, zuzycie-od-przyczyny, zakopanie-w-piasku, skan-do-gry, uproszczenie-siatki, mapa-cienia-i-normalnych, pakowanie-siatek, poziomy-szczegolu, powielanie-bez-kopii, rozpad-na-kawalki, proporcje-budowli, proporce-i-tkaniny, krzewy-i-suche-galezie, latarnie-i-ogien, styl-jednej-kultury.
+Jeszcze bez skilla (12): skan-do-gry, uproszczenie-siatki, mapa-cienia-i-normalnych, pakowanie-siatek, poziomy-szczegolu, powielanie-bez-kopii, rozpad-na-kawalki, proporcje-budowli, proporce-i-tkaniny, krzewy-i-suche-galezie, latarnie-i-ogien, styl-jednej-kultury.

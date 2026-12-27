@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy scenę na ścianie da się przeczytać z drogi, w słońcu i w cieniu?",
+ "miary": [
+  {
+   "n": "kontrast znaku z tłem w bocznym słońcu",
+   "j": "%",
+   "cel": ">",
+   "prog": 45
+  },
+  {
+   "n": "kontrast w najgorszym z trzech świateł",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "narysowane na ścianie": [
+   21.3,
+   11.27,
+   96
+  ],
+  "sama mapa normalnych": [
+   73.07,
+   20.15,
+   96
+  ],
+  "przepis": [
+   81.98,
+   42.94,
+   153600
+  ]
+ },
+ "skrot": "3c963f99b9",
+ "ok": true
+}

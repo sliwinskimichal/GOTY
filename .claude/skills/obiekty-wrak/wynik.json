@@ -1,0 +1,34 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy wrak pokazuje swoją konstrukcję i powód, dla którego tu leży?",
+ "miary": [
+  {
+   "n": "elementy konstrukcji widoczne na tle nieba",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "bogactwo obrysu z boku",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.3
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "kadłub z maszyny do skorupek": [
+   1,
+   1,
+   22790
+  ],
+  "przepis": [
+   12,
+   1.657,
+   63410
+  ]
+ },
+ "skrot": "c82ff61549",
+ "ok": true
+}

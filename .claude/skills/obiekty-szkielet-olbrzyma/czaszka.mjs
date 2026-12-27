@@ -1,0 +1,13 @@
+// Czaszka: pięć rozwartych płatów z rzędami zębów, oś wzdłuż z, paszcza ku +z. Promień ok. 5, długość ok. 7; skaluj przy ustawianiu.
+import { sat, clamp, mix, ss, smin, smax, fbm, noise, hash } from '../obiekty-pole-odleglosci/kod.mjs';
+const abs = Math.abs, hyp = Math.hypot, T2 = Math.PI * 2;
+export function czaszka() {
+  return (x, y, z) => {
+    const r = hyp(x, y), a0 = Math.atan2(x, y), n = Math.round(a0 / T2 * 5), a = a0 - n * T2 / 5, s = hash(n * 7 + 3); let d = 1e9; const L = 6.4 + s * .9, t = clamp(z / L, 0, 1), rc = 3.15 + 1.75 * t * t + .75 * Math.sin(t * 3.1) + .15 * s, aw = (.545 * (1 - Math.pow(t, 2.6)) + .012) * (1 - .10 * Math.sin(t * 9 + s * 5)), u = a * r, W = aw * rc;
+    const th = mix(.34, .10, t) + .10 * Math.pow(1 - sat(abs(u) / (W + .01)), 2) + .13 * ss(.70, .96, abs(u) / (W + .01)); let p = Math.max((abs(r - rc) - th) * .8, (abs(u) - W) * .72, z - L, -.6 - z); const h1 = hyp((abs(u) - W * .46) / .42, (z - 1.35) / .85) - 1, h2 = hyp(u / .40, (z - 3.0) / .75) - 1; p = smax(p, -h1 * .42, .10); p = smax(p, -h2 * .38, .10); d = p;
+    for (const [zr, h, m] of [[.30, 1.75, 6], [1.25, 1.45, 5], [2.25, 1.20, 5], [3.25, .95, 4], [4.2, .72, 3]]) { if (abs(z - zr) > 1.9) continue; const R = 3.15 + 1.75 * (zr / L) ** 2 + .75 * Math.sin(zr / L * 3.1), aa = .545 * (1 - Math.pow(zr / L, 2.6)), st = 2 * aa / m, i = clamp(Math.floor((a + aa) / st), 0, m - 1), c = (a + aa - (i + .5) * st) * r, g = hash(i * 5.3 + zr * 11 + n), H = h * (.65 + .5 * g), v = R - r; if (g < .12) continue; const q = sat(v / H), w = z - zr + .50 * v * v / H; d = Math.min(d, Math.max(hyp(c, w) - .165 * h * (1.10 - q), v - H, -.3 - v) * .8); }
+    { const m = 9, i = clamp(Math.floor(t * m), 0, m - 1), zc = (i + .5) / m * L, tc = zc / L, awc = .545 * (1 - Math.pow(tc, 2.6)), Rc = 3.15 + 1.75 * tc * tc + .75 * Math.sin(tc * 3.1), h = mix(1.05, .5, tc), v = abs(u) - awc * Rc + .12, q = sat(v / h); d = Math.min(d, Math.max(hyp(z - zc - .5 * v * v / h, r - Rc + .35 * v) - .15 * h * (1.08 - q), v - h, -.2 - v) * .7); } // kły na krawędziach płata
+    // Pierścień u nasady, kręgi
+    const zz = z + .55, ri = hyp(r - 3.05, zz * .72) - .62 - .10 * Math.sin(a0 * 20) * ss(.4, 0, abs(zz)); d = smin(d, ri * .85, .35); for (let i = 0; i < 2; i++) { const zc = -1.6 - i * 1.15, q = hyp((r - 3.0 + i * .08), (z - zc) * .9) - .40 + .05 * Math.cos(a0 * 15); d = Math.min(d, Math.max(q, abs(z - zc) - .42)); }
+    if (d < .7) { d += .05 * fbm(x * 1.4, y * 1.4, z * .7, 4); const k = noise(x * .7 + 3, y * .7, z * .5) + .5 * noise(x * 2.1, y * 2.1, z * 1.6); d += .20 * ss(.55, .9, k); const c = abs(noise(x * .5, y * .5 + 4, z * .28)); d += .10 * ss(.03, 0, c); } return d; };
+}

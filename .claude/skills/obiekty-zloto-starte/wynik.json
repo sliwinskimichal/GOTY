@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy złoto jest metalem i zostało tylko tam, gdzie nic go nie starło?",
+ "miary": [
+  {
+   "n": "złoto w zagłębieniach minus na wypukłościach",
+   "j": "pp",
+   "cel": ">",
+   "prog": 35
+  },
+  {
+   "n": "gradacja barwy na złocie",
+   "j": "×100"
+  },
+  {
+   "n": "najjaśniejsze miejsca względem ciemnych",
+   "j": "×"
+  },
+  {
+   "n": "powierzchnia pokryta złotem",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "żółta farba": [
+   0.01589,
+   2.771,
+   1.258,
+   99.97
+  ],
+  "metal wszędzie": [
+   0.01589,
+   2.016,
+   3.828,
+   99.97
+  ],
+  "przepis": [
+   50.67,
+   2.188,
+   3.119,
+   51.9
+  ]
+ },
+ "skrot": "5d24c19a6f",
+ "ok": true
+}

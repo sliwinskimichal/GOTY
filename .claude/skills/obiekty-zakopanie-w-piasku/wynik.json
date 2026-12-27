@@ -1,0 +1,32 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy obiekt wyrasta z pustyni, a nie stoi na niej jak figura na stole?",
+ "miary": [
+  {
+   "n": "rozpiętość linii styku",
+   "j": "m",
+   "cel": ">",
+   "prog": 0.9
+  },
+  {
+   "n": "skok jasności na styku z piaskiem",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "postawiony na piasku": [
+   0,
+   68.35
+  ],
+  "wkopany pionowo": [
+   0,
+   69.81
+  ],
+  "przepis": [
+   2.147,
+   56.2
+  ]
+ },
+ "skrot": "c75d483fe1",
+ "ok": true
+}

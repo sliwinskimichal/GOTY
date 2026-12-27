@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy z samych śladów da się odczytać, skąd wieje wiatr i gdzie spływa woda?",
+ "miary": [
+  {
+   "n": "starcie od strony wiatru względem osłoniętej",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "zacieki pod okapem względem reszty ściany",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "jednakowy brud wszędzie": [
+   1.027,
+   1.74
+  ],
+  "przepis": [
+   62.39,
+   5.011
+  ]
+ },
+ "skrot": "185aeb2d09",
+ "ok": true
+}

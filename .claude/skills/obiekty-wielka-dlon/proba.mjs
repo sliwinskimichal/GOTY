@@ -1,0 +1,21 @@
+import * as D from '../obiekty-pole-odleglosci/kod.mjs';
+import { siatka } from '../obiekty-siatka-z-pola/kod.mjs';
+import { dlon, zlamanie, ANATOMIA } from './kod.mjs';
+import { CIOSY } from '../obiekty-posag-kolos/kod.mjs';
+import { DWIE, plytka } from '../obiekty-kamien-trzyplaszczyznowy/kod.mjs';
+import { RYSA } from '../obiekty-wielka-glowa/kod.mjs';
+import { maska, ksztalt } from '../obiekty-sylwetka-najpierw/kod.mjs';
+import { czlowiek } from '../../warsztat/sceny/czlowiek.mjs';
+import { bryly, grunt, kopia, ubierz } from '../../warsztat/sceny/bryly.mjs';
+const LO = [-4.4, -1.2, -1.6], HI = [3.9, 9.6, 4.4], S = 2.3, mem = {}, raz = (k, f) => (mem[k] ||= f());
+const F = { 'pudełko i pięć walców': (x, y, z) => { let d = D.box(x, y, z, 0, 2.2, 0, 1.8, 2.6, .55, .15); for (let i = 0; i < 4; i++) d = Math.min(d, D.cap(x, y, z, [-1.35 + i * .9, 4.8, 0], [-1.35 + i * .9, 8.6, 0], .42)); return Math.min(d, D.cap(x, y, z, [-1.7, 2.4, 0], [-3.6, 4.6, 0], .5)); }, 'anatomia bez detalu': dlon({ detal: 0 }), przepis: dlon({ zlam: zlamanie }) };
+const M = (n) => raz(n, () => ubierz(F[n], siatka(F[n], LO, HI, .135), { s: .08 }));
+const MAT = 'uniform sampler2D tK;' + DWIE + CIOSY + RYSA + `void kamien(vec3 p, vec3 pw, vec4 e, vec4 los, vec2 uv, inout Mt m){ if(e.z>6.){ m.alb=vec3(.07,.05,.045); return; } m.alb=vec3(.50,.35,.225); if(los.x<.5) return; vec3 G=m.N; Kam k=dwie(tK,pw/3.2,G); vec3 c=ciosy(pw,G,1.7,.10); m.alb=kolos(m.alb*(.80+.35*k.t),pw,G,m.ao,22.,1.7); m.N=pochyl(m.N,k.G,.7); m.ao*=1.-.5*c.x; }`;
+const kam = { mat: MAT, tek: { tK: plytka(256, 3) }, pole: 42, az: 62, el: 26, mgla: .003 };
+// widoczne palce: najwięcej osobnych pasów w jednym wierszu obrysu przy 40 pikselach
+const palce = (m) => { let b = 0; for (let y = 0; y < m.h; y++) { let n = 0, p = 0; for (let x = 0; x < m.w; x++) { const v = m[y * m.w + x]; if (v && !p) n++; p = v; } b = Math.max(b, n); } return b; };
+// zgodność długości palców z anatomią: środek czubków w obrysie z przodu
+const proporcje = (Q) => { const t = [[-2.7, -1.4], [-1.4, .05], [.05, 1.35], [1.35, 3.9]].map(([a, b]) => { let y = -9; for (let i = 0; i < Q.P.length; i += 3) if (Q.P[i] > a && Q.P[i] < b && Q.P[i + 1] > 5) y = Math.max(y, Q.P[i + 1]); return y; }), c = Math.max(...t); return t.map((v) => c - v); };
+const mierz = async (lab, n) => { const Q = M(n), m = maska(Q, 0, { n: 40 }), d = (await bryly(lab, { ...kam, czesci: [{ M: Q, miejsca: [kopia(0, 0, 0, { s: S, los: [n === 'przepis' ? 1 : 0, 0, 0, 0] })] }], z: [6, 2.5, 38], na: [0, 10, 0], licz: true, w: 300, h: 400, ss: 1 })).d, L = new Float32Array(d.w * d.h); for (let i = 0; i < L.length; i++) L[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11; let s = 0, k = 0; for (let y = 90; y < 330; y++) for (let x = 100; x < 200; x++) { const q = L[y * d.w + x], v = (L[y * d.w + x - 3] + L[y * d.w + x + 3] + L[(y - 3) * d.w + x] + L[(y + 3) * d.w + x]) / 4; s += Math.abs(q - v); k++; } const p = proporcje(Q); return [palce(m), Math.max(...p) - Math.min(...p.filter((v) => v > 0).concat([0])) > .4 ? 1 : 0, 100 * s / k, ksztalt(m), Q.T.length / 3]; };
+export default { pytanie: 'Czy dłoń czyta się jako dłoń z daleka i jako kamienna budowla z bliska?', miary: [{ n: 'drobny szczegół w świetle', j: 'pp', cel: '>', prog: 2.5 }, { n: 'palce widoczne osobno przy 40 pikselach', cel: '>', prog: 3 }, { n: 'bogactwo obrysu', j: '×', cel: '>', prog: 1.3 }, { n: 'trójkątów' }], warianty: Object.fromEntries(Object.keys(F).map((n) => [n, async (lab) => { const r = await mierz(lab, n); return [r[2], r[0], r[3], r[4]]; }])),
+  async obraz(lab) { const o = [], H = { M: czlowiek(), miejsca: [kopia(3.4, 0, 9)] }; for (const n of Object.keys(F)) { const pr = n === 'przepis', G = (x, z) => (pr ? 2.6 * Math.exp(-(((x - 4.5) / 6) ** 2) - ((z + 1) / 6) ** 2) + .9 * Math.exp(-(((x + 6) / 7) ** 2) - ((z - 1) / 5) ** 2) : 0); o.push({ plik: (await bryly(lab, { ...kam, czesci: [{ M: M(n), miejsca: [kopia(0, pr ? -1.4 : 0, 0, { s: S, pz: pr ? -.13 : 0, px: pr ? .07 : 0, ob: pr ? .28 : 0, los: [pr ? 1 : 0, 0, 0, 0] })] }, { ...H, miejsca: [kopia(3.4, G(3.4, 9), 9)] }], ziemia: grunt(G, { r: 160, n: 220, f: (x, y, z) => F[n](x / S, y / S, z / S) * S }), z: [6, 2.0, 34], na: [-.5, 10.2, 0], w: 300, h: 400 })).plik, podpis: n }); } lab.arkusz(lab.dir + '/wynik.webp', o, { szer: 300, kol: 3, limit: 70000 }); } };

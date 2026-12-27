@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy glazura wygląda na tysiące osobnych szkliwionych kafli, a nie na pomalowany plastik?",
+ "miary": [
+  {
+   "n": "zróżnicowanie jasności między kaflami",
+   "j": "%",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "odległość barwy od piasku w cieniu",
+   "j": "×100",
+   "cel": ">",
+   "prog": 9
+  },
+  {
+   "n": "miejsca z odbiciem słońca",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "farba": [
+   2.902,
+   10.5,
+   0
+  ],
+  "jeden gładki połysk": [
+   3.092,
+   10.56,
+   0.648
+  ],
+  "przepis": [
+   9.277,
+   9.139,
+   5.033
+  ]
+ },
+ "skrot": "2c9fd0b9b1",
+ "ok": true
+}

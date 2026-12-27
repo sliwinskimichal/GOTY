@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy żebra czytają się jako jedno wielkie ciało, przez które da się przejechać?",
+ "miary": [
+  {
+   "n": "zróżnicowanie wysokości żeber wzdłuż ciała",
+   "j": "%",
+   "cel": ">",
+   "prog": 15
+  },
+  {
+   "n": "najwęższe światło tunelu do wysokości jeźdźca",
+   "j": "m",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "złamane żebra",
+   "j": "%"
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "równe obręcze na rurze": [
+   2.776e-14,
+   12.94,
+   0,
+   5220
+  ],
+  "przepis": [
+   15.18,
+   11.95,
+   41.67,
+   14910
+  ]
+ },
+ "skrot": "dc7aaef319",
+ "ok": true
+}
