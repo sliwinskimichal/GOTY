@@ -33,8 +33,8 @@ Czy ryk widać zza głowy i bez dźwięku?
 
 | Miara | sama paszcza (dziś) | paszcza i fala w powietrzu | przepis | Warunek |
 |---|--:|--:|--:|---|
-| kadr zmienia się widocznie w pół sekundy ryku (%) | 5 | 7,9 | 22,8 | > 12 |
-| zapowiedź widoczna przed dźwiękiem (% kadru) | 0 | 0 | 13,2 | > 1 |
+| kadr zmienia się widocznie w pół sekundy ryku (%) | 5 | 8 | 23,1 | > 12 |
+| zapowiedź widoczna przed dźwiękiem (% kadru) | 0 | 0 | 13,3 | > 1 |
 | paszcza otwarta w połowie po starcie dźwięku (ms) | 78 | 78 | 42 | < 45,1 |
 | obraz załamany w miejscu jeźdźca (px CSS) | 0 | 6,6 | 6,6 | < 9 |
 

@@ -1,0 +1,7 @@
+{
+  "nazwa": "Cały czerw z jeźdźcem w piasku",
+  "data": "2026-12-27",
+  "skille": ["stworzenie-luski-plytki", "stworzenie-segmenty", "stworzenie-kolce-i-grzebien", "stworzenie-paszcza", "stworzenie-wnetrze-paszczy", "stworzenie-polysk-rogu", "stworzenie-przeswit-krawedzi", "stworzenie-starzenie-i-blizny", "stworzenie-ruch-falowy", "stworzenie-opoznienie-segmentow", "stworzenie-falowanie-lusek", "stworzenie-reakcja-na-uderzenie", "stworzenie-oddech", "stworzenie-ciezar", "stworzenie-zachowanie-zwierzecia", "stworzenie-ryk-widoczny", "stworzenie-fala-przed-czolem", "stworzenie-slad-w-terenie", "stworzenie-pasazerowie-grzbietu"],
+  "ok": true,
+  "wniosek": "Dziewiętnaście skilli czerwia i cały jeździec w trzech kadrach (kamera gry, przód, bok) oraz cały ruch naraz na prawdziwym przejeździe. Ruch kosztuje 0,39 ms na klatkę na procesorze stanowiska i nie dokłada wstrząsów pod jeźdźcem (98,7 → 99,2 m/s²). Cztery rzeczy wyszły dopiero razem. Z boku głowa z łuskami wielkości tych na ciele wyglądała jak pęk muszli: łuski maleją teraz ku pyskowi, a dziób jest goły. Boki ciała muszą mieć piach (maska z kąta wokół ciała), inaczej pancerz wygląda jak szyszka położona na wydmie. Pusty ślad na starcie rozciągał ogon czterokrotnie: doszła funkcja rozbieg. Fala przed czołem zasłania połowę otwartej paszczy, więc przed rykiem głowa musi się unieść albo fala opaść do jednej trzeciej. Wilgotne smugi w paszczy w cieniu wyglądają jak plamy maskujące: w cieniu przygaś je o połowę."
+}

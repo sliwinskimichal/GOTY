@@ -34,9 +34,9 @@ Czy w gardle widać kolejne plany i czy mięso wygląda na mokre w każdym świe
 | Miara | jak dziś w grze | jedna barwa z przygaszeniem | przepis | Warunek |
 |---|--:|--:|--:|---|
 | odblask wobec zwykłej jasności mięsa, najgorsze z 4 świateł (×) | 1,4 | 1,3 | 2,6 | > 2,5 |
-| zęby gardła odcinają się od tego, co obok, najgorsze światło (L·100) | 8,9 | 6,3 | 10 | > 10 |
-| nasycenie barwy w gardle (C·100) | 2,8 | 1,6 | 3,4 | > 3 |
-| powierzchnia zalana bielą (%) | 0 | 0 | 0,76 | < 4 |
+| zęby gardła odcinają się od tego, co obok, najgorsze światło (L·100) | 8,9 | 6,2 | 10,2 | > 10 |
+| nasycenie barwy w gardle (C·100) | 2,7 | 1,6 | 3 | > 3 |
+| powierzchnia zalana bielą (%) | 0 | 0 | 0,77 | < 4 |
 
 Sprawdzone 2026-12-27, powtórka: `node .claude/warsztat/skille.mjs proba stworzenie-wnetrze-paszczy`. U góry dzisiejsze gardło, u dołu przepis: słońce w paszczę, z boku i w cieniu. Nowe mięso ma mokre smugi także w cieniu, a żar przechodzi od czerwieni do pomarańczu i wycina zęby.
 

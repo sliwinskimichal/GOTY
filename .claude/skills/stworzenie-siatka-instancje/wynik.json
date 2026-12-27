@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy cały pancerz da się narysować tanio, nie zmieniając obrazu?",
+ "miary": [
+  {
+   "n": "trójkąty pancerza w kadrze gry",
+   "j": "tys.",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "dane wysyłane co klatkę",
+   "j": "kB",
+   "cel": "<",
+   "prog": 16
+  },
+  {
+   "n": "praca procesora na klatkę",
+   "j": "ms"
+  },
+  {
+   "n": "największe przesunięcie łuski względem wzoru",
+   "j": "mm",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "kadr widocznie zmieniony przez poziomy szczegółu",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "macierz dla każdej łuski w JS": [
+   183.7,
+   104.4,
+   8.256,
+   0,
+   0
+  ],
+  "krzywa w teksturze, wszystko pełne": [
+   183.7,
+   12,
+   0.5194,
+   6.729,
+   0
+  ],
+  "przepis": [
+   34.52,
+   12,
+   0.6674,
+   6.729,
+   1.203
+  ]
+ },
+ "skrot": "c44cbc722b",
+ "ok": true
+}

@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy z obrazu da się odróżnić stwora 130 m od cztery razy mniejszego?",
+ "miary": [
+  {
+   "n": "pola kadru, z których da się odczytać wielkość, z 9",
+   "cel": ">",
+   "prog": 6
+  },
+  {
+   "n": "kadr różny w obu światach",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "strefy głębokości z miarką, z 3",
+   "cel": ">",
+   "prog": 2.5
+  }
+ ],
+ "warianty": {
+  "sam stwór, bez miarek": [
+   2,
+   2.255,
+   0
+  ],
+  "sam jeździec (dziś)": [
+   6,
+   13.95,
+   1
+  ],
+  "przepis": [
+   8,
+   46.88,
+   3
+  ]
+ },
+ "skrot": "199edbddd0",
+ "ok": true
+}

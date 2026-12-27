@@ -21,6 +21,7 @@ Fala liczona z czasu przesuwa ciało w bok po piasku, a po skoku tor głowy ma o
 3. Ciało bierze średnią z 10 m toru (`gladko`). Kant zamienia się w łuk tej długości. Suma narastająca sprawia, że długość okna nic nie kosztuje.
 4. Falowanie na boki licz z miejsca na torze: `droga − d`, nigdy z czasu. Litera S leży wtedy nieruchomo w piasku, a gdy stwór staje, staje i ona.
 5. Falowanie zaczynaj za jeźdźcem i kamerą, od 34 m.
+6. Na starcie, po odrodzeniu i po każdym przeniesieniu ułóż za głową prosty tor (`rozbieg`). Bez tego przez pierwsze trzy sekundy ogon rozciąga się ponad czterokrotnie.
 
 ## Kod
 
@@ -48,6 +49,7 @@ Wagony na dyszlach (każdy segment ciągnie następny): najmniej ślizgu, 0,2%, 
 - [ ] Zatrzymany stwór nie faluje na boki.
 - [ ] Po ostrym lądowaniu przez ciało biegnie łuk, a nie złamanie.
 - [ ] Ogon mija przeszkodę tą samą drogą co głowa.
+- [ ] W pierwszej sekundzie po starcie ciało ma pełną, zwykłą długość.
 
 ## Granice
 
@@ -55,4 +57,4 @@ Wagony na dyszlach (każdy segment ciągnie następny): najmniej ślizgu, 0,2%, 
 
 ## Źródło
 
-[Z] prawdziwy przejazd bota, 50 s: ruch bokiem 2,7 → 1,1% prędkości; załamanie za karkiem 11,6 → 3,8°/m; ogon od śladu głowy 1,6 m; litera S 1,5 m. [K] zapis toru i falowanie głową: snakey-locomotion, erg-sandboard (MIT).
+[Z] prawdziwy przejazd bota, 50 s: ruch bokiem 2,7 → 1,1% prędkości; załamanie za karkiem 11,6 → 3,8°/m; ogon od śladu głowy 1,6 m; litera S 1,5 m. Próba całego czerwia: długość ciała na starcie +430% bez rozbiegu, od −0,7 do 1,4% z rozbiegiem. [K] zapis toru i falowanie głową: snakey-locomotion, erg-sandboard (MIT).

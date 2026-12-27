@@ -200,3 +200,8 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 - Wykłady: [fizyka spotyka animację, „Just Cause 2”, GDC 2010](https://media.gdcvault.com/gdc10/slides/Nilsson_Andreas_PhysicsMeetsAnimation.pdf), [„Marvel's Spider-Man”, GDC 2019](https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf) (do slajdu 80)
 - Olbrzymy: [sztuka „Shadow of the Colossus”, część 1](https://www.gamedeveloper.com/design/the-art-of-shadow-of-the-colossus-1-6-introduction), [16 kolosów, 16 ujęć](https://www.gamedeveloper.com/design/16-colossi-16-shots-an-analysis-of-shadow-of-the-colossus-opening-cutscene)
 - Kod: [erg-sandboard](https://github.com/kabyledtr/erg-sandboard) (MIT), [snakey-locomotion](https://github.com/muratkamci/snakey-locomotion) (MIT), [sandworm MK-X](https://github.com/Hostlife22/sandworm) (MIT), [Tides of Fortune](https://github.com/silvestroz/tides-of-fortune) (PolyForm, tylko pomysły)
+
+## Stworzenie: ruch i wielkość (etap czerwia)
+
+- Oddech a masa ciała: [The relationship between body mass and ventilation](https://cob.silverchair.com/jeb/article/161/1/533/6425/The-relationship-between-body-mass-and-ventilation), [Scaling of respiratory variables in mammals](https://heronext.epa.gov/reference/71463), [Phylogenetic allometric scaling of breathing frequency](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12400827/)
+- Podobieństwo Froude'a: [Froude number similitude](https://scipedia.bohrium.com/en/sciencepedia/feynman/fluid_mechanics_undergraduate-Froude_number_similitude), [Froude number](https://en.wikipedia.com/wiki/Froude_number), [Froude history](https://uon.sdsu.edu/froude_history.html)

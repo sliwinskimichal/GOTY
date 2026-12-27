@@ -12,7 +12,7 @@ metadata:
 
 ## Problem
 
-Dziś kłęby sypią się po równo z obu stron, zakrywają 40% kadru, w tym łuski, na które poszła praca, i kosztują osiem pełnych ekranów rysowania.
+Dziś kłęby sypią się po równo z obu stron, zakrywają 40% kadru, w tym łuski, na które poszła praca, i przy najwyższej jakości kosztują osiem pełnych ekranów rysowania (przy najniższej około dwóch).
 
 ## Przepis
 

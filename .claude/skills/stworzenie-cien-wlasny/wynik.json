@@ -1,0 +1,50 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy łuski rzucają na siebie cień tam, gdzie powinny, i ile to kosztuje?",
+ "miary": [
+  {
+   "n": "pancerz źle oświetlony, najgorsze z trzech świateł",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "średni błąd światła",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "piksel mapy cieni",
+   "j": "cm"
+  },
+  {
+   "n": "rozmiar mapy",
+   "j": "Mpx",
+   "cel": "<",
+   "prog": 0.5
+  }
+ ],
+ "warianty": {
+  "mapa wokół kamery, promień 62 m (dziś)": [
+   5.401,
+   7.879,
+   12.11,
+   1.05
+  ],
+  "ta sama mapa i wzór na cień łuski": [
+   13.05,
+   11.76,
+   12.11,
+   1.05
+  ],
+  "przepis": [
+   1.467,
+   3.124,
+   5.013,
+   0.3932
+  ]
+ },
+ "skrot": "78281f3aa0",
+ "ok": true
+}

@@ -191,3 +191,15 @@ Przepisy: regał [postać](../.claude/skills/dyrygent/regaly/postac.md). Tu zost
 - „Żadna lina jest lepsza niż zła lina”: gdy nie ma dobrego punktu zaczepienia, nie pokazywać byle jakiego. (Marvel's Spider-Man, GDC 2019)
 - Punkty zaczepienia wybierać sumą ważoną ocen: kierunek wejścia, odległość, nachylenie, premia za narożnik. Prędkość przy zaczepieniu mieszać ku stycznej, a nie przestawiać skokowo. (Marvel's Spider-Man)
 - Wahadło liczyć 120 razy na sekundę, po cztery kroki na klatkę. Zapis historii (tor, punkty zaczepienia, wejście, kamera) jest bezcenny przy testach. (Marvel's Spider-Man)
+
+## Czerw: wnioski z 26 prób i złożenia **[Z]**
+
+- **Wielkość bierze się z porównania, nie z modelu.** Czerw 132 m i czerw 33 m dają ten sam obraz, dopóki obok nie stoi coś o znanej wielkości. Ile kadru zmienia każda wskazówka: mgła 33%, pasażerowie grzbietu 22%, jeździec 14%, ptaki 6%, zmarszczki piasku 0%.
+- **Wielkość bierze się też z czasu.** Zwykły przechył w grze porusza się jak zwierzę jednometrowe. Okres ruchu rośnie z pierwiastkiem długości (podobieństwo Froude'a), a oddech ssaka zwalnia z masą do potęgi około −0,26 **[S]**.
+- **Z daleka liczy się prześwit pod łukiem ciała.** Nic innego na pustyni go nie ma. Razem z uniesioną głową i przesadzonym grzebieniem sylwetkę widać od 31 pikseli zamiast 76.
+- **Równe łuski to szyszka.** Pomogły cztery rzeczy: segmenty z większym kołnierzem, łuski drobniejące ku pyskowi z gołym dziobem, piach na bokach i rany z konkretną przyczyną. Ciemny róg z bursztynowym brzegiem zamiast brązu, bo brąz z rowkami wygląda jak gont.
+- **Fala i oddech muszą być zaczepione w ziemi**, nie w czasie. Gdy stwór staje, falowanie też staje.
+- **Pusty ślad na starcie rozciąga ogon.** Tor głowy trzeba wypełnić prostą, zanim zacznie się jazda.
+- **Ryk zza głowy zmienia 5% obrazu.** Czytelny jest dopiero ciąg: wdech, cofnięcie głowy, rzut w przód, fala po łuskach, pierścień w piasku (23%).
+- **Cień drobnych części:** mapa cieni ułożona wzdłuż ciała ma 2,4 raza mniejszy piksel przy 2,7 raza mniejszej teksturze niż mapa wokół kamery. Wzór na cień łuski okazał się dwa razy gorszy od grubej mapy.
+- **Koszt:** cały ruch 0,39 ms na klatkę na procesorze stanowiska, pancerz 35 zamiast 184 tysięcy trójkątów, wysyłka 12 zamiast 104 kB.

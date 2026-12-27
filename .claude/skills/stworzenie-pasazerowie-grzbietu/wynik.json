@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy na grzbiecie widać rzeczy, po których od razu wiadomo, jak wielki jest stwór?",
+ "miary": [
+  {
+   "n": "rzeczy o znanym rozmiarze czytelne z kamery gry, gorsze z dwóch świateł",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "rzecz zatopiona w pancerzu lub wisząca, średnio",
+   "j": "cm",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "zmiana w kole 48 px wokół jeźdźca",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "część ekranu zajęta przez rzeczy",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "trójkąty",
+   "cel": "<",
+   "prog": 6000
+  }
+ ],
+ "warianty": {
+  "pusty grzbiet (dziś)": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "te same rzeczy rozrzucone": [
+   9,
+   45.87,
+   0,
+   0.4204,
+   1860
+  ],
+  "przepis": [
+   16,
+   3,
+   0.6633,
+   0.9319,
+   1860
+  ]
+ },
+ "skrot": "67456b8185",
+ "ok": true
+}

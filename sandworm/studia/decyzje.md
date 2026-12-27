@@ -149,3 +149,21 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 - Pancerz dostaje barwę ciemnego rogu, a nie brązu (`stworzenie-polysk-rogu`). Jasny brąz z ciemnymi rowkami wygląda z bliska jak drewniany gont, a do tego ginie na tle piasku. Rysunek przyrostów zostaje tylko w odblasku.
 - Pod słońce cienkie brzegi łusek świecą bursztynowo (`stworzenie-przeswit-krawedzi`). To najtańszy sposób na najładniejszy kadr: jedno wyrażenie w shaderze.
 - Czerw ma historię (`stworzenie-starzenie-i-blizny`): dziury po hakach dawnych jeźdźców na karku, rysy po skałach na bokach i jedno cięcie po walce tuż przed kamerą. Segmenty linieją w różnym czasie, więc mają różny odcień.
+
+## Ruch i otoczenie czerwia (po 26 próbach i złożeniu)
+
+**Fakty o dzisiejszej grze.** Grzbiet wypełnia dolną połowę ekranu, a 76% ciała leży za kamerą. Ciało łamie się po skoku o 11,6° na metr. W spoczynku oś unosi się o 24 cm nad piasek. Czerw nigdy naprawdę nie schodzi pod piasek. Na horyzoncie nie ma żadnych czerwi. Pył zakrywa 40% kadru i chowa pancerz.
+
+**Ruch.** Ciało czyta tor głowy wygładzony na 10 m, faluje od 34. metra, jest sprężyste wzdłuż (tłumienie ≤ 0,05 s), a na starcie i po odrodzeniu dostaje rozbieg. Fale łusek mają trzy źródła: wysiłek (95 m/s), cios (26 m/s, 3,2 m zasięgu, tylko strona uderzona) i ryk (70 m/s). Oddech: 9 s w spoczynku, 3,4 s w wysiłku. Przechył ma okres 3,2 s z szybkim początkiem. Wstrząs kamery 1,9 i 3,1 Hz zamiast 12 Hz.
+
+**Piasek.** Przed czołem fala z dwoma ramionami, za głową bruzda z rytmem segmentów (co 7,4 m) i przerwą na czas skoku, przy wynurzeniu kopuła i pęknięcia 0,75 s wcześniej, przy nurkowaniu lej, do którego piasek zsuwa się 1,8 s. Boki ciała są zakurzone. Przed rykiem głowa się unosi, bo fala zasłania pół paszczy.
+
+**Grzbiet jako miejsce.** Dwadzieścia ręcznie ułożonych rzeczy: klamry od ziemi do jeźdźca, sępy, oszczep z proporcem, tobołek, kamienie. Bez czerwieni, bo ta należy do szala.
+
+**Tytuł.** Wydma, na której stoi postać, jest grzbietem czerwia.
+
+**Horyzont.** Daleko widać inne czerwie: łuk z prześwitem, głowa w górze, 1,5–2,8 km. Dla nich mgła `mglaDla(odległość)`, bo zwykła 0,0042/m gasi je już z 290 m. Mgła ma więc inną gęstość w każdym akcie i osobny limit dla sylwetek.
+
+**Rysowanie.** Łuski to kopie na krzywej ciała: stały bufor 8 liczb na łuskę, tekstura 256×3 na klatkę, trzy poziomy siatki, rysowane tylko 34 m przed kamerą. Osobna mapa cieni 1024×384 wzdłuż ciała. Dla niej potrzebna jest wolna jednostka tekstur, a dziś wszystkie 16 jest zajętych: zwolnić miejsce przez połączenie mapy modeli z krzywą albo atlas.
+
+**Uwaga na testy.** Własna wola zwierzęcia zmienia tor, więc przejazdy botów. Włączyć ją osobno i sprawdzić, czy nadal wygrywają te same boty.

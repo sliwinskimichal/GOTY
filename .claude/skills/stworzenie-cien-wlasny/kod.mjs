@@ -1,0 +1,14 @@
+// Cień ciała na sobie: mapa cieni ułożona wzdłuż widocznego kawałka ciała zamiast wokół kamery. Prostokąt 1024×384 obejmuje 36 m grzbietu z jeźdźcem, ma piksel 2,4 raza mniejszy niż dzisiejszy kwadrat i waży 2,7 raza mniej.
+const od = (a, b) => a.map((v, i) => v - b[i]), il = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], kr = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], je = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+// rama(d) → {p}, promien(d) – skóra, S – jednostkowy kierunek ku słońcu. od, doD – metry ciała, które widzi kamera; pancerz – ile ponad skórę wystają łuski i kolce, glowa – o ile metrów głowa wyprzedza d = 0, wyzej – jeździec na 15. metrze
+// Zwraca macierz świata do mapy (kolumnami, −1…1), rozmiar piksela wzdłuż i w poprzek (m) i głębokość pudełka
+export function dopasuj(rama, promien, S, { odD = 0, doD = 36, pancerz = 1.3, glowa = 8, wyzej = 3.2, szer = 1024, wys = 384, dalej = 60 } = {}) {
+  const A = rama(odD).p, B = rama(doD).p, W0 = od(A, B), W1 = od(W0, S.map((v) => v * il(W0, S))), X = Math.hypot(...W1) > .5 ? je(W1) : je(kr(Math.abs(S[1]) > .9 ? [1, 0, 0] : [0, 1, 0], S)), Y = kr(S, X); // X wzdłuż ciała widzianego ze słońca, Y w poprzek
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9], dodaj = (p, r) => [X, Y, S].forEach((o, k) => { const v = il(p, o); lo[k] = Math.min(lo[k], v - r); hi[k] = Math.max(hi[k], v + r); }); for (let d = odD; d <= doD; d += 2) dodaj(rama(d).p, promien(d) + pancerz); const q = rama(odD), j = rama(15); if (!odD) dodaj(q.p.map((v, k) => v + q.T[k] * glowa), 3.2); dodaj(j.p.map((v, k) => v + j.U[k] * (promien(15) + wyzej - .8)), 1); hi[2] += dalej; // to, co rzuca cień z góry, np. skała albo łuk ciała
+  const s = [0, 1, 2].map((k) => 2 / (hi[k] - lo[k])), c = [0, 1, 2].map((k) => -(hi[k] + lo[k]) / (hi[k] - lo[k])), O = [X, Y, S.map((v) => -v)], cz = [c[0], c[1], -c[2]], M = new Float32Array(16); for (let k = 0; k < 3; k++) for (let i = 0; i < 3; i++) M[i * 4 + k] = O[k][i] * s[k]; M[12] = cz[0]; M[13] = cz[1]; M[14] = cz[2]; M[15] = 1;
+  return { M, piksel: [(hi[0] - lo[0]) / szer, (hi[1] - lo[1]) / wys], glebokosc: hi[2] - lo[2], mp: szer * wys / 1e6 }; }
+// Odczyt: dziewięć próbek i odsunięcie wzdłuż normalnej o półtora piksela mapy. Poza pudełkiem zwraca 1, wtedy decyduje zwykła mapa wokół kamery
+export const CIEN_CIALA = `
+uniform highp sampler2DShadow tCz; uniform mat4 uCz; uniform vec2 uCzPx; // uCzPx: piksel wzdłuż i w poprzek w metrach
+float cienCiala(vec3 p, vec3 N){ vec3 q=(uCz*vec4(p+N*1.5*max(uCzPx.x,uCzPx.y),1.)).xyz*.5+.5; vec2 b=min(q.xy,1.-q.xy); if(min(b.x,b.y)<.004||q.z>1.) return 1.; vec2 e=1./vec2(textureSize(tCz,0)); float s=0.; for(int y=-1;y<=1;y++) for(int x=-1;x<=1;x++) s+=texture(tCz,vec3(q.xy+vec2(x,y)*e,q.z-.0004)); return s/9.; }
+`;

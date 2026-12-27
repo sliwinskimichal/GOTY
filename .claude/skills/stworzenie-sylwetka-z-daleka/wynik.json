@@ -1,0 +1,34 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy z daleka, jednym rzutem oka, widać stwora, a nie wydmę?",
+ "miary": [
+  {
+   "n": "najmniejsza długość sylwetki, przy której oko odróżnia ją od wydmy, skał i ruin",
+   "j": "px",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "stwór 132 m rozpoznawany z",
+   "j": "m",
+   "cel": ">",
+   "prog": 1500
+  }
+ ],
+ "warianty": {
+  "ciało leży na piasku (dziś)": [
+   76.13,
+   1160
+  ],
+  "sam łuk z prześwitem": [
+   40.23,
+   2194
+  ],
+  "przepis": [
+   30.94,
+   2853
+  ]
+ },
+ "skrot": "0aa9866372",
+ "ok": true
+}
