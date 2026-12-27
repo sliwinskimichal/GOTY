@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy cztery gesty w menu da się odróżnić uchem i czy żaden nie kłuje?",
+ "miary": [
+  {
+   "n": "podobieństwo najbliższych dwóch gestów",
+   "cel": "<",
+   "prog": 0.75
+  },
+  {
+   "n": "najdłuższy dźwięk",
+   "j": "ms",
+   "cel": "<",
+   "prog": 230
+  },
+  {
+   "n": "syk powyżej 5 kHz",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "prostokątny pisk": [
+   1,
+   99,
+   6.363,
+   -0.514
+  ],
+  "przepis": [
+   0.5866,
+   219,
+   0.009237,
+   -0.7
+  ]
+ },
+ "skrot": "9b04340875",
+ "ok": true
+}

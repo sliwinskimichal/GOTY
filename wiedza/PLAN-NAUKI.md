@@ -16,35 +16,33 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 0, odrzucone po próbie 0, zostało 594 z 594.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 34, odrzucone po próbie 0, zostało 560 z 594.** Nauka: otwarta, kod gry zamknięty.
 
-### Następny etap: Dźwięk
+### Następny etap: Muzyka
 
-- [ ] **klocki**: szum, filtr, krzywa i zapis do pliku: wspólna podstawa brzmień liczonych w kodzie (w próbie)
-- [ ] **wiatr-predkosci**: wiatr, który rośnie i jaśnieje z prędkością (w próbie)
-- [ ] **piasek-suchy**: ślizg i sypanie piasku z pojedynczych ziaren (w próbie)
-- [ ] **glos-potwora**: ryk i oddech z krtani i gardła zamiast próbki lwa (w próbie)
-- [ ] **klekot-plytek**: terkot łusek ocierających się o siebie (w próbie)
-- [ ] **beben-blona**: bęben obręczowy z niestrojnymi drganiami skóry (w próbie)
-- [ ] **struna-lina**: napięta lina grająca jak struna (w próbie)
-- [ ] **kamienny-flet**: gwiżdżący kamień (w próbie)
-- [ ] **spiewajaca-wydma**: pomruk wydmy z harmonicznymi (w próbie)
-- [ ] **chor-samogloski**: chór z samogłosek bez nagrań (w próbie)
-- [ ] **dzwon-niestrojny**: dzwon z nieharmonicznymi składowymi (w próbie)
-- [ ] **poglos-skaly**: pogłos hali i kanionu (w próbie)
-
-Do przeczytania: media.gdcvault.com …/gdc2011/slides/Nicolas_Fournel_AudioBootCamp_Procedural_Audio_Challenges.pdf; github KilledByAPixel/ZzFX (MIT); keithclark/ZzFXM (MIT); DonMischo/synthforge (MIT)
+- [ ] **skala-i-nastroj**: skala dobrana do świata, nie do stereotypu
+- [ ] **motyw-przewodni**: kilka nut, które poznaje się po jednym przejeździe
+- [ ] **warstwy-od-napiecia**: instrumenty wchodzą i wychodzą razem z napięciem gry
+- [ ] **przejscia-na-takt**: zmiana muzyki zawsze na granicy taktu
+- [ ] **rytm-z-ruchu**: tempo muzyki zgodne z tempem ruchu
+- [ ] **cisza-jako-stan**: długie odcinki bez muzyki są zaplanowane
+- [ ] **instrumenty-ze-swiata**: cała orkiestra zrobiona z rzeczy, które widać
+- [ ] **akcent-na-wydarzenie**: krótki akcent grający do trwającego akordu
+- [ ] **beben-wschodni**: rytm bębna obręczowego z cichymi uderzeniami pomiędzy
+- [ ] **ostinato**: powtarzana figura, która nie nudzi
+- [ ] **dron-ktory-oddycha**: długi dźwięk, który żyje i czasem milknie
+- [ ] **fraza-z-oddechem**: melodia z ozdobnikami i miejscem na oddech
 
 
 ### Kolejka
 
-Dźwięk (34, 3 etapy) → Muzyka (14, 2 etapy) → Piasek (23, 2 etapy) → Obiekty, skały, architektura (38, 4 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Muzyka (14, 2 etapy) → Piasek (23, 2 etapy) → Obiekty, skały, architektura (38, 4 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
 | Dziedzina | Elementów | Umiane | Odrzucone | W próbie | Do nauki | W parze | Rozdziały |
 |---|--:|--:|--:|--:|--:|--:|---|
-| Dźwięk | 34 | 0 | 0 | 14 | 20 | 0 | 13 |
+| Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
 | Muzyka | 14 | 0 | 0 | 0 | 14 | 0 | 13 |
 | Piasek | 23 | 0 | 0 | 0 | 23 | 0 | 04 |
 | Obiekty, skały, architektura | 38 | 0 | 0 | 0 | 38 | 0 | 05, 04 |

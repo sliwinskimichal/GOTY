@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy słychać pojedyncze ziarna, czy szum telewizora?",
+ "miary": [
+  {
+   "n": "ziarnistość (spiczastość, szum = 3)",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "środek widma",
+   "j": "Hz",
+   "cel": ">",
+   "prog": 2500
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "szum przez filtr": [
+   3.043,
+   4626,
+   -0.599
+  ],
+  "przepis": [
+   23.54,
+   6814,
+   0.435
+  ]
+ },
+ "skrot": "bbac4c461c",
+ "ok": true
+}

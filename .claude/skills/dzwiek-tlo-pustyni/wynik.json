@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy minuta ciszy na pustyni żyje i nie zdradza pętli?",
+ "miary": [
+  {
+   "n": "powtarzalność (1 = pętla)",
+   "cel": "<",
+   "prog": 0.6
+  },
+  {
+   "n": "wahania głośności",
+   "j": "dB",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "głośność",
+   "j": "LUFS",
+   "cel": "<",
+   "prog": -34
+  },
+  {
+   "n": "zmienność barwy",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "zapętlony szum 4 s": [
+   1,
+   4.91,
+   -47.95,
+   7.062
+  ],
+  "przepis": [
+   0.4477,
+   3.435,
+   -40.06,
+   76.19
+  ]
+ },
+ "skrot": "1edc674dd1",
+ "ok": true
+}

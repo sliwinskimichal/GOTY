@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy cztery bardzo różne miejsca gry wychodzą z tą samą głośnością?",
+ "miary": [
+  {
+   "n": "największe odejście od −17 LUFS",
+   "j": "LU",
+   "cel": "<",
+   "prog": 0.7
+  },
+  {
+   "n": "szczyt",
+   "j": "dBFS",
+   "cel": "<",
+   "prog": -1
+  },
+  {
+   "n": "różnica między najgłośniejszym a najcichszym",
+   "j": "LU",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "wyrównanie do szczytu": [
+   6.419,
+   -1.515,
+   9.466
+  ],
+  "przepis": [
+   0.171,
+   -1.515,
+   0.278
+  ]
+ },
+ "skrot": "da50db7963",
+ "ok": true
+}

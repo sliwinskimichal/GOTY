@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy głośny moment mieści się w skali bez brudnych dodatków?",
+ "miary": [
+  {
+   "n": "zniekształcenia w głośnym miejscu",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "szczyt",
+   "cel": "<",
+   "prog": 0.8801
+  },
+  {
+   "n": "ściszenie 0,2 s po głośnym miejscu",
+   "j": "dB",
+   "cel": ">",
+   "prog": -1.5
+  }
+ ],
+ "warianty": {
+  "obcinanie funkcją tanh": [
+   18.37,
+   0.8559,
+   1.174
+  ],
+  "przepis": [
+   1.104,
+   0.88,
+   -0.2091
+  ]
+ },
+ "skrot": "8bc26962d1",
+ "ok": true
+}

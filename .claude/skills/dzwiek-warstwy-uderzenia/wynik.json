@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy uderzenie ma jednocześnie ciężar, ciało, trzask i ogon?",
+ "miary": [
+  {
+   "n": "udział najsłabszego z czterech pasm",
+   "j": "%",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "długość ponad 3% szczytu",
+   "j": "s",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "podobieństwo dwóch kolejnych uderzeń",
+   "cel": "<",
+   "prog": 0.8
+  }
+ ],
+ "warianty": {
+  "wybuch szumu przez filtr": [
+   0.01777,
+   7.608,
+   0.555,
+   0.213
+  ],
+  "przepis": [
+   3.566,
+   1.924,
+   0.905,
+   0.2993
+  ]
+ },
+ "skrot": "8a5c49c751",
+ "ok": true
+}

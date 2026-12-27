@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy głosy śpiewają samogłoskę z dwoma szczytami widma, a „a”, „o” i „u” różnią się od siebie?",
+ "miary": [
+  {
+   "n": "drugi szczyt samogłoski „a” ponad doliną",
+   "j": "dB",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "różnica widm, najbliższa para samogłosek",
+   "j": "dB",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "falowanie głosów",
+   "j": "%",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "przestrojone piły przez filtr": [
+   -2.504,
+   5.568,
+   35.28,
+   6.21
+  ],
+  "przepis": [
+   6.487,
+   6.993,
+   30.05,
+   -0.829
+  ]
+ },
+ "skrot": "9bd9c974c2",
+ "ok": true
+}

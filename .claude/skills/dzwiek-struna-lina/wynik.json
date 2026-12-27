@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy struna stroi i czy słychać, gdzie została szarpnięta?",
+ "miary": [
+  {
+   "n": "największy błąd stroju",
+   "j": "centy",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "zmiana barwy z miejscem szarpnięcia",
+   "j": "%",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "podstawowy Karplus–Strong": [
+   13.55,
+   0,
+   -0.084
+  ],
+  "przepis": [
+   0.1827,
+   31.72,
+   1.425
+  ]
+ },
+ "skrot": "5ea681dd6d",
+ "ok": true
+}

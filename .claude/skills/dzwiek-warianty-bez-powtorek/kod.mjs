@@ -1,0 +1,4 @@
+// To samo zdarzenie, nigdy ten sam dźwięk: kolejka wariantów bez powtórki, a do tego drobna zmiana stroju, siły i początku.
+export class Warianty { constructor(ile, los, o = {}) { this.n = ile; this.R = los; this.o = o; this.hist = []; }
+  // zwraca {nr, tempo, glos, start}: numer nagrania, mnożnik playbackRate, wzmocnienie, przesunięcie początku w sekundach
+  nastepny() { const pam = Math.min(this.n - 1, this.o.pamiec ?? Math.ceil(this.n / 2)), wolne = []; for (let i = 0; i < this.n; i++) if (!this.hist.includes(i)) wolne.push(i); const nr = wolne[Math.floor(this.R() * wolne.length)]; this.hist.push(nr); while (this.hist.length > pam) this.hist.shift(); const st = this.o.stroj ?? .7; return { nr, tempo: Math.pow(2, (this.R() * 2 - 1) * st / 12), glos: Math.pow(10, (this.R() * 2 - 1) * (this.o.db ?? 1.5) / 20), start: this.R() * (this.o.start ?? .004) }; } }

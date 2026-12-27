@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy seria tych samych zdarzeń nie zdradza, że gra to samo nagranie?",
+ "miary": [
+  {
+   "n": "podobieństwo sąsiednich uderzeń, średnio",
+   "cel": "<",
+   "prog": 0.4
+  },
+  {
+   "n": "najbardziej podobna para sąsiadów",
+   "cel": "<",
+   "prog": 0.7
+  },
+  {
+   "n": "najbardziej podobne co drugie",
+   "cel": "<",
+   "prog": 0.85
+  }
+ ],
+ "warianty": {
+  "jedno nagranie": [
+   1,
+   1,
+   1
+  ],
+  "jedno nagranie ze zmianą stroju": [
+   0.2938,
+   0.9806,
+   0.8841
+  ],
+  "przepis": [
+   0.06701,
+   0.1129,
+   0.1187
+  ]
+ },
+ "skrot": "59128be019",
+ "ok": true
+}

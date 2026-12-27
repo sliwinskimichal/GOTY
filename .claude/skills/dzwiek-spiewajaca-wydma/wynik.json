@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy niski pomruk wydmy słychać na telefonie i czy żyje?",
+ "miary": [
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "dudnienie (zmienność głośności)",
+   "j": "%",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "błąd wysokości",
+   "j": "centy",
+   "cel": "<",
+   "prog": 25
+  }
+ ],
+ "warianty": {
+  "jeden niski sinus": [
+   45.73,
+   0.7163,
+   0.00001437
+  ],
+  "przepis": [
+   6.027,
+   13.09,
+   0.3761
+  ]
+ },
+ "skrot": "04fa6abdfb",
+ "ok": true
+}

@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy uderzenie 52 Hz słychać na telefonie, a na słuchawkach zostaje takie samo?",
+ "miary": [
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "głośność na telefonie względem wersji zwykłej",
+   "j": "dB",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "zmiana głośności na słuchawkach",
+   "j": "dB",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "zmiana wysokości",
+   "j": "centy",
+   "cel": "<",
+   "prog": 60
+  }
+ ],
+ "warianty": {
+  "sam niski ton": [
+   33.12,
+   0,
+   0,
+   0.9328
+  ],
+  "przepis": [
+   5.161,
+   23.6,
+   4.359,
+   0.9907
+  ]
+ },
+ "skrot": "77ab9f6deb",
+ "ok": true
+}

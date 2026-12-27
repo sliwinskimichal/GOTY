@@ -1,0 +1,44 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy stworzenie odzywa się z powodu, czy „głupio i mechanicznie”, jak losowe okrzyki w pierwszej wersji Journey?",
+ "miary": [
+  {
+   "n": "głosy tuż po zdarzeniu",
+   "j": "%",
+   "cel": ">",
+   "prog": 99
+  },
+  {
+   "n": "użyte rodzaje głosu",
+   "cel": ">",
+   "prog": 7
+  },
+  {
+   "n": "ten sam głos dwa razy pod rząd",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "głosów na minutę",
+   "cel": "<",
+   "prog": 24
+  }
+ ],
+ "warianty": {
+  "losowy okrzyk co kilka sekund": [
+   22.45,
+   1,
+   12.24,
+   12.25
+  ],
+  "przepis": [
+   100,
+   8,
+   0,
+   18.75
+  ]
+ },
+ "skrot": "8f510c4ad7",
+ "ok": true
+}

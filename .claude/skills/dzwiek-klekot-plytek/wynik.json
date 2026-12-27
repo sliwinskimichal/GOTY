@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy łuski terkoczą nierówno jak żywe, czy jak zapętlona próbka?",
+ "miary": [
+  {
+   "n": "powtarzalność rytmu (1 = pętla)",
+   "cel": "<",
+   "prog": 0.3
+  },
+  {
+   "n": "suchość stuknięć (spiczastość)",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "równe stuknięcia": [
+   0.9723,
+   6.486,
+   -2.605
+  ],
+  "przepis": [
+   0.274,
+   18.7,
+   -1.603
+  ]
+ },
+ "skrot": "6db0abd901",
+ "ok": true
+}

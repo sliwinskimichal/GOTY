@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy bliski piorun trzaska, a daleki długo dudni i spóźnia się po błysku?",
+ "miary": [
+  {
+   "n": "jasność: 150 m do 4 km",
+   "j": "razy",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "długość dalekiego grzmotu",
+   "j": "s",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "błąd spóźnienia",
+   "j": "s",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "o ile bliski głośniejszy",
+   "j": "dB",
+   "cel": ">",
+   "prog": 8
+  }
+ ],
+ "warianty": {
+  "ten sam szum, tylko ciszej": [
+   1.008,
+   1.45,
+   11.66,
+   36.22
+  ],
+  "przepis": [
+   3.42,
+   5.4,
+   0.007901,
+   13.57
+  ]
+ },
+ "skrot": "92d8b004db",
+ "ok": true
+}

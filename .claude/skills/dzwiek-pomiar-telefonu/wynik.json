@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy własny miernik głośności zgadza się z ffmpeg na wietrze, basie, klekocie i dzwonie?",
+ "miary": [
+  {
+   "n": "największy błąd względem ffmpeg",
+   "j": "LU",
+   "cel": "<",
+   "prog": 0.3
+  },
+  {
+   "n": "czas na minutę nagrania",
+   "j": "ms",
+   "cel": "<",
+   "prog": 700
+  }
+ ],
+ "warianty": {
+  "średnia energia (po odjęciu stałej różnicy)": [
+   2.17,
+   5.685
+  ],
+  "przepis": [
+   0.088,
+   81.55
+  ]
+ },
+ "skrot": "6bc178b07a",
+ "ok": true
+}

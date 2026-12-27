@@ -1,0 +1,51 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy słychać stronę, ale żadne ucho nie zostaje puste, a tył brzmi inaczej niż przód?",
+ "miary": [
+  {
+   "n": "różnica uszu dla dźwięku z boku",
+   "j": "dB",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "różnica uszu przy 20°",
+   "j": "dB",
+   "cel": ">",
+   "prog": 1.5
+  },
+  {
+   "n": "zmiana głośności na jednym głośniku",
+   "j": "dB",
+   "cel": ">",
+   "prog": -2.5
+  },
+  {
+   "n": "jasność z tyłu do jasności z przodu",
+   "cel": "<",
+   "prog": 0.9
+  }
+ ],
+ "warianty": {
+  "pełna panorama": [
+   164.6,
+   4.909,
+   -3.01,
+   1
+  ],
+  "pół szerokości i opóźnione ucho": [
+   7.656,
+   2.362,
+   -4.671,
+   0.7757
+  ],
+  "przepis": [
+   7.656,
+   2.362,
+   -2.168,
+   0.7757
+  ]
+ },
+ "skrot": "e62a1f0cdf",
+ "ok": true
+}

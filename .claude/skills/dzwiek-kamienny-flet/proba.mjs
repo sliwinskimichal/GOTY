@@ -1,0 +1,6 @@
+import { kamien } from './kod.mjs';
+import { SR, TAU, nowy, Szum } from '../dzwiek-klocki/kod.mjs';
+const szumDoTonu = (lab, x, f) => { const P = lab.moc(x, 2048), hz = SR / 2048; let a = 0, b = 0; for (let i = 2; i < P.length; i++) { const q = i * hz, h = Math.round(q / f); if (h > 0 && h < 5 && Math.abs(q - h * f) < hz * 2.5) b += P[i]; else a += P[i]; } return a / b; };
+const mierz = async (lab, x) => { const p = szumDoTonu(lab, lab.wytnij(x, 0, .07), 440), s = szumDoTonu(lab, lab.wytnij(x, .6, 1.2), 440); return [p / s, Math.abs(lab.centy(lab.ton(lab.wytnij(x, .5, 1), 380, 520), 440)), (await lab.ucho(lab.norm(x))).spadek]; };
+export default { pytanie: 'Czy najpierw słychać powietrze, a dopiero potem ton, jak przy dmuchaniu w kamień?', miary: [{ n: 'oddech na początku do oddechu w środku', j: 'razy', cel: '>', prog: 2 }, { n: 'błąd stroju', j: 'centy', cel: '<', prog: 12 }, { n: 'strata na telefonie', j: 'dB', cel: '<', prog: 4 }],
+  warianty: { 'sinus i szum razem': async (lab) => { const o = nowy(1.6), S = new Szum(3); for (let i = 0; i < o.length; i++) { const t = i / SR, e = Math.min(1, t / .12) * Math.min(1, (1.6 - t) / .35); o[i] = (Math.sin(TAU * 440 * t) * .5 + S.roz() * .12) * e; } return mierz(lab, o); }, 'przepis': async (lab) => mierz(lab, kamien(440, 1.6)) } };

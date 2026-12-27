@@ -1,0 +1,28 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile grup dźwięków walczy o uwagę w tej samej chwili?",
+ "miary": [
+  {
+   "n": "grupy słyszane naraz (do 10 dB od najgłośniejszej)",
+   "cel": "<",
+   "prog": 2.6
+  },
+  {
+   "n": "zmiany najgłośniejszej grupy na minutę",
+   "cel": "<",
+   "prog": 40
+  }
+ ],
+ "warianty": {
+  "wszystko gra": [
+   3.48,
+   30.5
+  ],
+  "przepis": [
+   2.418,
+   27.5
+  ]
+ },
+ "skrot": "19e73772a9",
+ "ok": true
+}

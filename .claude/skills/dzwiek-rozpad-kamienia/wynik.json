@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy po głównym huku słychać jeszcze pojedyncze spadające kamienie?",
+ "miary": [
+  {
+   "n": "pojedyncze kamienie słyszalne w ogonie",
+   "j": "na sekundę",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "udział najsłabszego z czterech pasm",
+   "j": "%",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "spadek od huku do końca",
+   "j": "dB",
+   "cel": ">",
+   "prog": 10
+  }
+ ],
+ "warianty": {
+  "zanikający szum": [
+   0.5,
+   0.04805,
+   6.646,
+   21.08
+  ],
+  "przepis": [
+   3.5,
+   7.414,
+   1.94,
+   18.2
+  ]
+ },
+ "skrot": "382608fabc",
+ "ok": true
+}

@@ -32,11 +32,11 @@
 ## Półki
 
 <!-- auto: początek -->
-Gotowe: 0 z 39. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
+Gotowe: 1 z 39. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
 
-Na razie żaden skill z tego pokoju nie przeszedł próby.
+- **[Dźwięk](../regaly/dzwiek.md)** (1): luk-glosnosci
 
-**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): dzwiek (luk-glosnosci); muzyka (cisza-jako-stan); niebo (niebo-jako-emocja); burza (ramiona-kleszcze); kompozycja (cel-na-horyzoncie, rytm-kadrow); przeciwnicy (rezyser-napiecia); poziom (karta-taktow, krzywa-napiecia, lekcja-proba-mistrzostwo, jedna-rzecz-na-odcinek, odpoczynek, zapowiedz-i-nagroda, kulminacja, przejscie-aktow, dlugosc, przejscia-warstwami); zasady (petla-w-trzech-skalach, trudnosc-do-wyboru, cel-krotki-i-dlugi, odblokowania, odkrywanie); fabula (swiat-bez-tekstu, luk-emocji, przeciwnik-bez-twarzy, final-ze-znaczeniem, tajemnica, kanon); produkcja (drzwi-dalej-albo-stop, makro-na-piec-stron, karta-makro, lista-zasobow, szacowanie-z-wycinka, cztery-dzwignie, ciecie-zakresu, przebiegi-w-odstepach, dziennik-decyzji); agent (stan-na-dysku, brief-od-klienta).
+**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): muzyka (cisza-jako-stan); niebo (niebo-jako-emocja); burza (ramiona-kleszcze); kompozycja (cel-na-horyzoncie, rytm-kadrow); przeciwnicy (rezyser-napiecia); poziom (karta-taktow, krzywa-napiecia, lekcja-proba-mistrzostwo, jedna-rzecz-na-odcinek, odpoczynek, zapowiedz-i-nagroda, kulminacja, przejscie-aktow, dlugosc, przejscia-warstwami); zasady (petla-w-trzech-skalach, trudnosc-do-wyboru, cel-krotki-i-dlugi, odblokowania, odkrywanie); fabula (swiat-bez-tekstu, luk-emocji, przeciwnik-bez-twarzy, final-ze-znaczeniem, tajemnica, kanon); produkcja (drzwi-dalej-albo-stop, makro-na-piec-stron, karta-makro, lista-zasobow, szacowanie-z-wycinka, cztery-dzwignie, ciecie-zakresu, przebiegi-w-odstepach, dziennik-decyzji); agent (stan-na-dysku, brief-od-klienta).
 <!-- auto: koniec -->
 
 ## Skąd to wiadomo

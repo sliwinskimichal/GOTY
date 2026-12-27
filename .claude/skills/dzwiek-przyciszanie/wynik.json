@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ważny dźwięk wychodzi na wierzch, ale muzyka nie znika, gdy dzieją się trzy rzeczy naraz?",
+ "miary": [
+  {
+   "n": "najgłębsze ściszenie tła",
+   "j": "dB",
+   "cel": ">",
+   "prog": -9.5
+  },
+  {
+   "n": "przewaga ważnych dźwięków nad tłem",
+   "j": "dB",
+   "cel": ">",
+   "prog": 6
+  },
+  {
+   "n": "ściszenie sekundę po zdarzeniu",
+   "j": "dB",
+   "cel": ">",
+   "prog": -1.5
+  }
+ ],
+ "warianty": {
+  "trzy niezależne ściszenia": [
+   -32.32,
+   37.45,
+   0
+  ],
+  "przepis": [
+   -9,
+   14.93,
+   0
+  ]
+ },
+ "skrot": "b393bbf3d8",
+ "ok": true
+}

@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pauza nie strzela w głośniku?",
+ "miary": [
+  {
+   "n": "największy skok fali względem zwykłego grania",
+   "j": "razy",
+   "cel": "<",
+   "prog": 1.2
+  },
+  {
+   "n": "czas do ciszy",
+   "j": "ms",
+   "cel": "<",
+   "prog": 260
+  }
+ ],
+ "warianty": {
+  "nagłe wyciszenie": [
+   74.98,
+   1.995
+  ],
+  "przepis": [
+   1,
+   179.9
+  ]
+ },
+ "skrot": "784cf8e942",
+ "ok": true
+}

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { WARSZTAT } from './wspolne.mjs';
+import { M } from './miary.mjs';
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')); let ucho = null, kolejka = [], przegladarka = null, nr = 0;
 
@@ -19,13 +20,13 @@ export function widmo(x, od = 0, n = 0) {
   const o = new Float64Array(n >> 1); for (let i = 0; i < o.length; i++) o[i] = Math.hypot(re[i], im[i]); return o;
 }
 export const lab = {
-  tmp: TMP, widmo,
+  tmp: TMP, widmo, ...M(widmo),
   // wyrównanie szczytu, żeby porównywać brzmienie, a nie głośność
   norm(x, s = .7) { let m = 0; for (const v of x) m = Math.max(m, Math.abs(v)); const o = new Float32Array(x.length); for (let i = 0; i < x.length; i++) o[i] = x[i] / (m || 1) * s; return o; },
-  async wav(L, R = L, nazwa = 'n' + nr++) { const { wav } = await import('../skills/dzwiek-klocki/kod.mjs'); const p = path.join(TMP, nazwa + '.wav'); wav(p, L, R); return p; },
+  async wav(L, R = L, nazwa = 'n' + nr++) { const { wav } = await import('../skills/dzwiek-klocki/kod.mjs'); const p = path.join(TMP, nazwa + '.wav'); fs.writeFileSync(p, wav(L, R)); return p; },
   async ucho(L, R = L, nazwa) { const p = await this.wav(L, R, nazwa); return new Promise((ok) => { kolejka.push(ok); uszy().stdin.write(p + '\n'); }); },
   // Przeglądarka: jedna na całe uruchomienie
-  async strona(w = 412, h = 915, o = {}) { if (!przegladarka) { const { chromium } = createRequire('/')('playwright'); przegladarka = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }); } const c = await przegladarka.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: o.dpr || 1, isMobile: !!o.tel, hasTouch: !!o.tel, reducedMotion: o.spokoj ? 'reduce' : 'no-preference' }), p = await c.newPage(); p.bledy = []; p.on('pageerror', (e) => p.bledy.push(String(e))); p.on('console', (m) => m.type() === 'error' && p.bledy.push(m.text())); return p; },
+  async strona(w = 412, h = 915, o = {}) { if (!przegladarka) { const { chromium } = createRequire('/')('playwright'); przegladarka = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=document-user-activation-required'] }); } const c = await przegladarka.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: o.dpr || 1, isMobile: !!o.tel, hasTouch: !!o.tel, reducedMotion: o.spokoj ? 'reduce' : 'no-preference' }), p = await c.newPage(); p.bledy = []; p.on('pageerror', (e) => p.bledy.push(String(e))); p.on('console', (m) => m.type() === 'error' && p.bledy.push(m.text())); return p; },
   // Arkusz porównawczy A | B zapisany jako lekki webp
   arkusz(plik, obrazy, o = {}) { const j = JSON.stringify({ plik, obrazy, szer: o.szer || 420, kol: o.kol || obrazy.length, limit: o.limit || 78000 }); const r = spawnSync('python3', ['-I', path.join(WARSZTAT, 'arkusz.py')], { input: j, encoding: 'utf8' }); if (r.status) throw new Error(r.stderr); return r.stdout.trim(); },
   async koniec() { if (ucho) ucho.stdin.end(); if (przegladarka) await przegladarka.close(); fs.rmSync(TMP, { recursive: true, force: true }); },

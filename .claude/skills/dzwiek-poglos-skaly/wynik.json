@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pogłos jest gęsty jak w hali, a nie złożony z pojedynczych odbić?",
+ "miary": [
+  {
+   "n": "nierówność ogona (gęsty = 3)",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "błąd zadanego czasu zaniku",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "podobieństwo lewej i prawej strony",
+   "cel": "<",
+   "prog": 0.3
+  }
+ ],
+ "warianty": {
+  "echo ze sprzężeniem": [
+   4959,
+   142.9,
+   1
+  ],
+  "przepis": [
+   3.614,
+   7.93,
+   0.02138
+  ]
+ },
+ "skrot": "f3be0c1c3d",
+ "ok": true
+}

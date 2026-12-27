@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy efekty przestają zgrzytać z muzyką, gdy dostaną jej skalę?",
+ "miary": [
+  {
+   "n": "zgrzyt z trwającym akordem, średnio (×100)",
+   "cel": "<",
+   "prog": 8.5
+  },
+  {
+   "n": "zgrzyt najgorszej dziesiątej części (×100)"
+  },
+  {
+   "n": "przesunięcie od pierwotnej wysokości",
+   "j": "centy",
+   "cel": "<",
+   "prog": 200
+  }
+ ],
+ "warianty": {
+  "wysokość losowa": [
+   11.33,
+   22.67,
+   0
+  ],
+  "cała skala": [
+   10.43,
+   23.4,
+   44.51
+  ],
+  "przepis: opory skali": [
+   7.358,
+   23.4,
+   106.2
+  ]
+ },
+ "skrot": "c399998c4f",
+ "ok": true
+}

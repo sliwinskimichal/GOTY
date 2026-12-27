@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy gra ma cichą i głośną część, czy ścianę dźwięku od początku do końca?",
+ "miary": [
+  {
+   "n": "zakres głośności",
+   "j": "LU",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "rozpiętość chwilowa",
+   "j": "dB",
+   "cel": ">",
+   "prog": 14
+  },
+  {
+   "n": "głośność całości",
+   "j": "LUFS"
+  }
+ ],
+ "warianty": {
+  "wszystkie warstwy stale": [
+   0.968,
+   4.501,
+   -12.63
+  ],
+  "przepis": [
+   15.84,
+   20.77,
+   -15.77
+  ]
+ },
+ "skrot": "a527123224",
+ "ok": true
+}

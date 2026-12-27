@@ -1,0 +1,6 @@
+import { Zbieranie } from './kod.mjs';
+import { los } from '../dzwiek-klocki/kod.mjs';
+const T = (() => { const R = los(8), o = []; let t = 0; for (let s = 0; s < 14; s++) { const n = 3 + Math.floor(R() * 14); for (let i = 0; i < n; i++) { o.push(t); t += .18 + R() * .25; } t += 3 + R() * 4; } return o; })(), D = 146.83, akord = []; for (const f of [D / 2, D, D * 1.5]) for (let h = 1; h <= 5; h++) akord.push([f * h, .7 / h]);
+const mierz = (lab, F) => { let w = 0, k = 0, p = 0; for (let i = 1; i < T.length; i++) if (T[i] - T[i - 1] < 1.3) { k++; if (F[i] > F[i - 1] * 1.001) w++; if (Math.abs(F[i] / F[i - 1] - 1) < .001) p++; } const b = lab.chropowatosc(akord); return [100 * w / k, 100 * p / k, 100 * lab.srednia(F.map((f) => lab.chropowatosc([...akord, [f, .6], [f * 2, .3]]) - b)), Math.max(...F)]; };
+export default { pytanie: 'Czy szybkie zbieranie brzmi jak rosnąca nagroda, a nie jak ten sam sygnał w kółko?', miary: [{ n: 'nuty wyższe od poprzedniej w serii', j: '%', cel: '>', prog: 80 }, { n: 'ta sama nuta pod rząd', j: '%', cel: '<', prog: 5 }, { n: 'zgrzyt z muzyką (×100)', cel: '<', prog: 9 }, { n: 'najwyższa nuta', j: 'Hz', cel: '<', prog: 1800 }],
+  warianty: { 'ten sam dźwięk': async (lab) => mierz(lab, T.map(() => 660)), 'przepis': async (lab) => { const z = new Zbieranie(); return mierz(lab, T.map((t) => z.wez(t).f)); } } };

@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy szybkie zbieranie brzmi jak rosnąca nagroda, a nie jak ten sam sygnał w kółko?",
+ "miary": [
+  {
+   "n": "nuty wyższe od poprzedniej w serii",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "ta sama nuta pod rząd",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "zgrzyt z muzyką (×100)",
+   "cel": "<",
+   "prog": 9
+  },
+  {
+   "n": "najwyższa nuta",
+   "j": "Hz",
+   "cel": "<",
+   "prog": 1800
+  }
+ ],
+ "warianty": {
+  "ten sam dźwięk": [
+   0,
+   100,
+   2.261,
+   660
+  ],
+  "przepis": [
+   93.75,
+   0,
+   3.627,
+   1397
+  ]
+ },
+ "skrot": "d533825983",
+ "ok": true
+}

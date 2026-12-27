@@ -1,0 +1,6 @@
+// Grzmot jako suma krótkich fal N z każdego odcinka kanału pioruna. Długość i barwa same wychodzą z odległości.
+import { SR, nowy, los, F } from '../dzwiek-klocki/kod.mjs';
+export function grzmot(m, z = 1, o = {}) { const R = los(z * 977), H = o.wysokosc ?? 4200, krok = 11, S = []; let x = m, y = 0, dx = 0, dy = 0; for (let h = 0; h < H; h += krok) { dx = dx * .86 + (R() - .5) * 9; dy = dy * .86 + (R() - .5) * 9; x += dx; y += dy; S.push([Math.hypot(x, y, h), 1 + (R() < .05 ? 2.5 * R() : 0)]); }
+  let a = 1e9, b = 0; for (const [r] of S) { a = Math.min(a, r); b = Math.max(b, r); } const n = nowy(Math.min(o.sek ?? 14, (b - a) / 343 + 1.5)), A = new F(), B = new F();
+  for (const [r, w] of S) { const T = .0022 + .0058 * Math.pow(r / 1000, .5), i0 = Math.round((r - a) / 343 * SR), k = Math.round(T * SR), g = w * 300 / r * Math.exp(-r / 6000); for (let i = 0; i < k && i0 + i < n.length; i++) n[i0 + i] += g * (1 - 2 * i / k); }
+  const fc = Math.min(14000, 1000 * Math.pow(545 / a, .526)); A.set(fc, .7); B.set(fc * 1.5, .6); let sz = 0; for (let i = 0; i < n.length; i++) { n[i] = B.lp(A.lp(n[i])); sz = Math.max(sz, Math.abs(n[i])); } const g = Math.min(1, .25 + 260 / (a + 90)) / sz; for (let i = 0; i < n.length; i++) n[i] = Math.tanh(n[i] * g * 1.2) * Math.min(1, (n.length - i) / 9000); return { dzwiek: n, spoznienie: a / 343 }; }

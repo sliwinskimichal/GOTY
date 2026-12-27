@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy na telefonie dźwięk rusza po pierwszym dotknięciu i wraca po rozmowie telefonicznej?",
+ "miary": [
+  {
+   "n": "gra po pierwszym dotknięciu (1 = tak)",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "gra znowu po przerwaniu rozmową (1 = tak)",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "ostrzeżenie przeglądarki o zbyt wczesnym starcie (1 = tak)",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "błędy w konsoli",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "kontekst tworzony przy wczytaniu strony": [
+   0,
+   0,
+   1,
+   0
+  ],
+  "przepis": [
+   1,
+   1,
+   0,
+   0
+  ]
+ },
+ "skrot": "b6432e8acf",
+ "ok": true
+}

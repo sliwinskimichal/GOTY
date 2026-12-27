@@ -1,0 +1,30 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "O ile milisekund rozjeżdża się huk i widok uderzenia na telefonach o różnym opóźnieniu głośnika?",
+ "miary": [
+  {
+   "n": "średni rozjazd",
+   "j": "ms",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "najgorsze 5%",
+   "j": "ms",
+   "cel": "<",
+   "prog": 30
+  }
+ ],
+ "warianty": {
+  "dźwięk w chwili zdarzenia": [
+   73.5,
+   167
+  ],
+  "przepis: planowanie z wyprzedzeniem": [
+   8.473,
+   15.97
+  ]
+ },
+ "skrot": "d70eb0c37e",
+ "ok": true
+}

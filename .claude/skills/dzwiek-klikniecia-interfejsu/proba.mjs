@@ -1,0 +1,6 @@
+import { klik, GESTY } from './kod.mjs';
+import { SR, nowy } from '../dzwiek-klocki/kod.mjs';
+const N = Object.keys(GESTY), dl = (lab, x) => { const e = lab.obwiednia(x, 3), m = Math.max(...e); let k = e.length; while (k && e[k - 1] < m * .05) k--; return k * 3; };
+const mierz = async (lab, g) => { const X = N.map((n) => g(n)); let p = 0; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { const a = new Float32Array(9000), b = new Float32Array(9000); a.set(X[i].slice(0, 9000)); b.set(X[j].slice(0, 9000)); p = Math.max(p, lab.podobne(a, b, 2)); } const c = nowy(1); c.set(X[1]); return [p, Math.max(...X.map((x) => dl(lab, x))), Math.max(...X.map((x) => lab.udzial(x, 5000, 22050, 1024))), (await lab.ucho(c)).spadek]; };
+export default { pytanie: 'Czy cztery gesty w menu da się odróżnić uchem i czy żaden nie kłuje?', miary: [{ n: 'podobieństwo najbliższych dwóch gestów', cel: '<', prog: .75 }, { n: 'najdłuższy dźwięk', j: 'ms', cel: '<', prog: 230 }, { n: 'syk powyżej 5 kHz', j: '%', cel: '<', prog: 5 }, { n: 'strata na telefonie', j: 'dB', cel: '<', prog: 4 }],
+  warianty: { 'prostokątny pisk': async (lab) => mierz(lab, () => { const o = nowy(.1); for (let i = 0; i < o.length; i++) o[i] = (Math.sin(6.2832 * 880 * i / SR) > 0 ? .4 : -.4); return o; }), 'przepis': async (lab) => mierz(lab, (n) => klik(n)) } };

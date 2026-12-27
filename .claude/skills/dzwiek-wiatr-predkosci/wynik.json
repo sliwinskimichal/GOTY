@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy z samej barwy wiatru słychać prędkość, gdy jazda przyspiesza i zwalnia?",
+ "miary": [
+  {
+   "n": "zgodność jasności z prędkością",
+   "cel": ">",
+   "prog": 0.8
+  },
+  {
+   "n": "syk powyżej 6 kHz",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 6
+  }
+ ],
+ "warianty": {
+  "biały szum, zmienna głośność": [
+   -0.3636,
+   72.87,
+   2.855
+  ],
+  "przepis": [
+   0.8252,
+   2.646,
+   -0.615
+  ]
+ },
+ "skrot": "34f8871faa",
+ "ok": true
+}

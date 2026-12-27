@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy najpierw słychać powietrze, a dopiero potem ton, jak przy dmuchaniu w kamień?",
+ "miary": [
+  {
+   "n": "oddech na początku do oddechu w środku",
+   "j": "razy",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "błąd stroju",
+   "j": "centy",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "sinus i szum razem": [
+   0.9429,
+   0.03307,
+   1.78
+  ],
+  "przepis": [
+   3.665,
+   3.167,
+   1.496
+  ]
+ },
+ "skrot": "19849a040d",
+ "ok": true
+}

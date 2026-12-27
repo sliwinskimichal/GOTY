@@ -1,0 +1,6 @@
+import { beben } from './kod.mjs';
+import { SR, TAU, nowy, los } from '../dzwiek-klocki/kod.mjs';
+const skladowe = (lab, x) => { const w = lab.widmo(x, 600, 16384), hz = SR / 16384; let m = 0; for (const v of w) m = Math.max(m, v); let k = 0; for (let i = 3; i < 1400 / hz; i++) if (w[i] > m * .05 && w[i] === Math.max(...w.slice(Math.max(0, i - 6), i + 7))) k++; return k; };
+const mierz = async (lab, sr, br) => [lab.srodek(br) / lab.srodek(sr), skladowe(lab, br), (await lab.ucho(lab.norm(br))).spadek];
+export default { pytanie: 'Czy uderzenie w środek i przy obręczy brzmi inaczej, jak na prawdziwym bębnie?', miary: [{ n: 'jasność: obręcz do środka', j: 'razy', cel: '>', prog: 1.3 }, { n: 'liczba wyraźnych drgań skóry', cel: '>', prog: 3.5 }, { n: 'strata na telefonie (118 Hz)', j: 'dB', cel: '<', prog: 12 }],
+  warianty: { 'sinus z opadającą głośnością': async (lab) => { const o = nowy(.7), R = los(2); for (let i = 0; i < o.length; i++) { const t = i / SR; o[i] = .8 * Math.sin(TAU * 118 * t) * Math.exp(-t / .2) + (R() - .5) * .4 * Math.exp(-t / .01); } return mierz(lab, o, o); }, 'przepis': async (lab) => { const o = (poz) => beben(118, .7, { wyb: .2, sz: 1.1, sk: 2100, op: .1, poz }); return mierz(lab, o(.08), o(.85)); } } };

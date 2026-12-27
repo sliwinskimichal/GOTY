@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy filtr wytrzymuje gwałtowną zmianę częstotliwości i czy to samo ziarno daje ten sam dźwięk?",
+ "miary": [
+  {
+   "n": "szczyt przy szarpanym filtrze",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "dwa przebiegi z tym samym ziarnem są identyczne",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "czas na sekundę szumu z filtrem",
+   "j": "ms",
+   "cel": "<",
+   "prog": 60
+  }
+ ],
+ "warianty": {
+  "zwykły biquad i Math.random": [
+   55.34,
+   0,
+   17.58
+  ],
+  "te klocki": [
+   2.291,
+   1,
+   11.46
+  ]
+ },
+ "skrot": "51d577ba2a",
+ "ok": true
+}

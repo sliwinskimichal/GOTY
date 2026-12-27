@@ -1,0 +1,35 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy to samo uderzenie wydaje się większe, gdy tuż przed nim robi się cicho?",
+ "miary": [
+  {
+   "n": "skok głośności w chwili uderzenia",
+   "j": "dB",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "jak długo tło jest ściszone",
+   "j": "s",
+   "cel": "<",
+   "prog": 1.3
+  },
+  {
+   "n": "szczyt nagrania"
+  }
+ ],
+ "warianty": {
+  "tło gra dalej": [
+   19.37,
+   0,
+   0.8679
+  ],
+  "przepis": [
+   49.4,
+   1.215,
+   0.791
+  ]
+ },
+ "skrot": "9118dacaa1",
+ "ok": true
+}

@@ -1,0 +1,6 @@
+import { ustaw } from './kod.mjs';
+import { klekot } from '../dzwiek-klekot-plytek/kod.mjs';
+const x = klekot(1, () => 60, 4), zOpoznieniem = (k) => { const [L, R] = ustaw(x, k), d = Math.round(Math.abs(Math.sin(k * Math.PI / 180)) * .00035 * 44100); return k % 180 > 0 ? [L.map((_, i) => L[i - d] || 0), R] : [L, R]; }, ild = (lab, [L, R]) => lab.db((lab.rms(R) + 1e-9) / (lab.rms(L) + 1e-9)), mono = (lab, [L, R]) => lab.rms(L.map((v, i) => v + R[i]));
+const mierz = (lab, g) => [ild(lab, g(90)), ild(lab, g(20)), lab.db(mono(lab, g(90)) / mono(lab, g(0))), lab.srodek(g(180)[0]) / lab.srodek(g(0)[0])];
+export default { pytanie: 'Czy słychać stronę, ale żadne ucho nie zostaje puste, a tył brzmi inaczej niż przód?', miary: [{ n: 'różnica uszu dla dźwięku z boku', j: 'dB', cel: '<', prog: 10 }, { n: 'różnica uszu przy 20°', j: 'dB', cel: '>', prog: 1.5 }, { n: 'zmiana głośności na jednym głośniku', j: 'dB', cel: '>', prog: -2.5 }, { n: 'jasność z tyłu do jasności z przodu', cel: '<', prog: .9 }],
+  warianty: { 'pełna panorama': async (lab) => mierz(lab, (k) => { const p = Math.sin(k * Math.PI / 180), t = (p + 1) * Math.PI / 4; return [x.map((v) => v * Math.cos(t)), x.map((v) => v * Math.sin(t))]; }), 'pół szerokości i opóźnione ucho': async (lab) => mierz(lab, zOpoznieniem), 'przepis': async (lab) => mierz(lab, (k) => ustaw(x, k)) } };

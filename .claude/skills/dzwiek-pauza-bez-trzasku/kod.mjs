@@ -1,0 +1,3 @@
+// Pauza i wyjście z karty: najpierw ściszenie całości, dopiero potem uśpienie kontekstu. Odwrotna kolejność trzaska.
+export function pauza(ctx, szyna, { ms = 180 } = {}) { const g = szyna.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(0, t + ms / 1000); return new Promise((ok) => setTimeout(async () => { if (g.value < .01 && ctx.suspend) await ctx.suspend(); ok(); }, ms + 30)); }
+export async function wznow(ctx, szyna, { ms = 260, glos = 1 } = {}) { if (ctx.resume) await ctx.resume(); const g = szyna.gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(glos, t + ms / 1000); }

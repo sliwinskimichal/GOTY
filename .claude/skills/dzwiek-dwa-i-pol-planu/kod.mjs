@@ -1,0 +1,4 @@
+// Naraz słychać najwyżej dwie i pół grupy dźwięków: dwie pełne, trzecia w tle, reszta prawie milczy.
+export class Plany { constructor(grupy, o = {}) { this.g = Object.fromEntries(Object.keys(grupy).map((n) => [n, 0])); this.w = grupy; this.o = { trzecia: -9, reszta: -22, zmiana: .25, zapas: 1.35, ...o }; this.czolo = []; }
+  // glosnosci: {grupa: 0..1 jak ważna jest teraz}; dt w s; zwraca {grupa: wzmocnienie w dB}
+  krok(glosnosci, dt) { const o = this.o, waga = (n) => (glosnosci[n] || 0) * this.w[n] * (this.czolo.includes(n) ? o.zapas : 1), R = Object.keys(this.w).filter((n) => (glosnosci[n] || 0) > .02).sort((a, b) => waga(b) - waga(a)); this.czolo = R.slice(0, 2); const k = 1 - Math.exp(-dt / o.zmiana); for (const n in this.g) { const i = R.indexOf(n), cel = i < 0 ? 0 : i < 2 ? 0 : i === 2 ? o.trzecia : o.reszta; this.g[n] += (cel - this.g[n]) * k; } return this.g; } }

@@ -1,0 +1,5 @@
+import { dzwon } from './kod.mjs';
+import { SR, TAU, nowy } from '../dzwiek-klocki/kod.mjs';
+const mierz = async (lab, x) => { const e = lab.obwiednia(lab.wytnij(x, .5, 4), 30), d = e.map((v, i) => Math.log(v + 1e-6) - (Math.log(e[0] + 1e-6) + (Math.log(e[e.length - 1] + 1e-6) - Math.log(e[0] + 1e-6)) * i / (e.length - 1))); return [lab.srodek(lab.wytnij(x, .02, .3)) / lab.srodek(lab.wytnij(x, 3, 4)), 8.7 * lab.rozrzut(d), (await lab.ucho(lab.norm(x))).spadek]; };
+export default { pytanie: 'Czy dzwon ciemnieje po uderzeniu i faluje, zamiast grać równo jak organy?', miary: [{ n: 'jasność: chwila uderzenia do trzeciej sekundy', j: 'razy', cel: '>', prog: 1.5 }, { n: 'falowanie wybrzmienia', j: 'dB', cel: '>', prog: .8 }, { n: 'strata na telefonie', j: 'dB', cel: '<', prog: 8 }],
+  warianty: { 'harmoniczne z tym samym wybrzmieniem': async (lab) => { const o = nowy(6); for (let i = 0; i < o.length; i++) for (let h = 1; h <= 8; h++) o[i] += Math.sin(TAU * 146.83 * h * i / SR) / h * Math.exp(-i / SR / 2) * .3; return mierz(lab, o); }, 'przepis': async (lab) => mierz(lab, dzwon(146.83, 6)) } };

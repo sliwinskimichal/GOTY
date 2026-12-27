@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy po samej barwie słychać, że coś jest daleko?",
+ "miary": [
+  {
+   "n": "jasność z 12 m do jasności z 600 m",
+   "j": "razy",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "błąd opóźnienia dźwięku",
+   "j": "ms",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "kolejność głośności zgodna z odległością",
+   "cel": ">",
+   "prog": 0.99
+  }
+ ],
+ "warianty": {
+  "tylko ciszej": [
+   1,
+   1749,
+   1
+  ],
+  "przepis": [
+   2.137,
+   0.9103,
+   1
+  ]
+ },
+ "skrot": "c246cdad88",
+ "ok": true
+}

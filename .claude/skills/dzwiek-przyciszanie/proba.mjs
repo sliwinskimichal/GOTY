@@ -1,0 +1,9 @@
+import { obwiednia, przycisz } from './kod.mjs';
+import { SR, TAU, nowy, Szum, F } from '../dzwiek-klocki/kod.mjs';
+// Tło (muzyka i wiatr) oraz trzy ważne dźwięki naraz: ryk, serce, uderzenie; druga sekunda jest ich szczytem
+const tlo = () => { const o = nowy(4), S = new Szum(2), A = new F(); A.set(900, .7); for (let i = 0; i < o.length; i++) o[i] = .16 * (Math.sin(TAU * 220 * i / SR) + Math.sin(TAU * 293.7 * i / SR)) + A.lp(S.roz()) * .3; return o; };
+const wazne = [0, 1, 2].map((k) => { const o = nowy(4), S = new Szum(9 + k), A = new F(); A.set([500, 160, 1400][k], .8); for (let i = 0; i < o.length; i++) { const t = i / SR; o[i] = A.bp(S.b_()) * 1.5 * (t > 1 && t < 2.5 ? Math.min(1, (t - 1) * 30) * Math.min(1, (2.5 - t) * 4) : 0); } return o; });
+const suma = (T) => T[0].map((_, i) => T.reduce((a, x) => a + x[i], 0));
+const mierz = (lab, B, o) => { const g = (a, b) => lab.db(lab.rms(lab.wytnij(o, a, b)) / lab.rms(lab.wytnij(B, a, b))); let dol = 0; for (let t = 1.05; t < 2.4; t += .05) dol = Math.min(dol, g(t, t + .05)); const w = suma(wazne); return [dol, lab.db(lab.rms(lab.wytnij(w, 1.1, 2.3)) / lab.rms(lab.wytnij(o, 1.1, 2.3))), g(3.6, 4)]; };
+export default { pytanie: 'Czy ważny dźwięk wychodzi na wierzch, ale muzyka nie znika, gdy dzieją się trzy rzeczy naraz?', miary: [{ n: 'najgłębsze ściszenie tła', j: 'dB', cel: '>', prog: -9.5 }, { n: 'przewaga ważnych dźwięków nad tłem', j: 'dB', cel: '>', prog: 6 }, { n: 'ściszenie sekundę po zdarzeniu', j: 'dB', cel: '>', prog: -1.5 }],
+  warianty: { 'trzy niezależne ściszenia': async (lab) => { const B = tlo(), o = tlo(), r = nowy(4); for (const w of wazne) przycisz(o, r, obwiednia(w, w), { dno: -40, prog: .06, stos: 4 }); return mierz(lab, B, o); }, 'przepis': async (lab) => { const B = tlo(), o = tlo(), r = nowy(4), w = suma(wazne); przycisz(o, r, obwiednia(w, w)); return mierz(lab, B, o); } } };

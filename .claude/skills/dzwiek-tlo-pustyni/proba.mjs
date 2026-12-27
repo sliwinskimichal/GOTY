@@ -1,0 +1,5 @@
+import { tlo } from './kod.mjs';
+import { SR, nowy, Szum, F } from '../dzwiek-klocki/kod.mjs';
+const mierz = async (lab, x) => { const e = lab.obwiednia(x, 500).map((v) => lab.db(v)), r = await lab.ucho(x), J = []; for (let t = 0; t < 58; t += 2) J.push(lab.srodek(lab.wytnij(x, t, t + 2))); return [lab.powtarza(e, 6, 80), lab.rozrzut(e), r.lufs, 100 * lab.rozrzut(J) / lab.srednia(J)]; };
+export default { pytanie: 'Czy minuta ciszy na pustyni żyje i nie zdradza pętli?', miary: [{ n: 'powtarzalność (1 = pętla)', cel: '<', prog: .6 }, { n: 'wahania głośności', j: 'dB', cel: '>', prog: 2.5 }, { n: 'głośność', j: 'LUFS', cel: '<', prog: -34 }, { n: 'zmienność barwy', j: '%', cel: '>', prog: 12 }],
+  warianty: { 'zapętlony szum 4 s': async (lab) => { const o = nowy(60), S = new Szum(4), A = new F(); A.set(500, .7); const p = 4 * SR, b = new Float32Array(p); for (let i = 0; i < p; i++) b[i] = A.lp(S.roz()) * (.6 + .4 * Math.sin(i / p * 6.2832)) * .03; for (let i = 0; i < o.length; i++) o[i] = b[i % p]; return mierz(lab, o); }, 'przepis': async (lab) => mierz(lab, tlo(60, 3)) } };

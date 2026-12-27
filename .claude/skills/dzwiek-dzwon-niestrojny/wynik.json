@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy dzwon ciemnieje po uderzeniu i faluje, zamiast grać równo jak organy?",
+ "miary": [
+  {
+   "n": "jasność: chwila uderzenia do trzeciej sekundy",
+   "j": "razy",
+   "cel": ">",
+   "prog": 1.5
+  },
+  {
+   "n": "falowanie wybrzmienia",
+   "j": "dB",
+   "cel": ">",
+   "prog": 0.8
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 8
+  }
+ ],
+ "warianty": {
+  "harmoniczne z tym samym wybrzmieniem": [
+   1,
+   0.2642,
+   6.21
+  ],
+  "przepis": [
+   1.762,
+   2.916,
+   5.468
+  ]
+ },
+ "skrot": "cc8388c0ba",
+ "ok": true
+}
