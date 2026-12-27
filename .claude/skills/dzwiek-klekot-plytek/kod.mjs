@@ -1,0 +1,3 @@
+// Rogowe płytki: grona suchych stuknięć
+import { SR, TAU, nowy, los } from '../dzwiek-klocki/kod.mjs';
+export function klekot(sek, gest, z, jas = 1) { const o = nowy(sek + .1), R = los(z); let t = 0; while (t < sek) { const g = Math.max(.5, gest(t)); t += -Math.log(1 - R()) / g; const m = Math.pow(R(), 2.2) * .8 + .08, k = 2 + (R() * 3 | 0); for (let q = 0; q < k; q++) { const f = (520 + 2900 * Math.pow(R(), 1.5)) * jas, d = .003 + .013 * R(), a = m * (.4 + .6 * R()), i0 = Math.floor((t + R() * .004) * SR), l = Math.min(o.length - i0, Math.floor(d * 7 * SR)), fi = R() * TAU; for (let i = 0; i < l; i++) o[i0 + i] += a * Math.sin(TAU * f * i / SR + fi) * Math.exp(-i / SR / d) * Math.min(1, i / 12); } } return o; }

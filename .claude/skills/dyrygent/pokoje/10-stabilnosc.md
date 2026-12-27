@@ -1,0 +1,42 @@
+# Pokój 10: Stabilność
+
+**W jednym zdaniu:** Zamykasz zmiany i pilnujesz, żeby gra działała wszędzie, zawsze i długo.
+
+**Drzwi dalej:** Kandydat: pełne przejście bez błędu na każdym docelowym urządzeniu, wydajność trzymana przez dziesięć minut, lista odbioru odhaczona dowodami.
+
+## Wchodzisz, gdy
+
+- Szlif się skończył.
+- Pojawia się błąd, zacięcie albo skarga z konkretnego telefonu.
+
+## Co tu powstaje
+
+- Poprawki błędów, wydajność, pamięć, wczytywanie.
+- Sprawdzenie dostępności, tekstów i ekranów.
+- Ostateczny miks na stabilnej wersji.
+
+## Jak działasz
+
+- Przy każdej poprawce ważysz ryzyko: naprawa też wprowadza błędy.
+- Po każdej zmianie pełna próba na botach i zrzuty wzorcowe.
+- Najpierw to, co blokuje, potem to, co wielu widzi, na końcu rzadkie przypadki.
+
+## Czego tu nie robisz
+
+- Nowych rzeczy, nawet małych.
+- Zmian w fizyce. Skutki uboczne potrafią się dobrze schować.
+- Przebudowy kodu dla porządku.
+
+## Półki
+
+<!-- auto: początek -->
+Gotowe: 0 z 111. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
+
+Na razie żaden skill z tego pokoju nie przeszedł próby.
+
+**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): dzwiek (limiter-z-wyprzedzeniem, glosnosc-docelowa, pomiar-telefonu, start-po-dotknieciu, pauza-bez-trzasku); piasek (zanikanie-zmarszczek, daleka-powierzchnia, lamanie-powtarzalnosci); obiekty (uproszczenie-siatki, pakowanie-siatek, poziomy-szczegolu); postac (poziomy-szczegolu-postaci); stworzenie (siatka-instancje); animacja (animacja-w-shaderze, animacja-z-tekstury); menu (pierwsza-klatka, ladowanie-szczere, wybor-jakosci, gest-wstecz, powrot-z-tla, jezyk-i-teksty); interfejs (pole-dotyku, bezpieczne-krawedzie, czytelnosc-na-jasnym, cyfry-stalej-szerokosci, odswiezanie-oszczedne, uklad-poziomy, odroznianie-barw, wielkosc-pisma, mniej-ruchu); samouczek (pomiar-nauki); teren (siatka-wachlarz, szwy-bez-dziur); efekty (czastki-miekkie, czas-zycia, kolejnosc-przezroczystych, budzet-przykrycia, dym-w-malym-buforze, czastki-na-karcie, powtarzalnosc-z-ziarna); swiatlo (cienie-kaskadowe, zaglebienia-w-ekranie, swiatlo-lokalne, wypiek-swiatla, cienie-bez-drzenia); obraz (ziarno-filmowe, pasy-na-niebie, ostrzenie, skalowanie-w-gore, wygladzanie-krawedzi, cztery-liczby-kadru, bufor-jasnosci); niebo (panorama-bez-szwu); burza (detal-z-bliska); kompozycja (mapa-spojrzenia); kamera (kadr-pionowy, bez-przenikania, priorytety-kamery, komfort, niezaleznosc-od-klatek); sterowanie (martwa-strefa, klawiatura-i-pad, zmiana-przypisan, gesty-systemowe, wiele-palcow, zapis-i-odtworzenie, opoznienie-zmierzone); czucie (suma-efektow); fizyka (wygladzanie-stanu, zderzenia-szybkich, powtarzalnosc); przeciwnicy (blad-jak-czlowiek); poziom (sprawdzenie-przejezdnosci, mapa-ciepla); zasady (opcje-pomocy, balans-botami); sceny (pominiecie); wydajnosc (pomiar-klatki, budzet-na-uklad, jakosc-automatyczna, rozdzielczosc-zmienna, mniej-rysowan, zaslanianie, przykrycie-pikseli, tekstury-lekkie, pamiec-na-telefonie, kompilacja-bez-zaciecia, bez-odsmiecania, szybkie-wczytanie, rozmiar-pliku, przegrzanie, karta-w-tle, utrata-kontekstu, pulapki-iphone, kafelkowy-procesor, dokladnosc-liczb, wyprzedzanie-glebi, polowa-klatek); testy (bot-przechodzi-gre, zrzut-wzorcowy, test-sterowania, dwadziescia-startow, rozne-ekrany, lista-odbioru, zgloszenie-bledu, numer-wersji); produkcja (zamkniecie-zmian); agent (liczby-zamiast-wrazen, stan-na-dysku, zapis-co-krok, dlugie-zadania).
+<!-- auto: koniec -->
+
+## Skąd to wiadomo
+
+„The Art of Game Polish”; Bridgett 2008 (miks potrzebuje stabilnej bety); Hoyt 2022 (20–25% czasu po becie).

@@ -1,5 +1,7 @@
 # Wiedza: jak robić piękne gry w przeglądarce z agentem AI
 
+**Szukasz czegoś konkretnego? Otwórz [MAPA.md](MAPA.md).** Co już jest poznane, a co nie: [PLAN-NAUKI.md](PLAN-NAUKI.md). Gotowe przepisy na małe rzeczy: folder `.claude/skills/`.
+
 Notatki ze studiów nad tworzeniem gier. Powstają przy pracy nad „Przed burzą” (folder `sandworm/`), ale są spisane tak, żeby dało się ich użyć w dowolnym innym projekcie. Decyzje dotyczące samej gry leżą osobno, w `sandworm/studia/`.
 
 ## Skąd wiadomo, że to prawda
@@ -32,6 +34,7 @@ Pełna lista źródeł z licencjami: [zrodla.md](zrodla.md).
 | [14-interfejs-i-telefon.md](14-interfejs-i-telefon.md) | Układ na telefonie, interfejs bez ramek, pierwsza klatka |
 | [15-frontlines-roblox.md](15-frontlines-roblox.md) | Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki |
 | [16-maskowanie-brakow.md](16-maskowanie-brakow.md) | Katalog oszustw z wydanych gier: styki brył, sylwetki, poświaty, dym, tkaniny, niebo, zmiana szczegółowości |
+| [21-proces-produkcji.md](21-proces-produkcji.md) | Etapy produkcji, zakazy na każdym z nich, kiedy wchodzi która dziedzina, warunki przejścia dalej |
 
 ## Zasada nadrzędna
 
@@ -39,9 +42,11 @@ Telefon ma budżet milisekund, a agent budżet godzin. Przy każdym efekcie najp
 
 ## Jak użyć w innym projekcie
 
-1. Skopiuj folder `wiedza/` do repozytorium projektu albo podaj agentowi link do niego.
-2. W pliku instrukcji projektu (np. `CLAUDE.md`) dopisz jedno zdanie: „Zanim zaczniesz pracę nad grafiką, światłem, kamerą lub poziomem, przeczytaj odpowiedni plik z `wiedza/`”.
-3. Punkty **[S]** traktuj jak podpowiedź, a nie jak fakt.
+1. Skopiuj foldery `wiedza/` i `.claude/` do repozytorium projektu.
+2. W pliku instrukcji projektu (`AGENTS.md` albo `CLAUDE.md`) dopisz jedno zdanie: „Zanim zaczniesz pracę nad grą, otwórz `wiedza/MAPA.md`”.
+3. W `.claude/warsztat/nauka.json` zmień chronione ścieżki albo ustaw `"otwarta": false`. Inaczej hook będzie blokował kod gry.
+4. Wyczyść `.claude/skills/dyrygent/gdzie-jestesmy.md`: opisuje ten projekt.
+5. Punkty **[S]** traktuj jak podpowiedź, a nie jak fakt.
 
 ## Jak dopisywać
 

@@ -1,0 +1,96 @@
+# Mapa bazy wiedzy
+
+Jeden plik, od którego się zaczyna. Mówi, gdzie co leży, żeby nie czytać wszystkiego. Dolną część odświeża automat (`node .claude/warsztat/skille.mjs mapa`), górną tabelę poprawia się ręcznie.
+
+## Szukasz czegoś? Idź tutaj
+
+| Potrzebuję… | Otwórz |
+|---|---|
+| zacząć zadanie przy grze | [skill dyrygent](../.claude/skills/dyrygent/SKILL.md) i [mapę pokoi](../.claude/skills/dyrygent/mapa.md) |
+| gotowego, sprawdzonego przepisu na jedną małą rzecz | regał dziedziny, lista niżej w dziale „Skille” |
+| zrozumieć temat, zanim wybiorę rozwiązanie | rozdział z listy „Rozdziały” |
+| wiedzieć, co jest już poznane, a co nie | [PLAN-NAUKI.md](PLAN-NAUKI.md) |
+| sprawdzić, skąd pochodzi twierdzenie i czy wolno użyć kodu | [zrodla.md](zrodla.md) |
+| zobaczyć, co postanowiono w tej grze i czego nie wolno zepsuć | [decyzje.md](../sandworm/studia/decyzje.md) |
+| ustalić, co robi się na którym etapie produkcji | [21-proces-produkcji.md](21-proces-produkcji.md) |
+| uruchomić próbę, zmierzyć dźwięk albo złożyć porównanie obrazów | `.claude/warsztat/` (`node .claude/warsztat/skille.mjs` wypisze polecenia) |
+| naprawić coś, co „wygląda źle, ale nie wiem czemu” | [12-diagnoza-obrazu.md](12-diagnoza-obrazu.md) |
+| ukryć brak budżetu albo umiejętności | [16-maskowanie-brakow.md](16-maskowanie-brakow.md) |
+
+Znaczniki w rozdziałach: **[Z]** zmierzone tutaj, **[K]** przeczytane wprost u autora, **[S]** z drugiej ręki, do sprawdzenia przed użyciem.
+
+<!-- auto: początek -->
+## Rozdziały
+
+Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczytania jednego działu wystarczy `sed -n 'od,dop' plik`.
+
+**[01 Praca z agentem: Claude Code, Codex i pokrewne](01-praca-z-agentem.md)**: Jak ludzie robią gry z Claude Code i Codexem, co daje najlepsze efekty, jak obejść ograniczenia.\
+180 linii. **3** Co naprawdę podnosi jakość · **17** Pętla testowania, która działa · **35** Mierniki kadru, które łapią brzydotę bez patrzenia · **43** Ograniczenia agenta i obejścia · **54** Kapelusze do przeglądu · **66** Jedna wada na jeden obrót · **78** Siedem typowych porażek gier robionych z agentem · **92** Przyrządy, które gra powinna mieć w sobie · **96** Wyszukiwarka myli rozmówców · **102** Co mówią ci, którzy naprawdę coś wydali · **117** Prototyp w obcym miejscu · **123** Kiedy wykład z najwyższej półki nie jest dla Ciebie · **128** Praca z agentem nad wyglądem: co działa u twórców stron 3D · **135** Recenzent, który sądzi w ciemno · **145** Prawda symulacji i prawda obrazu · **156** Surowy przegląd własnej gry · **167** Setki małych skilli bez bałaganu i
+
+**[02 Obraz i światło](02-obraz-i-swiatlo.md)**: Ekspozycja, barwy, mgła, poświata, promienie słońca, pomiar kadru.\
+166 linii. **5** Słońce i pora dnia · **12** Ekspozycja · **19** Barwa: największa pułapka to jedna sepia · **26** Mgła i powietrze · **33** Kontakt z ziemią i cienie · **42** Połysk, metal, poświata · **49** Obiektyw · **59** Bezpieczne shadery · **65** Lokalna krzywa tonów · **75** Ekspozycja mierzona padającym światłem · **79** Krzywa tonów z warunków zamiast z gotowca · **83** Tablica barw · **92** Poświata bez migotania · **99** Blask słońca bez flar i duchów · **103** Okluzja otoczenia na WebGL2 · **107** Promienie słońca zza wydm · **116** Zestaw świateł na dwór · **126** Światło pośrednie, które przeżyje zmianę pory dnia · **136** Kontrast sceny bez aureoli · **144** Wygładzanie w dwóch klatkach · **151** Trzy różne rzeczy nazywane światłem · **159** Droga słońca na wodzie i na piasku bez migotania (Tides of Fortune)
+
+**[03 Niebo i chmury](03-niebo-i-chmury.md)**: Chmury objętościowe, wypiekane panoramy, burza.\
+180 linii. **3** Trzy drogi, od najdroższej do najtańszej · **9** Przepis A: chmury z szumu i mapy pogody · **20** Przepis B: chmura rzeźbiona z elipsoid · **35** Jak chmury mają wyglądać · **46** Burza i ściana pyłu · **53** Chmury z gradacją od warstwy do kłębu · **64** Chmury wypiekane na karcie graficznej w przeglądarce · **73** Błyskawica w chmurze i do ziemi · **85** Mgła jako jedno powietrze · **92** Chmury ze zdjęć zamiast z obliczeń · **100** Chmury z Horizona, trzy wykłady autora · **127** Superburza z Horizon Forbidden West · **136** Niebo w Ghost of Tsushima · **145** Mgła wysokościowa jednym wzorem · **152** Mgła w bryle widzenia · **163** Niebo z fotografii, które przechodzi z pory w porę · **176** Góry na horyzoncie z trzech wycinanek
+
+**[04 Piasek, teren i skały](04-piasek-teren-skaly.md)**: Wydmy, zmarszczki, brokat piasku, warstwy skał.\
+142 linie. **3** Piasek · **15** Skały · **24** Ślady, które żyją · **32** Skąd się bierze ruch piasku · **38** Składanie powierzchni sypkiej z kilku skal · **49** Kopanie w piasku na siatce · **57** Stos z tysięcy lekkich rzeczy · **64** Cieniowanie piasku pod światło · **74** Wydmy, które nie wyglądają jak sztruks · **81** Góry na horyzoncie · **88** Płynący wzór na powierzchni: mapa przepływu · **98** Szum i góry · **105** Teren w Call of Duty · **115** Cień terenu za zasięgiem mapy cieni · **123** Dokładny cień skały jedną elipsą · **136** Powierzchnia śniegu i piasku w ruchu
+
+**[05 Modele i tekstury bez grafika i bez generatora](05-modele-i-tekstury.md)**: Darmowe skany i tekstury, rzeźbienie z pola odległości, pakowanie siatek do jednego pliku.\
+60 linii. **3** Darmowe źródła, które da się pobrać z samego GitHuba · **13** Rzeźbienie z pola odległości · **28** Mapy detalu w jednym pliku HTML · **33** Czego nie brać · **37** Kiedy model wygląda na zrobiony byle jak · **46** Słownik brył i kolejność pracy · **53** Drzewo na jednej karcie
+
+**[06 Efekty](06-efekty.md)**: Siedem cech gotowego efektu, czasy uderzenia, kurz, rozpad, pióropusze piasku.\
+188 linii. **3** Siedem cech gotowego efektu · **15** Budowa pojedynczego efektu · **23** Kurz i dym · **29** Rozpad budowli · **34** Bezpieczeństwo · **38** Fala spod olbrzyma: siatka, a nie cząstki · **55** Dym i ogień · **61** Czytelność · **66** Uderzenie w ziemię krok po kroku (60 kl./s) · **84** Dym i pył z bliska · **94** Wzory do przeniesienia · **103** Piorun · **107** Jasność a poświata · **111** Najczęstsze powody odrzucenia · **115** Czas i warstwy efektu, uzupełnienie · **128** Łamiąca się fala z jednego przekroju · **141** Rozbita ściana w pięciu warstwach · **150** Dym objętościowy w produkcji · **160** Trzydzieści układów cząstek naraz · **167** Efekt w scenie, a nie na czarnym tle · **174** Pióropusz spod nart bez drugiego renderowania sceny
+
+**[07 Kierunek artystyczny](07-kierunek-artystyczny.md)**: Kompozycja, skala, punkty widokowe, scenariusz barwny.\
+150 linii. **3** Skala · **9** Kompozycja i prowadzenie wzroku · **19** Scenariusz barwny · **25** Architektura i świat · **33** Świecący olbrzym · **38** Skala w Shadow of the Colossus · **60** Ruch też buduje skalę · **65** Pustynia, która nie jest pusta · **73** Co naprawdę podniosło obraz: jeden projekt, pomiar przed i po · **97** Pierwszy obraz każdego odcinka · **108** Co wraca w każdej rundzie krytyki · **120** Siedem reguł, którym podlega każdy kadr · **132** Rzecz, na którą gracz patrzy cały czas · **143** Gramatyka świata
+
+**[08 Postacie i animacja](08-postacie-i-animacja.md)**: Olbrzymy, ciężar, ruch wtórny.\
+70 linii. **3** Olbrzymy · **11** Skóra potwora · **18** Ruch wtórny · **30** Ruch budowany wokół zatrzymania · **37** Ciężar olbrzyma, uzupełnienie · **48** Sylwetki policzone zamiast ocenionych · **57** Ludzie z kodu: lista wad z jedenastu rund
+
+**[09 Poziom i tempo](09-poziom-i-tempo.md)**: Rytm, trudność, uczenie bez słów.\
+121 linii. **13** Uczenie i pomoc · **19** Zagrożenia · **26** Biegacze · **32** Testy z ludźmi (Steve Bromley) z notatek z wykładu · **38** Pierwsze sekundy · **44** Co gracze chwalą i co karzą · **65** Przepływ jako drogowskaz · **69** Rytm biegacza z klocków · **85** Mieszanka ręcznej roboty i losowania · **92** Prowadzenie bez strzałek · **97** Miara zabawy w dziesięciu punktach · **113** Test na trzech obcych osobach
+
+**[10 Kamera i czucie gry: liczby](10-kamera-i-czucie.md)**: Kamera, reakcja, wstrząs, stop-klatka: konkretne liczby.\
+99 linii. **5** Reakcja · **11** Uderzenie · **26** Kamera · **34** Poczucie prędkości · **40** Sterowanie na telefonie · **47** Trzy stopnie odpowiedzi · **60** Kontakt z terenem przy szybkiej jeździe · **68** Kamera za plecami: częste błędy i naprawy · **78** Co wysusza grę · **85** Wstrząs od wybuchu · **91** Kamera z tyłu na stoku
+
+**[11 Wydajność: WebGL2 i telefon](11-wydajnosc-webgl.md)**: Telefon, budżet klatki, skalowanie obrazu, pułapki WebGL2.\
+125 linii. **3** Ostrość na telefonie · **10** Kafelkowe układy graficzne · **16** Automatyczna jakość · **25** Pułapki · **38** Budżety i upraszczanie z cudzych pomiarów · **48** Pomiary i pułapki z cudzych gier · **62** Silnik pod telefon od zera · **72** Telefony w liczbach · **81** Cztery pułapki telefonów z jednej dużej strony · **96** Światło z pieca w przeglądarce · **107** Rozdzielczość i równe tempo jako jeden układ
+
+**[12 Diagnoza obrazu: co jest nie tak i czym to naprawić](12-diagnoza-obrazu.md)**: Objaw i przyczyna, dopasowanie do wzorca, szarpanie, wiarygodny pomiar.\
+99 linii. **5** Zasada kolejności · **13** Tabela objawów · **26** Dopasowanie do obrazu wzorcowego · **35** Polowanie na usterkę · **52** Szarpanie ruchu · **60** Pomiar szybkości, któremu można wierzyć · **67** Zanim powiesz „nic się nie zmieniło” · **73** Cztery liczby, które łapią płaski kadr · **88** Wady, które wracały na 29 mapach jednej gry
+
+**[13 Dźwięk](13-dzwiek.md)**: Szyny, głośność, muzyka reagująca na grę.\
+31 linii. **5** Szyny i głośność · **12** Muzyka, która reaguje · **18** Projektowanie efektu dźwiękowego · **23** Wiatr i jazda z samego szumu
+
+**[14 Interfejs i telefon](14-interfejs-i-telefon.md)**: Układ na telefonie, interfejs bez ramek, pierwsza klatka.\
+49 linii. **3** Układ na telefonie · **11** Interfejs, który nie wygląda jak interfejs · **20** Pierwsza klatka · **25** Skargi z telefonów · **33** Napisy na żywym obrazie · **42** Dotyk w grze z widokiem z oczu
+
+**[15 Frontlines w Robloksie: jak powstał i dlaczego działa na telefonie](15-frontlines-roblox.md)**: Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki.\
+118 linii. **7** Oś czasu · **27** Zespół i warsztat · **40** Praktyka widoczna w postach zespołu · **51** Wydajność według autorów · **57** Co wiadomo o silniku · **98** Co z tego brać do gry w przeglądarce · **112** Źródła
+
+**[16 Maskowanie braków: sztuczki z wydanych gier](16-maskowanie-brakow.md)**: Katalog oszustw z wydanych gier: styki brył, sylwetki, poświaty, dym, tkaniny, niebo, zmiana szczegółowości.\
+96 linii. **7** Styk dwóch brył · **16** Sylwetka zamiast wielokątów · **24** Poświata i światło, które tylko udaje objętość · **37** Dym, ogień i wybuch · **49** Woda, wodospad, piasek spływający · **56** Skrzenie · **61** Tkanina, skrzydła, chorągwie · **67** Niebo i dal · **73** Światło ustawione pod obraz · **79** Czytelność · **84** Zmiana poziomu szczegółowości · **89** Lekcja z małej gry skończonej w 650 godzin
+
+**[21 Proces produkcji gry](21-proces-produkcji.md)**: Etapy produkcji, zakazy na każdym z nich, kiedy wchodzi która dziedzina, warunki przejścia dalej.\
+110 linii. **5** Etapy w skrócie · **19** Przedprodukcja decyduje o wyniku · **32** Przebiegi zamiast „zrób poziom” · **48** Kiedy cała gra ma być w środku · **61** Szlif · **68** Kiedy wchodzi która dziedzina · **93** Kamienie milowe, które mają sens · **101** Co z tego wynika dla pracy z agentem · **107** Źródła
+
+**[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
+132 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie
+
+## Skille
+
+Łącznie 0 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+
+- na razie żaden nie przeszedł próby
+
+## Próby większe niż jeden skill
+
+- [kadry](proby/kadry/README.md): Kadry docelowe: najpierw obraz, potem silnik
+- [piec-chmur](proby/piec-chmur/README.md): Piec na chmury i ściany pyłu
+
+## Decyzje o samej grze
+
+**[decyzje.md](../sandworm/studia/decyzje.md)**\
+114 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie
+<!-- auto: koniec -->

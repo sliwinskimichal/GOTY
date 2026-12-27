@@ -1,0 +1,45 @@
+# Pokój 3: Wycinek
+
+**W jednym zdaniu:** Robisz mały kawałek w jakości końcowej, żeby wiedzieć, jak i za ile zrobić resztę.
+
+**Drzwi dalej:** Dwa krótkie kawałki wyglądają i grają jak z gotowej gry, a w porównaniu w ciemno nie przegrywają z wydanymi tytułami. Jeśli przegrywają, projekt zatrzymuje się albo wraca do pokoju 2.
+
+## Wchodzisz, gdy
+
+- Wiadomo, że gra bawi, ale nie wiadomo, jak ma wyglądać i brzmieć.
+- Pojawia się nowa technika, której nikt jeszcze nie sprawdził na docelowym sprzęcie.
+
+## Co tu powstaje
+
+- Ustalony wygląd: światło, paleta, materiały, kształty.
+- Sprawdzone ścieżki pracy: od skanu do modelu, od brzmienia do pliku, od szkicu do ekranu.
+- Budżet klatki i pamięci dla każdej dziedziny.
+- Kierunek dźwięku i układ interfejsu na papierze.
+- Lista potrzeb dostępności. Dokładanie jej na końcu prawie się nie udaje.
+
+## Jak działasz
+
+- Każdy element osobno na własnej stronie, z pomiarem i obrazem.
+- Potem dokładaj po jednym i sprawdzaj parami.
+- Na końcu złóż kadr i porównaj go w ciemno z wydaną grą.
+- Jeden element dostaje najwyżej trzy podejścia. Potem zapis albo odrzucenie.
+
+## Czego tu nie robisz
+
+- Całej gry i wszystkich poziomów.
+- Samouczka, sklepu i zwiastuna.
+- Szlifowania jednego elementu, gdy inne nie były jeszcze ruszone.
+
+## Półki
+
+<!-- auto: początek -->
+Gotowe: 0 z 81. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
+
+Na razie żaden skill z tego pokoju nie przeszedł próby.
+
+**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): dzwiek (klocki, kategorie-glosow, wspolny-stroj); muzyka (skala-i-nastroj, motyw-przewodni, rytm-z-ruchu, instrumenty-ze-swiata); piasek (barwa-dwutonowa, miekki-terminator, zmarszczki-wiatrowe); obiekty (kamien-trzyplaszczyznowy, pole-odleglosci, siatka-z-pola, skan-do-gry, styl-jednej-kultury, sylwetka-najpierw, zestaw-klockow); postac (sylwetka-w-trzech-plamach, proporcje-do-kadru, wielkosc-w-kadrze, szal-symulacja, kolor-wyroznik); stworzenie (ruch-falowy, skala-przez-porownanie, sylwetka-z-daleka); animacja (czas-od-masy); menu (znak-gry, kroj-i-hierarchia); interfejs (bez-ramek, strefa-kciuka, jedno-znaczenie-koloru, odroznianie-barw); samouczek (cel-na-horyzoncie); teren (wydma-profil, siatka-wachlarz); swiatlo (jedno-slonce, niebo-jako-swiatlo, pod-slonce, cienie-kaskadowe, ekspozycja, pora-dnia, polysk-materialu); obraz (krzywa-tonalna, barwy-aktu, dopasowanie-do-wzorca, bufor-jasnosci); niebo (gradient-rozpraszania, chmury-z-pieca, powietrze-z-odlegloscia, niebo-jako-emocja); burza (sciana-z-pieca, skala-burzy); kompozycja (jeden-bohater, trzy-plany, skala-z-czlowieka, pusta-przestrzen, sylwetka-na-jasnym, kontrast-temperatury, pionowy-kadr, tablica-wzorcow); kamera (wysokosc-i-odchyl, komfort); fizyka (lina-z-punktow, tkanina-z-punktow); poziom (miary-swiata); fabula (wlasny-swiat, trzy-pytania-budowli, symbol, kanon); wydajnosc (pomiar-klatki, budzet-na-uklad, kafelkowy-procesor, piec-zamiast-liczyc); produkcja (kryterium-zabawy, wycinek-gotowy-do-sprzedazy, drzwi-dalej-albo-stop); agent (jeden-element-naraz, przyklad-przed-opisem, cudzy-kod-bezpiecznie, szukanie-zrodel, sprawdzanie-faktow).
+<!-- auto: koniec -->
+
+## Skąd to wiadomo
+
+Lista gotowości według Cerny’ego: zachowanie gracza i przeszkód określone, podstawowa technika skończona, styl ustalony, widać odmianę, znany jest zakres. R. Boutin (GDC 2025): większość ułatwień w Prince of Persia zaplanowano trzy lata przed premierą. G. McAllister (GDC China 2014): przy interfejsie „jeśli już to zbudowano, jest za późno”.

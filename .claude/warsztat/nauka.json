@@ -1,0 +1,6 @@
+{
+ "otwarta": true,
+ "od": "2026-12-26",
+ "zasada": "Przerwij studiowanie dopiero, jak ci napiszę, że masz skończyć się uczyć.",
+ "chronione": ["sandworm/src/", "sandworm/dist/", "sandworm/build.mjs"]
+}

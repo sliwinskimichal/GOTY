@@ -1,0 +1,43 @@
+# Pokój 5: Układ
+
+**W jednym zdaniu:** Cała trasa stoi w szarych bryłach i da się ją przejechać od początku do końca.
+
+**Drzwi dalej:** Program i człowiek przejeżdżają całość, rytm odcinków zgadza się z krzywą napięcia, a w każdym miejscu widać, dokąd jechać.
+
+## Wchodzisz, gdy
+
+- Plan jest zatwierdzony.
+- Zmienia się przebieg trasy.
+
+## Co tu powstaje
+
+- Układ wszystkich odcinków, a nie jednego dopieszczonego.
+- Odległości, linie wzroku, szerokości, kolizje.
+- Bryły zastępcze o właściwej sylwetce i wielkości.
+- Jaskrawe kolory na rzeczach, które coś znaczą dla gracza.
+
+## Jak działasz
+
+- Podnoś całą grę o jeden stopień naraz. Przerwa między przebiegami daje świeże oko.
+- Przy pracy w pojedynkę dojdź szybko do brzydkiej całości. Większość czasu zostaw na poprawianie.
+- Sprawdzaj w docelowym kadrze, także w pionie.
+
+## Czego tu nie robisz
+
+- Światła, dekoracji i detalu.
+- Optymalizacji.
+- Zasłaniania złego układu ładnymi rzeczami. Problem ma być widoczny.
+
+## Półki
+
+<!-- auto: początek -->
+Gotowe: 0 z 56. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
+
+Na razie żaden skill z tego pokoju nie przeszedł próby.
+
+**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): dzwiek (start-po-dotknieciu); piasek (ostra-gran); obiekty (zakopanie-w-piasku, proporcje-budowli, sylwetka-najpierw); postac (wielkosc-w-kadrze, poza-dosiadu); menu (start-jednym-dotknieciem); interfejs (strefa-kciuka, pole-dotyku, bezpieczne-krawedzie, uklad-poziomy); samouczek (uczenie-ukladem, bezpieczna-porazka, jedna-rzecz-naraz, cel-na-horyzoncie); teren (wydma-profil, wydma-sierpowa, wydmy-podluzne, trzy-skale-wydm, wielkie-wydmy, korytarz-trasy, normalne-z-wysokosci, kanion, plaskowyz-i-ostance, kraj-swiata, dalekie-gory); swiatlo (swiatlo-prowadzi); niebo (niebo-w-pionie); kompozycja (linie-prowadzace, rama-w-kadrze, punkt-widokowy, cel-na-horyzoncie, pionowy-kadr); kamera (kadr-pionowy); sterowanie (jeden-palec, gesty-systemowe); poziom (szare-klocki, jedna-rzecz-na-odcinek, widocznosc-z-wyprzedzeniem, rytm-przeszkod, odpoczynek, zapowiedz-i-nagroda, droga-boczna, punkt-powrotu, szerokosc-i-ciasnota, orientacja, generowanie-z-ziarna, przejscia-warstwami); testy (oglad-wlasnymi-oczami, rozne-ekrany); produkcja (przebiegi-w-odstepach, czego-teraz-nie-robic, zastepcy); agent (oczy-agenta, zapis-co-krok).
+<!-- auto: koniec -->
+
+## Skąd to wiadomo
+
+J. Burgess o Fallout 3 i Skyrim (GDC 2014): cztery przebiegi i lista zakazów na każdy; Hoyt 2022 (praca w pojedynkę: cała gra w surowej postaci zaraz po wycinku); B. Rebouche o Horizon Forbidden West (GDC 2022): jaskrawe kolory na drodze.

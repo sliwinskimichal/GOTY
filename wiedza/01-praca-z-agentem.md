@@ -163,3 +163,17 @@ Druga lekcja z tego wykładu: technika, której nie da się wygodnie ustawiać, 
 - Dokument z zasadami urósł do 125 KB i każda nowa sesja płaciła za historię. Zasady na kilka stron, historia osobno.
 - Testy sprawdzające, czy plik **zawiera napis**, psują się przy porządkach i przepuszczają prawdziwe błędy.
 - Tekst w grze wykonywał pracę poziomu: tłumaczył, gdzie iść i co jest osłoną. Gdy miejsce uczy samo, takie kwestie się wycina.
+
+## Setki małych skilli bez bałaganu **[K]** i **[Z]**
+
+Pięć projektów, które uczą agenta na jego własnej pracy: `UniM0cha/self-improving-skills` (MIT), `kulaxyz/self-learning-skills` (MIT), `victorzhong0110/skill-evolution` (MIT), `ethanbytes/Self-Evolving-Skill` (CC BY-SA), `Donchitos/Claude-Code-Game-Studios` (MIT).
+
+- **Rozrost jest głównym zagrożeniem.** Pierwsza wersja UniM0cha zapisywała skill w 92% z 378 przebiegów, a biblioteka rosła o ok. 10 dziennie. Przy 385 skillach lista sesji pokazywała tylko 13. Domyślną decyzją ma być „nic nie zapisuj”.
+- **Lista skilli ma budżet:** ok. 1% okna kontekstu, a pojedynczy opis jest ucinany. Setka małych skilli musi być ukryta przed listą (`disable-model-invocation: true`), a dobiera je jeden skill prowadzący. **[Z]** U nas widoczne są trzy.
+- **Kolejność zapisu nowej lekcji:** popraw skill, który właśnie był użyty → inny pasujący → dopisz plik pomocniczy → nowy skill na samym końcu.
+- **Czego nie zapisywać:** jednorazowych historii, awarii zależnych od środowiska, zdań w rodzaju „narzędzie X nie działa”, chwilowych błędów.
+- **Awans tylko z dowodem:** sprawdzian, który przechodzi, nazwany wzorzec porażki i co najmniej jedna wykluczona ślepa uliczka (kulaxyz). Lepsza ocena opisu skilla nie znaczy, że skill lepiej działa (Donchitos).
+- **Usuwanie jest pełnoprawną decyzją** (victorzhong0110). Biblioteka, z której nic nie wypada, przestaje być używana.
+- **Hook na koniec tury** musi mieć zabezpieczenie przed pętlą (`stop_hook_active`), przypominać raz i przy własnym błędzie przepuszczać pracę.
+- **[Z]** Hook z repozytorium zaczyna działać także w trwającej sesji. Odświeżanie map po zapisie i blokada kodu gry zadziałały od razu, a stan nauki wypisał się sam po skróceniu kontekstu.
+- **[Z]** Zmiana parametru w skillu klocków unieważnia próby wszystkich skilli, które go importują, bo skrót liczony jest razem z importami. Bez tego stare liczby udają świeże.

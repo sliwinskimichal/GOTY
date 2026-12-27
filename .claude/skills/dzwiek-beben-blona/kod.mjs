@@ -1,0 +1,4 @@
+// Bęben: drgania okrągłej błony, z opadaniem stroju po uderzeniu
+import { SR, TAU, nowy, Szum, F } from '../dzwiek-klocki/kod.mjs';
+const BL = [1, 1.594, 2.136, 2.296, 2.653, 2.918, 3.156, 3.501, 3.6, 4.06];
+export function beben(f, sek, o = {}) { const n = nowy(sek), S = new Szum(o.z || 1), A = new F(); A.set(o.sk || 1400, .8); const pos = o.poz ?? .35; for (let k = 0; k < BL.length; k++) { const a = (k === 0 ? 1 : Math.pow(pos, .6) * 1.1 / Math.pow(k + 1, .62)), d = (o.wyb || .5) / Math.pow(BL[k], o.tl ?? 1.05); let p = S.R() * 3; for (let i = 0; i < n.length; i++) { const t = i / SR; p += TAU * f * BL[k] * (1 + (o.op ?? .14) * Math.exp(-t / .045)) / SR; n[i] += a * Math.sin(p) * Math.exp(-t / d); } } for (let i = 0; i < n.length; i++) { const t = i / SR; n[i] = Math.tanh((n[i] * .5 + A.bp(S.b_()) * (o.sz ?? .8) * Math.exp(-t / (o.szd || .014))) * (o.na || 1.3)) * Math.min(1, i / 20) * Math.min(1, (n.length - i) / 900); } return n; }

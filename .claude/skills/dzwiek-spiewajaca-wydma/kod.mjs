@@ -1,0 +1,3 @@
+// Śpiewająca wydma: ton podstawowy z wieloma składowymi, które dudnią
+import { SR, TAU, nowy, los, falo } from '../dzwiek-klocki/kod.mjs';
+export function wydma(f, sek, moc, z = 21) { const n = nowy(sek), R = los(z), H = []; for (let h = 1; h <= 11; h++) for (let q = 0; q < 2; q++) H.push({ f: f * h * (1 + (R() - .5) * .006), a: Math.pow(h, -.62) * (h === 1 ? .9 : 1) * (h % 2 ? 1 : .8), p: R() * 6, m: falo(z + h * 7 + q, .5 + R() * 1.6) }); for (const o of H) { let p = o.p; const w = TAU * o.f / SR; let m = 0; for (let i = 0; i < n.length; i++) { if (i % 64 === 0) { const t = i / SR; m = o.a * (.25 + .9 * o.m(t)) * moc(t); } p += w; n[i] += Math.sin(p) * m * .13; } } return n; }

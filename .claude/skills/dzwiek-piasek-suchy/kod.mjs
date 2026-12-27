@@ -1,0 +1,3 @@
+// Piasek: rzadkie, ciężkoogonowe ziarna przez dwa rezonanse; brzmi sucho, a nie jak szum telewizora
+import { SR, nowy, los, F } from '../dzwiek-klocki/kod.mjs';
+export function piasek(sek, moc, z, ile = 2600) { const o = nowy(sek), R = los(z), A = new F(), B = new F(), C = new F(); let this_v = 0; A.set(3300, 1.2); B.set(6800, 1.6); C.set(1250, .9); for (let i = 0; i < o.length; i++) { const t = i / SR; if (i % 32 === 0) this_v = moc(t); let x = 0; if (R() < ile * this_v / SR) x = (R() < .5 ? -1 : 1) * Math.min(6, Math.pow(R() + 1e-3, -.55)) * .55; o[i] = (A.bp(x) * 2.2 + B.bp(x) * 2.6 + C.bp(x) * 1.1) * Math.sqrt(Math.max(0, this_v)); } return o; }

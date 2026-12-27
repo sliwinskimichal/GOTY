@@ -1,0 +1,14 @@
+// Klocki syntezy: losowość z ziarnem, krzywe, szumy, filtr stabilny przy ruchomej częstotliwości, zapis WAV.
+import fs from 'node:fs';
+export const SR = 44100, TAU = Math.PI * 2;
+export const los = (s) => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+export const nowy = (sek) => new Float32Array(Math.ceil(sek * SR)), cl = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, t) => a + (b - a) * t;
+// krzywa(t0,v0,t1,v1,…): odcinki wygładzone
+export const krz = (...p) => (t) => { let i = 0; while (i < p.length - 2 && t >= p[i + 2]) i += 2; if (t <= p[0]) return p[1]; if (i >= p.length - 2) return p[p.length - 1]; let u = (t - p[i]) / (p[i + 2] - p[i]); u = u * u * (3 - 2 * u); return p[i + 1] + (p[i + 3] - p[i + 1]) * u; };
+export class Szum { constructor(z) { this.R = los(z); this.a = this.b = this.c = this.d = 0; } b_() { return this.R() * 2 - 1; } roz() { const w = this.b_(); this.a = .99765 * this.a + w * .099046; this.b = .963 * this.b + w * .2965164; this.c = .57 * this.c + w * 1.0526913; return (this.a + this.b + this.c + w * .1848) * .18; } braz() { this.d = (this.d + .02 * this.b_()) / 1.02; return this.d * 3.4; } }
+// powolny szum losowy 0..1
+export const falo = (z, f) => { const R = los(z), v = Array.from({ length: 4096 }, () => R()); return (t) => { const x = t * f, i = Math.floor(x), u = x - i, s = u * u * (3 - 2 * u); return v[i & 4095] * (1 - s) + v[(i + 1) & 4095] * s; }; };
+// filtr stanu (TPT)
+export class F { constructor() { this.x = this.y = 0; this.n = 0; } set(f, q) { const g = Math.tan(Math.PI * cl(f, 12, SR * .45) / SR); this.k = 1 / q; this.a = 1 / (1 + g * (g + this.k)); this.b = g * this.a; this.c = g * this.b; } r(i) { const v3 = i - this.y, v1 = this.a * this.x + this.b * v3, v2 = this.y + this.b * this.x + this.c * v3; this.x = 2 * v1 - this.x; this.y = 2 * v2 - this.y; this.l = v2; this.p = v1 * this.k; this.h = i - this.k * v1 - v2; } lp(i) { this.r(i); return this.l; } bp(i) { this.r(i); return this.p; } hp(i) { this.r(i); return this.h; } }
+export const filtruj = (x, typ, f, q = .7) => { const A = new F(); A.set(f, q); const o = new Float32Array(x.length); for (let i = 0; i < x.length; i++) o[i] = A[typ](x[i]); return o; };
+export function wav(p, L, R) { const n = L.length, b = Buffer.alloc(44 + n * 4); b.write('RIFF', 0); b.writeUInt32LE(36 + n * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(n * 4, 40); for (let i = 0; i < n; i++) { b.writeInt16LE(Math.round(cl(L[i], -1, 1) * 32767), 44 + i * 4); b.writeInt16LE(Math.round(cl(R[i], -1, 1) * 32767), 46 + i * 4); } fs.writeFileSync(p, b); }
