@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak zatrzymać świat na uderzeniu, żeby było czuć siłę, a nie zacięcie?",
+ "miary": [
+  {
+   "n": "świat ucieka spod uderzenia w pierwszych 80 ms (mocne uderzenia)",
+   "j": "m",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "zatrzymania jedno po drugim w pół sekundy",
+   "j": "/min",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "skok tempa w jednej klatce przy powrocie",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "czas oddany na zatrzymania",
+   "j": "s/min",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "najdłuższy bezruch",
+   "j": "ms",
+   "cel": "<",
+   "prog": 120
+  }
+ ],
+ "warianty": {
+  "bez zatrzymania, jak dziś": [
+   6.31,
+   0,
+   0,
+   0,
+   0
+  ],
+  "stałe 100 ms przy każdym uderzeniu": [
+   0,
+   3.664,
+   100,
+   1.226,
+   100
+  ],
+  "przepis: dwa kroki i zmęczenie": [
+   0.6871,
+   0,
+   21.86,
+   0.9065,
+   100
+  ]
+ },
+ "skrot": "224016d2b3",
+ "ok": true
+}

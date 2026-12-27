@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Kto ma ruszać setkami drobiazgów: procesor czy karta graficzna?",
+ "miary": [
+  {
+   "n": "dane wysyłane na kartę co klatkę (600 kęp)",
+   "j": "KB",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "czas procesora na klatkę",
+   "j": "ms",
+   "cel": "<",
+   "prog": 0.05
+  },
+  {
+   "n": "odstępstwo od wzorcowego ruchu, najgorszy punkt",
+   "j": "mm",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "to samo po trzech godzinach gry",
+   "j": "mm",
+   "cel": "<",
+   "prog": 2
+  }
+ ],
+ "warianty": {
+  "procesor liczy wierzchołki": [
+   168.8,
+   6.068,
+   0,
+   0
+  ],
+  "procesor liczy macierze": [
+   28.13,
+   0.295,
+   48.04,
+   48.04
+  ],
+  "przepis: numer, zegar i zdarzenia": [
+   0.1289,
+   0.0001126,
+   0.05929,
+   0.05563
+  ]
+ },
+ "skrot": "5ee846031a",
+ "ok": true
+}

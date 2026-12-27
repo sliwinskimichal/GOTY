@@ -1,0 +1,7 @@
+{
+  "nazwa": "Cały ruch jeźdźca na prawdziwym przejeździe",
+  "data": "2026-12-27",
+  "skille": ["animacja-pozy-kluczowe", "animacja-mieszanie-stanow", "animacja-wyprzedzenie", "animacja-ladowanie", "animacja-nachodzenie", "animacja-ruch-wtorny", "animacja-rytm-zatrzymania", "animacja-sprezyna-tlumiona", "postac-szkielet-kosci", "postac-poza-dosiadu", "postac-rece-odwrotna-kinematyka", "postac-szata-warstwy"],
+  "ok": true,
+  "wniosek": "Osiem skilli ruchu na jednym jeźdźcu, cztery różne przejazdy po 50 s. Całość kosztuje 0,07–0,08 ms na klatkę na procesorze stanowiska. Pięć rzeczy wyszło dopiero razem. Pozy, które solo zdały próbę, po złożeniu spadły do 84%: przejścia 0,26 i 0,42 s były za długie, a skok i nurkowanie miały trzy czwarte wspólnej sylwetki. Doszły nowe pozy (skok rozpostarty, nurkowanie w kostkę) i krótsze przejścia. Stałe 0,16 s szarpało przy największej zmianie, więc czas liczy się z drogi (`czasDrogi`): szczyt przyspieszenia głowy 181 → 129 m/s². Warstwy dokładane do celów ciała, a dopiero potem kości, nie psują odczytu: z nimi i bez nich 89–90%. Trzymana poza bez drobnego ruchu stała nieruchomo do 6 s, z warstwą `zycie` najwyżej 0,6 s. Po 0,25 s od zmiany stanu pozę widać w 98–99,7% spojrzeń; pomyłki to prawie wyłącznie sama droga między pozami. Przy lądowaniu w nurkowaniu biodra nie mają już zapasu (8% klatek), więc siłę uderzenia musi wtedy pokazać tułów, piach i kamera."
+}

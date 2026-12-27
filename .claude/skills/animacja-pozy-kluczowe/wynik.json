@@ -1,0 +1,50 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ciągłe, płynne wychylanie postaci mówi graczowi, co się dzieje, czy lepsze jest kilka wyraźnych póz?",
+ "miary": [
+  {
+   "n": "gracz jednym spojrzeniem odczytuje stan z sylwetki",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "dwie najbardziej podobne pozy: wspólna część sylwetek",
+   "j": "%",
+   "cel": "<",
+   "prog": 50
+  },
+  {
+   "n": "pozy krótsze niż 0,3 s (mrugnięcia)",
+   "j": "/min",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "zmiany pozy",
+   "j": "/min"
+  }
+ ],
+ "warianty": {
+  "ciągłe wychylanie, jak dziś": [
+   83,
+   74.74,
+   22.79,
+   62.38
+  ],
+  "poza zmienia się z każdym sygnałem": [
+   95.95,
+   74.74,
+   23.99,
+   62.38
+  ],
+  "przepis: pozy różnej wielkości, z wyprzedzeniem i bez mrugania": [
+   91.9,
+   41.66,
+   5.998,
+   58.78
+  ]
+ },
+ "skrot": "f9f0d4fcab",
+ "ok": true
+}

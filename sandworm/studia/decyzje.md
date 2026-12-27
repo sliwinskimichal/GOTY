@@ -167,3 +167,30 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 **Rysowanie.** Łuski to kopie na krzywej ciała: stały bufor 8 liczb na łuskę, tekstura 256×3 na klatkę, trzy poziomy siatki, rysowane tylko 34 m przed kamerą. Osobna mapa cieni 1024×384 wzdłuż ciała. Dla niej potrzebna jest wolna jednostka tekstur, a dziś wszystkie 16 jest zajętych: zwolnić miejsce przez połączenie mapy modeli z krzywą albo atlas.
 
 **Uwaga na testy.** Własna wola zwierzęcia zmienia tor, więc przejazdy botów. Włączyć ją osobno i sprawdzić, czy nadal wygrywają te same boty.
+
+## Ruch (po próbach animacji)
+
+**Grawitacja.** Szybka (20 m/s²) zostaje tylko dla czerwia, którym steruje gracz. Gruz (dziś 22), bryzgi piasku (20) i zrzucony jeździec (21) dostają 9,81. Nie zasłania to więcej kadru, bo kamera mija wieżę po pół sekundzie.
+
+**Za szybkie widowiska.** Dzwon: okres 4,9 s zamiast 2,03. Dziki czerw: łuk 42 m trwa 5,85 s zamiast 2,73, czyli około 31 m/s wzdłuż ziemi. Trzeba go uruchomić co najmniej 5,1 s przed graczem, a nie 3,1.
+
+**Gładzenie.** `damp` w kamerze i w tym, co za czymś jedzie, zamienia się na sprężynę z celem jadącym w trakcie klatki. Przejścia interfejsu: `odpowiada`, znikanie w 60–70% czasu wejścia.
+
+**Jeździec.** Szykuje się do lądowań i uderzeń (przysiad 17 cm, 0,2 s wcześniej), a przy skoku, nurkowaniu i ostrodze ugina się o 12 cm już w trakcie ruchu. Z tyłu widać tylko przysiad, ręce i przechył w bok, więc pochylenia do przodu nie warto robić. Stany przechodzą gasnącą różnicą, a nie przenikaniem. Biodra, tułów i głowa jadą łańcuchem sprężyn, a napięcie lin decyduje, jak bardzo się rozjeżdżają. Do pasa dochodzą trzy luźne rzeczy różnej długości.
+
+**Kamera z tytułu do jazdy** idzie po łuku wokół jeźdźca, nie bliżej niż 7 m. Po prostej przejechałaby 3,3 m od niego.
+**Pozy jeźdźca.** Pięć: jazda, skręt w lewo, skręt w prawo, nurkowanie (zwarta kostka), skok (rozpostarty, jedna ręka w górze jak na rodeo). Skręt przewidziany o 0,12 s, poza trwa najmniej 0,3 s. Czas przejścia z drogi ciała, a nie stały. W trzymanej pozie wolna ręka i tułów zawsze lekko się ruszają.
+
+**Lądowanie** rozchodzi się w czasie: ciało, kamera, pierścień, pył. Jeździec reaguje także na czyste lądowanie, dziś stoi wtedy nieruchomo. Gdy ląduje w nurkowaniu, siłę pokazują tułów, piach i kamera, bo biodra są już na dole.
+
+**Zatrzymanie świata przy rozbiciu** (dziś go nie ma): 65 ms i 240 ms rozpędu, siła według rzeczy: kolumna, kieł i płyta 0,3, żebro 0,35, mur 0,5, łuk 0,55, wieża 0,6, kolos 1. W serii słabiej, poniżej 0,3 nic.
+
+**Upadek.** Najwyżej 2 s od uderzenia do sterowania. Przez pierwsze pół sekundy kadr trzyma przyczynę i jeźdźca razem. Lot 1,15 s ze zwykłą grawitacją, piach z lądowania zasłania przestawienie, dotknięcie po 0,4 s przyspiesza. Zamiast panelu jednozdaniowa podpowiedź nad nową próbą, muzyka gra dalej. Panel zostaje tylko po burzy.
+
+**Tytuł.** Oddech co najmniej 4 piksele, gest co 38–64 s, pierwsze dotknięcie przerywa gest od razu.
+
+**Zgniatanie** z zachowaniem objętości: głowa czerwia najwyżej 6%, licznik na ekranie 12%, kamień 0.
+
+**Tkaniny.** Pełna symulacja tylko dla szala na zbliżeniu i w grze przy jeźdźcu. Proporce, pasażerowie i dalecy jeźdźcy: wstążka z fal. Duży sztandar we Wrotach: nagranie 12 KB. Trawy, lampiony i drobne ozdoby kołysze karta graficzna.
+
+**Małe i dalekie postacie** dostają pozy przesadzone, tym mocniej, im są mniejsze (do 1,9 raza przy 27 pikselach).

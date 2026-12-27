@@ -203,3 +203,52 @@ Przepisy: regał [postać](../.claude/skills/dyrygent/regaly/postac.md). Tu zost
 - **Ryk zza głowy zmienia 5% obrazu.** Czytelny jest dopiero ciąg: wdech, cofnięcie głowy, rzut w przód, fala po łuskach, pierścień w piasku (23%).
 - **Cień drobnych części:** mapa cieni ułożona wzdłuż ciała ma 2,4 raza mniejszy piksel przy 2,7 raza mniejszej teksturze niż mapa wokół kamery. Wzór na cień łuski okazał się dwa razy gorszy od grubej mapy.
 - **Koszt:** cały ruch 0,39 ms na klatkę na procesorze stanowiska, pancerz 35 zamiast 184 tysięcy trójkątów, wysyłka 12 zamiast 104 kB.
+
+## Ruch: od twórców gier **[K]**
+
+Przeczytane w całości: J. Cooper („Game Anim”, rozdział 3), D. Bleja (Spryke), C. Totten (Little Nemo) oraz wykłady GDC B. Anguelova (2012) i J. Lindquista z „Fortnite” (2013).
+
+- **Wyprzedzenie jest dla widza, a nie dla gracza.** Postać gracza rusza natychmiast, a zamach chowa się w środku ruchu. Przeciwnik zapowiada długo, a większy skutek zapowiada się dłużej. Rayman nie ma zamachu przed skokiem wcale, dawny „Prince of Persia” miał go prawie sekundę.
+- **Dokończenie ruchu sprzedaje ciężar, ale nie może trzymać gracza.** Są trzy wyjścia: szybkie, cały ruch jest dokończeniem (pierwsza klatka to już koniec zamachu) albo ciężar niesie osobna rzecz, np. smuga za bronią, a sterowanie wraca od razu.
+- **Najczęstszy błąd:** wszystkie części ruszają albo stają w tej samej klatce.
+- **Miękki początek i koniec nie są do wszystkiego.** Kamień rusza wolno i staje martwo, miecz rusza szybko i hamuje.
+- **Łuk przerwany przyciąga oko.** Same czyste łuki unoszą się jak pod wodą, więc głowa po ciosie ma szarpnąć.
+- **Zgniot tylko przez kilka klatek, a kolizja stoi w miejscu.** Silniki źle znoszą skalowanie kości, więc zgniot robi się pozą: wyprostowane kończyny przy odbiciu, zebrane przy lądowaniu.
+- **Jedna karykaturalna klatka na uderzenie, i tylko jedna.** Rozmazana klatka składa oba końce ruchu, a nie ich średnią.
+- **Bogactwo robi liczba prostych ruchów.** Bąbel z sześciu warstw, drzwi z około 12 ruchami o trochę różnych czasach, ponad 30 ruchomych części przy 70 pikselach.
+- **Pozy kluczowe sprawdza się z kamery gry**, a całość trzyma jak najdłużej w stanie szkicu od pozy do pozy.
+- **Kroki da się zaplanować.** Błąd najwyżej pół kroku rozkłada się na wszystkie kroki. Około 10% błędu na odcinku jest niewidoczne, a drogi dłuższej o 10–15% nikt nie zauważa. Klipy różnej długości muszą trafiać w ważne momenty w tym samym procencie.
+- **Ruch przedmiotów w shaderze („Fortnite”).** Trafienie to `(1 − odległość / promień) · kierunek · narysowana krzywa`, ten sam kod daje odbicie po dotknięciu. Ściany składają się deska po desce: numer kolejności i oś zapisane w wierzchołkach, postęp to `clamp(numer − czas)`. Rzecz znika, malejąc do swojej osi, a nie w kropkach. Opóźnienie części zależne od odległości od osi działa tylko w pierwszych i ostatnich 20% ruchu. Pudełko widoczności trzeba powiększyć, a kolizja się nie rusza. Kolejność części lepiej ustalić ręcznie.
+
+## Ruch: wnioski z 20 prób i złożenia **[Z]**
+
+Wszystkie liczby pochodzą z prób skilli `animacja-*` i z próby całości `wiedza/proby/pary/animacja`. Trasa to prawdziwe przejazdy botów, po 50 sekund.
+
+**Czas i wielkość.**
+- Szybkość ruchu mówi, jak duża jest rzecz. Dzisiejszy dziki czerw rusza się jak 4,6 raza mniejszy, a dzwon jak 6 razy mniejszy. Swobodny upadek, kołysanie i przewracanie mają swój czas z grawitacji i nie wolno go skracać dla tempa.
+- „Miękko na obu końcach” wszędzie jest średnio dalej od prawdziwego ruchu niż zwykła prosta. Krzywą dobiera się od przyczyny: spada, hamuje, sięga, odpowiada na palec, znika.
+- Zwykłe „co klatkę zabierz ułamek różnicy” daje inną grę na telefonie 60 i 120 Hz: kamera stoi 14 m gdzie indziej. Sprężyna liczona dokładnie: 0.
+
+**Ciało, a nie jedna liczba.**
+- Kiedy cały jeździec jedzie jedną wartością, jest o 79% od prawdziwej fizyki. Łańcuch trzech sprężyn (biodra, tułów, głowa) schodzi do 17%.
+- Pozy muszą się różnić wielkością całej sylwetki. Dwie pozy, które w widoku z boku wyglądały inaczej, z kamery gry miały trzy czwarte wspólnej plamy.
+- Trzymana poza nie może stać. Bez drobnego ruchu jeździec zastygał nawet na 6 sekund lotu. Wystarczy wolna ręka ±10 cm i tułów ±3°.
+- Oddech w spoczynku rysuje się w pikselach, a nie w centymetrach: prawdziwe 1,4 cm to 1,6 piksela, czyli nic.
+
+**Przejścia.**
+- Przenikanie dwóch póz, przerwane w połowie, przestawia dłoń o 30 cm w jednej klatce. Gasnąca różnica: 5 cm.
+- Czas przejścia bierze się z drogi, jaką ma przebyć ciało: √(5,77 · droga / 100). Stałe 0,16 s szarpie głową przy wyjściu z nurkowania w skok, a stałe 0,26–0,42 s psuje odczyt pozy (84 zamiast 89%).
+- Warstwy (zapowiedź, lądowanie, kołysanie) dokłada się do celów ciała, a kości stawia na końcu, z pilnowaniem długości rąk i nóg. Mieszanie gotowych punktów po prostej skraca rękę nawet o 79%.
+
+**Uderzenia.**
+- Zatrzymanie świata zależy od tego, w co się trafiło: nic poniżej skały, 65 ms przy wieży. Bez tego czerw jest 6 m za rozbitą rzeczą, zanim ktokolwiek zobaczy trafienie.
+- Skutki lądowania muszą przyjść po kolei: ciało 80–130 ms, kamera 150–200, pierścień 170–270, pył do 800. Dziś trzy błyskają w jednej klatce.
+- Po upadku liczy się, kiedy gracz znowu steruje. Dziś po 3,5 s, w przepisie po 1,6 s, a przeszkodę widać przy jeźdźcu 0,77 s zamiast 0,13.
+
+**Tanio.**
+- Setki małych kołysań liczy karta graficzna ze wspólnego zegara: 132 bajty na klatkę zamiast 169 KB.
+- Zegar w shaderze musi się zawijać co 64 s, a każda częstotliwość być wielokrotnością 1/64 Hz. Inaczej po trzech godzinach gry ruch drży.
+- `sin` i `cos` na karcie mylą się o 0,0002. Dzielone przez małe zgięcie dają 4 mm błędu, więc przy małych kątach liczy się szereg.
+- Wstążka z trzech fal zastępuje tkaninę: 2 µs zamiast 95, a kształt jest o 8% inny. Nagranie prawdziwej tkaniny jako kilkadziesiąt kształtów z wagami mieści się w 12 KB zamiast 263.
+
+**Czego nie wiadomo.** Nikt z ludzi nie oglądał tych póz ani lądowań. Odczyt liczy model oka na czarnych plamach. Tempo i siłę zatrzymania trzeba ustawić na telefonie z graczem.

@@ -1,0 +1,12 @@
+// Jedno lądowanie to jedna oś czasu, ustawiona z prędkości zderzenia: ciało ugina się pierwsze, kamera chwilę po nim, na końcu wstaje kurz. Kolejność jest stała, a rośnie wielkość.
+const { log, max, min, exp, sin, cos, PI, sqrt } = Math, sat = (x) => max(0, min(1, x)), g = (x) => { x = sat(x); return x * x * (3 - 2 * x); };
+// odczuwana siła 0…1: równe stosunki prędkości to równe kroki wrażenia. od – poniżej nic się nie dzieje, dokad – najmocniejsze lądowanie w grze [m/s]
+export const sila = (v, od = 5, dokad = 45) => sat(log(max(v, .01) / od) / log(dokad / od));
+// plan(v) → liczby jednego lądowania; czasy w sekundach od dotknięcia, wielkości w metrach
+export function plan(v, { od, dokad } = {}) { const s = sila(v, od, dokad), w = 3.2 ** s; return { v, s, ugiecie: { ile: .045 * w * w, dol: .08 + .05 * s, koniec: .32 + .16 * s }, kamera: { ile: .16 * w * w, dol: .15 + .05 * s, koniec: .42 + .16 * s }, wstrzas: { ile: s < .35 ? 0 : .5 * (s - .25), koniec: .16 + .14 * s }, pierscien: { od: .03, r: 5 * w, trwa: .45 + .35 * s }, kurz: { od: .06, wys: 1.4 * w * w, trwa: .8 + 1.4 * s, ziaren: Math.round(40 * w * w * w) }, drganie: s < .3 ? 0 : Math.round(12 + 40 * s) }; }
+// garb ruchu: 0 w chwili dotknięcia, 1 na samym dole, potem powrót z lekkim przestrzeleniem (8%) i zero
+export const garb = (t, { dol, koniec }) => (t <= 0 || t >= koniec * 1.4 ? 0 : t < dol ? sin(PI / 2 * t / dol) : t < koniec ? 1 - 1.08 * g((t - dol) / (koniec - dol)) : -.08 * (1 - g((t - koniec) / (koniec * .4))));
+// Wszystko naraz w chwili t po dotknięciu: { ugiecie m, kamera m, wstrzas m, pierscien: {r, sila}, kurz: {wys, sila} }
+export function teraz(p, t) { const w = p.pierscien, k = p.kurz, a = sat((t - w.od) / w.trwa), b = sat((t - k.od) / k.trwa); return { ugiecie: p.ugiecie.ile * garb(t, p.ugiecie), kamera: p.kamera.ile * garb(t, p.kamera), wstrzas: t >= 0 && t < p.wstrzas.koniec ? p.wstrzas.ile * (1 - t / p.wstrzas.koniec) ** 2 : 0, pierscien: { r: w.r * (1 - (1 - a) ** 3), sila: t < w.od ? 0 : (1 - a) ** 1.5 }, kurz: { wys: k.wys * (1 - (1 - b) ** 2.5), sila: t < k.od ? 0 : min(1, (t - k.od) / .08) * (1 - b) ** 1.2 } }; }
+// Dwa lądowania blisko siebie: bierze większą wartość, nie sumę, więc kamera nie wpada pod ziemię
+export const razem = (L, t) => L.reduce((o, [t0, p]) => { const q = teraz(p, t - t0); for (const k of ['ugiecie', 'kamera', 'wstrzas']) if (Math.abs(q[k]) > Math.abs(o[k])) o[k] = q[k]; return o; }, { ugiecie: 0, kamera: 0, wstrzas: 0 });

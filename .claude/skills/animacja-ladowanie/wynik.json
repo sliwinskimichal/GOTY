@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Po czym gracz pozna, jak mocno wylądował?",
+ "miary": [
+  {
+   "n": "widz wskazuje mocniejsze z dwóch lądowań (prędkość różna o 25–100%)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "zjawiska ze szczytem w tej samej chwili",
+   "j": "",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "kamera i ciało wracają do spokoju po najmocniejszym",
+   "j": "ms",
+   "cel": "<",
+   "prog": 750
+  }
+ ],
+ "warianty": {
+  "stały efekt przy każdym lądowaniu": [
+   50,
+   4,
+   500
+  ],
+  "dzisiejszy wzór w grze": [
+   96.2,
+   3,
+   882.4
+  ],
+  "przepis: kolejność stała, wielkość z prędkości": [
+   98.59,
+   1,
+   691.7
+  ]
+ },
+ "skrot": "c7e8331d19",
+ "ok": true
+}

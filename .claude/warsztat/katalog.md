@@ -199,8 +199,8 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - upadek | 7,9 | porażka wygląda dobrze i trwa krótko
 - tkanina-na-krzywej | 7 | tani szal z łańcucha punktów
 - petla-bez-szwu | 7 | początek i koniec pętli są nie do znalezienia
-- animacja-w-shaderze | 7,10 | ruch wierzchołków liczony przez kartę
-- animacja-z-tekstury | 7,10 | nagrana symulacja odczytywana z obrazka
+- ruch-w-shaderze | 7,10 | ruch wierzchołków liczony przez kartę
+- ruch-z-tekstury | 7,10 | nagrana symulacja odczytywana z obrazka
 - rytm-zatrzymania | 9 | ruch zatrzymuje się w dwóch krokach
 - ruch-z-poslizgiem | 6 | stopy nie ślizgają się po ziemi
 - przesada-do-odleglosci | 7,9 | z daleka ruch musi być większy

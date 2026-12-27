@@ -14,3 +14,5 @@ export class Przejscie { constructor(czas = .36) { this.T = czas; this.r = {}; t
     this.pw = this.w; this.w = o; this.dt = dt; return o; } }
 // Szybciej wolno reagować na uderzenie, wolniej wracać do spokoju
 export const CZASY = { uderzenie: .12, polecenie: .26, 'zmiana jazdy': .42, powrot: .70 };
+// Czas z drogi: gładkie przejście ma szczyt przyspieszenia 5,77·droga/czas², więc duża zmiana pozy musi trwać dłużej niż mała. droga – o ile metrów przenosi się głowa albo biodra, a – ile ciało znosi (100 m/s² to mocne szarpnięcie)
+export const czasDrogi = (droga, a = 100) => Math.max(.12, Math.min(.36, Math.sqrt(5.77 * droga / a)));

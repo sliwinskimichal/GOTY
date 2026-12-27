@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy setka wstążek może ruszać się jak prawdziwa tkanina bez symulowania każdej?",
+ "miary": [
+  {
+   "n": "ruch końca obok pełnej symulacji (pięć cech, sześć wiatrów)",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "koszt jednej wstążki na klatkę",
+   "j": "µs",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "pełna symulacja szala kosztuje",
+   "j": "µs"
+  }
+ ],
+ "warianty": {
+  "sinus w górę i w dół": [
+   60.36,
+   0.4956,
+   null
+  ],
+  "łańcuch 24 punktów, jak dziś": [
+   55.34,
+   25,
+   null
+  ],
+  "przepis: opóźniony tor zaczepu i trzy fale": [
+   8.136,
+   2.055,
+   95
+  ]
+ },
+ "skrot": "d9613bc15c",
+ "ok": true
+}

@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Co odróżnia żywą postać, która stoi, od posągu i od pętli?",
+ "miary": [
+  {
+   "n": "sekundy drugiej minuty, w których widać coś nowego",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "podobieństwo do siebie sprzed 2–40 s",
+   "j": "%",
+   "cel": "<",
+   "prog": 60
+  },
+  {
+   "n": "martwy czas: nic się nie rusza",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "najdłuższa cisza",
+   "j": "s",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "biodra wychylone w bok (95%)",
+   "j": "cm",
+   "cel": "<",
+   "prog": 6
+  }
+ ],
+ "warianty": {
+  "pętla czterosekundowa": [
+   0,
+   100,
+   20,
+   0.4,
+   1.198
+  ],
+  "oddech i szum, jak dziś": [
+   0,
+   97.38,
+   28.75,
+   1.1,
+   1.067
+  ],
+  "przepis: cztery czynności, każda w swoim czasie": [
+   46.33,
+   23.88,
+   13.35,
+   1.173,
+   4.434
+  ]
+ },
+ "skrot": "07ea6d35f2",
+ "ok": true
+}

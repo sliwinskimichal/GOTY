@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Co pokazać po zderzeniu, żeby gracz zrozumiał błąd i zaraz spróbował znowu?",
+ "miary": [
+  {
+   "n": "od zderzenia do odzyskania steru",
+   "j": "s",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "przyczyna i postać razem w kadrze (gorsze 10% wypadków)",
+   "j": "s",
+   "cel": ">",
+   "prog": 0.4
+  },
+  {
+   "n": "postać w kadrze i co najmniej 80 px (gorsze 10%)",
+   "j": "% czasu",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "największy obrót kamery w jednej klatce",
+   "j": "°",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "zwolniony lot i tablica, jak dziś": [
+   3.49,
+   0.1333,
+   100,
+   1.639
+  ],
+  "natychmiastowe cięcie": [
+   0.39,
+   0,
+   0,
+   null
+  ],
+  "przepis: przyczyna, krótki lot i zasłona z piasku": [
+   1.617,
+   0.7667,
+   100,
+   1
+  ]
+ },
+ "skrot": "f856994f99",
+ "ok": true
+}

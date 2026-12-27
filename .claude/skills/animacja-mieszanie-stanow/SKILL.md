@@ -20,8 +20,9 @@ W 50 sekund przejazdu stan jeźdźca zmienia się 52 razy, nieraz w środku trwa
 2. W klatce zmiany stanu zawołaj `przejscie.zmien(CZASY.polecenie)`, a potem zawsze `krok(pozaNowegoStanu, dt)`. Starego stanu już nie licz.
 3. Przejście zapamiętuje, co było widać i jak szybko się ruszało, i gasi tę różnicę do zera dokładnie po podanym czasie.
 4. Czas bierz od powodu: uderzenie 0,12 s, polecenie gracza 0,26, zmiana jazdy 0,42, powrót do spokoju 0,7.
-5. Nowe przejście w trakcie starego to znowu samo `zmien`. Nie ma kolejki ani limitu.
-6. Punkty, które trzymają świat (dłoń na linie, stopa na łusce), przytwierdź po przejściu odwrotną kinematyką. Przejście prowadzi tylko ciało.
+5. Gdy pozy różnią się bardzo, czas bierz z drogi: `czasDrogi(ile metrów przenosi się głowa albo biodra)`. Przeskok z przysiadu do wyprostu o 0,7 m w 0,16 s wygląda jak błąd, w 0,2 s jak skok.
+6. Nowe przejście w trakcie starego to znowu samo `zmien`. Nie ma kolejki ani limitu.
+7. Punkty, które trzymają świat (dłoń na linie, stopa na łusce), przytwierdź po przejściu odwrotną kinematyką. Przejście prowadzi tylko ciało.
 
 ## Kod
 
@@ -56,4 +57,4 @@ Sprawdzone na sześciu pozach jeźdźca, które same poruszają się powoli. Gdy
 
 ## Źródło
 
-[Z] największe przyspieszenie dłoni 2198 → 1086 → 57 m/s², skok między klatkami 53 → 30 → 5,3 cm, dłoń na miejscu po 0 → 233 → 333 ms, póz na klatkę 1 → 1,2 → 1. [K] zapis inercyjny w kodzie: Daniel Holden, orangeduck/Motion-Matching (MIT). [S] pomysł i koszt: David Bollo, GDC 2018, „Gears of War 4”.
+[Z] największe przyspieszenie dłoni 2198 → 1086 → 57 m/s², skok między klatkami 53 → 30 → 5,3 cm, dłoń na miejscu po 0 → 233 → 333 ms, póz na klatkę 1 → 1,2 → 1. [Z] czas z drogi w próbie całości zamiast stałych 0,16 i 0,20 s: szczyt przyspieszenia głowy 181 → 129 m/s², dłoni 147 → 98, odczyt pozy 90 → 89%. [K] zapis inercyjny w kodzie: Daniel Holden, orangeduck/Motion-Matching (MIT). [S] pomysł i koszt: David Bollo, GDC 2018, „Gears of War 4”.

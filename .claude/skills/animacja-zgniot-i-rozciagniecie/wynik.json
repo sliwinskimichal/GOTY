@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak zgnieść ciało przy uderzeniu, żeby nie traciło objętości i żeby światło na nim się zgadzało?",
+ "miary": [
+  {
+   "n": "objętość ucieka (najgorszy z 12 przypadków)",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "normalna obok prawdziwej (95% wierzchołków)",
+   "j": "°",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "zgniot nie idzie w stronę uderzenia",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.5
+  }
+ ],
+ "warianty": {
+  "skalowanie jednej osi": [
+   30,
+   9.885,
+   6.474
+  ],
+  "x i z rosną o tyle, o ile maleje y": [
+   42.86,
+   37.11,
+   18.22
+  ],
+  "przepis: 1/√s wzdłuż kierunku uderzenia": [
+   5.551e-14,
+   0.000001208,
+   2.22e-14
+  ]
+ },
+ "skrot": "0c9b1270e1",
+ "ok": true
+}

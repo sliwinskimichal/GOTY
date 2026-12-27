@@ -1,0 +1,60 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak zrobić z nagrania pętlę, w której nie widać początku?",
+ "miary": [
+  {
+   "n": "szew wobec zwykłej klatki (najgorszy z trzech: skok, prędkość, przyspieszenie)",
+   "j": "×",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "skok położenia",
+   "j": "×"
+  },
+  {
+   "n": "skok prędkości",
+   "j": "×"
+  },
+  {
+   "n": "skok przyspieszenia",
+   "j": "×"
+  },
+  {
+   "n": "szum okresowy z wzoru: szew",
+   "j": "×"
+  },
+  {
+   "n": "ten sam szum w shaderze i w kodzie, różnica",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "nagranie ucięte": [
+   201.8,
+   7.874,
+   36.35,
+   201.8,
+   null,
+   null
+  ],
+  "tam i z powrotem": [
+   6.038,
+   0.5046,
+   2.25,
+   6.038,
+   null,
+   null
+  ],
+  "przepis: zapas klatek spoza pętli": [
+   1.322,
+   0.9718,
+   1.044,
+   1.322,
+   0.7556,
+   0.0001222
+  ]
+ },
+ "skrot": "9a309ee7b2",
+ "ok": true
+}

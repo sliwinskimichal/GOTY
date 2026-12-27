@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Skąd brać tempo chodu, żeby stopy nie jeździły po piasku?",
+ "miary": [
+  {
+   "n": "stopa jedzie po ziemi na jeden krok",
+   "j": "cm",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "najdłuższy poślizg jednej stopy",
+   "j": "cm",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "rytm kroków obok ludzkiego (najgorszy z czterech prędkości)",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "klip w stałym tempie": [
+   42.55,
+   111,
+   29.99
+  ],
+  "tempo klipu z prędkości": [
+   2.119,
+   11.9,
+   60.01
+  ],
+  "przepis: krok z prędkości, stopa przybita": [
+   0,
+   0,
+   8.798
+  ]
+ },
+ "skrot": "348df23a1e",
+ "ok": true
+}

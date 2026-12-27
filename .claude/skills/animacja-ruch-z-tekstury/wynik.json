@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak zapisać nagrany ruch tkaniny, żeby zmieścił się w pliku i dał się odczytać na karcie?",
+ "miary": [
+  {
+   "n": "waga w pliku po kompresji",
+   "j": "KB",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "błąd położenia (95. percentyl; 30 mm to piksel z 20 m)",
+   "j": "mm",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "błąd kierunku powierzchni, czyli światła na fałdach",
+   "j": "°",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "drżenie: obcy ruch wobec własnego",
+   "j": "%",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "karta i kod różnią się najwyżej o",
+   "j": "mm",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "pełny kształt na każdą klatkę": [
+   262.8,
+   0,
+   0.000001479,
+   0,
+   null
+  ],
+  "osiem bitów we wspólnym pudełku": [
+   66.72,
+   6.147,
+   1.548,
+   6.408,
+   null
+  ],
+  "przepis: kilkanaście kształtów i ich głośność": [
+   12.38,
+   26.98,
+   7.29,
+   21.53,
+   0.0007029
+  ]
+ },
+ "skrot": "4b1a4262e3",
+ "ok": true
+}

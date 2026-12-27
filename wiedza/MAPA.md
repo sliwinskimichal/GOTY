@@ -50,7 +50,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 183 linie. **3** Skala · **9** Kompozycja i prowadzenie wzroku · **19** Scenariusz barwny · **25** Architektura i świat · **33** Świecący olbrzym · **38** Skala w Shadow of the Colossus · **60** Ruch też buduje skalę · **65** Pustynia, która nie jest pusta · **73** Co naprawdę podniosło obraz: jeden projekt, pomiar przed i po · **97** Pierwszy obraz każdego odcinka · **108** Co wraca w każdej rundzie krytyki · **120** Siedem reguł, którym podlega każdy kadr · **132** Rzecz, na którą gracz patrzy cały czas · **143** Gramatyka świata · **151** Obiekty w kadrze: czego nauczyły próby · **165** Język otoczenia · **175** Skala i cel wnętrz oraz budowli
 
 **[08 Postacie i animacja](08-postacie-i-animacja.md)**: Olbrzymy, ciężar, ruch wtórny.\
-206 linii. **3** Olbrzymy · **11** Skóra potwora · **18** Ruch wtórny · **30** Ruch budowany wokół zatrzymania · **37** Ciężar olbrzyma, uzupełnienie · **48** Sylwetki policzone zamiast ocenionych · **57** Ludzie z kodu: lista wad z jedenastu rund · **71** Postać z kodu: wnioski z 25 prób · **114** Sylwetka i kierunek: od twórców · **123** Budowa z części · **132** Kontakt: ręce, liny, chwyt · **139** Ciężar, zapowiedź, nastrój · **147** Materiał ubrania · **153** Długie ciało na torze: trzy projekty w kodzie · **167** Olbrzymy, smoki i łuski: od twórców · **178** Potwór jako przeciwnik na długim dystansie · **186** Fizyka i animacja razem · **195** Czerw: wnioski z 26 prób i złożenia
+255 linii. **3** Olbrzymy · **11** Skóra potwora · **18** Ruch wtórny · **30** Ruch budowany wokół zatrzymania · **37** Ciężar olbrzyma, uzupełnienie · **48** Sylwetki policzone zamiast ocenionych · **57** Ludzie z kodu: lista wad z jedenastu rund · **71** Postać z kodu: wnioski z 25 prób · **114** Sylwetka i kierunek: od twórców · **123** Budowa z części · **132** Kontakt: ręce, liny, chwyt · **139** Ciężar, zapowiedź, nastrój · **147** Materiał ubrania · **153** Długie ciało na torze: trzy projekty w kodzie · **167** Olbrzymy, smoki i łuski: od twórców · **178** Potwór jako przeciwnik na długim dystansie · **186** Fizyka i animacja razem · **195** Czerw: wnioski z 26 prób i złożenia · **207** Ruch: od twórców gier · **223** Ruch: wnioski z 20 prób i złożenia
 
 **[09 Poziom i tempo](09-poziom-i-tempo.md)**: Rytm, trudność, uczenie bez słów.\
 121 linii. **13** Uczenie i pomoc · **19** Zagrożenia · **26** Biegacze · **32** Testy z ludźmi (Steve Bromley) z notatek z wykładu · **38** Pierwsze sekundy · **44** Co gracze chwalą i co karzą · **65** Przepływ jako drogowskaz · **69** Rytm biegacza z klocków · **85** Mieszanka ręcznej roboty i losowania · **92** Prowadzenie bez strzałek · **97** Miara zabawy w dziesięciu punktach · **113** Test na trzech obcych osobach
@@ -83,11 +83,11 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 142 linie. **9** Tabela: jedno spojrzenie · **25** Jak wybierać · **33** Jolt Physics · **43** meshoptimizer · **57** FastNoise Lite i FastNoise2 · **73** Effekseer · **85** Recast Navigation, recast-navigation-js, navcat · **93** ozz-animation · **100** Material Maker · **107** Terrain3D · **119** Voxel Tools · **130** Praca z agentem: antialgorithm, feature-dev, claude-md-management · **137** Czego nie udało się sprawdzić
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-208 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość
+221 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja
 
 ## Skille
 
-Łącznie 168 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 180 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
@@ -95,7 +95,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 - [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 39 z 39
 - [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 22 z 25
 - [Stworzenie: czerw](../.claude/skills/dyrygent/regaly/stworzenie.md): 26 z 26
-- [Animacja](../.claude/skills/dyrygent/regaly/animacja.md): 8 z 20
+- [Animacja](../.claude/skills/dyrygent/regaly/animacja.md): 20 z 20
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka: cudze zbiory
@@ -113,5 +113,5 @@ Leżą poza `.claude/skills/`, więc nic nie ładuje się samo. Zasady: [bibliot
 ## Decyzje o samej grze
 
 **[decyzje.md](../sandworm/studia/decyzje.md)**\
-170 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia · **153** Ruch i otoczenie czerwia
+197 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia · **153** Ruch i otoczenie czerwia · **171** Ruch
 <!-- auto: koniec -->

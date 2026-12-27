@@ -1,0 +1,62 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy poza dobrana w zbliżeniu jest czytelna, gdy postać ma na ekranie centymetr?",
+ "miary": [
+  {
+   "n": "stan odczytany z sylwetki, gorszy z 38 i 27 px",
+   "j": "%",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "przerysowanie w normalnym rozmiarze gry (107 px)",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "odczytany przy 107 px",
+   "j": "%"
+  },
+  {
+   "n": "przy 54 px",
+   "j": "%"
+  },
+  {
+   "n": "przy 38 px",
+   "j": "%"
+  },
+  {
+   "n": "przy 27 px",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "ta sama poza z każdej odległości": [
+   62,
+   0,
+   100,
+   98,
+   78,
+   62
+  ],
+  "zawsze mocno przerysowana": [
+   79.33,
+   90,
+   100,
+   99.33,
+   95.33,
+   79.33
+  ],
+  "przepis: przesada rośnie z odległością": [
+   79.33,
+   0,
+   100,
+   99.33,
+   95.33,
+   79.33
+  ]
+ },
+ "skrot": "cb6c1038ad",
+ "ok": true
+}
