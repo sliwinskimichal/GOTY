@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak dać ciału zamach przed dużym ruchem, skoro gracz nie może na niego czekać?",
+ "miary": [
+  {
+   "n": "lądowania i zderzenia, na które ciało było gotowe co najmniej 0,2 s wcześniej",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "przygotowanie widać przed zdarzeniem (mediana)",
+   "j": "ms"
+  },
+  {
+   "n": "od naciśnięcia do ruchu czerwia",
+   "j": "ms",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "zamach widoczny po naciśnięciu",
+   "j": "px CSS",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "przygotowanie bez zdarzenia",
+   "j": "na minutę",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "bez zapowiedzi": [
+   3.846,
+   0,
+   16.67,
+   0,
+   0
+  ],
+  "zamach przed każdym ruchem": [
+   3.846,
+   0,
+   291.7,
+   10.28,
+   0
+  ],
+  "przepis: wierzchem i z przewidywania": [
+   92.31,
+   533.3,
+   16.67,
+   7.187,
+   1.2
+  ]
+ },
+ "skrot": "19f4435b1f",
+ "ok": true
+}

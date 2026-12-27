@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak przejść z pozy do pozy, gdy gracz zmienia zdanie w połowie przejścia?",
+ "miary": [
+  {
+   "n": "największe przyspieszenie dłoni",
+   "j": "m/s²",
+   "cel": "<",
+   "prog": 60
+  },
+  {
+   "n": "największy skok dłoni między klatkami",
+   "j": "cm",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "dłoń jest w nowej pozie po",
+   "j": "ms",
+   "cel": "<",
+   "prog": 350
+  },
+  {
+   "n": "pozy liczone na klatkę",
+   "j": "",
+   "cel": "<",
+   "prog": 1.01
+  }
+ ],
+ "warianty": {
+  "przełączenie w jednej klatce": [
+   2198,
+   53.39,
+   0,
+   1
+  ],
+  "przenikanie dwóch stanów": [
+   1086,
+   29.71,
+   233.3,
+   1.236
+  ],
+  "przepis: gasnąca różnica": [
+   56.74,
+   5.322,
+   333.3,
+   1
+  ]
+ },
+ "skrot": "949da5edc5",
+ "ok": true
+}

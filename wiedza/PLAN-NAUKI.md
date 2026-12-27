@@ -16,29 +16,29 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 160, odrzucone po próbie 3, zostało 435 z 598.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 168, odrzucone po próbie 3, zostało 427 z 598.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Animacja
 
-- [ ] **wyprzedzenie**: mały ruch w przeciwną stronę przed dużym
-- [ ] **nachodzenie**: części ciała kończą ruch w różnym czasie
-- [ ] **luki-ruchu**: ruch po łuku zamiast po prostej
-- [ ] **sprezyna-tlumiona**: jedna funkcja na większość żywych ruchów
-- [ ] **krzywe-ruchu**: która krzywa do czego
-- [ ] **czas-od-masy**: im większe, tym wolniejsze
 - [ ] **pozy-kluczowe**: kilka czytelnych póz i szybkie przejścia
 - [ ] **zgniot-i-rozciagniecie**: odkształcenie, które czuć, a nie widać
-- [ ] **mieszanie-stanow**: przejścia bez szarpnięcia
 - [ ] **bezczynnosc**: postać żyje, kiedy nic nie robi
-- [ ] **ruch-wtorny**: wszystko, co luźne, reaguje z opóźnieniem
 - [ ] **ladowanie**: ugięcie, kurz i powrót w stałej kolejności
+- [ ] **upadek**: porażka wygląda dobrze i trwa krótko
+- [ ] **tkanina-na-krzywej**: tani szal z łańcucha punktów
+- [ ] **petla-bez-szwu**: początek i koniec pętli są nie do znalezienia
+- [ ] **animacja-w-shaderze**: ruch wierzchołków liczony przez kartę
+- [ ] **animacja-z-tekstury**: nagrana symulacja odczytywana z obrazka
+- [ ] **rytm-zatrzymania**: ruch zatrzymuje się w dwóch krokach
+- [ ] **ruch-z-poslizgiem**: stopy nie ślizgają się po ziemi
+- [ ] **przesada-do-odleglosci**: z daleka ruch musi być większy
 
 Do przeczytania: https://www.gamedeveloper.com/production/the-12-principles-of-animation-in-video-games; https://www.gamedeveloper.com/game-platforms/12-principles-for-game-animation; https://www.gamedeveloper.com/design/5-tips-to-make-your-game-animations-better; media.gdcvault.com …/Anguelov_Bobby_AnimationDrivenLocomotion.pdf; …/822154Lindquist_Jonathan_The%20Inner%20Workings.pdf
 
 
 ### Kolejka
 
-Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Animacja (12, 1 etap) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -50,7 +50,7 @@ Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gr
 | Obiekty, skały, architektura | 39 | 39 | 0 | 0 | 0 | 25 | 05, 04 |
 | Postać: jeździec | 25 | 22 | 3 | 0 | 0 | 17 | 08 |
 | Stworzenie: czerw | 26 | 26 | 0 | 0 | 0 | 19 | 08 |
-| Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |
+| Animacja | 20 | 8 | 0 | 0 | 12 | 0 | 08 |
 | Menu i ekrany | 20 | 0 | 0 | 0 | 20 | 0 | 14 |
 | Interfejs w czasie gry | 25 | 0 | 0 | 0 | 25 | 0 | 14 |
 | Pierwsze minuty | 10 | 0 | 0 | 0 | 10 | 0 | 09, 14 |

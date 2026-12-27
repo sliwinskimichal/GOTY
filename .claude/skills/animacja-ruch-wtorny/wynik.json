@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Jak ożywić luźne rzeczy na postaci bez symulowania każdej liny?",
+ "miary": [
+  {
+   "n": "wychylenie obok prawdziwej liny (średnio z 3 rzeczy)",
+   "j": "°",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "zgodność kierunku wychyleń",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "rzecz kołysze się jeszcze po zatrzymaniu ciała",
+   "j": "s",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "koszt jednej rzeczy na klatkę",
+   "j": "µs",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "przyklejone na sztywno": [
+   73.4,
+   0,
+   0,
+   0.02134
+  ],
+  "kołysanie z sinusa": [
+   72.58,
+   12.37,
+   6,
+   0.06982
+  ],
+  "przepis: punkt na smyczy": [
+   25.02,
+   86.79,
+   4.122,
+   0.2407
+  ]
+ },
+ "skrot": "1217e44a17",
+ "ok": true
+}

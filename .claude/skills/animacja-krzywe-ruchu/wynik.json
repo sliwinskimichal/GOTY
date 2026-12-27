@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy jedna ładna krzywa wystarczy do wszystkiego, czy trzeba ją dobierać do przyczyny ruchu?",
+ "miary": [
+  {
+   "n": "największa niezgodność z fizyką i ciałem, średnio z 5 ruchów",
+   "j": "% drogi",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "najgorszy z pięciu",
+   "j": "% drogi",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "panel po dotknięciu: połowa drogi widoczna po",
+   "j": "ms z 250",
+   "cel": "<",
+   "prog": 60
+  },
+  {
+   "n": "największa różnica między CSS a kodem",
+   "j": "% drogi",
+   "cel": "<",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "wszystko równo": [
+   26.82,
+   41.77,
+   125,
+   0
+  ],
+  "wszystko miękko na obu końcach": [
+   29.38,
+   49.62,
+   125,
+   0
+  ],
+  "przepis: krzywa z przyczyny": [
+   0.6934,
+   2.852,
+   40,
+   0.9579
+  ]
+ },
+ "skrot": "ce0521f709",
+ "ok": true
+}

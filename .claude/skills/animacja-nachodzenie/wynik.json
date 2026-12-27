@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy wystarczy poruszyć całe ciało jedną wygładzoną liczbą, czy części muszą ruszać po kolei?",
+ "miary": [
+  {
+   "n": "luźne ciało na szarpiącym grzbiecie: niezgodność z fizyką",
+   "j": "%",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "ciało trzymające liny: niezgodność z fizyką",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "głowa wyprzedza tułów przy skręcie z woli",
+   "j": "ms",
+   "cel": ">",
+   "prog": 40
+  },
+  {
+   "n": "części ciała stają w różnym czasie",
+   "j": "ms",
+   "cel": ">",
+   "prog": 150
+  },
+  {
+   "n": "największy skręt głowy wobec tułowia (skręt o 45°)",
+   "j": "°",
+   "cel": "<",
+   "prog": 30
+  }
+ ],
+ "warianty": {
+  "jedna wygładzona liczba": [
+   79.28,
+   59.96,
+   0,
+   8.333,
+   0.09191
+  ],
+  "jedna liczba, sprężyna dobrana do ciała": [
+   27.84,
+   8.983,
+   0,
+   8.333,
+   0.09191
+  ],
+  "przepis: po kolei od źródła ruchu": [
+   16.97,
+   7.795,
+   66.67,
+   166.7,
+   15.28
+  ]
+ },
+ "skrot": "7f576a1c28",
+ "ok": true
+}

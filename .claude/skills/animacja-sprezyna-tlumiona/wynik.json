@@ -1,0 +1,68 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Która funkcja daje ten sam ruch na każdym telefonie i nie szarpie na początku ani przy zmianie celu?",
+ "miary": [
+  {
+   "n": "różnica odstępu od głowy czerwia między ekranami 30–120 Hz",
+   "j": "m",
+   "cel": "<",
+   "prog": 0.05
+  },
+  {
+   "n": "skok obrazu na klatce 100 ms",
+   "j": "m",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "prędkość już w pierwszej klatce wobec największej",
+   "j": "%",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "szarpnięcie przy zmianie celu w połowie ruchu",
+   "j": "% prędkości",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "największa wartość przy klatkach po 0,5 s (cel to 1)",
+   "j": "",
+   "cel": "<",
+   "prog": 1.1
+  }
+ ],
+ "warianty": {
+  "ułamek na klatkę": [
+   14.29,
+   4.971,
+   100,
+   102.5,
+   0.9875
+  ],
+  "dociąg jak dziś w grze": [
+   0.7961,
+   1.171,
+   100,
+   102.6,
+   1
+  ],
+  "sprężyna krok po kroku": [
+   1.688,
+   6.852,
+   24.73,
+   27.4,
+   146.9
+  ],
+  "przepis": [
+   0.004198,
+   0.1918,
+   11.85,
+   13.88,
+   1
+  ]
+ },
+ "skrot": "56f34b91f0",
+ "ok": true
+}

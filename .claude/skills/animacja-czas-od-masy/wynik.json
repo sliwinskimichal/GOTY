@@ -1,0 +1,57 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile razy mniejsze wydają się rzeczy, bo poruszają się za szybko, i czy wystarczy wszystko tak samo zwolnić?",
+ "miary": [
+  {
+   "n": "ile razy mniejsza wygląda rzecz, niż jest (średnio z 8 widowisk)",
+   "j": "×",
+   "cel": "<",
+   "prog": 1.1
+  },
+  {
+   "n": "najgorszy z ośmiu",
+   "j": "×",
+   "cel": "<",
+   "prog": 1.2
+  },
+  {
+   "n": "o ile więcej kadru niż dziś zasłaniają bloki rozbitej wieży",
+   "j": "p.p.",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "blok z wieży 30 m spada",
+   "j": "s"
+  },
+  {
+   "n": "dziki czerw leci nad trasą",
+   "j": "s"
+  }
+ ],
+ "warianty": {
+  "stałe jak dziś w grze": [
+   2.725,
+   5.968,
+   0,
+   1.651,
+   2.726
+  ],
+  "wszystko 1,5× wolniej": [
+   1.261,
+   2.653,
+   3.335,
+   2.477,
+   4.089
+  ],
+  "przepis: czas z wielkości": [
+   1.002,
+   1.015,
+   0,
+   2.473,
+   5.852
+  ]
+ },
+ "skrot": "e70be4aba9",
+ "ok": true
+}

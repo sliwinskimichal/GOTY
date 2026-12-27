@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Co psuje się w połowie drogi, gdy między dwiema pozami idziemy po prostej?",
+ "miary": [
+  {
+   "n": "ręka, głowa i kamera skracają się w połowie drogi (średnio z 6 ruchów)",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "najgorszy z sześciu",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "szarpnięcie obrotu w środku drogi (1 = równo)",
+   "j": "×",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "kamera najbliżej bohatera",
+   "j": "m",
+   "cel": ">",
+   "prog": 6
+  }
+ ],
+ "warianty": {
+  "po prostej": [
+   52.83,
+   79.43,
+   3.097,
+   3.297
+  ],
+  "po prostej, z poprawioną długością": [
+   2.961e-14,
+   4.441e-14,
+   3.097,
+   8.34
+  ],
+  "przepis: kąt, promień i wysokość osobno": [
+   2.591e-14,
+   3.331e-14,
+   0.9502,
+   8.34
+  ]
+ },
+ "skrot": "40033c2749",
+ "ok": true
+}
