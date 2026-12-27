@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pole odległości nie kłamie, czyli nie przeskakuje powierzchni i nie zostawia dziur?",
+ "miary": [
+  {
+   "n": "promienie, które przeszły na wylot przez ścianę",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "miejsca, gdzie pole rośnie za szybko",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "kroki na promień",
+   "cel": "<",
+   "prog": 40
+  }
+ ],
+ "warianty": {
+  "zwykłe składanie brył": [
+   6.675,
+   70.57,
+   6.986
+  ],
+  "przepis": [
+   0,
+   1.286,
+   14.8
+  ]
+ },
+ "skrot": "9e22e0f668",
+ "ok": true
+}

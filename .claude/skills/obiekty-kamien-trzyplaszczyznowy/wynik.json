@@ -1,0 +1,49 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy tekstura z boków nie rozmazuje się, trzyma warstwy poziomo i świeci od właściwej strony?",
+ "miary": [
+  {
+   "n": "zgodność cieni z wypukłościami na ścianach",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "kontrast na stykach względem środka ściany",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "przewaga poziomych warstw na gorszej ze ścian",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.2
+  },
+  {
+   "n": "odczytów tekstury"
+  }
+ ],
+ "warianty": {
+  "rzut z góry": [
+   72.28,
+   119.5,
+   0.0383,
+   1
+  ],
+  "trzy rzuty, zwykłe wagi": [
+   48.81,
+   73.02,
+   0.4165,
+   3
+  ],
+  "przepis": [
+   92.76,
+   101.9,
+   1.307,
+   2
+  ]
+ },
+ "skrot": "a6709dbe6b",
+ "ok": true
+}

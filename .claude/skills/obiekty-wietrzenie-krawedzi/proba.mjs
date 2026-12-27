@@ -1,0 +1,14 @@
+import * as D from '../obiekty-pole-odleglosci/kod.mjs';
+import { siatka } from '../obiekty-siatka-z-pola/kod.mjs';
+import { odpryski, STARCIE } from './kod.mjs';
+import { DWIE, plytka } from '../obiekty-kamien-trzyplaszczyznowy/kod.mjs';
+import { bryly, grunt, ubierz } from '../../warsztat/sceny/bryly.mjs';
+const w = [1.5, 1, 1], gl = (r) => (x, y, z) => D.box(x, y - 1, z, 0, 0, 0, ...w, r), nowa = (x, y, z) => odpryski(gl(.01)(x, y, z), gl(.26)(x, y, z), x, y, z, { r: .26 }), LO = [-1.8, -.3, -1.4], HI = [1.8, 2.3, 1.4];
+const M = {}; const model = (n, f, h) => M[n + h] ||= ubierz(f, siatka(f, LO, HI, h), { s: .05, gy: 0 });
+// odległość punktu od najbliższej krawędzi bloku, wprost ze współrzędnych
+const KR = 'float kraw(vec3 p){ vec3 q=vec3(1.5,1.,1.)-abs(p-vec3(0,1,0)); float a=min(q.x,min(q.y,q.z)), c=max(q.x,max(q.y,q.z)); return q.x+q.y+q.z-a-c; }';
+const S = { 'sam szum': 'smoothstep(.0,.12,fbm3(p*1.4,3)+.02)', 'cały obrys': 'smoothstep(.04,.2,(e.y-.5)*2.)', 'przepis': 'starcie(p,e.y,m.N.y,1.)' };
+const kam = { z: [3.4, 3.1, 5.0], na: [0, .95, 0], pole: 34, az: 70, el: 30 };
+const mierz = async (lab, n) => { const b = await bryly(lab, { ...kam, czesci: [{ M: model(n === 'przepis' ? 'n' : 's', n === 'przepis' ? nowa : gl(.01), .05) }], mat: STARCIE + KR + `void kamien(vec3 p, vec3 pw, vec4 e, vec4 los, vec2 uv, inout Mt m){ m.alb=vec3(${S[n]},clamp(kraw(p)*2.,0.,1.),1.); }`, tryb: 'barwa', licz: true, w: 500, h: 400, ss: 1 }); let st = 0, na = 0, k = 0, ks = 0, all = 0; for (let i = 0; i < b.d.length; i += 4) { if (b.d[i + 2] < .99) continue; all++; const s = b.d[i] > .5, d = b.d[i + 1] / 2; if (s) { st++; if (d < .17) na++; } if (d < .05) { k++; if (s) ks++; } } return [100 * na / Math.max(1, st), Math.abs(100 * ks / k - 55), 100 * st / all]; };
+export default { pytanie: 'Czy starcie siedzi na wypukłych krawędziach, ale nie obrysowuje ich w całości?', miary: [{ n: 'starte miejsca leżące przy krawędzi', j: '%', cel: '>', prog: 85 }, { n: 'odchyłka od startej połowy krawędzi (55%)', j: 'pp', cel: '<', prog: 16 }, { n: 'starta część całej powierzchni', j: '%' }], warianty: Object.fromEntries(Object.keys(S).map((n) => [n, (lab) => mierz(lab, n)])),
+  async obraz(lab) { const o = []; for (const n of ['cały obrys', 'przepis']) { const f = n === 'przepis' ? nowa : gl(.01); o.push({ plik: (await bryly(lab, { ...kam, czesci: [{ M: model(n === 'przepis' ? 'n' : 's', f, .035), plask: .3 }], ziemia: grunt(() => 0, { r: 40, f }), tek: { tK: { ...plytka(256, 3) } }, mat: STARCIE + 'uniform sampler2D tK;' + DWIE + `void kamien(vec3 p, vec3 pw, vec4 e, vec4 los, vec2 uv, inout Mt m){ Kam k=dwie(tK,p/2.2,m.N); vec3 a=mix(vec3(.30,.18,.11),vec3(.52,.34,.22),k.t); m.N=pochyl(m.N,k.G,1.1); ${n === 'przepis' ? 'm.alb=zuzyty(a,p,m.N,e,1.);' : `m.alb=mix(a,a*1.7,${S[n]});`} }` })).plik, podpis: n }); } lab.arkusz(lab.dir + '/wynik.webp', o, { limit: 45000 }); } };

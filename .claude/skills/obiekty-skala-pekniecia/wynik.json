@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy spękania trzymają się ławic: gęste w cienkich, rzadkie w grubych, urwane na granicy?",
+ "miary": [
+  {
+   "n": "zgodność odstępu spękań z grubością ławicy",
+   "j": "%",
+   "cel": ">",
+   "prog": 70
+  },
+  {
+   "n": "spękania przechodzące do sąsiedniej ławicy",
+   "j": "%",
+   "cel": "<",
+   "prog": 35
+  },
+  {
+   "n": "odstęp względem grubości, środkowa ławica",
+   "j": "×"
+  },
+  {
+   "n": "zmierzonych ławic"
+  }
+ ],
+ "warianty": {
+  "zwykłe komórki": [
+   12.62,
+   88.95,
+   1.484,
+   137
+  ],
+  "przepis": [
+   94.39,
+   21.1,
+   1.562,
+   137
+  ]
+ },
+ "skrot": "95a35c3c12",
+ "ok": true
+}

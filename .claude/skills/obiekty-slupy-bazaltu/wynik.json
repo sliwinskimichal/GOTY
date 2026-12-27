@@ -1,0 +1,45 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy słupy są nierówne w rzucie, a wysokości schodzą kępami, zamiast stać jak piszczałki organów?",
+ "miary": [
+  {
+   "n": "podobieństwo wysokości sąsiadów",
+   "j": "%",
+   "cel": ">",
+   "prog": 65
+  },
+  {
+   "n": "słupy o 5–7 bokach",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "zróżnicowanie przekroju",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "trójkąty na słup",
+   "cel": "<",
+   "prog": 90
+  }
+ ],
+ "warianty": {
+  "równy plaster, losowe wysokości": [
+   0.5721,
+   100,
+   2.275e-13,
+   16
+  ],
+  "przepis": [
+   93.86,
+   96.25,
+   17.39,
+   25.88
+  ]
+ },
+ "skrot": "acfe8502ae",
+ "ok": true
+}

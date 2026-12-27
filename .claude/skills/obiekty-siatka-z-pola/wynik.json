@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy siatka nie ma dziur i trzyma ostre krawędzie, choć stoją krzywo do oczek?",
+ "miary": [
+  {
+   "n": "ścięcie ostrej krawędzi względem oczka",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "średni błąd powierzchni względem oczka",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "dziury i krawędzie z nadmiarem",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "wierzchołek w środku przecięć": [
+   51.76,
+   5.075,
+   0,
+   5620
+  ],
+  "przepis": [
+   7.281,
+   0.528,
+   0,
+   5620
+  ]
+ },
+ "skrot": "d51c518aae",
+ "ok": true
+}

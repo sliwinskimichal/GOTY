@@ -1,0 +1,10 @@
+// Osypisko pod ścianą: stożki wychodzą ze żlebów, u góry stromo, u dołu łagodnie; największe głazy staczają się najdalej.
+import { los } from '../obiekty-gruz-rozsypany/kod.mjs';
+import { noise, fbm, smax } from '../obiekty-pole-odleglosci/kod.mjs';
+// zleby: [{x, z, H}] – wylot żlebu na ścianie i wysokość, na której zaczyna się stożek; wyn: y(x,z) wysokość, glazy: rozstawione bryły
+export function osypisko({ zleby = [{ x: 0, z: 0, H: 6 }], kat = 37, wkl = .24, n = 260, smin = .22, smax: sm = 2.4, ziarno = 1, y0 = () => 0, pas = null } = {}) {
+  const tg = Math.tan(kat * Math.PI / 180), R = los(ziarno), zas = zleby.map((c) => c.H / tg * (1 + wkl)); // zasięg stożka
+  const stozek = (c, i, x, z) => { const dx = x - c.x, dz = z - c.z, a = Math.atan2(dx, dz), r = Math.hypot(dx, dz) * (1 + .10 * noise(a * 1.6 + i * 5, 2, ziarno)), t = r / zas[i]; return t >= 1.02 ? -.6 : c.H * (1 - t) * (1 - wkl * 2.2 * t * (1 - t)); };
+  const y = (x, z) => { let h = -1; zleby.forEach((c, i) => { h = smax(h, stozek(c, i, x, z), .5); }); const g = y0(x, z); return h < -.4 ? g : Math.max(g, g + h + .22 * fbm(x * .8, ziarno, z * .8, 3)); };
+  const K = [], S = Array.from({ length: n }, (_, i) => Math.min(sm, smin * Math.pow(1 - (i + .5) / n, -1 / 1.5))).sort((a, b) => b - a), lm = Math.log(sm / smin); S.forEach((s) => { for (let q = 0; q < 50; q++) { const i = Math.floor(R() * zleby.length), c = zleby[i], u = Math.log(s / smin) / lm, t = Math.min(1.16, Math.max(.05, .24 + .78 * u + (R() + R() - 1) * .42)), a = (R() + R() - 1) * 1.45, r = t * zas[i], x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r; if (pas && !pas(x, z)) continue; if (K.some((k) => Math.hypot(k.x - x, k.z - z) < (k.s + s) * .52)) continue; const e = s * .3, gx = (y(x + e, z) - y(x - e, z)) / 2 / e, gz = (y(x, z + e) - y(x, z - e)) / 2 / e, zk = .25 + .30 * R(); K.push({ x, z, s, h: s * .72, y: y(x, z) + s * .72 * (.5 - zk) * .8, ob: R() * 6.2832, px: Math.atan(gz) * .8 + (R() - .5) * .5, pz: -Math.atan(gx) * .8 + (R() - .5) * .5, ksz: Math.floor(R() * 6), los: R(), t }); return; } });
+  return { y, glazy: K, zas }; }

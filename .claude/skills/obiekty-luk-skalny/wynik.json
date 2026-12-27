@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy łuk ma lekki zwornik na mocnych, nierównych filarach, a nie wygląda jak brama z klocków?",
+ "miary": [
+  {
+   "n": "grubość zwornika względem filaru",
+   "j": "×",
+   "cel": "<",
+   "prog": 0.7
+  },
+  {
+   "n": "niesymetria otworu",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "proste odcinki szczytu",
+   "j": "%",
+   "cel": "<",
+   "prog": 45
+  }
+ ],
+ "warianty": {
+  "klocek z dziurą": [
+   0.9456,
+   1.466,
+   75.21
+  ],
+  "przepis": [
+   0.5516,
+   29.95,
+   16.83
+  ]
+ },
+ "skrot": "8f2ab1f47c",
+ "ok": true
+}

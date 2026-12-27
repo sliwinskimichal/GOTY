@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy skała ma pionowe ściany i półki o różnej grubości, zgodne z sąsiednią skałą, a nie równe fałdy?",
+ "miary": [
+  {
+   "n": "powierzchnia będąca ścianą albo półką",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "powtarzalność w pionie",
+   "j": "%",
+   "cel": "<",
+   "prog": 45
+  },
+  {
+   "n": "zgodność warstw w dwóch różnych skałach",
+   "j": "%",
+   "cel": ">",
+   "prog": 50
+  }
+ ],
+ "warianty": {
+  "pofalowany walec": [
+   18.71,
+   99.44,
+   54.17
+  ],
+  "szum rozciągnięty w poziomie": [
+   38.65,
+   37.02,
+   -40.67
+  ],
+  "przepis": [
+   82.49,
+   38.11,
+   95.73
+  ]
+ },
+ "skrot": "982e2b1461",
+ "ok": true
+}

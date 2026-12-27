@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy kilka dużych brył rządzi, drobnica trzyma się przy nich i nic nie wisi ani nie wchodzi w siebie?",
+ "miary": [
+  {
+   "n": "udział największej dziesiątej części w zakrytym polu",
+   "j": "%",
+   "cel": ">",
+   "prog": 55
+  },
+  {
+   "n": "bryły wiszące albo wbite w siebie",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "odległość drobnych od brzegu dużych względem losowej",
+   "j": "×",
+   "cel": "<",
+   "prog": 0.7
+  }
+ ],
+ "warianty": {
+  "losowo i podobne": [
+   17.47,
+   100,
+   0.9432
+  ],
+  "przepis": [
+   76.29,
+   0,
+   0.6588
+  ]
+ },
+ "skrot": "cfdea64686",
+ "ok": true
+}

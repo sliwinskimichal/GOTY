@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy starcie siedzi na wypukłych krawędziach, ale nie obrysowuje ich w całości?",
+ "miary": [
+  {
+   "n": "starte miejsca leżące przy krawędzi",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "odchyłka od startej połowy krawędzi (55%)",
+   "j": "pp",
+   "cel": "<",
+   "prog": 16
+  },
+  {
+   "n": "starta część całej powierzchni",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "sam szum": [
+   38.29,
+   1.7,
+   34.6
+  ],
+  "cały obrys": [
+   100,
+   45,
+   16.38
+  ],
+  "przepis": [
+   99.94,
+   4.13,
+   5.233
+  ]
+ },
+ "skrot": "761613ff1d",
+ "ok": true
+}

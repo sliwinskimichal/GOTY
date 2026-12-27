@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy osypisko ma kąt sypkiego kamienia, a duże głazy leżą na dole?",
+ "miary": [
+  {
+   "n": "zależność wielkości głazu od drogi w dół",
+   "j": "%",
+   "cel": ">",
+   "prog": 55
+  },
+  {
+   "n": "odchyłka kąta górnej części od 36°",
+   "j": "°",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "o ile łagodniejszy jest dół",
+   "j": "°",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "głazy wiszące nad stokiem",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "kamienie wszędzie po równo": [
+   0.4013,
+   5.282,
+   -3.001,
+   100
+  ],
+  "przepis": [
+   69.44,
+   3.315,
+   4.937,
+   0
+  ]
+ },
+ "skrot": "ec275e71ac",
+ "ok": true
+}
