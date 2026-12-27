@@ -87,14 +87,14 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 
 ## Skille
 
-Łącznie 137 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 142 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
 - [Piasek](../.claude/skills/dyrygent/regaly/piasek.md): 24 z 24
 - [Obiekty, skały, architektura](../.claude/skills/dyrygent/regaly/obiekty.md): 39 z 39
 - [Postać: jeździec](../.claude/skills/dyrygent/regaly/postac.md): 22 z 25
-- [Stworzenie: czerw](../.claude/skills/dyrygent/regaly/stworzenie.md): 3 z 26
+- [Stworzenie: czerw](../.claude/skills/dyrygent/regaly/stworzenie.md): 8 z 26
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka: cudze zbiory
@@ -112,5 +112,5 @@ Leżą poza `.claude/skills/`, więc nic nie ładuje się samo. Zasady: [bibliot
 ## Decyzje o samej grze
 
 **[decyzje.md](../sandworm/studia/decyzje.md)**\
-144 linie. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia
+152 linie. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia
 <!-- auto: koniec -->

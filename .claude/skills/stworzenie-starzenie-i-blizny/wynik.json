@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy każdy kawałek grzbietu jest inny i czy widać to z kamery gry?",
+ "miary": [
+  {
+   "n": "różnica między dwoma najbardziej podobnymi segmentami z ośmiu",
+   "j": "L·100",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "część pancerza, na której z kamery gry widać historię",
+   "j": "%",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "pamięć mapy",
+   "j": "MB"
+  }
+ ],
+ "warianty": {
+  "pancerz jak nowy": [
+   6.769,
+   0,
+   0
+  ],
+  "losowe rysy wszędzie": [
+   7.894,
+   9.93,
+   1
+  ],
+  "przepis": [
+   9.517,
+   5.077,
+   1
+  ]
+ },
+ "skrot": "de93a46dab",
+ "ok": true
+}

@@ -1,0 +1,69 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy głowa wygląda jak część tego samego zwierzęcia i czy otwiera się jak paszcza?",
+ "miary": [
+  {
+   "n": "bogactwo skorupy głowy wobec tułowia (1 – takie samo)",
+   "j": "×",
+   "cel": ">",
+   "prog": 0.7
+  },
+  {
+   "n": "zęby jaśniejsze od wnętrza, najgorsze światło",
+   "j": "L·100",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "wnętrze widoczne przez szpary zamkniętej paszczy",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "długość szczęki w połowie ruchu",
+   "j": "%",
+   "cel": ">",
+   "prog": 99
+  },
+  {
+   "n": "najmniejsza głowa, przy której widać: zamknięta, w połowie, otwarta",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 22
+  },
+  {
+   "n": "tysięcy trójkątów głowy",
+   "cel": "<",
+   "prog": 45
+  }
+ ],
+ "warianty": {
+  "płaty jak dziś w grze": [
+   0.2632,
+   17.78,
+   4.025,
+   100,
+   5.585,
+   61.88
+  ],
+  "mieszanie póz po prostej": [
+   1.254,
+   13.95,
+   0.08581,
+   88.33,
+   8.853,
+   31.8
+  ],
+  "przepis": [
+   1.254,
+   13.95,
+   0.08581,
+   100,
+   8.686,
+   31.8
+  ]
+ },
+ "skrot": "9a2ac6626e",
+ "ok": true
+}

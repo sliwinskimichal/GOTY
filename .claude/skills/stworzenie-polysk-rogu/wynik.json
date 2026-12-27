@@ -1,0 +1,68 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pancerz lśni jak róg, a nie wygląda jak kamień albo gont?",
+ "miary": [
+  {
+   "n": "zmiana jasności łusek przy obrocie ciała o 8°, pod słońce",
+   "j": "%",
+   "cel": ">",
+   "prog": 30
+  },
+  {
+   "n": "słoje widoczne w samej barwie",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "pancerz ciemniejszy od piasku, średnio z 3 świateł",
+   "j": "L·100",
+   "cel": ">",
+   "prog": 18
+  },
+  {
+   "n": "łuski zalane bielą, najgorsze światło",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "punkty, które mrugają przy ruchu o ułamek piksela",
+   "j": "%",
+   "cel": "<",
+   "prog": 1.5
+  }
+ ],
+ "warianty": {
+  "jak kamień (dotąd)": [
+   13.35,
+   17.08,
+   14.62,
+   0,
+   0.1347
+  ],
+  "ta sama barwa, równy połysk": [
+   44.34,
+   17.08,
+   13.31,
+   0.005926,
+   0.1879
+  ],
+  "róg bez wypukłości": [
+   40.7,
+   8.148,
+   16.79,
+   7.259,
+   0.8332
+  ],
+  "przepis": [
+   39.7,
+   8.148,
+   19.58,
+   2.516,
+   0.6347
+  ]
+ },
+ "skrot": "2fde79e111",
+ "ok": true
+}

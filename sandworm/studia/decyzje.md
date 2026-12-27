@@ -141,3 +141,11 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 - Nagranie trzeba upiec na prawdziwym kształcie terenu pod posągiem, bo inaczej kawałki wiszą albo toną.
 - Kurz i wstrząs kamery w chwilach uderzeń z nagrania, a nie z zegara.
 - Dwa ujęcia: „obalenie” i „rozsypanie”.
+
+## Głowa czerwia
+
+- Głowa dostaje kaptur z hakiem i rogiem oraz cztery mniejsze szczęki (`stworzenie-paszcza`). Pięć równych płatów z gry odpada: wyglądają jak rozchylony kwiat, a skorupa ma cztery razy mniej szczegółu niż tułów.
+- Do sprawdzenia przy przebudowie: `PETAL` w `sh_worm.js` liczy `pow(1.-ed, …)` dla `ed` większego od 1 przy brzegu płata (próbki normalnej idą o 0,03 poza krawędź). Potęga z ujemnej podstawy jest w GLSL nieokreślona i na części telefonów może dać czarne brzegi.
+- Pancerz dostaje barwę ciemnego rogu, a nie brązu (`stworzenie-polysk-rogu`). Jasny brąz z ciemnymi rowkami wygląda z bliska jak drewniany gont, a do tego ginie na tle piasku. Rysunek przyrostów zostaje tylko w odblasku.
+- Pod słońce cienkie brzegi łusek świecą bursztynowo (`stworzenie-przeswit-krawedzi`). To najtańszy sposób na najładniejszy kadr: jedno wyrażenie w shaderze.
+- Czerw ma historię (`stworzenie-starzenie-i-blizny`): dziury po hakach dawnych jeźdźców na karku, rysy po skałach na bokach i jedno cięcie po walce tuż przed kamerą. Segmenty linieją w różnym czasie, więc mają różny odcień.

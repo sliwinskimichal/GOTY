@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy w gardle widać kolejne plany i czy mięso wygląda na mokre w każdym świetle?",
+ "miary": [
+  {
+   "n": "odblask wobec zwykłej jasności mięsa, najgorsze z 4 świateł",
+   "j": "×",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "zęby gardła odcinają się od tego, co obok, najgorsze światło",
+   "j": "L·100",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "nasycenie barwy w gardle",
+   "j": "C·100",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "powierzchnia zalana bielą",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "jak dziś w grze": [
+   1.418,
+   8.862,
+   2.803,
+   0
+  ],
+  "jedna barwa z przygaszeniem": [
+   1.287,
+   6.318,
+   1.612,
+   0
+  ],
+  "przepis": [
+   2.631,
+   10.03,
+   3.378,
+   0.7579
+  ]
+ },
+ "skrot": "00d512d6cf",
+ "ok": true
+}
