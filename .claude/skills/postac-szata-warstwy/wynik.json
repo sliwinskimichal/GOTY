@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy szata i peleryna układają się na zgiętych nogach i ramionach, zamiast przechodzić przez ciało i ziemię?",
+ "miary": [
+  {
+   "n": "część materiału schowana w ciele albo w ziemi, najgorsza z czterech póz",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "największe rozciągnięcie",
+   "j": "%"
+  },
+  {
+   "n": "czas liczenia jednej klatki (serwer)",
+   "j": "µs"
+  },
+  {
+   "n": "różnica między shaderem a procesorem",
+   "j": "mm"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   10.44,
+   0,
+   0,
+   0
+  ],
+  "klatka bez zderzeń": [
+   10.88,
+   3.434,
+   423.9,
+   0
+  ],
+  "przepis": [
+   2.781,
+   40.27,
+   471.4,
+   0.0004483
+  ]
+ },
+ "skrot": "5f8a3ac4b4",
+ "ok": true
+}

@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy tani szal liczony w telefonie rusza się tak samo jak drogi, liczony bardzo gęsto, i nie rozciąga się jak guma?",
+ "miary": [
+  {
+   "n": "różnica ruchu od gęsto liczonego wzorca (wyciągnięcie, falowanie, kierunek, częstość)",
+   "j": "%",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "największe rozciągnięcie",
+   "j": "%"
+  },
+  {
+   "n": "czas liczenia jednej klatki (serwer)",
+   "j": "µs"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   52.69,
+   0,
+   0
+  ],
+  "łańcuch z dotychczasowej gry": [
+   42.6,
+   25.89,
+   0
+  ],
+  "przepis": [
+   7.279,
+   4.788,
+   271.5
+  ]
+ },
+ "skrot": "1658dd668b",
+ "ok": true
+}

@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy jeździec wygląda, jakby naprawdę trzymał ciągnące go liny, czyli czy siły przechodzą przez jego stopy w każdej sytuacji?",
+ "miary": [
+  {
+   "n": "o ile środek nacisku mija środek stóp, najgorsza z siedmiu sytuacji (powyżej 13 cm człowiek upada)",
+   "j": "cm",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "najmniejszy kąt w kolanie",
+   "j": "°"
+  },
+  {
+   "n": "największy kąt w kolanie",
+   "j": "°"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   44.72,
+   0,
+   0
+  ],
+  "przechył wprost od siły": [
+   24.47,
+   0,
+   0
+  ],
+  "przepis": [
+   0.008906,
+   64.28,
+   135.3
+  ]
+ },
+ "skrot": "10d5dd89fd",
+ "ok": true
+}

@@ -1,0 +1,32 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy nadgarstek jeźdźca zostaje w naturalnej pozycji, a to, co trzyma, naprawdę leży w otworze pięści?",
+ "miary": [
+  {
+   "n": "największy błąd chwytu: zgięcie nadgarstka albo odchylenie trzymanej rzeczy od otworu pięści",
+   "j": "°",
+   "cel": "<",
+   "prog": 30
+  },
+  {
+   "n": "średni luz między palcami a trzymaną rzeczą",
+   "j": "mm"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   73.28,
+   6.546
+  ],
+  "dłoń obrócona do liny": [
+   72.68,
+   6.546
+  ],
+  "przepis": [
+   28.11,
+   1.326
+  ]
+ },
+ "skrot": "136dfce62d",
+ "ok": true
+}

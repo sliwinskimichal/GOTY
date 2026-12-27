@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy uderzenie pod nogami jeźdźca gaśnie w kolanach i tułowiu, zanim dojdzie do głowy?",
+ "miary": [
+  {
+   "n": "jaka część uderzenia dociera do głowy",
+   "j": "%",
+   "cel": "<",
+   "prog": 45
+  },
+  {
+   "n": "tułów dogina się po biodrach",
+   "j": "ms"
+  },
+  {
+   "n": "najgłębsze ugięcie",
+   "j": "cm"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   100,
+   0,
+   0
+  ],
+  "jedna sprężyna na całe ciało": [
+   78.74,
+   0,
+   7.345
+  ],
+  "przepis": [
+   42.17,
+   233.3,
+   32.05
+  ]
+ },
+ "skrot": "ef2185addf",
+ "ok": true
+}

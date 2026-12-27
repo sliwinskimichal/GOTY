@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy postać w ubraniu wytrzyma siad, zamach i kucnięcie bez szczelin między częściami i bez rozdartych rękawów?",
+ "miary": [
+  {
+   "n": "rozdarcie: szczelina między częściami albo przyrost krawędzi, najgorsza z trzech póz",
+   "j": "cm",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "to samo na luźnej szacie i pelerynie (krawędzie)",
+   "j": "cm"
+  },
+  {
+   "n": "różnica między shaderem a procesorem",
+   "j": "mm"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   15.03,
+   0.00000819,
+   0
+  ],
+  "dwie najbliższe kości": [
+   49.77,
+   57.74,
+   0
+  ],
+  "przepis": [
+   3.377,
+   13.12,
+   0.0001414
+  ]
+ },
+ "skrot": "5ed4ac611a",
+ "ok": true
+}

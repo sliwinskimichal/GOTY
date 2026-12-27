@@ -1,0 +1,32 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy łokieć porusza się płynnie, kiedy ręka raz po raz dochodzi do pełnego wyprostu, a dłoń nie puszcza uchwytu?",
+ "miary": [
+  {
+   "n": "największe przyspieszenie łokcia",
+   "j": "g",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "o ile dłoń oddala się od uchwytu",
+   "j": "cm"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   18.84,
+   22.79
+  ],
+  "ucięcie na 98% długości": [
+   7.69,
+   23.88
+  ],
+  "przepis": [
+   0.9984,
+   2.448
+  ]
+ },
+ "skrot": "df22bbb98b",
+ "ok": true
+}

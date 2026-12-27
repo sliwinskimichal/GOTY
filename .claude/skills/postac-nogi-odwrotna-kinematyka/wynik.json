@@ -1,0 +1,32 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy stopy jeźdźca stoją na łuskach falującego grzbietu bez ślizgania i bez wiszenia w powietrzu?",
+ "miary": [
+  {
+   "n": "poślizg w 0,1 s albo odstęp podeszwy od łuski (95% czasu)",
+   "j": "cm",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "kroki w 15 s",
+   "j": ""
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   17.46,
+   0
+  ],
+  "tylko wysokość stopy": [
+   7.81,
+   0
+  ],
+  "przepis": [
+   0.1436,
+   14
+  ]
+ },
+ "skrot": "9582b483a3",
+ "ok": true
+}

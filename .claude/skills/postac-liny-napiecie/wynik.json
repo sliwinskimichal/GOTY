@@ -1,0 +1,39 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy lina między dłonią a hakiem zachowuje swoją długość, kiedy jeździec się zbliża, oddala i skręca?",
+ "miary": [
+  {
+   "n": "największy błąd długości w 20 ustawieniach",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "błąd długości w czasie jazdy z wiatrem i drganiem",
+   "j": "%"
+  },
+  {
+   "n": "drganie po szarpnięciach",
+   "j": "s na 10 s"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   37.5,
+   0,
+   0
+  ],
+  "parabola na mały zwis": [
+   10.81,
+   0,
+   0
+  ],
+  "przepis": [
+   0.06766,
+   0.03259,
+   3.7
+  ]
+ },
+ "skrot": "ad6cca1f36",
+ "ok": true
+}

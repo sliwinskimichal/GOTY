@@ -1,0 +1,17 @@
+// Ciało reaguje na ruch zwierzęcia: nogi są zawieszeniem, tułów kontruje, głowa zostaje spokojna. Trzy sprężyny o różnym tempie zamiast jednej.
+import { kosci, obrot, zloz2, razy } from '../postac-szkielet-kosci/kod.mjs';
+import { dwieKosci } from '../postac-rece-odwrotna-kinematyka/kod.mjs';
+const { exp, max, min, PI, hypot, sqrt } = Math, TAU = PI * 2, dod = (a, b, t = 1) => [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], je = (v) => { const l = hypot(...v) || 1; return v.map((q) => q / l); };
+// sprężyna z tłumieniem liczona wprost ze wzoru, więc nie wybucha przy długiej klatce: x, v → po czasie dt; f – Hz, z – tłumienie (<1)
+export function sprezyna(s, cel, sila, f, z, dt) { const w = f * TAU, x0 = s.x - cel - sila / (w * w), wd = w * sqrt(1 - z * z), e = exp(-z * w * dt), c = Math.cos(wd * dt), n = Math.sin(wd * dt), a = x0, b = (s.v + z * w * x0) / wd; s.x = cel + sila / (w * w) + e * (a * c + b * n); s.v = e * (-(z * w) * (a * c + b * n) + wd * (b * c - a * n)); return s; }
+export class Cialo { constructor() { const n = () => ({ x: 0, v: 0 }); Object.assign(this, { y: n(), x: n(), z: n(), p: n(), r: n(), gp: 0, gr: 0 }); }
+  // a – przyspieszenie grzbietu (bok, góra, przód) w m/s²; gotowosc 0…1: jeździec wie, że zaraz będzie uderzenie, więc wcześniej siada niżej i sztywnieje
+  krok(a, dt, { gotowosc = 0 } = {}) { const g = gotowosc, n = max(1, Math.ceil(dt / .008)), h = dt / n; for (let i = 0; i < n; i++) { // nogi amortyzują jak mięśnie: siła rośnie tylko do granicy (tu 14 m/s²), potem kolana ustępują, a dopiero przy głębokim przysiadzie twardnieją
+      const y = this.y, w = 1.25 * TAU, gl = max(0, -.28 - y.x) * 90, f = max(-9, min(14, -w * w * (y.x + .05 * g) - 2 * .75 * w * y.v)) + gl - min(0, y.v) * min(5, gl * .9); y.v += (f - a[1]) * h; y.x += y.v * h; sprezyna(this.z, 0, -a[2] * .55, 1.1, .62, h); sprezyna(this.x, 0, -a[0] * .55, 1.1, .62, h);
+      sprezyna(this.p, 0, (a[2] * -.55 + max(0, -this.y.x) * 11), 1.25, .55, h); sprezyna(this.r, 0, a[0] * .42, 1.35, .45, h); const k = 1 - exp(-h / .11); this.gp += (this.p.x - this.gp) * k; this.gr += (this.r.x - this.gr) * k; }
+    this.y.x = max(-.36, min(.10, this.y.x)); for (const q of [this.x, this.z]) q.x = max(-.18, min(.18, q.x));
+    return { d: [this.x.x, this.y.x, this.z.x], pochyl: this.p.x, przechyl: this.r.x, glowa: [-.78 * this.gp, -.70 * this.gr] }; } }
+// Nakłada reakcję na pozę bazową z dosiadu: biodra się przesuwają, dłonie i stopy zostają na swoich miejscach
+export function ozyw(J, w, c) { const S = J.S, D = (a, b) => hypot(...sub(a, b)), lU = D(S.barkL, S.lokiecL), lF = D(S.lokiecL, S.nadgL), lT = D(S.biodroL, S.kolanoL), lS = D(S.kolanoL, S.kostkaL), dR = zloz2(obrot(0, 0, c.przechyl), obrot(c.pochyl, 0, 0)), N = { ...w.N, biodra: { o: dod(w.N.biodra.o, c.d), R: zloz2(obrot(c.pochyl * .35, 0, c.przechyl * .4), w.N.biodra.R) }, piers: { R: zloz2(dR, w.N.piers.R) }, glowa: { R: zloz2(zloz2(dR, obrot(c.glowa[0], 0, c.glowa[1])), w.N.glowa.R) }, reka: {}, noga: {} }, K0 = kosci(J, N);
+  for (const [k, i, h, s] of [['L', 3, 7, -1], ['P', 5, 9, 1]]) { const [e, n] = w.N.reka[k], b = K0[i].o, v = sub(n, b), l = hypot(...v), cel = l > (lU + lF) * .99 ? dod(b, v, (lU + lF) * .99 / l) : n; N.reka[k] = [dwieKosci(b, cel, lU, lF, sub(e, b)), cel]; const bi = K0[h].o, [kn, an] = w.N.noga[k]; N.noga[k] = [dwieKosci(bi, an, lT, lS, je(sub(kn, dod(bi, sub(an, bi), .5)))), an]; void s; } return kosci(J, N); }
+export { razy };

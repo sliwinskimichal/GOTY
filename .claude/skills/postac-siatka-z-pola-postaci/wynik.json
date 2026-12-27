@@ -1,0 +1,41 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy postać zrobiona wyłącznie kodem może mieć tyle fałd i warstw, ile rzeźbiona szata prawdziwego posągu, i zmieścić się w wadze jednego zdjęcia?",
+ "miary": [
+  {
+   "n": "różnica bogactwa powierzchni wobec szaty Ateny ze skanu",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "trójkąty",
+   "j": ""
+  },
+  {
+   "n": "waga siatki i mapy",
+   "j": "KB",
+   "cel": "<",
+   "prog": 200
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   86.27,
+   25790,
+   0
+  ],
+  "warstwy bez fałd": [
+   50.6,
+   217900,
+   0
+  ],
+  "przepis": [
+   21.42,
+   8984,
+   173.1
+  ]
+ },
+ "skrot": "e606e47ed3",
+ "ok": true
+}
