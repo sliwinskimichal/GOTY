@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy z kilkunastu modułów da się złożyć różne budowle bez szpar, tanio i w paru wywołaniach?",
+ "miary": [
+  {
+   "n": "geometria na trzy budowle",
+   "j": "KB",
+   "cel": "<",
+   "prog": 260
+  },
+  {
+   "n": "wywołania rysowania",
+   "cel": "<",
+   "prog": 14
+  },
+  {
+   "n": "szpary między modułami",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "trójkątów w scenie"
+  }
+ ],
+ "warianty": {
+  "każda budowla osobną siatką": [
+   1179,
+   3,
+   0,
+   36040
+  ],
+  "przepis": [
+   144.3,
+   10,
+   0,
+   36040
+  ]
+ },
+ "wybrany": "przepis",
+ "skrot": "bc47109384",
+ "ok": true
+}

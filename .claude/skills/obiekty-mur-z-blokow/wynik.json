@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy mur wygląda na ułożony z ciężkich bloków, a nie na kratkę?",
+ "miary": [
+  {
+   "n": "fugi trafiające na fugę niżej",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "uskoki korony",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "brakujące bloki, które leżą obok",
+   "j": "%"
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "równa kratka": [
+   100,
+   19,
+   0,
+   840
+  ],
+  "przepis": [
+   0,
+   50,
+   51.11,
+   3300
+  ]
+ },
+ "skrot": "e254b1a5cb",
+ "ok": true
+}

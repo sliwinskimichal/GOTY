@@ -1,0 +1,34 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy kopuła i minaret mają własny znak, gdy na horyzoncie zostaje z nich trzydzieści pikseli?",
+ "miary": [
+  {
+   "n": "zmiany szerokości obrysu przy 30 pikselach",
+   "cel": ">",
+   "prog": 6
+  },
+  {
+   "n": "smukłość minaretu",
+   "j": "×",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "walec, półkula i stożek": [
+   1,
+   7.535,
+   1072
+  ],
+  "przepis": [
+   7,
+   6.25,
+   12310
+  ]
+ },
+ "skrot": "3e0951e594",
+ "ok": true
+}

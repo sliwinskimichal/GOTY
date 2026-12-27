@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy posąg wygląda na budowlę wysokości sześćdziesięciu metrów, a nie na figurkę?",
+ "miary": [
+  {
+   "n": "drobny szczegół, który zdradza skalę",
+   "j": "pp",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "załamania obrysu przy 40 pikselach",
+   "cel": ">",
+   "prog": 6
+  },
+  {
+   "n": "najsłabsza z czterech skal szczegółu",
+   "j": "pp"
+  }
+ ],
+ "warianty": {
+  "gładki manekin": [
+   7.219,
+   6,
+   2.023
+  ],
+  "skan bez podziałki": [
+   16.11,
+   7,
+   5.51
+  ],
+  "przepis": [
+   15.52,
+   8,
+   5.775
+  ]
+ },
+ "skrot": "e5c3d609ce",
+ "ok": true
+}

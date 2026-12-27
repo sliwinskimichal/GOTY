@@ -1,0 +1,35 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy wejście wciąga wzrok: jasne kolumny, półcień za nimi i ciemność w środku?",
+ "miary": [
+  {
+   "n": "jasność lica względem wejścia",
+   "j": "×",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "jasność kolumn względem ściany za nimi",
+   "j": "×",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "pudełko z naklejonymi kolumnami": [
+   13.97,
+   19.83,
+   1156
+  ],
+  "przepis": [
+   324.4,
+   4.257,
+   48620
+  ]
+ },
+ "skrot": "d1f83fce3a",
+ "ok": true
+}

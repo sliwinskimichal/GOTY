@@ -6,11 +6,21 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 05, 04.
 |---|---|---|---|
 | [obiekty-skala-warstwy](../../obiekty-skala-warstwy/SKILL.md) | skała osadowa z warstwami, które ścierają się nierówno | Treść | powierzchnia będąca ścianą albo półką (%): 18,7 → 82,5 |
 | [obiekty-skala-pekniecia](../../obiekty-skala-pekniecia/SKILL.md) | siatka pęknięć zgodna z ułożeniem bryły | Treść | zgodność odstępu spękań z grubością ławicy (%): 12,6 → 94,4 |
+| [obiekty-wietrzenie-krawedzi](../../obiekty-wietrzenie-krawedzi/SKILL.md) | jasne starte krawędzie i ciemne zagłębienia | Treść, Uroda | starte miejsca leżące przy krawędzi (%): 38,3 → 99,9 |
 | [obiekty-kamien-trzyplaszczyznowy](../../obiekty-kamien-trzyplaszczyznowy/SKILL.md) | tekstura bez rozciągnięć na dowolnej bryle | Wycinek, Treść | zgodność cieni z wypukłościami na ścianach (%): 72,3 → 92,8 |
 | [obiekty-pole-odleglosci](../../obiekty-pole-odleglosci/SKILL.md) | rzeźbienie brył z kodu przez składanie prostych kształtów | Wycinek, Treść | promienie, które przeszły na wylot przez ścianę (%): 6,7 → 0 |
 | [obiekty-siatka-z-pola](../../obiekty-siatka-z-pola/SKILL.md) | siatka bez dziur z pola odległości | Wycinek, Treść | ścięcie ostrej krawędzi względem oczka (%): 51,8 → 7,3 |
+| [obiekty-luk-skalny](../../obiekty-luk-skalny/SKILL.md) | brama z kamienia, przez którą widać następny cel | Treść | grubość zwornika względem filaru (×): 0,95 → 0,55 |
 | [obiekty-slupy-bazaltu](../../obiekty-slupy-bazaltu/SKILL.md) | sześciokątne kolumny o różnej wysokości | Treść | podobieństwo wysokości sąsiadów (%): 0,57 → 93,9 |
 | [obiekty-osypisko](../../obiekty-osypisko/SKILL.md) | stożek gruzu pod każdą ścianą | Treść | zależność wielkości głazu od drogi w dół (%): 0,4 → 69,4 |
 | [obiekty-gruz-rozsypany](../../obiekty-gruz-rozsypany/SKILL.md) | odłamki w trzech wielkościach, gęsto przy źródle | Treść, Uroda | udział największej dziesiątej części w zakrytym polu (%): 17,5 → 76,3 |
+| [obiekty-posag-kolos](../../obiekty-posag-kolos/SKILL.md) | olbrzym czytelny z sylwetki | Treść | drobny szczegół, który zdradza skalę (pp): 7,2 → 15,5 |
+| [obiekty-wielka-glowa](../../obiekty-wielka-glowa/SKILL.md) | twarz w piasku, która działa z profilu i w świetle | Treść | kontrast rysów w najgorszym z sześciu świateł (%): 6,2 → 12,2 |
+| [obiekty-kolumna-zlamana](../../obiekty-kolumna-zlamana/SKILL.md) | kolumna z bębnów, przełom i kawałki obok | Treść | kamień, który został w kadrze (%): 49,2 → 93,8 |
+| [obiekty-mur-z-blokow](../../obiekty-mur-z-blokow/SKILL.md) | mur z osobnych bloków, a nie z tekstury | Treść | fugi trafiające na fugę niżej (%): 100 → 0 |
+| [obiekty-swiatynia](../../obiekty-swiatynia/SKILL.md) | rytm kolumn, próg, ciemne wejście | Treść | jasność lica względem wejścia (×): 14 → 324 |
+| [obiekty-kopula-i-minaret](../../obiekty-kopula-i-minaret/SKILL.md) | pionowe znaki na horyzoncie | Treść | zmiany szerokości obrysu przy 30 pikselach: 1 → 7 |
+| [obiekty-sylwetka-najpierw](../../obiekty-sylwetka-najpierw/SKILL.md) | obiekt musi działać jako czarna plama | Wycinek, Układ | różnica najbardziej podobnej pary obrysów (%): 2,2 → 43,3 |
+| [obiekty-zestaw-klockow](../../obiekty-zestaw-klockow/SKILL.md) | kilka modułów składanych w wiele budowli | Wycinek, Treść | geometria na trzy budowle (KB): 1179 → 144 |
 
-Jeszcze bez skilla (30): wietrzenie-krawedzi, luk-skalny, posag-kolos, wielka-glowa, wielka-dlon, kolumna-zlamana, mur-z-blokow, swiatynia, kopula-i-minaret, wrak, szkielet-olbrzyma, plaskorzezba, glazura-turkusowa, zloto-starte, zuzycie-od-przyczyny, zakopanie-w-piasku, skan-do-gry, uproszczenie-siatki, mapa-cienia-i-normalnych, pakowanie-siatek, poziomy-szczegolu, powielanie-bez-kopii, rozpad-na-kawalki, proporcje-budowli, proporce-i-tkaniny, krzewy-i-suche-galezie, latarnie-i-ogien, styl-jednej-kultury, sylwetka-najpierw, zestaw-klockow.
+Jeszcze bez skilla (20): wielka-dlon, wrak, szkielet-olbrzyma, plaskorzezba, glazura-turkusowa, zloto-starte, zuzycie-od-przyczyny, zakopanie-w-piasku, skan-do-gry, uproszczenie-siatki, mapa-cienia-i-normalnych, pakowanie-siatek, poziomy-szczegolu, powielanie-bez-kopii, rozpad-na-kawalki, proporcje-budowli, proporce-i-tkaniny, krzewy-i-suche-galezie, latarnie-i-ogien, styl-jednej-kultury.

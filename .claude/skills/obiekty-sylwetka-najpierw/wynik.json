@@ -1,0 +1,34 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy każdy obiekt da się poznać po samej czarnej plamie i nie pomylić z sąsiadem?",
+ "miary": [
+  {
+   "n": "różnica najbardziej podobnej pary obrysów",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "bogactwo obrysu (pudło = 1)",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.3
+  }
+ ],
+ "warianty": {
+  "same bryły (pudła)": [
+   2.174,
+   1
+  ],
+  "gotowe modele bokiem": [
+   33.44,
+   1.165
+  ],
+  "przepis": [
+   43.29,
+   1.392
+  ]
+ },
+ "skrot": "5d6d655774",
+ "ok": true
+}

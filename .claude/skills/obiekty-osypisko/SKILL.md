@@ -59,4 +59,4 @@ Głazy nie są podparte fizycznie, tylko zakopane. Z bardzo bliska dołóż drob
 
 ## Źródło
 
-Pomiar własny: zależność wielkości od drogi 0,4% → 70,9% [Z]. Kąt i sortowanie głazów: znana obserwacja z geologii stoków [S].
+Pomiar własny: zależność wielkości od drogi 0,4% → 69,4% [Z]. Kąt i sortowanie głazów: znana obserwacja z geologii stoków [S].

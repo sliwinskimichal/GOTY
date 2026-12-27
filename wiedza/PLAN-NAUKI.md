@@ -16,29 +16,29 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 80, odrzucone po próbie 0, zostało 515 z 595.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 90, odrzucone po próbie 0, zostało 505 z 595.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Obiekty, skały, architektura
 
-- [ ] **wietrzenie-krawedzi**: jasne starte krawędzie i ciemne zagłębienia (w próbie)
-- [ ] **luk-skalny**: brama z kamienia, przez którą widać następny cel (w próbie)
-- [ ] **posag-kolos**: olbrzym czytelny z sylwetki
-- [ ] **wielka-glowa**: twarz w piasku, która działa z profilu i w świetle
 - [ ] **wielka-dlon**: dłoń jako brama i punkt widokowy
-- [ ] **kolumna-zlamana**: kolumna z bębnów, przełom i kawałki obok
-- [ ] **mur-z-blokow**: mur z osobnych bloków, a nie z tekstury
-- [ ] **swiatynia**: rytm kolumn, próg, ciemne wejście
-- [ ] **kopula-i-minaret**: pionowe znaki na horyzoncie
 - [ ] **wrak**: szkielet statku lub maszyny z czytelną historią
 - [ ] **szkielet-olbrzyma**: żebra jako tunel, czaszka jako brama
 - [ ] **plaskorzezba**: relief z głębią w cieniu
+- [ ] **glazura-turkusowa**: jeden chłodny kolor na ciepłej pustyni
+- [ ] **zloto-starte**: złoto tylko tam, gdzie nie sięgały ręce
+- [ ] **zuzycie-od-przyczyny**: brud i ubytki mają powód
+- [ ] **zakopanie-w-piasku**: obiekt wyrasta z ziemi, a nie na niej stoi
+- [ ] **skan-do-gry**: z darmowego skanu do lekkiej siatki
+- [ ] **uproszczenie-siatki**: mniej trójkątów przy tej samej sylwetce
+- [ ] **mapa-cienia-i-normalnych**: szczegół ze skanu wypalony do tekstury
+- [ ] **pakowanie-siatek**: modele w jednym pliku HTML
 
 Do przeczytania: github img2threejs/img2threejs (geometria, materiały); xr843/insect-world (budowniczowie); 80.lv building-a-desert-scene-with-modular-kit; 80.lv journey-to-houdini-mastery; 80.lv shadow-of-the-colossus-style-world; tiny-jain/build-for-curiosity
 
 
 ### Kolejka
 
-Obiekty, skały, architektura (30, 3 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Obiekty, skały, architektura (20, 2 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -47,7 +47,7 @@ Obiekty, skały, architektura (30, 3 etapy) → Postać: jeździec (25, 3 etapy)
 | Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
 | Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
 | Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
-| Obiekty, skały, architektura | 38 | 8 | 0 | 2 | 28 | 0 | 05, 04 |
+| Obiekty, skały, architektura | 38 | 18 | 0 | 0 | 20 | 0 | 05, 04 |
 | Postać: jeździec | 25 | 0 | 0 | 0 | 25 | 0 | 08 |
 | Stworzenie: czerw | 26 | 0 | 0 | 0 | 26 | 0 | 08 |
 | Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |

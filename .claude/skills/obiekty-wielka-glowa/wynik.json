@@ -1,0 +1,33 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy twarz czyta się w każdym świetle i z profilu, a głowa wygląda na przewróconą, nie na postawioną?",
+ "miary": [
+  {
+   "n": "kontrast rysów w najgorszym z sześciu świateł",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "załamania profilu od czoła do brody",
+   "cel": ">",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "jajo z nosem": [
+   6.197,
+   1
+  ],
+  "głowa z pola odległości": [
+   15.73,
+   7
+  ],
+  "przepis": [
+   12.19,
+   7
+  ]
+ },
+ "skrot": "c86404cb89",
+ "ok": true
+}

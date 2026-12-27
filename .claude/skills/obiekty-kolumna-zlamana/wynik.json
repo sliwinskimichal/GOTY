@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy złamana kolumna ma swoje brakujące kawałki tam, gdzie musiały upaść?",
+ "miary": [
+  {
+   "n": "kamień, który został w kadrze",
+   "j": "%",
+   "cel": ">",
+   "prog": 88
+  },
+  {
+   "n": "skos przełomu",
+   "j": "m",
+   "cel": ">",
+   "prog": 0.4
+  },
+  {
+   "n": "kolejność bębnów zgodna z upadkiem",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "trójkątów"
+  }
+ ],
+ "warianty": {
+  "ucięty walec": [
+   49.23,
+   0,
+   0,
+   180
+  ],
+  "przepis": [
+   93.75,
+   0.6273,
+   99.98,
+   8132
+  ]
+ },
+ "skrot": "0ba6f4eb12",
+ "ok": true
+}
