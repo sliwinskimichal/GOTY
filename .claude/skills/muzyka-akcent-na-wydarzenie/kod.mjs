@@ -1,0 +1,4 @@
+// Akcent na zdarzenie: nuty z akordu, który właśnie brzmi, start na najbliższej szesnastce, głośność nad tłem.
+export class Akcenty { constructor(zegar, o = {}) { this.z = zegar; this.o = { przerwa: 1.2, nadTlem: 6, ...o }; this.ost = -9; }
+  // akord – częstotliwości brzmiące w tle; sila 0..1; zwraca {kiedy, nuty, db} albo null, gdy poprzedni akcent jeszcze brzmi
+  zagraj(t, akord, sila = .5, poziomTla = -20) { if (t - this.ost < this.o.przerwa && sila < .85) return null; this.ost = t; const d = this.z.b / 4, kiedy = this.z.s + Math.ceil((t + .01 - this.z.s) / d) * d, A = [...akord].sort((a, b) => a - b), n = 2 + Math.round(sila * 3), nuty = []; let k = 0; while (nuty.length < n) { const f = A[k % A.length] * 2 ** (1 + Math.floor(k / A.length)); if (f > 2200) break; nuty.push(f); k++; } return { kiedy, nuty, db: poziomTla + this.o.nadTlem * (.6 + .8 * sila) }; } }

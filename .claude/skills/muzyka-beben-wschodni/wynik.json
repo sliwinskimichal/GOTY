@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy rytm ma mocne i ciche uderzenia, wyraźny początek taktu i nie jest za każdym razem identyczny?",
+ "miary": [
+  {
+   "n": "różnica między mocnymi a cichymi",
+   "j": "dB",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "siła początku taktu względem średniej",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.8
+  },
+  {
+   "n": "podobieństwo sąsiednich taktów",
+   "j": "%",
+   "cel": "<",
+   "prog": 98
+  },
+  {
+   "n": "uderzenia na takt"
+  }
+ ],
+ "warianty": {
+  "równe ósemki": [
+   0,
+   2,
+   100,
+   8
+  ],
+  "przepis": [
+   14.3,
+   2.924,
+   92.96,
+   9.625
+  ]
+ },
+ "skrot": "cb65eec5b9",
+ "ok": true
+}

@@ -61,7 +61,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 99 linii. **5** Zasada kolejności · **13** Tabela objawów · **26** Dopasowanie do obrazu wzorcowego · **35** Polowanie na usterkę · **52** Szarpanie ruchu · **60** Pomiar szybkości, któremu można wierzyć · **67** Zanim powiesz „nic się nie zmieniło” · **73** Cztery liczby, które łapią płaski kadr · **88** Wady, które wracały na 29 mapach jednej gry
 
 **[13 Dźwięk](13-dzwiek.md)**: Szyny, głośność, muzyka reagująca na grę.\
-31 linii. **5** Szyny i głośność · **12** Muzyka, która reaguje · **18** Projektowanie efektu dźwiękowego · **23** Wiatr i jazda z samego szumu
+92 linie. **5** Szyny i głośność · **12** Muzyka, która reaguje · **18** Projektowanie efektu dźwiękowego · **23** Wiatr i jazda z samego szumu · **32** Journey: dźwięk, który opowiada · **42** Stworzenia i uderzenia · **50** Miks · **58** Muzyka i cisza · **64** Czego nauczyły próby · **77** Audyt dźwięku gry „Przed burzą”, wersja z grudnia 2026 · **89** Pomysł: pustynia śpiewa
 
 **[14 Interfejs i telefon](14-interfejs-i-telefon.md)**: Układ na telefonie, interfejs bez ramek, pierwsza klatka.\
 49 linii. **3** Układ na telefonie · **11** Interfejs, który nie wygląda jak interfejs · **20** Pierwsza klatka · **25** Skargi z telefonów · **33** Napisy na żywym obrazie · **42** Dotyk w grze z widokiem z oczu
@@ -76,13 +76,14 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 110 linii. **5** Etapy w skrócie · **19** Przedprodukcja decyduje o wyniku · **32** Przebiegi zamiast „zrób poziom” · **48** Kiedy cała gra ma być w środku · **61** Szlif · **68** Kiedy wchodzi która dziedzina · **93** Kamienie milowe, które mają sens · **101** Co z tego wynika dla pracy z agentem · **107** Źródła
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-132 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie
+148 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka
 
 ## Skille
 
-Łącznie 34 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 48 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
+- [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
 
 ## Próby większe niż jeden skill
 
@@ -92,5 +93,5 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 ## Decyzje o samej grze
 
 **[decyzje.md](../sandworm/studia/decyzje.md)**\
-114 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie
+127 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk
 <!-- auto: koniec -->

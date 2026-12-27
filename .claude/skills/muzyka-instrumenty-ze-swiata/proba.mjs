@@ -1,0 +1,7 @@
+import { ORKIESTRA, rola } from './kod.mjs';
+import { SR } from '../dzwiek-klocki/kod.mjs';
+const G = [80, 160, 300, 550, 1000, 1800, 3200, 5600, 10000], pasma = (lab, x) => { const v = G.slice(1).map((h, i) => Math.sqrt(lab.udzial(x, G[i], h) + 1e-9)), m = Math.hypot(...v); return v.map((q) => q / m); };
+const pila = (f, s) => { const x = new Float32Array(SR * s | 0); let q = 0; for (let i = 0; i < x.length; i++) { q += f / SR; q -= Math.floor(q); x[i] = (q - .5) * Math.exp(-i / SR / .5); } let y = 0; return x.map((v) => (y += (v - y) * .25)); };
+const mierz = (lab, X, zrodla) => { const P = X.map((x) => pasma(lab, x)); let s = 0, n = 0, m = 0; for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) { const q = P[i].reduce((a, v, k) => a + v * P[j][k], 0); s += q; n++; m = Math.max(m, q); } return [100 * s / n, 100 * m, zrodla]; };
+export default { pytanie: 'Czy sześć ról słychać osobno i czy każda ma swoje źródło w świecie gry?', miary: [{ n: 'średnie zachodzenie barw dwóch ról', j: '%', cel: '<', prog: 55 }, { n: 'najgorsza para', j: '%', cel: '<', prog: 92 }, { n: 'role ze źródłem widocznym w grze', cel: '>', prog: 5 }],
+  warianty: { 'ten sam syntezator na sześciu wysokościach': async (lab) => mierz(lab, [55, 110, 146.8, 440, 587, 293.7].map((f) => pila(f, .9)), 0), 'przepis': async (lab) => mierz(lab, Object.entries(ORKIESTRA).map(([n, q]) => q.graj(rola(n, n === 'serce' ? 55 : n === 'beben' ? 118 : 146.83))), Object.values(ORKIESTRA).filter((q) => q.skad).length) } };

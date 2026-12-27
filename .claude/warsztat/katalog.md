@@ -55,7 +55,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - dron-ktory-oddycha | 7 | długi dźwięk, który żyje i czasem milknie
 - fraza-z-oddechem | 7 | melodia z ozdobnikami i miejscem na oddech
 - ludzka-niedokladnosc | 7,9 | drobne odchyłki czasu i siły
-- muzyka-menu-i-finalu | 7 | temat na wejście i na zakończenie
+- menu-i-finalu | 7 | temat na wejście i na zakończenie
 
 ## piasek | Piasek | 04 | 3
 - barwa-dwutonowa | 3,8 | słońce i cień piasku to dwa różne odcienie, a nie jeden przyciemniony

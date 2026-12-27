@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy akcent po trafieniu pasuje do muzyki, która akurat gra, i czy przychodzi od razu?",
+ "miary": [
+  {
+   "n": "zgrzyt akcentu z tłem (×100)",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "najdłuższe czekanie",
+   "j": "ms",
+   "cel": "<",
+   "prog": 160
+  },
+  {
+   "n": "odejście od siatki rytmu",
+   "j": "ms",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "zawsze ten sam akord D-dur, natychmiast": [
+   48.92,
+   0,
+   37.56
+  ],
+  "przepis": [
+   19.28,
+   153.3,
+   1.114e-12
+  ]
+ },
+ "skrot": "6a50c35d07",
+ "ok": true
+}

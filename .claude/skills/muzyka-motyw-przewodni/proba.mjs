@@ -1,0 +1,10 @@
+import { MOTYW, PRZEKSZTALCENIA as P, podobienstwo } from './kod.mjs';
+import { los } from '../dzwiek-klocki/kod.mjs';
+// 400 obcych melodii o zwykłym ruchu: dwie trzecie kroków to sąsiednie stopnie. Pytamy, ile z nich można pomylić z motywem po dwóch sekundach i czy przekształcony motyw jest nadal najbliżej siebie.
+const R = los(21), D = [.5, .5, .5, 1, 1, 1.5], skok = () => { const r = R(), z = R() < .5 ? -1 : 1; return r < .12 ? 0 : z * (r < .72 ? 1 : r < .9 ? 2 : 3 + Math.floor(R() * 2)); }, losowa = () => { let s = 0; return Array.from({ length: 8 + Math.floor(R() * 8) }, (_, i) => { if (i) s = Math.max(-4, Math.min(8, s + skok())); return [s, D[Math.floor(R() * D.length)]]; }); }, TLO = Array.from({ length: 400 }, losowa);
+const SPACER = [[0, .5], [1, .5], [2, .5], [1, .5], [2, .5], [3, .5], [2, .5], [1, .5], [2, .5], [3, .5], [4, .5], [3, .5], [2, .5], [1, .5], [0, .5], [1, .5]];
+const DWA = 2 * 104 / 60, probki = (M) => { const o = []; let k = 0, t = M[0][1]; for (let i = 0; i < 28; i++) { const q = i / 28 * DWA; while (k < M.length - 1 && q >= t) t += M[++k][1]; o.push(M[k][0] - M[0][0]); } return o; };
+const pomylki = (M) => { const a = probki(M); return TLO.filter((T) => { const b = probki(T); return Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0) / a.length) < 1; }).length; };
+const mierz = (M) => { const wl = ['wolny', 'szybki', 'wyzej', 'ozdobiony'].map((n) => podobienstwo(P[n](M), M)), ob = TLO.map((t) => podobienstwo(t, M)).sort((a, b) => a - b); return [pomylki(M), ob[0] - Math.max(...wl), M.length]; };
+export default { pytanie: 'Czy po dwóch sekundach wiadomo, że to ten motyw, a nie jedna z 400 obcych melodii?', miary: [{ n: 'obce melodie mylone z motywem po 2 s', j: 'z 400', cel: '<', prog: 8 }, { n: 'zapas rozpoznania po zmianie tempa, wysokości i ozdobach', cel: '>', prog: .25 }, { n: 'liczba nut', cel: '<', prog: 7 }],
+  warianty: { 'szesnaście nut wspinania się po skali': async () => mierz(SPACER), 'przepis: pięć nut z jednym skokiem': async () => mierz(MOTYW) } };

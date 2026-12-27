@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy zmiana muzyki trafia w rytm i nie każe zbyt długo czekać, gdy jest pilna?",
+ "miary": [
+  {
+   "n": "odejście od uderzenia",
+   "j": "ms",
+   "cel": "<",
+   "prog": 80
+  },
+  {
+   "n": "czekanie przy pilnej zmianie",
+   "j": "ms",
+   "cel": "<",
+   "prog": 250
+  },
+  {
+   "n": "najdłuższe czekanie",
+   "j": "s",
+   "cel": "<",
+   "prog": 2.4
+  }
+ ],
+ "warianty": {
+  "zmiana natychmiast": [
+   143.7,
+   0,
+   0
+  ],
+  "przepis": [
+   24.52,
+   187.2,
+   2.305
+  ]
+ },
+ "skrot": "d2b31e203c",
+ "ok": true
+}

@@ -1,0 +1,4 @@
+// Warstwy muzyki włączane napięciem gry: z zapasem między progiem wejścia i wyjścia, zmiana najwyżej raz na dwa takty i tylko na granicy taktu.
+export class Warstwy { constructor(progi, o = {}) { this.p = progi; this.o = { zapas: .12, trzymaj: 2, wygladz: 2.5, ...o }; this.n = 0; this.v = 0; this.takt = -1; this.ost = -99; }
+  // napiecie 0..1, dt w s, takt – numer bieżącego taktu; zwraca liczbę grających warstw
+  krok(napiecie, dt, takt) { const w = napiecie > this.v ? this.o.wygladz * .35 : this.o.wygladz; this.v += (napiecie - this.v) * (1 - Math.exp(-dt / w)); if (takt === this.takt) return this.n; this.takt = takt; if (takt - this.ost < this.o.trzymaj) return this.n; const P = this.p; let n = this.n; if (n < P.length && this.v > P[n]) n++; else if (n > 0 && this.v < P[n - 1] - this.o.zapas) n--; if (n !== this.n) { this.n = n; this.ost = takt; } return n; } }

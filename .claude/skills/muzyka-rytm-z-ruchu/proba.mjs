@@ -1,0 +1,5 @@
+import { Zgranie, tempo } from './kod.mjs';
+import { falo } from '../dzwiek-klocki/kod.mjs';
+const s = falo(8, .12), okres = (t) => 1.154 * (1 + (s(t) - .5) * .1), mierz = (lab, bpm, dociagaj) => { const Z = new Zgranie(bpm), b = 60 / bpm; let f = 0, p = 0, traf = 0, k = 0, naj = 0; for (let t = 0; t < 180; t += 1 / 60) { let q; if (dociagaj) q = Z.krok(t, 1 / 60, okres(t)); else { f += 1 / 60 / okres(t); q = f - Math.floor(f); } if (q < p - .5) { k++; const e = Math.abs(t / b - Math.round(t / b)) * b; if (e < .06) traf++; naj = Math.max(naj, t > 20 ? e : 0); } p = q; } return [100 * traf / k, naj * 1000, bpm]; };
+export default { pytanie: 'Czy szczyt ruchu trafia w uderzenie bębna, gdy prędkość ciągle się zmienia?', miary: [{ n: 'szczyty ruchu trafiające w uderzenie (±60 ms)', j: '%', cel: '>', prog: 85 }, { n: 'najgorszy rozjazd po 20 s', j: 'ms', cel: '<', prog: 130 }, { n: 'tempo', j: 'uderzeń/min' }],
+  warianty: { 'tempo i ruch osobno': async (lab) => mierz(lab, 100, false), 'przepis': async (lab) => mierz(lab, tempo(1.154), true) } };

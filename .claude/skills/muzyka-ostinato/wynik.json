@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy figura jest rozpoznawalna, ale nigdy nie stoi w miejscu?",
+ "miary": [
+  {
+   "n": "najdłuższy ciąg identycznych taktów",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "podobieństwo sąsiednich taktów",
+   "j": "%",
+   "cel": ">",
+   "prog": 65
+  },
+  {
+   "n": "największa pojedyncza zmiana (podobieństwo)",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  }
+ ],
+ "warianty": {
+  "jedna pętla": [
+   48,
+   100,
+   100
+  ],
+  "losowe nuty": [
+   1,
+   15.43,
+   0
+  ],
+  "przepis": [
+   2,
+   88.74,
+   62.5
+  ]
+ },
+ "wybrany": "przepis",
+ "skrot": "ec336fd635",
+ "ok": true
+}

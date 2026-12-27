@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy po dwóch sekundach wiadomo, że to ten motyw, a nie jedna z 400 obcych melodii?",
+ "miary": [
+  {
+   "n": "obce melodie mylone z motywem po 2 s",
+   "j": "z 400",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "zapas rozpoznania po zmianie tempa, wysokości i ozdobach",
+   "cel": ">",
+   "prog": 0.25
+  },
+  {
+   "n": "liczba nut",
+   "cel": "<",
+   "prog": 7
+  }
+ ],
+ "warianty": {
+  "szesnaście nut wspinania się po skali": [
+   36,
+   0.7699,
+   16
+  ],
+  "przepis: pięć nut z jednym skokiem": [
+   1,
+   0.8613,
+   5
+  ]
+ },
+ "skrot": "73aa921e94",
+ "ok": true
+}

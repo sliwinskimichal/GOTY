@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy melodia oddycha i czy frazy kończą się spokojnie?",
+ "miary": [
+  {
+   "n": "cisza w melodii",
+   "j": "%",
+   "cel": ">",
+   "prog": 22
+  },
+  {
+   "n": "najdłuższa fraza",
+   "j": "s",
+   "cel": "<",
+   "prog": 4.6
+  },
+  {
+   "n": "frazy zakończone na spokojnym stopniu",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "liczba fraz"
+  }
+ ],
+ "warianty": {
+  "ciąg ósemek i ćwierćnut": [
+   3.97,
+   55.37,
+   0,
+   1
+  ],
+  "przepis": [
+   44.31,
+   3.26,
+   100,
+   11
+  ]
+ },
+ "skrot": "b7c6e9631e",
+ "ok": true
+}

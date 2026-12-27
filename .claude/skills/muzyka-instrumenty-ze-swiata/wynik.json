@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy sześć ról słychać osobno i czy każda ma swoje źródło w świecie gry?",
+ "miary": [
+  {
+   "n": "średnie zachodzenie barw dwóch ról",
+   "j": "%",
+   "cel": "<",
+   "prog": 55
+  },
+  {
+   "n": "najgorsza para",
+   "j": "%",
+   "cel": "<",
+   "prog": 92
+  },
+  {
+   "n": "role ze źródłem widocznym w grze",
+   "cel": ">",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "ten sam syntezator na sześciu wysokościach": [
+   60.82,
+   99.67,
+   0
+  ],
+  "przepis": [
+   43.82,
+   89.93,
+   6
+  ]
+ },
+ "skrot": "c8b365537f",
+ "ok": true
+}

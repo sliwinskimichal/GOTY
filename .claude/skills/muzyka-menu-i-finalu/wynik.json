@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy menu i finał to ten sam temat w dwóch różnych skalach, a pętla menu nie ma szwu?",
+ "miary": [
+  {
+   "n": "finał głośniejszy od menu",
+   "j": "LU",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "szew pętli menu",
+   "j": "dB",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "zakres głośności menu",
+   "j": "LU",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "strata finału na telefonie",
+   "j": "LU",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "jedna pętla do wszystkiego": [
+   0,
+   27.56,
+   1.153,
+   5.164
+  ],
+  "przepis": [
+   6.755,
+   1.291,
+   5.16,
+   3.517
+  ]
+ },
+ "skrot": "5c0f24d32c",
+ "ok": true
+}

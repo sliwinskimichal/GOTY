@@ -1,0 +1,5 @@
+// Plan muzyki dla całej gry z zaplanowaną ciszą. odcinki: [{nazwa, sek, napiecie 0..1, wazny?}]
+export function plan(odcinki, o = {}) { const { cisza = .3, najdluzej = 85, po = 9 } = o, C = odcinki.reduce((a, q) => a + q.sek, 0), P = odcinki.map((q) => ({ ...q, muzyka: true })); let ile = 0;
+  for (const q of [...P].sort((a, b) => a.napiecie - b.napiecie)) { if (ile >= cisza * C || q.wazny) continue; q.muzyka = false; ile += q.sek; } // najspokojniejsze odcinki milkną
+  const W = []; let bez = 0; for (const q of P) { if (!q.muzyka) { W.push(q); bez = 0; continue; } if (bez + q.sek > najdluzej && bez > 0) { W.push({ nazwa: q.nazwa + ': oddech', sek: po, napiecie: q.napiecie, muzyka: false }); W.push({ ...q, sek: q.sek - po }); bez = q.sek - po; } else { W.push(q); bez += q.sek; } } return W; }
+export const ocena = (P) => { const C = P.reduce((a, q) => a + q.sek, 0), c = P.filter((q) => !q.muzyka).reduce((a, q) => a + q.sek, 0); let m = 0, b = 0; for (const q of P) { b = q.muzyka ? b + q.sek : 0; m = Math.max(m, b); } return { cisza: 100 * c / C, ciagiem: m, wejscia: P.filter((q, i) => q.muzyka && (!i || !P[i - 1].muzyka)).length }; };

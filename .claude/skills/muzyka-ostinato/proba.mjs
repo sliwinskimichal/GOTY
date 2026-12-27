@@ -1,0 +1,6 @@
+import { takt, FIGURA } from './kod.mjs';
+import { los } from '../dzwiek-klocki/kod.mjs';
+const wek = (T) => { const v = new Float32Array(8 * 20); for (const n of T) v[n.q * 20 + Math.max(0, Math.min(19, n.stopien + 5))] = 1; return v; }, pod = (a, b) => { let s = 0, x = 0, y = 0; for (let i = 0; i < a.length; i++) { s += a[i] * b[i]; x += a[i]; y += b[i]; } return s / Math.sqrt(x * y); }, R = los(3);
+const mierz = (lab, g) => { const V = Array.from({ length: 48 }, (_, k) => wek(g(k))), s = V.slice(1).map((v, i) => pod(v, V[i])); let naj = 1, c = 1; for (const q of s) { c = q > .999 ? c + 1 : 1; naj = Math.max(naj, c); } return [naj, 100 * lab.srednia(s), 100 * Math.min(...s)]; };
+export default { pytanie: 'Czy figura jest rozpoznawalna, ale nigdy nie stoi w miejscu?', miary: [{ n: 'najdłuższy ciąg identycznych taktów', cel: '<', prog: 3 }, { n: 'podobieństwo sąsiednich taktów', j: '%', cel: '>', prog: 65 }, { n: 'największa pojedyncza zmiana (podobieństwo)', j: '%', cel: '>', prog: 25 }], wybrany: 'przepis',
+  warianty: { 'jedna pętla': async (lab) => mierz(lab, () => FIGURA.map((s, q) => ({ q, stopien: s }))), 'losowe nuty': async (lab) => mierz(lab, () => FIGURA.map((s, q) => ({ q, stopien: Math.floor(R() * 8) }))), 'przepis': async (lab) => mierz(lab, (k) => takt(FIGURA, k)) } };

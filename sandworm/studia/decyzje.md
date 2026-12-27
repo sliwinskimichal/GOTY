@@ -111,3 +111,16 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 - W teście dodać dwadzieścia powrotów do menu i startów z liczeniem tekstur, buforów i programów. Wyciek kończy się przeładowaniem karty na telefonie.
 - Safari przy zadyszce pokazuje stary obraz bez zmiany rytmu. `adapt()` mierzy tylko odstępy klatek, więc na iPhonie może nie zauważyć przeciążenia. Dołożyć pomiar przez `fenceSync`.
 - Sprawdzone i w porządku: losowanie w shaderach nie używa `sin`, a precyzja `highp` dla `int` jest ustawiona w nagłówku.
+
+## Dźwięk (po 48 próbach, rozdział 13)
+
+- Obecna gra to ściana dźwięku: zakres 0,6–1,8 LU, cel 8–16. Łuk głośności: otwarcie −20 dB, szczyty po jednym na akt, największa cisza tuż przed Wrotami.
+- Muzyka milknie na ok. 30% trasy: otwarcie, przed aleją, grzbiet wydmy, kanion, oko burzy, po wszystkim.
+- Bayati od D zamiast hidżazu. Motyw: stopnie 0, −1, 4, 5, 4, rytm 0,5 + 1,5 + 1 + 1 + 2.
+- Ryk nie przy każdym skoku. Głos czerwia zawsze z powodu, co najmniej 2,2 s przerwy, jedenaście kategorii.
+- Cisza 0,34 s przed wynurzeniem, przed upadkiem kolosa i przed zamknięciem Wrót. Nigdzie więcej.
+- Falowanie ciała czerwia dociągane do bębna o najwyżej 7%.
+- Wiatr jest prędkościomierzem: jasność idzie za prędkością, podmuchy słabsze od niej.
+- Grzmot z pozornej odległości 300–900 m, spóźniony, bliski trzaska.
+- Wszystko poniżej 150 Hz przez wielokrotności, bo telefon tego nie zagra.
+- Do sprawdzenia z człowiekiem: brzmienie ryku, chóru i finału.

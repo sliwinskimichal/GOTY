@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy muzyka idzie za napięciem, ale instrumenty nie migają?",
+ "miary": [
+  {
+   "n": "zmiany warstw na minutę",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "zgodność z napięciem sceny",
+   "cel": ">",
+   "prog": 0.75
+  },
+  {
+   "n": "zmiany w środku taktu",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "proste progi": [
+   45,
+   0.9849,
+   95
+  ],
+  "przepis": [
+   5,
+   0.8225,
+   0
+  ]
+ },
+ "skrot": "8ade1f7e01",
+ "ok": true
+}

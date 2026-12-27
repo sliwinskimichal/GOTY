@@ -1,0 +1,36 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy szczyt ruchu trafia w uderzenie bębna, gdy prędkość ciągle się zmienia?",
+ "miary": [
+  {
+   "n": "szczyty ruchu trafiające w uderzenie (±60 ms)",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "najgorszy rozjazd po 20 s",
+   "j": "ms",
+   "cel": "<",
+   "prog": 130
+  },
+  {
+   "n": "tempo",
+   "j": "uderzeń/min"
+  }
+ ],
+ "warianty": {
+  "tempo i ruch osobno": [
+   22.93,
+   300,
+   100
+  ],
+  "przepis": [
+   92.9,
+   68.67,
+   104
+  ]
+ },
+ "skrot": "92ef2cc080",
+ "ok": true
+}

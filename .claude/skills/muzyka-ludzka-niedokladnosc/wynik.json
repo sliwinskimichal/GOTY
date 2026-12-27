@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy odchyłki rytmu przypominają rękę muzyka, a nie losowanie?",
+ "miary": [
+  {
+   "n": "podobieństwo sąsiednich odchyłek",
+   "cel": ">",
+   "prog": 0.3
+  },
+  {
+   "n": "rozrzut",
+   "j": "ms",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "odpłynięcie od rytmu (średnia z 64 nut)",
+   "j": "ms",
+   "cel": "<",
+   "prog": 8
+  }
+ ],
+ "warianty": {
+  "równo z siatką": [
+   0,
+   0,
+   0
+  ],
+  "każda nuta losowana osobno": [
+   0.002707,
+   8.974,
+   2.465
+  ],
+  "przepis": [
+   0.5779,
+   8.384,
+   4.324
+  ]
+ },
+ "skrot": "8efdf1154e",
+ "ok": true
+}

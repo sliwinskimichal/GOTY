@@ -129,3 +129,19 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 
 - [UniM0cha/self-improving-skills](https://github.com/UniM0cha/self-improving-skills) (MIT), [kulaxyz/self-learning-skills](https://github.com/kulaxyz/self-learning-skills) (MIT), [victorzhong0110/skill-evolution](https://github.com/victorzhong0110/skill-evolution) (MIT), [ethanbytes/Self-Evolving-Skill](https://github.com/ethanbytes/Self-Evolving-Skill) (CC BY-SA 4.0, tylko pomysły opisane własnymi słowami), [Donchitos/Claude-Code-Game-Studios](https://github.com/Donchitos/Claude-Code-Game-Studios) (MIT), [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) (Apache-2.0)
 
+
+## Dźwięk i muzyka (rozdział 13, przeczytane w całości lub w dużej części)
+
+- [Dźwięk w Journey](https://www.gamedeveloper.com/audio/the-sound-design-of-i-journey-i-)
+- [D. Philipp, głosy stworzeń, GDC 2017](https://media.gdcvault.com/gdc2017/Presentations/Philipp_David_Next_Level_Creature.pdf)
+- [N. Fournel, dźwięk z kodu, GDC 2010](https://media.gdcvault.com/gdc10/slides/Fournel_Nicolas_ProceduralAudioForVideoGames.pdf) i [GDC 2011](https://media.gdcvault.com/gdc2011/slides/Nicolas_Fournel_AudioBootCamp_Procedural_Audio_Challenges.pdf)
+- [The Dark Pictures, GDC 2023](https://media.gdcvault.com/gdc2023/Slides/Dark+Pictures+Season+1+4+games+in+4+years+Audio+Systems+for+Narrative+Horror.pdf)
+- [GTA V, GDC 2014](https://media.gdcvault.com/GDC2014/Presentations/MacGregor_Alastair_The_Sound_of.pdf)
+- [G. Whitmore, muzyka reagująca, GDC 2009](https://media.gdcvault.com/gdc09/slides/2.4GuyWhitmore_GameScoringFutures.pdf) i [przewodnik dla projektantów](https://www.gamedeveloper.com/audio/design-with-music-in-mind-a-guide-to-adaptive-audio-for-game-designers)
+- [M. S. Andersen, Limbo, GDC 2011](https://media.gdcvault.com/gdc2011/slides/Martin_Stig_andersen_audio_SoundscapeCompositionInLimbo.pdf), [wywiad](https://www.gamedeveloper.com/audio/-i-limbo-i-sound-design-ambiguity-is-the-key-to-atmosphere), [Inside](https://www.gamedeveloper.com/audio/audio-design-deep-dive-using-a-human-skull-to-create-the-sounds-of-i-inside-i-)
+- [Z. Belica, słuch i uwaga, GDC 2015](https://media.gdcvault.com/gdc2015/presentations/Belica_Zak_NeuroscienceGameAudio.pdf)
+- [O'Donnell i House, GDC 2012](https://media.gdcvault.com/gdc2012/slides/Audio%20Track/ODonnell_House_EmotionalPuppeteer/ODonnell_House_EmotionalPuppeteer.pdf)
+- [R. Bridgett, miks na żywo](https://www.gamedeveloper.com/audio/the-future-of-game-audio---is-interactive-mixing-the-key-)
+- [Avatar: Frontiers of Pandora](https://www.gamedeveloper.com/audio/deep-dive-sound-design-for-the-living-world-in-avatar-frontiers-of-pandora), [podstawy projektowania](https://www.gamedeveloper.com/audio/sound-design-for-video-games-a-primer), [War Robots](https://www.gamedeveloper.com/audio/how-to-record-a-giant-mech-recording-sound-design-with-war-robots), [Monster Hunter](https://www.gamedeveloper.com/game-platforms/interview-behind-the-music-of-i-monster-hunter-i-)
+- [Jak powstał dźwięk czerwi w filmie Dune](https://musicradar.com/news/dune-sound-designer-reveal-how-created-sound-of-sandworms) (streszczenie)
+- [ZzFX](https://github.com/KilledByAPixel/ZzFX) i [ZzFXM](https://github.com/keithclark/ZzFXM) (MIT): dźwięki i muzyka z listy liczb

@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy muzyka ma gdzie wejść, czy gra bez przerwy od początku do końca?",
+ "miary": [
+  {
+   "n": "cisza muzyki",
+   "j": "% czasu",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "najdłużej bez przerwy",
+   "j": "s",
+   "cel": "<",
+   "prog": 90
+  },
+  {
+   "n": "wejścia muzyki",
+   "cel": ">",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "muzyka cały czas": [
+   0,
+   248,
+   1
+  ],
+  "przepis": [
+   30.65,
+   48,
+   5
+  ]
+ },
+ "skrot": "60f1be0db5",
+ "ok": true
+}

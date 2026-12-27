@@ -1,0 +1,5 @@
+import { plan, ocena } from './kod.mjs';
+// Nasza trasa: osiemnaście odcinków, ok. czterech minut; napięcie z planu poziomu
+const O = [['otwarcie', 14, .05], ['wynurzenie', 5, .95, 1], ['pierwsza jazda', 18, .5], ['ruiny', 14, .6], ['spokój przed aleją', 10, .15], ['aleja', 16, .55], ['kolos', 14, .85, 1], ['grzbiet wydmy', 12, .2], ['wir', 16, .7], ['most', 14, .75], ['cisza w kanionie', 13, .1], ['czaszka', 12, .6], ['kleszcze burzy', 20, .9, 1], ['pioruny', 16, .95], ['oko burzy', 11, .12], ['ostatnia prosta', 18, .85], ['wrota', 9, 1, 1], ['po wszystkim', 16, .1]].map(([nazwa, sek, napiecie, w]) => ({ nazwa, sek, napiecie, wazny: !!w }));
+const mierz = (P) => { const q = ocena(P); return [q.cisza, q.ciagiem, q.wejscia]; };
+export default { pytanie: 'Czy muzyka ma gdzie wejść, czy gra bez przerwy od początku do końca?', miary: [{ n: 'cisza muzyki', j: '% czasu', cel: '>', prog: 25 }, { n: 'najdłużej bez przerwy', j: 's', cel: '<', prog: 90 }, { n: 'wejścia muzyki', cel: '>', prog: 3 }], warianty: { 'muzyka cały czas': async () => mierz(O.map((q) => ({ ...q, muzyka: true }))), 'przepis': async () => mierz(plan(O)) } };

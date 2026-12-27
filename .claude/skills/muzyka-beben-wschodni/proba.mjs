@@ -1,0 +1,6 @@
+import { rytm } from './kod.mjs';
+import { los } from '../dzwiek-klocki/kod.mjs';
+const N = 16, siatka = (W) => { const g = Array.from({ length: N }, () => new Float32Array(16)); for (const u of W) g[Math.floor(u.t / 16)][u.t % 16] += u.sila; return g; };
+const mierz = (lab, W) => { const g = siatka(W), sr = Array.from({ length: 16 }, (_, q) => lab.srednia(g.map((r) => r[q]))), mocne = W.filter((u) => u.sila > .5).map((u) => u.sila), ciche = W.filter((u) => u.sila < .3).map((u) => u.sila), rozn = ciche.length ? 20 * Math.log10(lab.srednia(mocne) / lab.srednia(ciche)) : 0, sas = lab.srednia(g.slice(1).map((r, i) => lab.zgodne([...r], [...g[i]]))); return [rozn, sr[0] / (lab.srednia(sr) || 1), 100 * sas, W.length / N]; };
+export default { pytanie: 'Czy rytm ma mocne i ciche uderzenia, wyraźny początek taktu i nie jest za każdym razem identyczny?', miary: [{ n: 'różnica między mocnymi a cichymi', j: 'dB', cel: '>', prog: 10 }, { n: 'siła początku taktu względem średniej', j: '×', cel: '>', prog: 1.8 }, { n: 'podobieństwo sąsiednich taktów', j: '%', cel: '<', prog: 98 }, { n: 'uderzenia na takt' }],
+  warianty: { 'równe ósemki': async (lab) => mierz(lab, Array.from({ length: N * 8 }, (_, i) => ({ t: i * 2, sila: .8 }))), 'przepis': async (lab) => mierz(lab, rytm('ajub', N, los(4))) } };

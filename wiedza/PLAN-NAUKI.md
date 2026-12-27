@@ -16,34 +16,36 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 34, odrzucone po próbie 0, zostało 560 z 594.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 48, odrzucone po próbie 0, zostało 546 z 594.** Nauka: otwarta, kod gry zamknięty.
 
-### Następny etap: Muzyka
+### Następny etap: Piasek
 
-- [ ] **skala-i-nastroj**: skala dobrana do świata, nie do stereotypu
-- [ ] **motyw-przewodni**: kilka nut, które poznaje się po jednym przejeździe
-- [ ] **warstwy-od-napiecia**: instrumenty wchodzą i wychodzą razem z napięciem gry
-- [ ] **przejscia-na-takt**: zmiana muzyki zawsze na granicy taktu
-- [ ] **rytm-z-ruchu**: tempo muzyki zgodne z tempem ruchu
-- [ ] **cisza-jako-stan**: długie odcinki bez muzyki są zaplanowane
-- [ ] **instrumenty-ze-swiata**: cała orkiestra zrobiona z rzeczy, które widać
-- [ ] **akcent-na-wydarzenie**: krótki akcent grający do trwającego akordu
-- [ ] **beben-wschodni**: rytm bębna obręczowego z cichymi uderzeniami pomiędzy
-- [ ] **ostinato**: powtarzana figura, która nie nudzi
-- [ ] **dron-ktory-oddycha**: długi dźwięk, który żyje i czasem milknie
-- [ ] **fraza-z-oddechem**: melodia z ozdobnikami i miejscem na oddech
+- [ ] **barwa-dwutonowa**: słońce i cień piasku to dwa różne odcienie, a nie jeden przyciemniony
+- [ ] **miekki-terminator**: rozproszenie, przez które wydma nie wygląda jak plastik
+- [ ] **zmarszczki-wiatrowe**: niesymetryczne zmarszczki ułożone w poprzek wiatru
+- [ ] **cien-w-zmarszczkach**: zagłębienia ciemnieją nisko pod słońcem
+- [ ] **zanikanie-zmarszczek**: brak mrowienia w oddali
+- [ ] **daleka-powierzchnia**: utracone nierówności zamieniają się w szorstkość
+- [ ] **polysk-ziaren**: pojedyncze ziarna błyskają pod słońce i nie migoczą
+- [ ] **polysk-pod-slonce**: jasna tafla na grzbiecie przy niskim słońcu
+- [ ] **smugi-nawiewu**: plamy świeżego piasku łamią jednolitą powierzchnię
+- [ ] **ostra-gran**: krawędź wydmy ostra po jednej stronie, miękka po drugiej
+- [ ] **osypywanie**: języki piasku zsuwające się po stoku
+- [ ] **bruzda-z-walami**: ślad ciężkiego ciała z obwałowaniem
+
+Do przeczytania: gdcvault.com/play/1017742 (streszczenia); 80.lv recreating-island-from-cast-away; 80.lv designing-a-stylized-desert-environment; github directed-games/directed-desert, dgreenheck/tidewater
 
 
 ### Kolejka
 
-Muzyka (14, 2 etapy) → Piasek (23, 2 etapy) → Obiekty, skały, architektura (38, 4 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Piasek (23, 2 etapy) → Obiekty, skały, architektura (38, 4 etapy) → Postać: jeździec (25, 3 etapy) → Stworzenie: czerw (26, 3 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (16, 2 etapy) → Efekty (30, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (18, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
 | Dziedzina | Elementów | Umiane | Odrzucone | W próbie | Do nauki | W parze | Rozdziały |
 |---|--:|--:|--:|--:|--:|--:|---|
 | Dźwięk | 34 | 34 | 0 | 0 | 0 | 0 | 13 |
-| Muzyka | 14 | 0 | 0 | 0 | 14 | 0 | 13 |
+| Muzyka | 14 | 14 | 0 | 0 | 0 | 0 | 13 |
 | Piasek | 23 | 0 | 0 | 0 | 23 | 0 | 04 |
 | Obiekty, skały, architektura | 38 | 0 | 0 | 0 | 38 | 0 | 05, 04 |
 | Postać: jeździec | 25 | 0 | 0 | 0 | 25 | 0 | 08 |

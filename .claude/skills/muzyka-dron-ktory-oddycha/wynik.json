@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy długi dźwięk w tle żyje i czasem milknie, zamiast wisieć bez końca?",
+ "miary": [
+  {
+   "n": "zmiana głośności w ciągu minuty",
+   "j": "dB",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "cisza",
+   "j": "% czasu",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "najdłużej bez przerwy",
+   "j": "s",
+   "cel": "<",
+   "prog": 26
+  },
+  {
+   "n": "strata na telefonie",
+   "j": "dB",
+   "cel": "<",
+   "prog": 8
+  }
+ ],
+ "warianty": {
+  "stały dźwięk": [
+   3.187,
+   0,
+   60,
+   5.559
+  ],
+  "przepis": [
+   11.51,
+   15,
+   12.5,
+   6.013
+  ]
+ },
+ "skrot": "0eeab72fc4",
+ "ok": true
+}

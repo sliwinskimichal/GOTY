@@ -1,0 +1,37 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy skala brzmi własnym głosem, a nie jak pocztówka z pustyni, i czy nie zgrzyta z długim dźwiękiem w tle?",
+ "miary": [
+  {
+   "n": "odległość od stroju zachodniego",
+   "j": "centy",
+   "cel": ">",
+   "prog": 40
+  },
+  {
+   "n": "zgrzyt melodii z dronem (×100)",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "największy krok (300 to znak rozpoznawczy „orientu” z filmów)",
+   "j": "centy",
+   "cel": "<",
+   "prog": 250
+  }
+ ],
+ "warianty": {
+  "hidżaz, jak w filmach": [
+   0,
+   21.7,
+   300
+  ],
+  "przepis: bayati": [
+   50,
+   22.74,
+   200
+  ]
+ },
+ "skrot": "73ceb3c16c",
+ "ok": true
+}
