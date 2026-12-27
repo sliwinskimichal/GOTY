@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy z daleka widać, z czego składa się ciało i gdzie się zgina?",
+ "miary": [
+  {
+   "n": "kontrast rytmu segmentów ze 150 m, najgorsze z 4 świateł",
+   "j": "%",
+   "cel": ">",
+   "prog": 1
+  },
+  {
+   "n": "ile razy silniejszy od innych okresów",
+   "j": "×",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "rytm na obrysie grzbietu",
+   "j": "px",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "część zgięcia skupiona w fałdach, łuk 45 m",
+   "j": "%",
+   "cel": ">",
+   "prog": 70
+  },
+  {
+   "n": "tarcze przebite na łuku 45 m",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "tysięcy trójkątów na 60 m ciała"
+  }
+ ],
+ "warianty": {
+  "równa szachownica": [
+   0.05181,
+   0.3994,
+   0.0572,
+   28.38,
+   0.23,
+   83.49
+  ],
+  "sam kształt, bez malowania": [
+   0.6646,
+   2.604,
+   0.7391,
+   89.15,
+   4.393,
+   83.49
+  ],
+  "przepis": [
+   1.318,
+   5.027,
+   0.7391,
+   89.15,
+   4.393,
+   83.49
+  ]
+ },
+ "skrot": "3b5e8dc2fd",
+ "ok": true
+}

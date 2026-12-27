@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy osobne płytki widać w każdym świetle lepiej niż tę samą szachownicę jako teksturę?",
+ "miary": [
+  {
+   "n": "krawędzie płytek, które widać, najgorsze światło",
+   "j": "%",
+   "cel": ">",
+   "prog": 50
+  },
+  {
+   "n": "kontrast w skali płytki, średnia z 4 świateł",
+   "j": "L·100",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "nierówność obrysu ciała (gładka rura: 0,35)",
+   "j": "px",
+   "cel": ">",
+   "prog": 0.7
+  },
+  {
+   "n": "prześwitująca skóra",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "tysięcy trójkątów na 60 m ciała",
+   "cel": "<",
+   "prog": 120
+  },
+  {
+   "n": "tarcze przebite przez sąsiada, najostrzejszy łuk",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "wytłoczona tekstura": [
+   47.91,
+   2.67,
+   0.347,
+   0,
+   23.04,
+   0
+  ],
+  "obręcze jak dziś w grze": [
+   17.95,
+   3.761,
+   0.5382,
+   0,
+   14.04,
+   0
+  ],
+  "przepis": [
+   62.2,
+   4.107,
+   1.046,
+   0.6575,
+   82.88,
+   1.331
+  ]
+ },
+ "skrot": "943bd0caee",
+ "ok": true
+}

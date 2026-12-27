@@ -192,3 +192,11 @@ Pozostałe wykłady SIGGRAPH z tego etapu: [Volumetric Fog, Wroński 2014](https
 - [Game Developer Magazine, październik 2002](https://media.gdcvault.com/GD_Mag_Archives/GDM_October_2002.pdf): odległość kamery z udziału w ekranie
 - Kod: [wolffe/three.js-skills](https://github.com/wolffe/three.js-skills) (MIT), [img2threejs](https://github.com/img2threejs/img2threejs), [Tides of Fortune](https://github.com/silvestroz/tides-of-fortune) (PolyForm, tylko pomysły)
 - Tekstury do pomiarów: `rough_linen` i `brown_leather` z Poly Haven (CC0)
+
+## Stworzenie (rozdział 08 i skille `stworzenie-*`)
+
+- Smoki i łuski, 80.lv: [stwór podobny do smoka](https://80.lv/articles/designing-a-dragon-like-creature-in-zbrush), [smok od szkieletu po skórę](https://80.lv/articles/005cg-sculpting-a-dragon-in-zbrush-from-skeleton-to-skin), [najmłodszy smok](https://80.lv/articles/the-youngest-dragon-sculpting-creature-anatomy-and-details), [materiał smoka](https://80.lv/articles/making-a-dragon-material-in-substance-zbrush), [realistyczny smok w ZBrush i Mari](https://80.lv/articles/learn-how-to-create-a-realistic-dragon-with-zbrush-mari)
+- Czerw: [efekty filmu „Diuna” z 2021](https://80.lv/articles/dune-2021-vfx-breakdown) i [czerw w Geometry Nodes](https://80.lv/articles/geometry-nodes-powered-dune-sandworm-animation-in-blender) (bez szczegółów technicznych), [ruch zwierząt z procedury](https://80.lv/articles/animating-beasts-using-the-procedural-way-in-unity)
+- Wykłady: [fizyka spotyka animację, „Just Cause 2”, GDC 2010](https://media.gdcvault.com/gdc10/slides/Nilsson_Andreas_PhysicsMeetsAnimation.pdf), [„Marvel's Spider-Man”, GDC 2019](https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf) (do slajdu 80)
+- Olbrzymy: [sztuka „Shadow of the Colossus”, część 1](https://www.gamedeveloper.com/design/the-art-of-shadow-of-the-colossus-1-6-introduction), [16 kolosów, 16 ujęć](https://www.gamedeveloper.com/design/16-colossi-16-shots-an-analysis-of-shadow-of-the-colossus-opening-cutscene)
+- Kod: [erg-sandboard](https://github.com/kabyledtr/erg-sandboard) (MIT), [snakey-locomotion](https://github.com/muratkamci/snakey-locomotion) (MIT), [sandworm MK-X](https://github.com/Hostlife22/sandworm) (MIT), [Tides of Fortune](https://github.com/silvestroz/tides-of-fortune) (PolyForm, tylko pomysły)

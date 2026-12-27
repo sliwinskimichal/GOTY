@@ -149,3 +149,45 @@ Przepisy: regał [postać](../.claude/skills/dyrygent/regaly/postac.md). Tu zost
 - Tkanina odbija ok. 4% światła. Wełna i luźne włókna jaśnieją na brzegach, a środek jest ciemny. Sztuczny jedwab odwrotnie. (Mahon)
 - Odległość kamery liczy się z tego, jaką część ekranu ma zajmować postać. **[S]** (Game Developer, październik 2002)
 - Peleryna w odświeżonym „Shadow of the Colossus” jest liczona tylko dla oka, poza zasadami gry. (Bluepoint)
+
+## Długie ciało na torze: trzy projekty w kodzie **[K]**
+
+- **Ciało idzie dokładnie tam, gdzie przeszła głowa.** Głowa zapisuje swój ślad, a każdy pierścień czyta z niego punkt w swojej odległości. Tak pełza prawdziwy wąż i dlatego brzuch nie ślizga się na boki. Wszystkie trzy projekty robią to samo. (snakey-locomotion, erg-sandboard, sandworm MK-X)
+- Falowanie na boki dostaje **głowa**, a nie ciało. Ślad sam staje się literą S, a reszta przechodzi przez niego za darmo. Fazę fali posuwa przebyta droga, nie czas, więc gdy zwierzę staje, falowanie też staje. (snakey-locomotion)
+- Wzór skóry przyczepić do przebytej drogi albo do odległości od głowy, nigdy do świata. (snakey-locomotion)
+- Pierścień leżący na ziemi bada grunt w trzech miejscach swojej szerokości i siada na najwyższym. Zbocza przestają przebijać ciało. (snakey-locomotion)
+- Fala ściskania: odstępy między pierścieniami zmieniają się o ±4,5 % i ta zmiana wędruje wzdłuż ciała. To jedyny ruch, który widać, gdy olbrzym jedzie prosto. (sandworm MK-X)
+- Długie ciało w jednej siatce: cała krzywa to 28 punktów w zmiennych programu, a karta sama wygina siatkę. Skok to parabola, a jej długość policzona na 24 odcinkach daje czas trwania. Średnia prędkość się zgadza, chwilowa już nie, bo punkty są równe w poziomie, a nie wzdłuż łuku. (erg-sandboard)
+- Przejazd na grzbiecie: wysokość gruntu to średnia z pięciu miejsc wokół punktu (13 m wzdłuż, 6 m w poprzek), potem dwa wygładzenia wzdłuż ciała i tłumienie w czasie. Bez tego jeździec skacze na każdej zmarszczce. (erg-sandboard)
+- **Paszcza z dwóch siatek:** każdy wierzchołek ma położenie „zamknięte” i „otwarte” razem z dwiema normalnymi, a rozwarcie jest jedną liczbą. Tanie, ale punkt idzie między nimi po prostej, więc w połowie otwierania szczęki się skracają. (erg-sandboard)
+- Kolejność szczęk przy połknięciu: wynurza się z otwartą paszczą i zamyka ją po jednej trzeciej łuku. Gdy trafi, zaczyna dwa razy wcześniej i zamyka szybciej (wygaszanie 11 zamiast 7 na sekundę). (erg-sandboard)
+- Zapowiedź: kopiec sunie obok gracza przez 3 s, przyspiesza w miejsce, w którym gracz będzie za 1,5 s, piasek wrze przez 1,6 s i dopiero wtedy skok. Atak czeka, aż gracz dotknie ziemi, najwyżej 7 s. (erg-sandboard)
+- Co wychodzi słabo i warto zrobić lepiej: łuski to wycięte rowki w jednej gładkiej powierzchni, więc z bliska wyglądają jak bieżnik opony, a krawędź ciała pod światło jest gładką rurą. Widać to na zrzutach w `docs/` tego projektu. **[Z]**
+
+## Olbrzymy, smoki i łuski: od twórców **[K]**
+
+- Duże formy przesadzić, bo łuski i tak je zakryją. Szkic ustawić w pozie wcześnie i oglądać z wielu stron. (El Frangi)
+- Wielkie płyty brzucha i grzbietu to osobne części układane wzdłuż krzywych ciała. Między małymi łuskami trzeba im zrobić miejsce. (El Frangi, Pubben)
+- Małe łuski tam, gdzie skóra się zgina. Duże blokują zgięcie. (Taliadorou)
+- Powtórzony wzór łusek od razu wygląda sztucznie. Pomagają trzy szerokości tej samej łuski, które idą za kształtem ciała. Łuski to „uporządkowany chaos”: nieregularne, ale każda łączy się z sąsiadem. (Taliadorou, Morel)
+- Brud leży **między** łuskami i ma barwę przeciwną do nich. Rogi, zęby i pazury są twardsze od skóry, więc to na nich są rysy i pęknięcia. Cienkie części przepuszczają światło. (Pubben)
+- Jasne partie trzymać ciemniej, niż się chce, bo inaczej zabraknie miejsca na światło. (Morel)
+- Płyty brzucha na krzywej z krokiem równym połowie ich długości dają idealną zakładkę. Trzeba też wiedzieć, kiedy porzucić „wszystko z procedury”. (Naghiyev)
+- Kilka punktów steruje, reszta ciała reaguje. Najtrudniejsze są ograniczenia i wagi, a nie sam ruch. (Gilani)
+
+## Potwór jako przeciwnik na długim dystansie (Tides of Fortune) **[K]**
+
+- Porządek spotkania: okrzyk z oka → ślad na wodzie płynący prosto na statek → wynurzenie w zasięgu 260 m → walka. Gracz wie o potworze, zanim go zobaczy.
+- Po każdej utraconej jednej trzeciej życia nurkuje i wychodzi z drugiej strony. Ucieczka zawsze działa, a sam cios nigdy nie kończy gry.
+- Jeden potwór to jedna siatka i jedno rysowanie: 14–60 punktów kontrolnych liczy procesor, resztę wygina karta.
+- Nic się nie ładuje przed pierwszym spotkaniem, a programy karty kompilują się, gdy potwór jest jeszcze daleko.
+- Jednolicie jasny grzbiet wieloryba wyglądał jak biały pas. Dopiero plamista szarość zrobiła z niego zwierzę.
+
+## Fizyka i animacja razem **[K]**
+
+- Ruch całej postaci oddzielić od pozy. Kto siedzi na czymś, co jedzie, żyje w układzie tego czegoś. (Just Cause 2, GDC 2010)
+- Zamiast przełączać gotowe stany, podawać do mieszania pozy wartości ciągłe: przyspieszenie, prędkość, obrót, wejście gracza. Nic się wtedy nie powtarza. Sygnał z fizyki najpierw wygładzić i mieć wyjście awaryjne na przypadki brzegowe. (Just Cause 2)
+- Wybuch, który rozdaje wszystkim ten sam pęd, wygląda jak pływanie synchroniczne. Oś obrotu losować w stożku 45°. (Just Cause 2)
+- „Żadna lina jest lepsza niż zła lina”: gdy nie ma dobrego punktu zaczepienia, nie pokazywać byle jakiego. (Marvel's Spider-Man, GDC 2019)
+- Punkty zaczepienia wybierać sumą ważoną ocen: kierunek wejścia, odległość, nachylenie, premia za narożnik. Prędkość przy zaczepieniu mieszać ku stycznej, a nie przestawiać skokowo. (Marvel's Spider-Man)
+- Wahadło liczyć 120 razy na sekundę, po cztery kroki na klatkę. Zapis historii (tor, punkty zaczepienia, wejście, kamera) jest bezcenny przy testach. (Marvel's Spider-Man)

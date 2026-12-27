@@ -1,0 +1,60 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy linia kolców ma rytm i nie zasłania tego, na co patrzy gracz?",
+ "miary": [
+  {
+   "n": "rytm segmentów na obrysie, ile razy silniejszy od innych okresów",
+   "j": "×",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "wysokość tego rytmu z 70 m",
+   "j": "px",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "zasłonięty jeździec",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "zasłonięta droga 40–250 m przed głową",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "tysięcy trójkątów na całym ciele",
+   "cel": "<",
+   "prog": 10
+  }
+ ],
+ "warianty": {
+  "losowe jak dziś": [
+   1.566,
+   0.1707,
+   0,
+   0.3949,
+   6.006
+  ],
+  "jeden grzebień na środku": [
+   13.53,
+   2.734,
+   0.9358,
+   1.408,
+   2.618
+  ],
+  "przepis": [
+   13.22,
+   2.121,
+   0,
+   2.092,
+   5.236
+  ]
+ },
+ "skrot": "b2a48e4117",
+ "ok": true
+}
