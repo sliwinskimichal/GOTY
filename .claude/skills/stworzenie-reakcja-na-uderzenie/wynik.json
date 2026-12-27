@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy widać, z której strony padł cios, i czy ciało go odczuło?",
+ "miary": [
+  {
+   "n": "pancerz wygląda inaczej po ciosie z lewej niż z prawej",
+   "j": "%",
+   "cel": ">",
+   "prog": 15
+  },
+  {
+   "n": "ciało odskakuje od ciosu (różnica między stronami)",
+   "j": "px CSS",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "pancerz zmieniony już po 50 ms",
+   "j": "%",
+   "cel": ">",
+   "prog": 1
+  },
+  {
+   "n": "zmiana, która zostaje po 1,3 s",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "jeździec odrzucony najwyżej o",
+   "j": "m",
+   "cel": "<",
+   "prog": 0.35
+  }
+ ],
+ "warianty": {
+  "sama kamera drży (dziś)": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wszystkie łuski naraz": [
+   0,
+   0,
+   71.52,
+   0.1294,
+   0
+  ],
+  "przepis": [
+   59.74,
+   8.457,
+   36.4,
+   0.03667,
+   0.1028
+  ]
+ },
+ "skrot": "c221e1190b",
+ "ok": true
+}

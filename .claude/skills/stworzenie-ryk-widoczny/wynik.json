@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ryk widać zza głowy i bez dźwięku?",
+ "miary": [
+  {
+   "n": "kadr zmienia się widocznie w pół sekundy ryku",
+   "j": "%",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "zapowiedź widoczna przed dźwiękiem",
+   "j": "% kadru",
+   "cel": ">",
+   "prog": 1
+  },
+  {
+   "n": "paszcza otwarta w połowie po starcie dźwięku",
+   "j": "ms",
+   "cel": "<",
+   "prog": 45.1
+  },
+  {
+   "n": "obraz załamany w miejscu jeźdźca",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 9
+  }
+ ],
+ "warianty": {
+  "sama paszcza (dziś)": [
+   4.953,
+   0,
+   78,
+   0
+  ],
+  "paszcza i fala w powietrzu": [
+   7.909,
+   0,
+   78,
+   6.564
+  ],
+  "przepis": [
+   22.84,
+   13.23,
+   42,
+   6.564
+  ]
+ },
+ "skrot": "f7a4fc45e5",
+ "ok": true
+}

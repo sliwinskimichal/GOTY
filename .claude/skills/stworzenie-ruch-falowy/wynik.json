@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy długie ciało płynie po swoim śladzie, bez ślizgania i łamania?",
+ "miary": [
+  {
+   "n": "ruch bokiem wobec prędkości jazdy, średnio na całym ciele",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "największe załamanie osi za karkiem (99,9 percentyla)",
+   "j": "°/m",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "odejście ogona od śladu głowy",
+   "j": "m",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "wygięcie w literę S",
+   "j": "m",
+   "cel": ">",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "fala liczona z czasu (dziś w grze)": [
+   2.665,
+   11.61,
+   1.366,
+   1.343
+  ],
+  "wagony na dyszlach": [
+   0.1679,
+   1.605,
+   2.738,
+   0.8436
+  ],
+  "przepis": [
+   1.061,
+   3.814,
+   1.614,
+   1.467
+  ]
+ },
+ "skrot": "24338728aa",
+ "ok": true
+}

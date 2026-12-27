@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Na jak wielkie zwierzę wygląda ruch, jeśli palec nadal ma czuć odpowiedź od razu?",
+ "miary": [
+  {
+   "n": "wielkość ciała odczytana z czasu ruchu",
+   "j": "m",
+   "cel": ">",
+   "prog": 12
+  },
+  {
+   "n": "pierwsza widoczna zmiana po ruchu palca",
+   "j": "ms",
+   "cel": "<",
+   "prog": 120
+  },
+  {
+   "n": "przeciągnięcie za cel",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "ciało się rozpędza: prędkość po 0,5 s wobec 0,2 s",
+   "j": "×",
+   "cel": ">",
+   "prog": 1
+  },
+  {
+   "n": "szarpanie przechyłu na przejeździe",
+   "j": "°/s²",
+   "cel": "<",
+   "prog": 60
+  }
+ ],
+ "warianty": {
+  "przechył jak dziś": [
+   0.9128,
+   33.33,
+   -6.661e-14,
+   0.2231,
+   87.54
+  ],
+  "po prostu wolniej": [
+   12.51,
+   83.33,
+   -0.0001402,
+   0.667,
+   26.01
+  ],
+  "przepis": [
+   12.95,
+   66.67,
+   6.546,
+   1.106,
+   29
+  ]
+ },
+ "skrot": "ee65161e94",
+ "ok": true
+}

@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy w bezruchu widać, że olbrzym oddycha, a nie że unosi się na wodzie?",
+ "miary": [
+  {
+   "n": "boki rozchodzą się na ekranie tytułowym",
+   "j": "px CSS",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "brzuch odrywa się od piasku",
+   "j": "cm",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "wydech dłuższy od wdechu",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.2
+  },
+  {
+   "n": "najsilniejsze szarpnięcie pod jeźdźcem",
+   "j": "m/s²",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "oddech przyspiesza przy wysiłku",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.3
+  }
+ ],
+ "warianty": {
+  "cała oś faluje (dziś)": [
+   0,
+   24,
+   0,
+   0.2028,
+   1
+  ],
+  "całe ciało puchnie sinusem": [
+   12.09,
+   20.7,
+   1,
+   0.1009,
+   1
+  ],
+  "przepis": [
+   12.09,
+   2.484,
+   1.328,
+   0.4358,
+   1.948
+  ]
+ },
+ "skrot": "e939656c9c",
+ "ok": true
+}

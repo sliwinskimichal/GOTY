@@ -1,0 +1,30 @@
+import { ryk, szyja, RYK, RYK_GLSL } from './kod.mjs';
+import { uniesienie } from '../stworzenie-falowanie-lusek/kod.mjs';
+import { cialo, tek } from '../stworzenie-segmenty/proba.mjs';
+import { glowa, macierze, MAT } from '../stworzenie-paszcza/proba.mjs';
+import { luk, czerw, kamera } from '../../warsztat/sceny/czerw.mjs';
+import { WZORY } from '../piasek-klocki-wzorow/kod.mjs';
+const W = 412, H = 915, L0 = luk(), KAM = { ...kamera(L0), w: W, h: H }, SW = { az: 62, el: 24 }, ZIEMIA = -2.2;
+const wek = { od: (a, b) => a.map((v, i) => v - b[i]), kr: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], je: (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); }, il: (a, b) => a.reduce((s, v, i) => s + v * b[i], 0) };
+const F = wek.je(wek.od(KAM.na, KAM.z)), PR = wek.je(wek.kr(F, [0, 1, 0])), GO = wek.kr(PR, F), fl = H / 2 / Math.tan(KAM.pole / 2 * Math.PI / 180), rzut = (p) => { const q = wek.od(p, KAM.z), z = wek.il(q, F); return [W / 2 + fl * wek.il(q, PR) / z, H / 2 + fl * wek.il(q, GO) / z, fl / z]; };
+const v3 = (a) => `vec3(${a.map((x) => x.toFixed(5)).join(',')})`;
+// bryła w chwili t: ciało z odchyloną szyją, uniesione łuski i głowa z paszczą
+const przesun = (cz, v) => cz.map((c) => ({ ...c, miejsca: c.miejsca.map((m) => { const q = m.slice(); q[12] += v[0]; q[13] += v[1]; q[14] += v[2]; return q; }) }));
+function bryla(war, t) { const r = ryk(t), g = war === 'przepis' ? r.glowa : [0, 0], o = war === 'przepis' ? r.paszcza : Math.max(0, 1 - Math.exp(-9 * Math.max(0, t - RYK.wdech))); const os = (d) => { const p = L0(d), s = szyja(Math.max(0, d), g); return [p[0], p[1] + s[0], p[2] + s[1]]; }, zm = war === 'przepis' ? (l) => r.docisk * Math.max(0, 1 - l.d / 40) + uniesienie(l.d, l.a, t, [r.luski]) : null; return [...cialo(war === 'przepis' ? os : L0, undefined, { dl: 60, dol: -1.2, zmien: zm }).cz, ...przesun(glowa(macierze(Math.min(1, o))), [0, g[0], g[1]])]; }
+const PO = `${WZORY}${RYK_GLSL}
+uniform sampler2D tB; uniform sampler2D tM; uniform float uT, uP;
+const vec3 OK_=${v3(KAM.z)}, F_=${v3(F)}, P_=${v3(PR)}, G_=${v3(GO)};
+void main(){ vec2 x=gl_FragCoord.xy, s=${`vec2(${rzut([0, 0, 4]).slice(0, 2).map((v) => v.toFixed(2)).join(',')})`}; float m=${rzut([0, 0, 4])[2].toFixed(3)}; vec2 q=x-s; vec2 od=uP>.5?rykPowietrze(q,uT,m,1.):vec2(0.); vec2 u=clamp((x+od)/R,vec2(.001),vec2(.999)); vec3 c=texture(tB,u).rgb; if(uP>.5) c+=vec3(1.,.93,.80)*rykBlask(q,uT,m)*.05;
+ if(uP>1.5){ float cialo=texture(tM,x/R).r; vec3 d=normalize(F_*${fl.toFixed(2)}+P_*(x.x-R.x*.5)+G_*(x.y-R.y*.5)); if(d.y<-.002){ float t1=((${ZIEMIA.toFixed(2)})-OK_.y)/d.y, t0=max(0.,(${(ZIEMIA + 7).toFixed(2)}-OK_.y)/d.y); float a=0.; for(int i=0;i<14;i++){ float tt=mix(t0,t1,(float(i)+.5)/14.); vec3 p=OK_+d*tt; float n=.5+.5*fbm(p.xz*.16+vec2(uT*3.,0.),4); a+=rykPiasek(length(p.xz-vec2(0.,4.)),p.y+${(-ZIEMIA).toFixed(2)},uT,n); } a=1.-exp(-a*.95); c=mix(c,mix(vec3(.80,.64,.48),vec3(.97,.85,.66),clamp(a*1.3-.2,0.,1.)),a*.92*smoothstep(.4,.9,cialo)); } }
+ o=vec4(c,1.); }`;
+const mem = new Map();
+export async function klatka(lab, war, t, { png = false } = {}) { const k = war + t; if (!mem.has(k)) { const cz = bryla(war, t), o = { ...KAM, ...SW, ss: 1, licz: true, czesci: cz, mat: MAT, tek }; mem.set(k, [(await czerw(lab, o)).d, (await czerw(lab, { ...o, tryb: 'sylwetka' })).d]); } const [b, m] = mem.get(k), tx = (d) => ({ w: d.w, h: d.h, dane: d, zawin: false }), q = { w: W, h: H, u: { uT: t - RYK.wdech, uP: war === 'dzis' ? 0 : war === 'powietrze' ? 1 : 2 }, tek: { tB: tx(b), tM: tx(m) } }; return png ? lab.rysuj(PO, q) : lab.licz(PO, q); }
+const oko = (lab, d) => { const L = new Float32Array(W * H); L.w = W; L.h = H; for (let i = 0; i < W * H; i++) L[i] = lab.o.oklab(d[i * 4], d[i * 4 + 1], d[i * 4 + 2])[0]; return lab.o.rozmyj(lab.o.rozmyj(L, 1), 1); };
+const zmiana = (A, B, prog = .03) => { let c = 0; for (let i = 0; i < A.length; i++) if (Math.abs(A[i] - B[i]) >= prog) c++; return 100 * c / A.length; };
+export async function ocen(lab, war) { const g = war === 'powietrze' ? 'dzis' : war, spok = oko(lab, await klatka(lab, 'dzis', 0)), K = []; for (const t of [.44, .52, .66, .86]) K.push(zmiana(oko(lab, await klatka(lab, war, t)), spok)); const zap = zmiana(oko(lab, await klatka(lab, war, .30)), spok);
+  // jeździec: 15 m za czubkiem, 1 m nad grzbietem. O ile pikseli załamie się tam obraz
+  const s = rzut([0, 0, 4]), j = rzut([0, 5.8, -15]), q = [j[0] - s[0], j[1] - s[1]], r = Math.hypot(...q) / s[2]; let zl = 0; if (war !== 'dzis') for (let t = 0; t < .8; t += .01) { let a = 0; for (let i = 0; i < 3; i++) { const u = t - i * .1; if (u <= 0) continue; const x = (r - (4 + 66 * u)) / (1.1 + 9 * u); a += x * Math.exp(-x * x) * Math.exp(-u / .3) * (1 - .22 * i); } zl = Math.max(zl, Math.abs(a) * s[2] * .95); }
+  let pol = 0; for (let t = 0; t < 1; t += .001) if ((war === 'przepis' ? ryk(t).paszcza : 1 - Math.exp(-9 * Math.max(0, t - RYK.wdech))) >= .5) { pol = t - RYK.wdech; break; }
+  return [K.reduce((a, b) => a + b, 0) / K.length, zap, pol * 1000, zl]; }
+export default { pytanie: 'Czy ryk widać zza głowy i bez dźwięku?', miary: [{ n: 'kadr zmienia się widocznie w pół sekundy ryku', j: '%', cel: '>', prog: 12 }, { n: 'zapowiedź widoczna przed dźwiękiem', j: '% kadru', cel: '>', prog: 1 }, { n: 'paszcza otwarta w połowie po starcie dźwięku', j: 'ms', cel: '<', prog: 45.1 }, { n: 'obraz załamany w miejscu jeźdźca', j: 'px CSS', cel: '<', prog: 9 }], warianty: { 'sama paszcza (dziś)': (lab) => ocen(lab, 'dzis'), 'paszcza i fala w powietrzu': (lab) => ocen(lab, 'powietrze'), 'przepis': (lab) => ocen(lab, 'przepis') },
+  async obraz(lab) { const o = []; for (const [w, t, n] of [['dzis', .52, 'dziś, 160 ms'], ['przepis', .30, 'wdech'], ['przepis', .46, 'ryk, 100 ms'], ['przepis', .70, 'ryk, 340 ms'], ['przepis', 1.0, 'ryk, 640 ms']]) o.push({ plik: await klatka(lab, w, t, { png: true }), podpis: n }); lab.arkusz(lab.dir + '/wynik.webp', o, { szer: 200, kol: 5, limit: 88000 }); } };

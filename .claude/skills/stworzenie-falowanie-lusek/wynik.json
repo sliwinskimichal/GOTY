@@ -1,0 +1,57 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy wysiłek widać jako falę biegnącą po pancerzu od głowy do kamery?",
+ "miary": [
+  {
+   "n": "środek zmiany wędruje przez kadr",
+   "j": "% wysokości",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "pancerz zmieniony w najsilniejszej klatce",
+   "j": "%",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "łuski przebite w czasie fali",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "zmiana, która zostaje po 0,6 s",
+   "j": "%"
+  },
+  {
+   "n": "różnica między JS a shaderem",
+   "j": "rad"
+  }
+ ],
+ "warianty": {
+  "nic (dziś)": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "wszystkie łuski naraz": [
+   1.312,
+   71.61,
+   0.01673,
+   39.2,
+   0
+  ],
+  "przepis": [
+   30.71,
+   71.8,
+   2.201,
+   55.66,
+   0.00005077
+  ]
+ },
+ "skrot": "b92951189c",
+ "ok": true
+}

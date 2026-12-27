@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy przy jeździe prosto widać, że ciało żyje, a szarpnięcie biegnie od głowy do ogona?",
+ "miary": [
+  {
+   "n": "granica segmentu wędruje w kadrze gry przy jeździe",
+   "j": "px CSS",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "największe rozciągnięcie między segmentami",
+   "j": "%",
+   "cel": "<",
+   "prog": 9
+  },
+  {
+   "n": "ogon odpowiada na ostrogę po",
+   "j": "ms",
+   "cel": ">",
+   "prog": 250
+  },
+  {
+   "n": "najsilniejsze szarpnięcie jeźdźca wzdłuż ciała",
+   "j": "m/s²"
+  },
+  {
+   "n": "drganie, które zostaje po 4 s",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "sztywne ciało (dziś)": [
+   0,
+   0,
+   0,
+   243.2,
+   0
+  ],
+  "wszystkie segmenty naraz": [
+   13.19,
+   0.72,
+   0,
+   243.3,
+   100
+  ],
+  "przepis": [
+   32.19,
+   6.517,
+   366.7,
+   91.93,
+   0.6186
+  ]
+ },
+ "skrot": "6c7895837f",
+ "ok": true
+}

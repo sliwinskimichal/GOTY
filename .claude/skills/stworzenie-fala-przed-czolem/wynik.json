@@ -1,0 +1,50 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy widać, że głowa orze piasek, a nie sunie po nim?",
+ "miary": [
+  {
+   "n": "kadr gry zmieniony przez falę",
+   "j": "%",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "najstromszy stok fali",
+   "j": "°",
+   "cel": "<",
+   "prog": 42
+  },
+  {
+   "n": "piasek wypchnięty obok głowy",
+   "j": "m²",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "ciało w kadrze",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "sam rów za ciałem (dziś)": [
+   0,
+   0,
+   2.343,
+   32.14
+  ],
+  "okrągły garb przed głową": [
+   0.743,
+   19.45,
+   15.55,
+   32.14
+  ],
+  "przepis": [
+   2.421,
+   38.19,
+   19.9,
+   32.16
+  ]
+ },
+ "skrot": "a4832e3f51",
+ "ok": true
+}

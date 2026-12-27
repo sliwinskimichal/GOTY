@@ -16,29 +16,22 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 142, odrzucone po próbie 3, zostało 453 z 598.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 155, odrzucone po próbie 3, zostało 440 z 598.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Stworzenie: czerw
 
-- [ ] **ruch-falowy**: cielsko płynie po krzywej bez łamania
-- [ ] **opoznienie-segmentow**: tył robi to samo co przód, tylko później
-- [ ] **falowanie-lusek**: łuski unoszą się falą przy wysiłku
-- [ ] **wynurzenie**: piasek pęka, unosi się, dopiero potem widać grzbiet
-- [ ] **nurkowanie**: ziemia zamyka się za ogonem
-- [ ] **fala-przed-czolem**: nabrzmiewająca fala piasku
-- [ ] **pyl-wzdluz-ciala**: kurz tylko tam, gdzie ciało trze
-- [ ] **oddech**: boki pracują także w bezruchu
 - [ ] **pasazerowie-grzbietu**: kamienie, proporce i ślady ludzi dają skalę
 - [ ] **skala-przez-porownanie**: wielkość widać tylko obok znanej rzeczy
-- [ ] **ciezar**: duże ciało rusza późno i hamuje długo
-- [ ] **reakcja-na-uderzenie**: cios idzie falą przez całe ciało
+- [ ] **sylwetka-z-daleka**: stworzenie rozpoznawalne jako cień
+- [ ] **siatka-instancje**: tysiące łusek w kilku rysowaniach
+- [ ] **cien-wlasny**: ciało rzuca cień na siebie
 
 Do przeczytania: github silvestroz/tides-of-fortune docs/CREATURES.md (tylko pomysły); https://media.gdcvault.com/gdc10/slides/Nilsson_Andreas_PhysicsMeetsAnimation.pdf; https://media.gdcvault.com/gdc2019/presentations/Sheahan_Doug_ConcreteJungleGym.pdf; 80.lv testing-cricket-like-creature-animation; gamedeveloper serie Shadow of the Colossus 1–3, 5, 6
 
 
 ### Kolejka
 
-Stworzenie: czerw (18, 2 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Stworzenie: czerw (5, 1 etap) → Animacja (20, 2 etapy) → Menu i ekrany (20, 2 etapy) → Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -49,7 +42,7 @@ Stworzenie: czerw (18, 2 etapy) → Animacja (20, 2 etapy) → Menu i ekrany (20
 | Piasek | 24 | 24 | 0 | 0 | 0 | 16 | 04 |
 | Obiekty, skały, architektura | 39 | 39 | 0 | 0 | 0 | 25 | 05, 04 |
 | Postać: jeździec | 25 | 22 | 3 | 0 | 0 | 17 | 08 |
-| Stworzenie: czerw | 26 | 8 | 0 | 0 | 18 | 0 | 08 |
+| Stworzenie: czerw | 26 | 21 | 0 | 0 | 5 | 0 | 08 |
 | Animacja | 20 | 0 | 0 | 0 | 20 | 0 | 08 |
 | Menu i ekrany | 20 | 0 | 0 | 0 | 20 | 0 | 14 |
 | Interfejs w czasie gry | 25 | 0 | 0 | 0 | 25 | 0 | 14 |

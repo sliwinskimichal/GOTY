@@ -1,0 +1,50 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy pył pokazuje, gdzie ciało naprawdę trze o piasek, i czy nie zasłania gry?",
+ "miary": [
+  {
+   "n": "w zakręcie więcej pyłu po zewnętrznej stronie",
+   "j": "pkt %",
+   "cel": ">",
+   "prog": 40
+  },
+  {
+   "n": "jeździec zasłonięty pyłem w gorszych klatkach",
+   "j": "%",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "suma kłębów na ekranie w gorszych klatkach",
+   "j": "ekranów",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "kadr pokryty pyłem",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "po równo z obu stron (dziś)": [
+   12.81,
+   8.988,
+   8.449,
+   40.25
+  ],
+  "bez pyłu": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "przepis": [
+   72.65,
+   0.1828,
+   1.269,
+   14.75
+  ]
+ },
+ "skrot": "29fde0c7aa",
+ "ok": true
+}

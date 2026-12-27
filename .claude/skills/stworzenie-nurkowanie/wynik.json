@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ziemia zamyka się za ogonem, czy tylko ogon znika?",
+ "miary": [
+  {
+   "n": "piasek płynie jeszcze po zniknięciu ogona",
+   "j": "s",
+   "cel": ">",
+   "prog": 0.6
+  },
+  {
+   "n": "najstromsza ściana leja po 3 s",
+   "j": "°",
+   "cel": "<",
+   "prog": 35
+  },
+  {
+   "n": "lej po ciele wobec przekroju ciała",
+   "j": "%"
+  },
+  {
+   "n": "lej wypełnia się w 3 s o",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "krater ze stempla (dziś)": [
+   0,
+   40.78,
+   13.45,
+   0
+  ],
+  "ogon po prostu znika": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "przepis": [
+   1.8,
+   32.6,
+   11.53,
+   59
+  ]
+ },
+ "skrot": "4242c00025",
+ "ok": true
+}

@@ -1,0 +1,68 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ze śladu da się odczytać, co przeszło i w którą stronę?",
+ "miary": [
+  {
+   "n": "rytm segmentów w jasności dna koryta",
+   "j": "%",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "stoki z przodu i z tyłu odcisku różnią się",
+   "j": "×",
+   "cel": ">",
+   "prog": 1.6
+  },
+  {
+   "n": "piasek w wałach wobec wyjętego",
+   "j": "%",
+   "cel": ">",
+   "prog": 55
+  },
+  {
+   "n": "najstromsza ściana koryta",
+   "j": "°",
+   "cel": "<",
+   "prog": 38
+  },
+  {
+   "n": "kadr inny niż dziś",
+   "j": "%"
+  },
+  {
+   "n": "ślad w połowie skoku (powinien zniknąć)",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "rów i okrągłe kratery (dziś)": [
+   0.1775,
+   18.67,
+   77.37,
+   64.76,
+   0,
+   0
+  ],
+  "gładkie koryto": [
+   0.1352,
+   1,
+   69.98,
+   31.89,
+   13.34,
+   0
+  ],
+  "przepis": [
+   46.34,
+   4.995,
+   59.69,
+   37.87,
+   15.05,
+   2.761
+  ]
+ },
+ "skrot": "0ce7df5c65",
+ "ok": true
+}

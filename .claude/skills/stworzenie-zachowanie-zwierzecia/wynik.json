@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy ruch głowy ma powód, który widać w kadrze?",
+ "miary": [
+  {
+   "n": "głowa wskazuje na coś, co tam stoi, ponad przypadek",
+   "j": "pkt %",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "ruch powtarza się w kółko (1 – pętla)",
+   "cel": "<",
+   "prog": 0.5
+  },
+  {
+   "n": "czas z odwróconą głową",
+   "j": "%",
+   "cel": "<",
+   "prog": 45
+  },
+  {
+   "n": "własna wola w sterze",
+   "j": "%",
+   "cel": "<",
+   "prog": 12.5
+  },
+  {
+   "n": "czubek głowy odchodzi od toru najwyżej o",
+   "j": "m",
+   "cel": "<",
+   "prog": 2.5
+  }
+ ],
+ "warianty": {
+  "głowa sztywno na torze (dziś)": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "kołysanie w pętli": [
+   0.1263,
+   0.8455,
+   59.31,
+   0,
+   2.1
+  ],
+  "losowe spojrzenia": [
+   -2.381,
+   0.2441,
+   33.52,
+   0,
+   1.908
+  ],
+  "przepis": [
+   30.34,
+   0.429,
+   20.29,
+   10.67,
+   2.108
+  ]
+ },
+ "skrot": "f8bbf7fa37",
+ "ok": true
+}

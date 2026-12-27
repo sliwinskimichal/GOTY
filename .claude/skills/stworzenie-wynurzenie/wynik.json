@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Czy piasek ostrzega, zanim pokaże się pancerz, i czy nie znika bez śladu?",
+ "miary": [
+  {
+   "n": "piasek rusza się widocznie przed pierwszym pancerzem",
+   "j": "s",
+   "cel": ">",
+   "prog": 0.5
+  },
+  {
+   "n": "ciemne szczeliny na kopule, zanim wyjdzie pancerz",
+   "j": "% kadru",
+   "cel": ">",
+   "prog": 0.05
+  },
+  {
+   "n": "najstromszy stok (bez szczelin)",
+   "j": "°",
+   "cel": "<",
+   "prog": 38
+  },
+  {
+   "n": "tyle samo piasku nad ziemią przed i po pęknięciu",
+   "j": "%",
+   "cel": ">",
+   "prog": 60
+  },
+  {
+   "n": "najwyższa kopuła",
+   "j": "m"
+  }
+ ],
+ "warianty": {
+  "płaski piasek (dziś)": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "gładki garb": [
+   0.75,
+   0,
+   26.62,
+   92.84,
+   3.2
+  ],
+  "przepis": [
+   0.75,
+   0.1144,
+   34.34,
+   84.43,
+   2.542
+  ]
+ },
+ "skrot": "fac04b36f3",
+ "ok": true
+}
