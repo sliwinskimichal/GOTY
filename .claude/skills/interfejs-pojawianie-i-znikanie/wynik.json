@@ -1,0 +1,63 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy wskaźnik jest na ekranie zawsze wtedy, gdy trzeba, i nigdy wtedy, gdy nie trzeba?",
+ "miary": [
+  {
+   "n": "chwile bez potrzeby, w których wskaźnik i tak widać",
+   "j": "%",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "chwile potrzeby, w których wskaźnik widać",
+   "j": "%",
+   "cel": ">",
+   "prog": 97
+  },
+  {
+   "n": "pojawienia wszystkich wskaźników na minutę",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "część jazdy z zupełnie czystym kadrem",
+   "j": "%"
+  },
+  {
+   "n": "najkrótsze pojawienie",
+   "j": "s"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (wszystko zawsze)": [
+   100,
+   100,
+   1.044,
+   0,
+   null
+  ],
+  "dziś w grze": [
+   83.51,
+   47.36,
+   0.7827,
+   0,
+   null
+  ],
+  "dwie sekundy po każdej zmianie": [
+   56.03,
+   81.5,
+   25.18,
+   0.819,
+   2.017
+  ],
+  "przepis": [
+   15.48,
+   99.49,
+   9.131,
+   17.42,
+   2.65
+  ]
+ },
+ "skrot": "a290639d4c",
+ "ok": true
+}

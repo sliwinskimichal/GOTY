@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gra nie błyska za często i naprawdę uspokaja się na życzenie?",
+ "miary": [
+  {
+   "n": "błyski całego ekranu w najgorszej sekundzie burzy (norma: do 3)",
+   "cel": "<",
+   "prog": 2.5
+  },
+  {
+   "n": "ruch brzegu obrazu po włączeniu „mniej ruchu”",
+   "j": "px/s",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "dobrze obsłużone sytuacje z ustawieniem (z 6)",
+   "cel": ">",
+   "prog": 5.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   6,
+   114.4,
+   2
+  ],
+  "dziś w grze": [
+   2,
+   54.84,
+   3
+  ],
+  "bez wstrząsów i błysków dla wszystkich": [
+   0,
+   0,
+   4
+  ],
+  "przepis": [
+   1,
+   11.09,
+   6
+  ]
+ },
+ "skrot": "bce6843c0b",
+ "ok": true
+}

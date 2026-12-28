@@ -16,23 +16,18 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 219, odrzucone po próbie 3, zostało 376 z 598.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 224, odrzucone po próbie 3, zostało 371 z 598.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Interfejs w czasie gry
 
-- [ ] **ikony-z-sylwetki**: znak zrozumiały bez podpisu
-- [ ] **pojawianie-i-znikanie**: interfejs widać tylko wtedy, gdy jest potrzebny
-- [ ] **znaki-w-swiecie**: wskazówki namalowane na ziemi i skałach
-- [ ] **uklad-poziomy**: ten sam ekran w poziomie
 - [ ] **wielkosc-pisma**: powiększony tekst nie psuje układu
-- [ ] **mniej-ruchu**: ustawienie systemowe ogranicza wstrząsy i błyski
 
 Do przeczytania: github silvestroz/tides-of-fortune docs/UI_ZONES.md (tylko pomysły); https://media.gdcvault.com/gdc2025/Slides/BOUTIN_Remi_Prince+of+Persia.pdf; learn.microsoft.com wytyczne dostępności (streszczenia)
 
 
 ### Kolejka
 
-Interfejs w czasie gry (6, 1 etap) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Interfejs w czasie gry (1, 1 etap) → Pierwsze minuty (10, 1 etap) → Teren i wydmy (17, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -46,7 +41,7 @@ Interfejs w czasie gry (6, 1 etap) → Pierwsze minuty (10, 1 etap) → Teren i 
 | Stworzenie: czerw | 26 | 26 | 0 | 0 | 0 | 19 | 08 |
 | Animacja | 20 | 20 | 0 | 0 | 0 | 8 | 08 |
 | Menu i ekrany | 20 | 20 | 0 | 0 | 0 | 13 | 14 |
-| Interfejs w czasie gry | 25 | 19 | 0 | 0 | 6 | 0 | 14 |
+| Interfejs w czasie gry | 25 | 24 | 0 | 0 | 1 | 0 | 14 |
 | Pierwsze minuty | 10 | 0 | 0 | 0 | 10 | 0 | 09, 14 |
 | Teren i wydmy | 17 | 0 | 0 | 0 | 17 | 0 | 04 |
 | Efekty | 31 | 0 | 0 | 0 | 31 | 0 | 06 |

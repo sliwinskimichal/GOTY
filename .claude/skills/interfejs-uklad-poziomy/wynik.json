@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy interfejs w poziomie jest tak samo czytelny i nic nie leży pod kciukiem ani wycięciem?",
+ "miary": [
+  {
+   "n": "elementy ucięte, nałożone albo pod kciukiem (pięć telefonów)",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "burza i chwyt odczytane naraz jednym spojrzeniem (11 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "ile razy mniejsze mogłyby być wskaźniki, żeby dalej było 90%",
+   "j": "×"
+  },
+  {
+   "n": "trasa i jeździec pod interfejsem",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "wskaźniki od miejsca, na które patrzy gracz",
+   "j": "stopni"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (układ z pionu)": [
+   17.78,
+   100,
+   3.29,
+   0.06693,
+   10.99
+  ],
+  "dziś w grze": [
+   32,
+   59.8,
+   0.4169,
+   0,
+   10.38
+  ],
+  "wskaźniki na dole pośrodku": [
+   0,
+   100,
+   6.086,
+   0.06693,
+   5.657
+  ],
+  "przepis": [
+   0,
+   100,
+   5.7,
+   0.06693,
+   6.472
+  ]
+ },
+ "skrot": "c6d71faae2",
+ "ok": true
+}

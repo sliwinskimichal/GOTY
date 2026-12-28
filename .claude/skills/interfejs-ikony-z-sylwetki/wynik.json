@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy znak o wielkości 24 px da się kątem oka odróżnić od pozostałych?",
+ "miary": [
+  {
+   "n": "dobrze rozpoznane znaki 24 px, 9° od środka wzroku (11 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "najmniejszy znak rozpoznany w 80% spojrzeń",
+   "j": "px",
+   "cel": "<",
+   "prog": 24
+  },
+  {
+   "n": "najczęstsza pomyłka dwóch znaków",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (kontur 1,5)": [
+   19.72,
+   63.94,
+   32.5
+  ],
+  "dziś w grze (kontur 2 na ciemnym kole)": [
+   39.17,
+   33.85,
+   25
+  ],
+  "przepis": [
+   94.17,
+   20.64,
+   7.5
+  ]
+ },
+ "skrot": "2fbe6d0d5d",
+ "ok": true
+}

@@ -17,11 +17,16 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 14.
 | [interfejs-poza-kadrem](../../interfejs-poza-kadrem/SKILL.md) | znacznik tego, czego nie widać | Rozgrywka, Treść | chwile ze strzałką obróconą o ponad 25° od właściwej strony (%): 31,6 → 0 |
 | [interfejs-ostrzezenie-o-przeszkodzie](../../interfejs-ostrzezenie-o-przeszkodzie/SKILL.md) | sygnał z czasem na reakcję | Rozgrywka, Szlif | zderzenia bez ostrzeżenia albo z ostrzeżeniem za późnym (%): 43,1 → 5,9 |
 | [interfejs-jedno-znaczenie-koloru](../../interfejs-jedno-znaczenie-koloru/SKILL.md) | kolor nigdy nie znaczy dwóch rzeczy | Wycinek, Uroda | znaczenie odgadnięte z samej barwy (25 = zgadywanie) (%): 29,6 → 90,3 |
+| [interfejs-ikony-z-sylwetki](../../interfejs-ikony-z-sylwetki/SKILL.md) | znak zrozumiały bez podpisu | Treść | dobrze rozpoznane znaki 24 px, 9° od środka wzroku (11 = zgadywanie) (%): 19,7 → 94,2 |
 | [interfejs-cyfry-stalej-szerokosci](../../interfejs-cyfry-stalej-szerokosci/SKILL.md) | licznik nie drży | Treść, Stabilność | średnie przesunięcie cyfry, która się nie zmieniła (px): 2,4 → 0 |
+| [interfejs-pojawianie-i-znikanie](../../interfejs-pojawianie-i-znikanie/SKILL.md) | interfejs widać tylko wtedy, gdy jest potrzebny | Treść, Szlif | chwile bez potrzeby, w których wskaźnik i tak widać (%): 100 → 15,5 |
 | [interfejs-odswiezanie-oszczedne](../../interfejs-odswiezanie-oszczedne/SKILL.md) | DOM zmieniany tylko przy zmianie wartości | Stabilność | układ, styl i skrypt interfejsu na klatkę (µs): 203 → 29,4 |
+| [interfejs-znaki-w-swiecie](../../interfejs-znaki-w-swiecie/SKILL.md) | wskazówki namalowane na ziemi i skałach | Rozgrywka, Uroda | znaki odczytane w ostatniej chwili, w której jeszcze można zareagować (25 = zgadywanie) (%): 83,1 → 98,3 |
+| [interfejs-uklad-poziomy](../../interfejs-uklad-poziomy/SKILL.md) | ten sam ekran w poziomie | Układ, Stabilność | elementy ucięte, nałożone albo pod kciukiem (pięć telefonów) (%): 17,8 → 0 |
 | [interfejs-teksty-krotkie](../../interfejs-teksty-krotkie/SKILL.md) | trzy słowa zamiast zdania | Treść, Szlif | komunikaty przeczytane na czas (%): 30 → 100 |
 | [interfejs-wibracja](../../interfejs-wibracja/SKILL.md) | krótkie impulsy tam, gdzie telefon pozwala | Szlif | ważne zdarzenia bez wyczuwalnego albo z uciętym drgnięciem (%): 32,1 → 0 |
 | [interfejs-odroznianie-barw](../../interfejs-odroznianie-barw/SKILL.md) | gra działa bez rozróżniania czerwieni i zieleni | Wycinek, Stabilność | najgorzej odczytana para stanów wśród czterech typów widzenia (50 = zgadywanie) (%): 66,7 → 98,3 |
+| [interfejs-mniej-ruchu](../../interfejs-mniej-ruchu/SKILL.md) | ustawienie systemowe ogranicza wstrząsy i błyski | Treść, Stabilność | błyski całego ekranu w najgorszej sekundzie burzy (norma: do 3): 6 → 1 |
 | [interfejs-ukryj-interfejs](../../interfejs-ukryj-interfejs/SKILL.md) | czysty kadr do zdjęcia | Szlif, Wydanie | puste zdjęcia (%): 100 → 0 |
 
-Jeszcze bez skilla (6): ikony-z-sylwetki, pojawianie-i-znikanie, znaki-w-swiecie, uklad-poziomy, wielkosc-pisma, mniej-ruchu.
+Jeszcze bez skilla (1): wielkosc-pisma.

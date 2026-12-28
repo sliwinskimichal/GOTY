@@ -1,0 +1,53 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy znak namalowany w świecie da się przeczytać, zanim będzie za późno na manewr?",
+ "miary": [
+  {
+   "n": "znaki odczytane w ostatniej chwili, w której jeszcze można zareagować (25 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "znaki odczytane 2,5 s przed najpóźniejszym manewrem",
+   "j": "%",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "odległość znaku od rzeczy, o której mówi",
+   "j": "m",
+   "cel": "<",
+   "prog": 10
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (kwadrat na piasku)": [
+   83.07,
+   40.32,
+   79.5
+  ],
+  "wydłużony 2,5 raza (norma USA)": [
+   84.46,
+   63.06,
+   79.5
+  ],
+  "wydłużony 5 razy": [
+   87.9,
+   67.5,
+   79.5
+  ],
+  "tablica przy trasie": [
+   100,
+   96.3,
+   79.5
+  ],
+  "przepis": [
+   98.28,
+   83.89,
+   5
+  ]
+ },
+ "skrot": "73145b9694",
+ "ok": true
+}

@@ -31,16 +31,16 @@
 ## Półki
 
 <!-- auto: początek -->
-Gotowe: 11 z 56. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
+Gotowe: 12 z 56. Pełna nazwa skilla to `dziedzina-nazwa`, plik leży w `.claude/skills/<pełna nazwa>/SKILL.md`.
 
 - **[Dźwięk](../regaly/dzwiek.md)** (1): start-po-dotknieciu
 - **[Piasek](../regaly/piasek.md)** (1): ostra-gran
 - **[Obiekty, skały, architektura](../regaly/obiekty.md)** (3): zakopanie-w-piasku, proporcje-budowli, sylwetka-najpierw
 - **[Postać: jeździec](../regaly/postac.md)** (2): wielkosc-w-kadrze, poza-dosiadu
 - **[Menu i ekrany](../regaly/menu.md)** (1): start-jednym-dotknieciem
-- **[Interfejs w czasie gry](../regaly/interfejs.md)** (3): strefa-kciuka, pole-dotyku, bezpieczne-krawedzie
+- **[Interfejs w czasie gry](../regaly/interfejs.md)** (4): strefa-kciuka, pole-dotyku, bezpieczne-krawedzie, uklad-poziomy
 
-**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): interfejs (uklad-poziomy); samouczek (uczenie-ukladem, bezpieczna-porazka, jedna-rzecz-naraz, cel-na-horyzoncie); teren (wydma-profil, wydma-sierpowa, wydmy-podluzne, trzy-skale-wydm, wielkie-wydmy, korytarz-trasy, normalne-z-wysokosci, kanion, plaskowyz-i-ostance, kraj-swiata, dalekie-gory); swiatlo (swiatlo-prowadzi); niebo (niebo-w-pionie); kompozycja (linie-prowadzace, rama-w-kadrze, punkt-widokowy, cel-na-horyzoncie, pionowy-kadr); kamera (kadr-pionowy); sterowanie (jeden-palec, gesty-systemowe); poziom (szare-klocki, jedna-rzecz-na-odcinek, widocznosc-z-wyprzedzeniem, rytm-przeszkod, odpoczynek, zapowiedz-i-nagroda, droga-boczna, punkt-powrotu, szerokosc-i-ciasnota, orientacja, generowanie-z-ziarna, przejscia-warstwami); testy (oglad-wlasnymi-oczami, rozne-ekrany); produkcja (przebiegi-w-odstepach, czego-teraz-nie-robic, zastepcy); agent (oczy-agenta, zapis-co-krok).
+**Puste miejsca** (nie zgaduj; najpierw nauka albo rozdział z `wiedza/`): samouczek (uczenie-ukladem, bezpieczna-porazka, jedna-rzecz-naraz, cel-na-horyzoncie); teren (wydma-profil, wydma-sierpowa, wydmy-podluzne, trzy-skale-wydm, wielkie-wydmy, korytarz-trasy, normalne-z-wysokosci, kanion, plaskowyz-i-ostance, kraj-swiata, dalekie-gory); swiatlo (swiatlo-prowadzi); niebo (niebo-w-pionie); kompozycja (linie-prowadzace, rama-w-kadrze, punkt-widokowy, cel-na-horyzoncie, pionowy-kadr); kamera (kadr-pionowy); sterowanie (jeden-palec, gesty-systemowe); poziom (szare-klocki, jedna-rzecz-na-odcinek, widocznosc-z-wyprzedzeniem, rytm-przeszkod, odpoczynek, zapowiedz-i-nagroda, droga-boczna, punkt-powrotu, szerokosc-i-ciasnota, orientacja, generowanie-z-ziarna, przejscia-warstwami); testy (oglad-wlasnymi-oczami, rozne-ekrany); produkcja (przebiegi-w-odstepach, czego-teraz-nie-robic, zastepcy); agent (oczy-agenta, zapis-co-krok).
 
 **Dodatkowi kandydaci przy grze na Robloksa:** [roblox-studio-workflow](../../../../biblioteka/roblox/skills/roblox-studio-workflow/SKILL.md) (agent); [roblox-world-level-design](../../../../biblioteka/roblox/skills/roblox-world-level-design/SKILL.md) (poziom, samouczek); [roblox-mobile-playtest](../../../../biblioteka/roblox/skills/roblox-mobile-playtest/SKILL.md) (testy, interfejs). W nawiasie nasz regał do porównania. Zacznij od [zapisu porównań](../../../../biblioteka/porownania.md).
 <!-- auto: koniec -->

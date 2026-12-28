@@ -1,0 +1,38 @@
+// Prawdziwe pioruny i uderzenia z przejazdu przez burzę: ile razy na sekundę błyska ekran według normy WCAG, ile rusza się obraz po włączeniu „mniej ruchu” i czy ustawienie z telefonu w ogóle dociera do gry.
+import fs from 'node:fs';
+import { ekran, foto, jasnosc } from '../../warsztat/sceny/ekran.mjs';
+import { dziennik } from '../../warsztat/dziennik.mjs';
+import { Ruch } from './kod.mjs';
+const KOD = fs.readFileSync(new URL('./kod.mjs', import.meta.url), 'utf8').replace(/export /g, ''), H = 915, W = 412;
+const los = (z) => () => (z = (z * 16807) % 2147483647) / 2147483647, szum = (t, n) => Math.sin(t * 1.7 + n) * .5 + Math.sin(t * 3.1 + n * 2.3) * .3 + Math.sin(t * .9 + n * 5) * .2;
+const oknoUdawane = (mniej) => ({ matchMedia: () => ({ matches: mniej, addEventListener() {} }), document: { documentElement: { dataset: {} } } });
+// liczba błysków w najgorszej sekundzie: para przeciwnych zmian jasności o co najmniej 0,1, ciemniejsza poniżej 0,8
+export function blyski(L, dt) { const Z = []; let d = L[0], g = L[0], kier = 0; const T = []; for (let i = 1; i < L.length; i++) { const v = L[i]; if (kier >= 0) { if (v > g) g = v; if (g - v >= .1 && kier === 1) { T.push([i, 'dol']); kier = -1; d = v; } else if (kier === 0 && v - d >= .1) { kier = 1; g = v; } } if (kier <= 0) { if (v < d) d = v; if (v - d >= .1) { if (d < .8) Z.push(i * dt); kier = 1; g = v; } } } let n = 0; for (let i = 0; i < Z.length; i++) { let k = i; while (k < Z.length && Z[k] < Z[i] + 1) k++; n = Math.max(n, k - i); } return n; }
+let P = null; const dane = async () => P || (P = (async () => { const D = await dziennik({ bot: { lag: .3, pump: false }, wznow: true }), a = D.ev.filter((e) => e.t === 'strike')[0].k - 60, b = D.ev.filter((e) => e.t === 'strike').at(-1).k + 120, R = los(7), B = []; for (const e of D.ev) if (e.k >= a && e.k < b && e.t === 'strike') B.push([e.k, .55]); for (let k = a; k < b; k += Math.round((1.6 + R() * 3) * 60)) B.push([k, .16]); B.sort((p, q) => p[0] - q[0]);
+  const psi = (k) => Math.atan2(D.x[k + 3] - D.x[k - 3], D.s[k + 3] - D.s[k - 3]), sr = await (async () => { const p = await ekran({ obraz: 'trasa-7' }), f = await foto(p); await p.context().close(); let s = 0, n = 0; for (let i = 0; i < f.d.length; i += 3 * 37) { s += jasnosc(f.d[i], f.d[i + 1], f.d[i + 2]); n++; } return s / n; })();
+  return { D, a, b, B, sr, wst: D.ev.filter((e) => e.k >= a - 1200 && e.k < b && ['crash', 'land', 'clean', 'smash', 'spur', 'leap', 'strike'].includes(e.t)).map((e) => [e.k, { crash: 1.55, land: .9, clean: .4, smash: .85, spur: .35, leap: .5, strike: .6 }[e.t]]), psi }; })());
+// rozjaśnienie całego kadru: jak w grze, błysk 0,55 dodaje ok. 0,17 jasności
+const BL = .17 / .55;
+// każda wersja: (mniej, dane) → funkcja(k, dt, t) → {blysk 0…1, x, y, obrot, kamera}
+const zwykly = (nawrotow, tlumi) => (mniej, q) => { let f = 0, s = 0; const Z = []; for (const [k, m] of q.B) for (let i = 0; i < nawrotow; i++) Z.push([k + i * 5, m * (i ? .8 : 1)]); return (k, dt, t) => { for (const [i, m] of Z) if (i === k) f = Math.max(f, m * 1.4 * (mniej && tlumi ? .25 : 1)); f = Math.max(0, f - dt * (nawrotow > 1 ? 13 : 4.5)); for (const [i, a] of q.wst) if (i === k) s = Math.min(2.4, s + a); s *= Math.exp(-3.4 * dt); const a = mniej && tlumi ? 0 : (s * .85 + .055) * 13; return { blysk: f, x: a * szum(t * 21, 1), y: a * szum(t * 23, 2), obrot: a * .0014 * szum(t * 13, 6), kamera: 1 }; }; };
+const nic = () => () => ({ blysk: 0, x: 0, y: 0, obrot: 0, kamera: 0 });
+const przepis = (mniej, q) => { const r = new Ruch({ okno: oknoUdawane(mniej) }), Z = []; for (const [k, m] of q.B) for (let i = 0; i < 3; i++) Z.push([k + i * 5, m * (i ? .8 : 1)]); return (k, dt, t) => { for (const [i, m] of Z) if (i === k) r.blysnij(m, t); for (const [i, a] of q.wst) if (i === k) r.wstrzasnij(a / 1.6); return r.krok(dt, t); }; };
+// sytuacje na prawdziwej stronie; kod zwraca funkcję: jaki tryb gra stosuje w tej chwili
+const STARY = 'const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, s = { shake: !calm }; try { Object.assign(s, JSON.parse(localStorage.getItem("g") || "{}")); } catch {} localStorage.setItem("g", JSON.stringify(s)); window.wybierz = (w) => { s.shake = w === "pelny"; localStorage.setItem("g", JSON.stringify(s)); }; window.tryb = () => (s.shake ? "pelny" : "spokojny");';
+export const WAR = {
+  'zwykła wersja': [zwykly(3, false), 'window.wybierz = () => {}; window.tryb = () => "pelny";', ''],
+  'dziś w grze': [zwykly(1, true), STARY, '@media (prefers-reduced-motion:reduce){#alarm,#okno{animation:none}}'],
+  'bez wstrząsów i błysków dla wszystkich': [nic, 'window.wybierz = () => {}; window.tryb = () => "spokojny";', '#alarm,#okno{animation:none}'],
+  przepis: [przepis, KOD + ';window.r = new Ruch({ wybor: localStorage.getItem("g") }); window.wybierz = (w) => { localStorage.setItem("g", w); r.ustaw(w); }; window.tryb = () => r.nazwa; document.getElementById("st").textContent += css;', ''],
+};
+async function sytuacje(kod, styl) { let ok = 0; const sprawdz = async (system, kroki, oczek) => { const p = await ekran({ html: '' }), c = p.context(); await p.route('**/*', (r) => r.fulfill({ contentType: 'text/html', body: `<!DOCTYPE html><style id=st>@keyframes m{to{opacity:.4}}#alarm{animation:m .5s infinite alternate}#okno{animation:m .6s infinite alternate}${styl}</style><div id=alarm>!</div><div id=okno>!</div>` })); await p.emulateMedia({ reducedMotion: system ? 'reduce' : 'no-preference' }); await p.goto('https://gra.test/'); await p.evaluate(kod); for (const k of kroki) { if (k === 'system') await p.emulateMedia({ reducedMotion: 'reduce' }); else if (k === 'od nowa') { await p.goto('https://gra.test/'); await p.evaluate(kod); } else await p.evaluate((k) => window.wybierz(k), k); await p.waitForTimeout(60); } const r = await p.evaluate(() => ({ t: window.tryb(), ruch: document.getAnimations().filter((a) => a.playState === 'running' && a.effect.getComputedTiming().iterations === Infinity).length })); await c.close(); if (r.t === oczek && (oczek === 'pelny' || r.ruch === 0)) ok++; };
+  await sprawdz(false, [], 'pelny'); await sprawdz(true, [], 'spokojny'); await sprawdz(false, ['system'], 'spokojny'); await sprawdz(false, ['system', 'od nowa'], 'spokojny'); await sprawdz(true, ['pelny'], 'pelny'); await sprawdz(false, ['spokojny', 'od nowa'], 'spokojny'); return ok; }
+async function zmierz([f, kod, styl]) { const q = await dane(), dt = 1 / 60, L = [], g = f(false, q); for (let k = q.a; k < q.b; k++) { const r = g(k, dt, k * dt); L.push(Math.min(1, q.sr + BL * r.blysk)); }
+  // ruch brzegu kadru w trybie spokojnym: wstrząs, przechył w zakręcie i zmiana kąta widzenia z prędkością
+  const h = f(true, q); let s = 0, n = 0, pop = null; for (let k = q.a - 1200; k < q.b; k++) { const r = h(k, dt, k * dt), v = q.D.v[k], pv = (q.psi(k) - q.psi(k - 6)) / (6 * dt), roll = -Math.max(-1, Math.min(1, pv)) * .075 * r.kamera + r.obrot, pole = 1.2 + Math.max(-.2, Math.min(1, (v - 46) / 40)) * .27 * r.kamera, x = [r.x + roll * H / 2, r.y + roll * W / 2, H / 2 * (Math.tan(.6) / Math.tan(pole / 2) - 1)]; if (pop) { s += ((x[0] - pop[0]) ** 2 + (x[1] - pop[1]) ** 2 + (x[2] - pop[2]) ** 2) / dt / dt; n++; } pop = x; }
+  return [blyski(L, dt), Math.sqrt(s / n), await sytuacje(kod, styl)]; }
+export default {
+  pytanie: 'Czy gra nie błyska za często i naprawdę uspokaja się na życzenie?',
+  miary: [{ n: 'błyski całego ekranu w najgorszej sekundzie burzy (norma: do 3)', cel: '<', prog: 2.5 }, { n: 'ruch brzegu obrazu po włączeniu „mniej ruchu”', j: 'px/s', cel: '<', prog: 25 }, { n: 'dobrze obsłużone sytuacje z ustawieniem (z 6)', cel: '>', prog: 5.5 }],
+  warianty: Object.fromEntries(Object.entries(WAR).map(([k, v]) => [k, () => zmierz(v)])),
+};
