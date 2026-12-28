@@ -1,0 +1,94 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy z tej samej liczby wierzchołków widać wierniejsze wydmy i czy siatka nie wrze w trakcie jazdy?",
+ "miary": [
+  {
+   "n": "piksele, w których widać nie to miejsce",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "błąd linii nieba",
+   "j": "px",
+   "cel": "<",
+   "prog": 0.8
+  },
+  {
+   "n": "wrzenie grani przy 60 m/s",
+   "j": "px/s",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "błąd gruntu do 120 m przed czerwiem",
+   "j": "cm",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "wierzchołki",
+   "j": "tys.",
+   "cel": "<",
+   "prog": 50
+  },
+  {
+   "n": "kawałki siatki"
+  },
+  {
+   "n": "GLSL wobec JS",
+   "j": "cm",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   5.159,
+   0.8248,
+   0.7255,
+   45.58,
+   45.8,
+   1,
+   null
+  ],
+  "dzisiejsza: kwadraty": [
+   3.593,
+   1.346,
+   0.9553,
+   0.2002,
+   46.26,
+   59,
+   null
+  ],
+  "wachlarz przyklejony do kamery": [
+   2.771,
+   1.327,
+   4.273,
+   4.888,
+   46.1,
+   1,
+   null
+  ],
+  "prostokąty o prostych kolumnach": [
+   2.596,
+   1.079,
+   0.8492,
+   0.007024,
+   38.86,
+   13,
+   null
+  ],
+  "przepis": [
+   1.226,
+   0.4353,
+   0.7165,
+   0.1076,
+   45.83,
+   15.33,
+   0.02441
+  ]
+ },
+ "skrot": "fa973efa8f",
+ "ok": true
+}

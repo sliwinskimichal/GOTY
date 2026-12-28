@@ -10,8 +10,11 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 04.
 | [teren-trzy-skale-wydm](../../teren-trzy-skale-wydm/SKILL.md) | wielkie, średnie i małe formy naraz | Układ, Uroda | kontrast rysunku w najsłabszym paśmie odległości (%): 1,8 → 3,2 |
 | [teren-wielkie-wydmy](../../teren-wielkie-wydmy/SKILL.md) | fale ziemi na horyzoncie | Układ, Uroda | warstwy głębi widoczne jedna nad drugą, średnio w kadrze: 1,5 → 2,7 |
 | [teren-korytarz-trasy](../../teren-korytarz-trasy/SKILL.md) | teren ustępuje drodze, ale tego nie widać | Układ | ślad rynny w nachyleniach przy drodze (0 = jak w wolnym terenie): 0,79 → 0,19 |
+| [teren-siatka-wachlarz](../../teren-siatka-wachlarz/SKILL.md) | gęsta siatka tylko tam, gdzie patrzy kamera | Wycinek, Stabilność | piksele, w których widać nie to miejsce (%): 5,2 → 1,2 |
+| [teren-szwy-bez-dziur](../../teren-szwy-bez-dziur/SKILL.md) | łączenie poziomów szczegółu | Stabilność | obce piksele w kadrze (dziura albo fartuch): 3,5 → 0 |
+| [teren-normalne-z-wysokosci](../../teren-normalne-z-wysokosci/SKILL.md) | światło z mapy wysokości bez schodków | Układ, Uroda | błąd światła na wydmach (% pełnego słońca): 6,6 → 1,9 |
 | [teren-szum-bez-kratki](../../teren-szum-bez-kratki/SKILL.md) | wydmy i skały nie zdradzają ukrytej siatki szumu | Wycinek, Stabilność | ślad kratki w jednej warstwie szumu (0 = brak): 0,38 → 0,023 |
 | [teren-kraj-swiata](../../teren-kraj-swiata/SKILL.md) | koniec mapy nie wygląda jak koniec | Układ, Uroda | najostrzejszy uskok linii nieba na końcu terenu (1 = zbocze 45°): 0,96 → 0,44 |
 | [teren-dalekie-gory](../../teren-dalekie-gory/SKILL.md) | tanie warstwy na horyzoncie | Układ, Uroda | błąd linii gór wobec prawdziwej perspektywy, średnio na trasie (px): 7,2 → 0,37 |
 
-Jeszcze bez skilla (8): siatka-wachlarz, szwy-bez-dziur, normalne-z-wysokosci, cien-terenu, zaglebienia, kanion, plaskowyz-i-ostance, erozja.
+Jeszcze bez skilla (5): cien-terenu, zaglebienia, kanion, plaskowyz-i-ostance, erozja.

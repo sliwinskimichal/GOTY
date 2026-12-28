@@ -85,3 +85,10 @@ export function siodlo(P, cel) { let a = 0, na = 0, b = 0, nb = 0; for (let i = 
 // dzisiejszy teren gry (tylko odczyt): h(x, s), środek trasy i połowa szerokości pasa
 export async function dzis() { const { gra } = await import('./uczen.mjs'), { T, Course, makeLevel } = await gra(), C = new Course(T.h, makeLevel().flats || []); const bezRynny = (x, s) => { const d = Math.min(1, Math.max(0, Math.abs(x - C.center(s)) - C.at(C.W, s)) / 150); return C.height(x, s) - d * d * (3 - 2 * d) * C.at(C.V, s); }; // bez dzisiejszego podniesienia terenu za pasem jazdy
   return { C, bezRynny, h: (x, s) => C.height(x, s), srodek: (s) => C.center(s), pas: (s) => C.at(C.W, s) }; }
+
+// Teren złożony z przepisów, taki, jaki ma wejść do gry: pas jazdy jak dziś, wielkie grzbiety z tabeli, a na ich łagodnych stokach średnie i małe wydmy z kafla fazy. h(x, s) liczy się tak samo jak w shaderze
+let CEL; export async function docelowy() {
+  if (CEL) return CEL; const G = await dzis(), { Fale } = await import('../../skills/teren-wielkie-wydmy/kod.mjs'), { grzbietyN, kafelFazy, wydmyZFazy } = await import('../../skills/teren-normalne-z-wysokosci/kod.mjs'), { szum } = await import('../../skills/teren-szum-bez-kratki/kod.mjs'), F = new Fale(G.pas), K = kafelFazy(szum), b = [0, 0, 0];
+  const wolno = (u, s) => sm(G.pas(s) + 4, G.pas(s) + 60, Math.abs(u)), h = (x, s) => { const u = x - G.srodek(s), w = wolno(u, s), g = grzbietyN(F, u, s); return G.bezRynny(x, s) + g[0] + (w * g[3] > 0 ? w * g[3] * wydmyZFazy(K, x, s, undefined, undefined, b)[0] : 0); };
+  return CEL = { G, F, K, wolno, h, wielkie: (x, s) => F.wysokosc(x - G.srodek(s), s) };
+}

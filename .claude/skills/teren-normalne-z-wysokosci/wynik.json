@@ -1,0 +1,79 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Skąd brać światło na wydmach: z wierzchołków, z mapy wysokości, z mapy nachyleń czy ze wzoru?",
+ "miary": [
+  {
+   "n": "błąd światła na wydmach",
+   "j": "% pełnego słońca",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "piksele z grubym błędem",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "migotanie przy ruchu o pół metra",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "pamięć",
+   "j": "MB"
+  },
+  {
+   "n": "GLSL wobec JS, nachylenie",
+   "cel": "<",
+   "prog": 0.001
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   6.611,
+   14.4,
+   0.6959,
+   0,
+   null
+  ],
+  "różnice z jednej mapy wysokości": [
+   4.365,
+   8.011,
+   0.684,
+   12,
+   null
+  ],
+  "normalne wymieszane": [
+   9.556,
+   12.74,
+   0.6189,
+   2,
+   null
+  ],
+  "dzisiejsza mapa nachyleń": [
+   5.701,
+   12.2,
+   0.8503,
+   5.3,
+   null
+  ],
+  "poprawiona mapa nachyleń": [
+   2.846,
+   4.86,
+   0.71,
+   5.3,
+   null
+  ],
+  "przepis": [
+   1.919,
+   2.539,
+   0.6021,
+   2,
+   0.000009017
+  ]
+ },
+ "skrot": "4b16a1d1d6",
+ "ok": true
+}

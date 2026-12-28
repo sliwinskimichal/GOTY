@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy przez łączenia gęstej siatki z rzadszą nie prześwituje niebo i czy grunt nie przeskakuje w trakcie jazdy?",
+ "miary": [
+  {
+   "n": "obce piksele w kadrze (dziura albo fartuch)",
+   "cel": "<",
+   "prog": 0.05
+  },
+  {
+   "n": "kadry z choć jednym obcym pikselem",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "największy przeskok gruntu na metr jazdy",
+   "j": "px",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "trójkąty",
+   "j": "tys."
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   3.542,
+   75,
+   0.8454,
+   91.26
+  ],
+  "fartuchy": [
+   9.375,
+   95.83,
+   0.8454,
+   96.11
+  ],
+  "zszyty tylko brzeg": [
+   0,
+   0,
+   0.8454,
+   91.26
+  ],
+  "dzisiejsza: przejście w kwadratach": [
+   2.917,
+   79.17,
+   0.2554,
+   68.88
+  ],
+  "kwadraty z poprawioną granicą": [
+   0,
+   0,
+   0.02696,
+   94.94
+  ],
+  "przepis": [
+   0,
+   0,
+   0.008149,
+   91.26
+  ]
+ },
+ "skrot": "1c8fe0c5be",
+ "ok": true
+}
