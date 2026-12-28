@@ -1,0 +1,66 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy niecki i doliny między wydmami dostają tyle światła nieba, ile powinny?",
+ "miary": [
+  {
+   "n": "błąd światła nieba w dolinach",
+   "j": "% pełnego nieba",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "błąd światła nieba na całym terenie",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "jaka część terenu w ogóle traci ponad dziesiątą część nieba",
+   "j": "%"
+  },
+  {
+   "n": "pamięć",
+   "j": "KB",
+   "cel": "<",
+   "prog": 200
+  },
+  {
+   "n": "liczenie przy starcie",
+   "j": "ms",
+   "cel": "<",
+   "prog": 200
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   18.73,
+   6.811,
+   19.67,
+   0,
+   null
+  ],
+  "dzisiejsza: wypukłość kafla": [
+   12.2,
+   5.407,
+   19.67,
+   1024,
+   null
+  ],
+  "wysokość minus rozmyta wysokość": [
+   16.06,
+   6.388,
+   19.67,
+   822,
+   null
+  ],
+  "przepis": [
+   4.37,
+   1.526,
+   19.67,
+   101,
+   116.1
+  ]
+ },
+ "skrot": "0e180a0be4",
+ "ok": true
+}

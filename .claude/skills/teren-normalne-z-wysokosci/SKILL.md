@@ -27,7 +27,7 @@ Dzisiejsza mapa nachyleń ma jeden punkt na 2 metry i leży metr obok terenu, bo
 ## Kod
 
 vec3 m, g = grzbietyN(tGrz, p.x - srodek, p.y, od, krok, m);             // wielkie grzbiety i maska dla mniejszych
-vec3 k = wydmyZFazy(tFaza, p, dFdx(p), dFdy(p));                         // średnie i małe wydmy
+vec4 fz; vec2 gf; vec3 k = wydmyZFazy(tFaza, p, dFdx(p), dFdy(p), fz, gf); // średnie i małe wydmy; fz: miejsce na wydmie, dla osypów i dymienia grani
 vec3 n = normalnaTerenu(k.yz, k.x, m, vec2(g.y, g.z - g.y * skretTrasy)); // skretTrasy: o ile środek ucieka w bok na metr
 
 ## Próba
@@ -40,7 +40,7 @@ Skąd brać światło na wydmach: z wierzchołków, z mapy wysokości, z mapy na
 | piksele z grubym błędem (%) | 14,4 | 8 | 12,7 | 12,2 | 4,9 | 2,5 | < 5 |
 | migotanie przy ruchu o pół metra (%) | 0,7 | 0,68 | 0,62 | 0,85 | 0,71 | 0,6 | < 3 |
 | pamięć (MB) | 0 | 12 | 2 | 5,3 | 5,3 | 2 |  |
-| GLSL wobec JS, nachylenie | null | null | null | null | null | 0,000009 | < 0,001 |
+| GLSL wobec JS, nachylenie | null | null | null | null | null | 0,000053 | < 0,001 |
 
 Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba teren-normalne-z-wysokosci`. Ta sama wydma po lewej sześć razy. Prawdziwy teren: ostre, kręte zsypy i czysta grań. Światło z wierzchołków i z mapy wysokości: gładki, plastelinowy bok. Normalne wymieszane: rysunek jest, ale blady. Dzisiejsza mapa nachyleń: zsypy rozmyte w smugi. Przepis: rysunek jak w prawdziwym terenie.
 

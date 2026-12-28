@@ -1,0 +1,100 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy wielka wydma rzuca cień przez drogę tam, gdzie powinna, i ile to kosztuje w każdej klatce?",
+ "miary": [
+  {
+   "n": "cień nie na swoim miejscu",
+   "j": "% jego powierzchni",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "to samo, gdy słońce zeszło o 3°, bez liczenia od nowa",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "dodatkowe odczyty terenu na piksel",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "pamięć",
+   "j": "KB",
+   "cel": "<",
+   "prog": 2000
+  },
+  {
+   "n": "jeden kierunek słońca przy starcie",
+   "j": "ms",
+   "cel": "<",
+   "prog": 100
+  },
+  {
+   "n": "GLSL wobec JS",
+   "cel": "<",
+   "prog": 0.005
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   100,
+   100,
+   0,
+   0,
+   null,
+   null
+  ],
+  "dzisiejsza: kąt z kafla": [
+   101.1,
+   99.94,
+   0,
+   512,
+   null,
+   null
+  ],
+  "osiem kroków do słońca": [
+   49.05,
+   67.93,
+   8,
+   0,
+   null,
+   null
+  ],
+  "szesnaście dłuższych kroków": [
+   43.55,
+   41.24,
+   16,
+   0,
+   null,
+   null
+  ],
+  "mapa: cień albo brak": [
+   11.06,
+   62.04,
+   1,
+   821,
+   null,
+   null
+  ],
+  "mapa kąta, oczko 16 m": [
+   13.79,
+   3.844,
+   1,
+   822,
+   null,
+   null
+  ],
+  "przepis": [
+   7.989,
+   3.443,
+   1,
+   1643,
+   48.08,
+   0.00006716
+  ]
+ },
+ "skrot": "97549f32cd",
+ "ok": true
+}
