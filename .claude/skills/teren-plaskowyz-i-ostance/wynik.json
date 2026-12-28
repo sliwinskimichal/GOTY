@@ -1,0 +1,90 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy nad wydmami zawsze stoi pion, który od razu czyta się jako skałę?",
+ "miary": [
+  {
+   "n": "kadry, w których skała wystaje ponad 2° nad wydmy",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "jaka część obrysu skały to pionowa ściana",
+   "j": "%",
+   "cel": ">",
+   "prog": 50
+  },
+  {
+   "n": "kadry, w których zasłania kierunek celu",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "skał na całą trasę"
+  },
+  {
+   "n": "trójkąty jednej skały",
+   "cel": "<",
+   "prog": 2000
+  },
+  {
+   "n": "liczenie czterech różnych skał",
+   "j": "ms",
+   "cel": "<",
+   "prog": 1500
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0,
+   null,
+   0,
+   0,
+   null,
+   null
+  ],
+  "stożki z szumu, postawione losowo": [
+   14,
+   28.72,
+   6,
+   12,
+   null,
+   null
+  ],
+  "walce z szumem, postawione losowo": [
+   22,
+   75.21,
+   6,
+   12,
+   null,
+   null
+  ],
+  "skały z przepisu, postawione losowo": [
+   26,
+   74.76,
+   38,
+   12,
+   null,
+   null
+  ],
+  "skały z przepisu co 1100 m, raz z lewej, raz z prawej": [
+   72,
+   77.5,
+   6,
+   12,
+   null,
+   null
+  ],
+  "przepis": [
+   98,
+   75.85,
+   0,
+   12,
+   1500,
+   528.9
+  ]
+ },
+ "skrot": "79f3bcbe5e",
+ "ok": true
+}

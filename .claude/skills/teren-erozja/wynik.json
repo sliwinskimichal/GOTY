@@ -1,0 +1,64 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy masyw skalny wygląda, jakby naprawdę spływała po nim woda?",
+ "miary": [
+  {
+   "n": "część masywu, z której woda nie ma odpływu",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "żleby biegną w dół stoku (przypadek: 33%)",
+   "j": "%",
+   "cel": ">",
+   "prog": 50
+  },
+  {
+   "n": "doliny wzdłuż kratki (przypadek: 25%)",
+   "j": "%",
+   "cel": "<",
+   "prog": 35
+  },
+  {
+   "n": "liczenie masywu 2 × 2 km",
+   "j": "ms",
+   "cel": "<",
+   "prog": 900
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   71.28,
+   25.15,
+   17.31,
+   24.39
+  ],
+  "szum z ostrymi graniami": [
+   94.16,
+   22.75,
+   null,
+   22.22
+  ],
+  "krople wody na tym samym wzniesieniu": [
+   68.24,
+   51.93,
+   22.27,
+   456.3
+  ],
+  "paski w dół stoku, bez liczenia wody": [
+   99.89,
+   38.88,
+   27.12,
+   297.5
+  ],
+  "przepis": [
+   0,
+   59.65,
+   17.62,
+   588.5
+  ]
+ },
+ "skrot": "b96f94b295",
+ "ok": true
+}

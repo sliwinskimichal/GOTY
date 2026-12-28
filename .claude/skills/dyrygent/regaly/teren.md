@@ -15,8 +15,10 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 04.
 | [teren-normalne-z-wysokosci](../../teren-normalne-z-wysokosci/SKILL.md) | światło z mapy wysokości bez schodków | Układ, Uroda | błąd światła na wydmach (% pełnego słońca): 6,6 → 1,9 |
 | [teren-cien-terenu](../../teren-cien-terenu/SKILL.md) | dalekie cienie wydm liczone wcześniej | Uroda | cień nie na swoim miejscu (% jego powierzchni): 100 → 8 |
 | [teren-zaglebienia](../../teren-zaglebienia/SKILL.md) | niecki ciemniejsze od nieba | Uroda | błąd światła nieba w dolinach (% pełnego nieba): 18,7 → 4,4 |
+| [teren-plaskowyz-i-ostance](../../teren-plaskowyz-i-ostance/SKILL.md) | pionowe akcenty między wydmami | Układ, Treść | kadry, w których skała wystaje ponad 2° nad wydmy (%): 0 → 98 |
+| [teren-erozja](../../teren-erozja/SKILL.md) | woda i wiatr rzeźbią siatkę wysokości | Treść | część masywu, z której woda nie ma odpływu (%): 71,3 → 0 |
 | [teren-szum-bez-kratki](../../teren-szum-bez-kratki/SKILL.md) | wydmy i skały nie zdradzają ukrytej siatki szumu | Wycinek, Stabilność | ślad kratki w jednej warstwie szumu (0 = brak): 0,38 → 0,023 |
 | [teren-kraj-swiata](../../teren-kraj-swiata/SKILL.md) | koniec mapy nie wygląda jak koniec | Układ, Uroda | najostrzejszy uskok linii nieba na końcu terenu (1 = zbocze 45°): 0,96 → 0,44 |
 | [teren-dalekie-gory](../../teren-dalekie-gory/SKILL.md) | tanie warstwy na horyzoncie | Układ, Uroda | błąd linii gór wobec prawdziwej perspektywy, średnio na trasie (px): 7,2 → 0,37 |
 
-Jeszcze bez skilla (3): kanion, plaskowyz-i-ostance, erozja.
+Jeszcze bez skilla (1): kanion.
