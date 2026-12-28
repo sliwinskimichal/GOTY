@@ -1,0 +1,58 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy z każdego miejsca trasy widać, dokąd się jedzie, i czy widać, że jest bliżej?",
+ "miary": [
+  {
+   "n": "miejsca trasy, z których widać cel",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "najmniejszy przyrost wielkości celu w ciągu aktu",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "gdzie widać go po raz pierwszy",
+   "j": "m trasy",
+   "cel": "<",
+   "prog": 500
+  },
+  {
+   "n": "zarysy ruin, które cel zgasił",
+   "j": "%",
+   "cel": "<",
+   "prog": 6
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (prawdziwa odległość i mgła)": [
+   50,
+   18.05,
+   5601,
+   2.875
+  ],
+  "dziś w grze": [
+   33.33,
+   16.9,
+   7001,
+   2.3
+  ],
+  "stała wielkość (namalowany na niebie)": [
+   100,
+   0,
+   121,
+   1.825
+  ],
+  "przepis": [
+   100,
+   38.1,
+   121,
+   4.3
+  ]
+ },
+ "skrot": "688fbfb40a",
+ "ok": true
+}

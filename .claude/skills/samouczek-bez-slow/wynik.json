@@ -1,0 +1,56 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy ktoś, kto nie zna języka gry, wykona nurkowanie i skok za pierwszym razem po samej lekcji?",
+ "miary": [
+  {
+   "n": "udane pierwsze podejście, osoba nie zna języka (płyta i grzbiet, bez zwalniania czasu)",
+   "j": "%",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "to samo, osoba zna język",
+   "j": "%",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "lekcje odróżnione jednym spojrzeniem 6° od środka wzroku (14 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "jak długo trzeba patrzeć na lekcję",
+   "j": "s"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (same słowa, dziś)": [
+   22.83,
+   26.94,
+   null,
+   2.308
+  ],
+  "same strzałki": [
+   26.94,
+   26.94,
+   99.07,
+   0.3
+  ],
+  "obraz nieruchomy": [
+   67.02,
+   67.02,
+   100,
+   0.6
+  ],
+  "przepis": [
+   79.85,
+   79.85,
+   100,
+   2.95
+  ]
+ },
+ "skrot": "36d5c4386e",
+ "ok": true
+}

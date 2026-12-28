@@ -1,0 +1,56 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy ktoś, kto tylko zbiera bursztyn i nie czyta ani słowa, przejedzie płytę i grzbiet?",
+ "miary": [
+  {
+   "n": "osoby jadące za bursztynem, które przejeżdżają płytę i grzbiet za pierwszym razem",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "o ile więcej bursztynu zbiera ten, kto zrobi właściwy ruch",
+   "j": "punktów %",
+   "cel": ">",
+   "prog": 40
+  },
+  {
+   "n": "kierunek „pod piasek” odczytany z kadru gry 1 s przed ruchem (ok. 50 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "to samo 2 s przed ruchem",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (bursztyn na stałej wysokości)": [
+   0,
+   -18.81,
+   38.83,
+   52.67
+  ],
+  "dziś w grze (niżej, ale nad piaskiem)": [
+   8.75,
+   5.357,
+   75,
+   95.33
+  ],
+  "zjazd pod piasek bez bruzdy": [
+   93.75,
+   53.14,
+   75,
+   100
+  ],
+  "przepis": [
+   93.75,
+   53.14,
+   100,
+   100
+  ]
+ },
+ "skrot": "0fcbab3036",
+ "ok": true
+}
