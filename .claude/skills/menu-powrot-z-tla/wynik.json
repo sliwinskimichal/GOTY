@@ -1,0 +1,57 @@
+{
+ "data": "2026-12-27",
+ "pytanie": "Ile drogi traci gracz, gdy telefon wyrzuci kartę z pamięci, i czy gra po powrocie jest naprawdę tą samą grą?",
+ "miary": [
+  {
+   "n": "stracona droga, gdy karta zostaje ubita bez ostrzeżenia",
+   "j": "m",
+   "cel": "<",
+   "prog": 400
+  },
+  {
+   "n": "stracona droga, gdy gracz zamknie kartę",
+   "j": "m",
+   "cel": "<",
+   "prog": 100
+  },
+  {
+   "n": "różnica położenia po 10 s jazdy z wczytanego stanu",
+   "j": "cm",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "rozmiar zapisu",
+   "j": "KB"
+  },
+  {
+   "n": "czas zapisu",
+   "j": "ms"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   1556,
+   1555,
+   null,
+   null,
+   null
+  ],
+  "zapis na początku aktu": [
+   1556,
+   1555,
+   null,
+   null,
+   null
+  ],
+  "przepis": [
+   19.2,
+   0,
+   0,
+   29.22,
+   0.7937
+  ]
+ },
+ "skrot": "4e68e00ea6",
+ "ok": true
+}

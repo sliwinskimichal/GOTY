@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy wzrok idzie najpierw do tego, co na ekranie najważniejsze, i ile wielkości pisma do tego potrzeba?",
+ "miary": [
+  {
+   "n": "pary, w których mniej ważna rzecz ciągnie wzrok mocniej",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "różne wielkości pisma na trzech ekranach",
+   "cel": "<",
+   "prog": 3.5
+  },
+  {
+   "n": "najmniejsze pismo",
+   "j": "px CSS",
+   "cel": ">",
+   "prog": 15
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   29.03,
+   7,
+   14
+  ],
+  "wszystko jedną wielkością": [
+   22.58,
+   1,
+   17
+  ],
+  "przepis": [
+   6.452,
+   3,
+   16
+  ]
+ },
+ "skrot": "3af2f2beff",
+ "ok": true
+}

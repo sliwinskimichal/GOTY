@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy ekran tytułowy żyje, ale prowadzi wzrok do postaci i przycisku?",
+ "miary": [
+  {
+   "n": "część ekranu poza postacią, która wyraźnie się rusza",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "najdłuższy bezruch",
+   "j": "s",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "przycisk rusza się w pierwszych sześciu sekundach",
+   "j": "s",
+   "cel": "<",
+   "prog": 0.3
+  },
+  {
+   "n": "ruch w polu tytułu",
+   "j": "‰ jasności na klatkę",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "przycisk odzywa się, gdy gracz zwleka",
+   "cel": ">",
+   "prog": 0.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   31.19,
+   0,
+   5.75,
+   59.07,
+   1
+  ],
+  "obraz stoi, przycisk pulsuje": [
+   1.65,
+   0,
+   5.75,
+   0,
+   1
+  ],
+  "jak dziś": [
+   0.9536,
+   0,
+   0,
+   7.25,
+   0
+  ],
+  "przepis": [
+   0.1935,
+   0,
+   0,
+   5.488,
+   1
+  ]
+ },
+ "skrot": "aa623a2674",
+ "ok": true
+}

@@ -1,0 +1,25 @@
+// Próba na prawdziwej historii przeglądarki: gracz przychodzi z innej strony, otwiera ekrany i naciska „wstecz”. To samo w ramce bez własnego pochodzenia, bo tak działa podgląd gry na wielu stronach.
+import { readFileSync } from 'node:fs';
+import { lab } from '../../warsztat/lab.mjs';
+const KOD = readFileSync(new URL('./kod.mjs', import.meta.url), 'utf8').replace(/export /g, '');
+// malutka gra: stan to stos ekranów, najbardziej zewnętrzny jest tytuł
+const GRA = `<body><script>${KOD}
+const ST = ['tytuł']; let droga = 0; const W = { otworz() {}, zamknij() {} }; const T = new URLSearchParams(location.search).get('t') || window.name;
+let S = W; if (T === 'przepis') S = new Wstecz({ straznik: 'historia' });
+const na = (n, wstecz) => { ST.push(n); S.otworz(wstecz); }, zdejmij = () => ST.pop();
+const jedz = () => { droga = 1000; na('jazda', () => { zdejmij(); ST.push('jazda', 'pauza'); S.otworz(() => { zdejmij(); zdejmij(); }); }); }, pauza = () => na('pauza', () => { zdejmij(); zdejmij(); S.zamknij(); }), opcje = () => na('ustawienia', zdejmij), gotowe = () => { zdejmij(); S.zamknij(); };
+if (T === 'pułapka') { history.pushState({}, ''); addEventListener('popstate', () => { history.pushState({}, ''); if (ST.length > 1) zdejmij(); }); }
+addEventListener('click', () => {}); window.stan = () => ST.join('/');
+</script>gra</body>`;
+const SCEN = [['ustawienia na tytule', ['opcje'], 'tytuł'], ['w czasie jazdy', ['jedz'], 'tytuł/jazda/pauza'], ['ustawienia w pauzie', ['jedz', 'pauza', 'opcje'], 'tytuł/jazda/pauza'], ['pauza', ['jedz', 'pauza'], 'tytuł'], ['tytuł', [], 'wyjście'], ['tytuł po zamkniętych ustawieniach', ['opcje', 'gotowe'], 'wyjście']];
+async function swiat(T, ramka) { const p = await lab.strona(412, 700, { tel: true }); await p.route('**/*', (r) => { const u = new URL(r.request().url()); r.fulfill({ contentType: 'text/html; charset=utf-8', body: u.pathname === '/przed' ? '<body>strona, z której przyszedł gracz</body>' : ramka && u.pathname === '/gra' ? `<body><iframe name="${T}" sandbox="allow-scripts" src="/w?t=${encodeURIComponent(T)}" style="width:400px;height:600px"></iframe></body>` : GRA }); }); await p.goto('http://gra.test/przed'); await p.goto(`http://gra.test/gra?t=${encodeURIComponent(T)}`); if (ramka) await p.waitForTimeout(60); const f = () => (ramka ? p.frames()[1] : p.mainFrame()); return { p, zrob: async (n) => { await p.touchscreen.tap(200, 300); await f().evaluate((n) => eval(n)(), n); await p.waitForTimeout(25); }, wstecz: async () => { await p.evaluate(() => history.back()).catch(() => {}); await p.waitForTimeout(90); }, stan: async () => (p.url().endsWith('/przed') ? 'wyjście' : f().evaluate(() => window.stan()).catch(() => 'wyjście')), koniec: () => p.context().close() }; }
+async function zmierz(T) { let ok = 0, n = 0, zg = 0, ile = 0, sm = 0; for (const ramka of [false, true]) { for (const [, kroki, cel] of SCEN) { const s = await swiat(T, ramka); for (const k of kroki) await s.zrob(k); const L = await s.p.evaluate(() => history.length); await s.wstecz(); const w = await s.stan(); n++; if (w === cel) ok++; if (kroki.includes('jedz') && w === 'wyjście') zg++; void L; await s.koniec(); }
+    const s = await swiat(T, ramka); await s.zrob('jedz'); let k = 0; while (k < 10 && (await s.stan()) !== 'wyjście') { await s.wstecz(); k++; } ile = Math.max(ile, k); await s.koniec(); const q = await swiat(T, ramka), a = await q.p.evaluate(() => history.length); for (let i = 0; i < 5; i++) { await q.zrob('opcje'); await q.zrob('gotowe'); } sm = Math.max(sm, (await q.p.evaluate(() => history.length)) - a); await q.koniec(); }
+  return [ok / n * 100, zg / 6 * 100, ile, sm]; }
+// drugi strażnik: CloseWatcher, który na Androidzie słucha gestu, a na komputerze klawisza Esc
+export async function system() { const p = await lab.strona(412, 700); await p.route('**/*', (r) => r.fulfill({ contentType: 'text/html; charset=utf-8', body: GRA.replace("{ straznik: 'historia' }", '{}') })); await p.goto('http://gra.test/gra?t=przepis'); const jest = await p.evaluate(() => 'CloseWatcher' in window), w = []; if (jest) { for (const k of ['jedz', 'opcje']) { await p.mouse.click(200, 300); await p.evaluate((n) => eval(n)(), k); } for (let i = 0; i < 3; i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(40); w.push(await p.evaluate(() => window.stan())); } } await p.context().close(); return { jest, w }; }
+export default {
+  pytanie: 'Czy systemowe „wstecz” zamyka to, co jest na wierzchu, i nigdy nie kasuje przejazdu?',
+  miary: [{ n: '„wstecz” robi to, co w aplikacji (6 sytuacji, zwykła strona i ramka)', j: '%', cel: '>', prog: 99 }, { n: 'przejazd zgubiony jednym gestem', j: '%', cel: '<', prog: 1 }, { n: 'gestów, żeby wyjść z gry w trakcie jazdy (10 = nie da się)', cel: '<', prog: 4 }, { n: 'dodatkowe wpisy w historii po pięciu otwarciach ustawień' }],
+  warianty: { 'zwykła wersja': () => zmierz('nic'), 'pułapka: każdy gest zatrzymany': () => zmierz('pułapka'), przepis: async () => { const s = await system(); if (s.jest && s.w[0] !== 'tytuł/jazda') throw new Error('CloseWatcher: ' + s.w.join(' ; ')); return zmierz('przepis'); } },
+};

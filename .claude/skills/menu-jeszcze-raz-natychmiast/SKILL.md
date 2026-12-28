@@ -38,7 +38,7 @@ Po upadku gracz chce grać dalej. Ile czasu mu zabieramy i czy wraca tam, gdzie 
 | od upadku do powrotu w to samo miejsce trasy (s) | 32,4 | 29,1 | 7 | < 10 |
 | przyczyna widoczna, zanim obraz się zmieni (s) | 2,7 | 0,25 | 0,7 | > 0,4 |
 | druga próba bota bez błędów udana (%) | 100 | 100 | 100 | > 95 |
-| zapis jednej chwili (ms) | 0 | 0 | 0,1 |  |
+| zapis jednej chwili (ms) | 0 | 0 | 0,11 |  |
 
 Sprawdzone 2026-12-27, powtórka: `node .claude/warsztat/skille.mjs proba menu-jeszcze-raz-natychmiast`.
 

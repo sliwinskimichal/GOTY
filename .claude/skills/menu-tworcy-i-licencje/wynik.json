@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz może w grze przeczytać, czyje są cudze kroje, tekstury i kod, i czy brak podpisu zatrzyma składanie gry?",
+ "miary": [
+  {
+   "n": "spełnione warunki licencji w tym, co gracz widzi w grze",
+   "j": "%",
+   "cel": ">",
+   "prog": 99.9
+  },
+  {
+   "n": "dotknięć od tytułu do listy"
+  },
+  {
+   "n": "dodatkowa waga po spakowaniu",
+   "j": "KB"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0,
+   null,
+   0
+  ],
+  "jedna linia z podziękowaniem": [
+   15.38,
+   2,
+   0.2275
+  ],
+  "przepis": [
+   100,
+   2,
+   2.735
+  ]
+ },
+ "skrot": "aa2c6deef4",
+ "ok": true
+}

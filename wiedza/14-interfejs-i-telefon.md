@@ -68,6 +68,13 @@
 - Po pauzie gra rusza natychmiast. Kosztuje to 8,8% dodatkowych zderzeń w 160 próbach. Gdy gra czeka na palec i pamięta trzymane przyciski, 0%.
 - Po upadku ster wraca po 3,6 s, ale do miejsca upadku trzeba jechać 32 s, bo gra cofa na początek aktu. Pamięć chwil skraca to do 7 s.
 - Napis zmieniający treść („Włącz”, „Wyłącz”) wymaga czterokrotnie większego wiersza niż zwykły przełącznik, żeby oko odróżniło stan.
+- Główny przycisk przeskakuje dziś między ekranami o 402 px. Po ustawieniu jednej linii nie rusza się wcale, a co czwarte przypadkowe drugie stuknięcie przestaje cokolwiek uruchamiać.
+- Trzy ekrany mają siedem wielkości pisma, a i tak w 29% porównań rzecz mniej ważna ciągnie wzrok mocniej. Trzy wielkości (72, 20, 16) dają 6%.
+- Ręczny wybór jakości wyłącza automat: 42% wyborów na trzech modelach telefonów kończy się zacinaniem. Automat działający w każdym trybie: 0%. „Auto” i „Płynny” dają ten sam obraz, więc w tej grze opcja jest zbędna.
+- Ekran tytułowy rusza się dobrze już dziś: poza postacią wyraźnie zmienia się 0,95% obrazu, w typowym ożywionym menu 31%.
+- Jeden gest „wstecz” kasuje dziś cały przejazd. Karta ubita przez telefon też. Zapis co 5 s jazdy ma 29 KB i zajmuje 0,8 ms.
+- Zdania z liczbą sklejane w kodzie są po polsku błędne w 22% przypadków. „Brakuje” łączy się zawsze z dopełniaczem: „brakuje 3 punktów”.
+- Licencja obu krojów pisma każe pokazać prawa autorskie i jej treść. W samej grze nie ma dziś ani jednego, ani drugiego.
 
 ## O co proszą gracze gier 3D w przeglądarce (policzone ręcznie) **[Z]**
 
@@ -96,3 +103,10 @@
 - Model używany w próbach: rozrzut palca 1,9 mm w spokoju i 2,8 mm w pośpiechu, 1 px CSS = 0,165 mm. To założenie zgodne z powyższym, a nie pomiar. **[Z]**
 - `pointerdown` nie pozwala włączyć dźwięku, `pointerup` pozwala. Test automatyczny sam daje takie pozwolenie na 5 s, więc trzeba odczekać. **[Z]**
 - Czytanie po polsku: 173–176 słów na minutę, czyli około 345 ms na słowo. (Moździerz) **[S]**
+
+## Strona, karta i „wstecz” **[S]**
+
+- Przeglądarka pomija przy „wstecz” wpisy historii dołożone bez dotknięcia. Wpis trzeba dodać w odpowiedzi na dotknięcie i trzymać najwyżej jeden.
+- `CloseWatcher` łączy gest „wstecz” na Androidzie i Esc na komputerze. Zamyka od ostatnio otwartego, ma ograniczenia przeciw zamykaniu gracza w stronie i nie wszędzie działa.
+- Wyrzucenie karty z pamięci nie wysyła żadnego zdarzenia. Pewne chwile na zapis to `visibilitychange` z ukrytą stroną i `pagehide`. `unload` psuje szybki powrót do strony.
+- Krój na licencji OFL wolno dołączyć do programu, jeśli razem z nim idą prawa autorskie i treść licencji.

@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy napisy z liczbami są zawsze po polsku i czy układ przeżyje drugi język?",
+ "miary": [
+  {
+   "n": "błędna odmiana przy liczbach 1–1000",
+   "j": "%",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "napisy, które psują układ po wydłużeniu o 40% (360 × 640)",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "miejsc w kodzie, które trzeba znaleźć, żeby przetłumaczyć grę"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   21.7,
+   0,
+   104
+  ],
+  "liczba pojedyncza i mnoga": [
+   21.6,
+   0,
+   1
+  ],
+  "przepis": [
+   0,
+   0,
+   1
+  ]
+ },
+ "skrot": "ba0e150498",
+ "ok": true
+}

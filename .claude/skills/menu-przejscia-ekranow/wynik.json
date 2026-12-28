@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy ekrany menu przechodzą jeden w drugi tak, że palec i oko nie muszą niczego szukać?",
+ "miary": [
+  {
+   "n": "skok głównego przycisku między ekranami (pion i poziom telefonu)",
+   "j": "px CSS",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "drugie szybkie stuknięcie uruchamia coś na nowym ekranie",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "stuknięcie w główny przycisk pół sekundy po zmianie działa",
+   "j": "%",
+   "cel": ">",
+   "prog": 99
+  },
+  {
+   "n": "najdłużej bez widocznego głównego przycisku",
+   "j": "ms",
+   "cel": "<",
+   "prog": 50
+  },
+  {
+   "n": "największa zmiana obrazu w jednej klatce",
+   "j": "% jasności",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   401.6,
+   27.78,
+   100,
+   390,
+   25.13
+  ],
+  "wjazd z boku, 0,3 s": [
+   55.8,
+   0,
+   100,
+   0,
+   2.685
+  ],
+  "przepis": [
+   0,
+   0,
+   100,
+   0,
+   2.436
+  ]
+ },
+ "skrot": "4bc1e1f0ce",
+ "ok": true
+}

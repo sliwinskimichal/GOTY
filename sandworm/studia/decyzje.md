@@ -195,7 +195,7 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 
 **Małe i dalekie postacie** dostają pozy przesadzone, tym mocniej, im są mniejsze (do 1,9 raza przy 27 pikselach).
 
-## Menu i ekrany (po 12 próbach)
+## Menu i ekrany (po 20 próbach)
 
 **Kolejność w pliku.** Na początku mały obraz jeźdźca i napis „Przed burzą” jako ścieżka, potem reszta. Kroje pisma na końcu pliku, a nie w stylu przed treścią.
 
@@ -209,6 +209,20 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 
 **Wynik.** Jedna liczba, jedno zdanie, „Jeszcze raz”. Osiem wierszy tabeli pod „Szczegóły”.
 
-**Ustawienia.** Wstrząsy i błyski (jedna opcja, wartość z systemu), ster, dźwięk, muzyka, wibracje. Czułości steru dziś nie ma, a gracze o nią proszą. Jakość obrazu schodzi z pierwszego miejsca, bo nikt o nią nie pytał. Czy w ogóle zostaje, rozstrzygnie próba wyboru jakości.
+**Ustawienia.** Wstrząsy i błyski (jedna opcja, wartość z systemu), ster, dźwięk, muzyka, wibracje. Czułości steru dziś nie ma, a gracze o nią proszą. Jakość obrazu schodzi z pierwszego miejsca, bo nikt o nią nie pytał. Po próbie: opcja jakości znika z ustawień. „Auto” i „Płynny” dają ten sam obraz, a ręczny wybór dziś wyłącza automat i w 42% przypadków kończy się zacinaniem.
 
 **Wszystkie opcje** mają nazwane wartości i haczyk przy wybranej, bez samych gałek.
+
+**Jedna linia.** Główny przycisk leży na każdym ekranie w tym samym miejscu, 24 px od dołu, 72 px wysokości, w poziomie po prawej. Drobne przyciski nad nim. Ekran wyniku z próby miał je pod spodem, więc trzeba je przenieść.
+
+**Pismo.** Trzy wielkości: 72, 20 i 16. Krój ozdobny tylko w największej.
+
+**Ruch na tytule.** Zostaje dzisiejszy. Dochodzą dwie niezgodne fale kołysania i jeden oddech przycisku po 6 s bez dotknięcia.
+
+**„Wstecz”.** W czasie jazdy otwiera pauzę, w pauzie wraca na tytuł, na tytule wychodzi ze strony.
+
+**Zapis przejazdu.** Co 5 s jazdy i przy każdym ukryciu karty. Po powrocie zatrzymana scena z „Jedź dalej”. Tak samo po utracie karty graficznej zamiast komunikatu o błędzie.
+
+**Napisy.** Jedna tabela z odmianą przez liczby. „29 246 punktów”, ale „22 punkty”.
+
+**Twórcy.** Ekran z tytułu: Arsenal SC i National Park z treścią licencji, potem wszystko, co dojdzie. Dziś w grze nie ma ich wcale.

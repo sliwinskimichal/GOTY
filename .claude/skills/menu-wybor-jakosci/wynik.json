@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz może w ustawieniach wybrać coś, po czym gra się tnie?",
+ "miary": [
+  {
+   "n": "wybory, po których więcej niż co dziesiąta klatka się spóźnia (telefon × opcja)",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "spóźnione klatki w najgorszym przypadku",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "zmiany obrazu na minutę w najgorszym przypadku",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "megapiksele × poziom na mocnym telefonie"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   41.67,
+   97.47,
+   5.5,
+   4.53
+  ],
+  "suwak rozdzielczości i cienie": [
+   46.67,
+   97.47,
+   0,
+   4.53
+  ],
+  "przepis": [
+   0,
+   0.879,
+   3.25,
+   4.53
+  ]
+ },
+ "skrot": "19934789af",
+ "ok": true
+}
