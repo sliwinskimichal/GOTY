@@ -1,0 +1,95 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy kanion ściska obraz, przyspiesza jazdę i na końcu nagle otwiera widok?",
+ "miary": [
+  {
+   "n": "widoczny ruch nad horyzontem, zmiana jasności w 0,1 s",
+   "cel": ">",
+   "prog": 3
+  },
+  {
+   "n": "ile obrazu nad horyzontem zajmują bliskie ściany",
+   "j": "%",
+   "cel": ">",
+   "prog": 45
+  },
+  {
+   "n": "ile obrazu odsłania się w 1,5 s",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "drogę widać naprzód co najmniej",
+   "j": "s",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "najmniejszy zapas między ścianą a pasem jazdy",
+   "j": "m",
+   "cel": ">",
+   "prog": 0
+  },
+  {
+   "n": "ściana na ekranie obok swojego wzoru",
+   "j": "px",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "trójkąty ścian",
+   "cel": "<",
+   "prog": 14000
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.4128,
+   20.63,
+   10.2,
+   5.333,
+   null,
+   null,
+   0
+  ],
+  "pionowe ściany w stałej odległości": [
+   0.4882,
+   80.08,
+   37.37,
+   5.333,
+   6.071,
+   0.3827,
+   0
+  ],
+  "ściany z szumu": [
+   4.533,
+   63.51,
+   33.3,
+   5.333,
+   -32,
+   1.677,
+   0
+  ],
+  "przepis na prostej drodze": [
+   1.202,
+   18.98,
+   6.953,
+   5.333,
+   7.712,
+   0.8133,
+   9946
+  ],
+  "przepis": [
+   7.181,
+   54.99,
+   32.13,
+   5.333,
+   7.712,
+   0.8133,
+   9946
+  ]
+ },
+ "skrot": "107b671175",
+ "ok": true
+}
