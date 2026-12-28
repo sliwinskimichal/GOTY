@@ -22,6 +22,7 @@ Dziesięć dzisiejszych komunikatów ma średnio 6 słów, czyli 2,3 s patrzenia
 4. Sprawdź to przy najwyższej prędkości, z jaką gracz tam wjeżdża, nie przy średniej.
 5. Trzymaj na ekranie przez `naEkranie()`: dwa spokojne przeczytania.
 6. Nazwa przycisku w cudzysłowie, dokładnie taka jak na ekranie.
+7. Gdy w tym samym pasie pokazujesz kartę aktu, przepuść miejsce przez `przedKarta()`: komunikat z terminem idzie cały przed nią.
 
 ## Kod
 
@@ -42,7 +43,7 @@ Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba interf
 
 ## Odrzucone
 
-Samo skrócenie tekstów, bez zmiany miejsc: 80%. Próg do przeskoczenia wymaga dwóch sekund rozbiegu, więc nawet trzy słowa przychodzą za późno.
+Samo skrócenie tekstów, bez zmiany miejsc: 80%. Próg do przeskoczenia wymaga dwóch sekund rozbiegu, więc nawet trzy słowa przychodzą za późno. Komunikat czekający w kolejce za kartą aktu: ten o kręgach piorunów nie pokazał się ani razu.
 
 ## Odbiór
 

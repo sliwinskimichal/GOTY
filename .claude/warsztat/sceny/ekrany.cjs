@@ -1,5 +1,5 @@
 // Kadry dzisiejszej gry bez napisów, jako tła do prób menu i interfejsu. Gra jest tylko czytana.
-// node .claude/warsztat/sceny/ekrany.cjs <katalog na png> [tytul|poziom|rozmiary|szeroki|bujanie|jazda|jazdap|trasa|trasap|upadek|final]…
+// node .claude/warsztat/sceny/ekrany.cjs <katalog na png> [tytul|poziom|rozmiary|szeroki|bujanie|jazda|jazdap|trasa|trasap|tlok|upadek|final]…
 // Oprócz obrazu zapisuje prostokąt jeźdźca (px CSS), żeby próby wiedziały, czego nie wolno zasłonić.
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), GRA = path.resolve(__dirname, '../../../sandworm/dist/index.html');
 (async () => {
@@ -29,6 +29,8 @@ const { chromium } = require('playwright'), path = require('path'), fs = require
     // dziesięć miejsc z całej trasy: tła do prób interfejsu w czasie jazdy
     async trasa() { const p = await gra(412, 915, 1); let i = 0; for (const s of [400, 1500, 2700, 3600, 4700, 5600, 6600, 8100, 10000, 12400]) { await p.jedz(s); await p.zrzut('trasa-' + i++); } },
     async trasap() { const p = await gra(915, 412, 1); let i = 0; for (const s of [2700, 6600, 10000]) { await p.jedz(s); await p.zrzut('trasa-poziom-' + i++); } },
+    // chwile, w których na ekranie jest najwięcej naraz (policzone z przejazdu bota): próg, wąwóz, dzwon z boku, płyta
+    async tlok() { for (const [w, h, S, n] of [[412, 915, [1685, 4505, 6945, 7300], 'tlok-'], [915, 412, [1685, 7300], 'tlok-poziom-']]) { const p = await gra(w, h, 1); let i = 0; for (const s of S) { await p.jedz(s); await p.zrzut(n + i++); } await p.context().close(); } },
     async upadek() { const p = await gra(412, 915, 2); await p.jedz(2400); await p.evaluate(() => { const G = pb; G.bot = { run: () => ({ steer: .9, dive: false, spur: true }) }; let i = 0; G.noDraw = true; while (G.state === 'ride' && i++ < 9000) G.frame(1 / 60); while (G.state === 'dying' && G.T < 1.3) G.frame(1 / 60); G.noDraw = false; G.R.first = true; G.frame(1e-5); G.frame(1e-5); }); await p.zrzut('upadek'); },
     async final() { const p = await gra(412, 915, 2); await p.jedz(13995); await p.evaluate(() => { const G = pb; let i = 0; G.noDraw = true; while (!G.shown && i++ < 3000) G.frame(1 / 60); G.noDraw = false; G.R.first = true; G.frame(1e-5); G.frame(1e-5); }); await p.zrzut('final'); },
   };

@@ -120,3 +120,75 @@ Trzynaście przepisów działało osobno, a razem dawało 13 dobrych sytuacji na
 - `history.back()` działa z opóźnieniem. „Zamknij” i zaraz „otwórz” trzeba złożyć w jedną zmianę.
 - Esc idzie najpierw do strony, a potem do systemowego „wstecz”. `preventDefault()` w `keydown` zatrzymuje drugi krok.
 - Napisy bez podkładu na jasnym piasku mają kontrast poniżej 2,5.
+
+## Interfejs jazdy „Przed burzą” w liczbach **[Z]**
+
+Czyta model oka (rozmycie i szum kątem wzroku), a nie ludzie. Kolumna „dziś” to gra przed zmianami.
+
+| Pytanie | dziś | przepis |
+|---|--:|--:|
+| burza i chwyt odczytane jednym spojrzeniem | 92% | 100% |
+| odległość burzy odczytana z dobrym zakresem | 65% (liczba) | 99% (pasek) |
+| zauważona nagła strata chwytu | 50% (zgadywanie) | 98% |
+| punkty zauważone 80 ms po zdarzeniu | 71% | 94% |
+| ile zostało z serii | 41% | 100% |
+| ikona przycisku rozpoznana kątem oka | 39% | 94% |
+| znaczenie odgadnięte z samej barwy | 64% | 90% |
+| najtrudniejsza para barw przy czterech typach widzenia | 50% (zgadywanie) | 98% |
+| napisy poniżej progu kontrastu | 26% | 0% |
+| komunikat przeczytany na czas | 45% | 100% |
+| wskaźnik widoczny, choć nic nie znaczy | 84% czasu | 15% |
+| dotknięcia bez skutku albo ze złym skutkiem | 8,6% | 0,4% |
+| elementy ucięte lub nałożone w poziomie | 32% | 0% |
+| napisy, które rosną z tekstem telefonu | 28% | 100% |
+| koszt na klatkę | 54 µs | 29 µs |
+
+- Ostatnia chwila na reakcję zależy od przeszkody: bazalt 0,35 s, płyta 0,6 s, próg 2 s. Jedna odległość ostrzeżenia dla wszystkiego jest zawsze zła.
+- Regularne zmarszczki piasku przy 60 m/s pokazują prawdziwy ruch tylko na 16% gruntu. Wzór musi być nieregularny.
+- Bursztynowa barwa znaczyła pięć rzeczy naraz. Cztery barwy z jednym znaczeniem każda wystarczają na całą grę.
+
+## Co wychodzi dopiero po złożeniu interfejsu **[Z]**
+
+Dwadzieścia jeden przepisów, które osobno zdały próbę, po złożeniu miało w 4–21% czasu coś nałożonego albo uciętego. Sześć całych przejazdów dwóch botów, pion i poziom. Wystarczyły trzy umowy:
+
+- Rzeczy ze świata (ostrzeżenie, strzałka, punkty przy rozbitej rzeczy) żyją tylko w wolnym prostokącie. Prostokąt liczy się z prawdziwych rozmiarów napisów, na starcie, przy obrocie i przy zmianie wielkości tekstu.
+- Karta aktu i komunikat mają jeden wspólny pas i nigdy nie są w nim razem. Komunikat z terminem idzie cały przed kartą.
+- Ostrzeżenie ma pierwszeństwo przed strzałką, a strzałka przed punktami. Punkty szukają najbliższego wolnego miejsca, zamiast znikać.
+
+Dwa błędy, których żadna próba osobna nie mogła pokazać:
+
+- Komunikat o kręgach piorunów nie pokazał się ani razu, bo czekał za kartą aktu, a potem było za późno.
+- Znak ostrzeżenia postawiony na środku płyty długiej na 270 m stał w 5% chwil ponad 500 px od miejsca, w które jedzie czerw. Znak należy się punktowi, w którym przejdzie tor.
+
+Licz nie tylko to, co się nakłada, ale też to, co dotarło: czy komunikat wisiał dość długo przed terminem, czy punkty było widać co najmniej 0,35 s. Pierwsza wersja miała 0% kolizji, bo chowała 28% punktów nowicjusza.
+
+## Wzrok kątem oka
+
+- Poza 2° od środka wzroku działają duże, ostre kształty i zmiany jasności. Szczegół, barwa i ciągi cyfr nie działają. Ruch i krótki błysk przyciągają uwagę, ale dopiero gdy gracz zna już ten element. (Tilford, 2016) **[K]**
+- Cztery rodzaje interfejsu: w świecie gry i dla postaci, na ekranie, w przestrzeni świata, jako efekt obrazu (Fagerholt i Lorentzon, 2009). Far Cry 2 nie zmieścił wszystkiego w świecie, a trójwymiarowa mapa Dead Space przegrała z linią na ziemi. **[K]**
+- Trzy pytania z „Off With Their HUDs” (2006): czy to niezbędne, czy może to powiedzieć obraz, czy może to powiedzieć dźwięk. **[K]**
+- Zdrowie czyta się lepiej na ekranie, amunicję lepiej w świecie, drogę najlepiej z linii na ziemi (York University, 2018). **[S]**
+- Zniknięcie interfejsu pogłębia wejście w grę głównie u ekspertów (Battlefield 3, 2015). **[S]**
+
+## Znaki w świecie gry
+
+- Za dużo znaków i gracz czuje, że ktoś zdecydował za niego. Żółta farba stała się językiem, więc musi mieć sens w tym świecie. Stały kierunek deszczu i wiatru też prowadzi. (twórcy Control Resonant, 2026) **[K]**
+- Na drodze litery i strzałki są wydłużone od 2,5 do 10 razy, żeby kierowca czytał je wcześniej. **[S]** W naszej kamerze pomaga to mało, bo znak na piasku zasłaniają wydmy: 2,5 s wcześniej czyta się 40% znaków, a znaków na samej przeszkodzie 84%. **[Z]**
+- „W dół” i „w górę” na ziemi nic nie znaczą. Na piasku tylko lewo i prawo, reszta na samej rzeczy. **[Z]**
+- Jasny znak na jasnym kamieniu znika w pełnym słońcu. Potrzebuje ciemnej tablicy pod sobą. **[Z]**
+
+## Wielkość tekstu z telefonu
+
+- Chrome od niedawna słucha wielkości tekstu ustawionej w telefonie, jeśli strona ma `<meta name="text-scale" content="scale">`, a pismo jest w `rem`. Zmiana dochodzi na żywo. Sprawdzone w Chromium 159, nie w Safari. **[Z]**
+- `px` na `html` kasuje to ustawienie. `@media` w `rem` słucha tylko telefonu, `@container` w `rem` także własnej opcji gry. **[Z]**
+- Powiększona strona w pionie ma małą wysokość, więc reguły dla poziomu trzeba wiązać z `orientation`, a nie z samym `max-height`. **[Z]**
+- Trzy pułapki przewijanych ekranów: wiersze z `min-height` kurczą się i nakładają (daj `flex: none`), `justify-content: flex-end` ucina górę (daj `margin-top: auto` pierwszemu), przyklejony przycisk musi mieć nieprzezroczyste tło. **[Z]**
+- Około jednej trzeciej ludzi zmieniło wielkość tekstu w telefonie. **[S]**
+- WCAG 1.4.4: tekst powiększalny do 200% bez utraty treści. WCAG 1.4.10: bez przewijania w dwie strony przy szerokości 320 px. WCAG 2.3.1: najwyżej trzy błyski w dowolnej sekundzie. Trzy na sekundę nie dają gwarancji, bo część ludzi reaguje na rzadsze. **[S]**
+
+## Dostępność w produkcji (Prince of Persia: The Lost Crown, GDC 2025) **[K]**
+
+- „Jeśli nie ma problemu z dostępnością, nie trzeba budować rozwiązania”: najpierw dobry projekt, potem opcje.
+- Zaplanowane trzy lata przed premierą, małe zadania w każdym sprincie, jedna osoba, która tego pilnuje, i poparcie producenta.
+- Niedoskonała funkcja jest lepsza niż żadna. Wysoki kontrast był trudny, bo dane i narzędzia nie były na to gotowe.
+- Trudność wybrana przez tych, którzy skończyli grę: najwyższa 3%, wysoka 15%, domyślna 44%, łatwa 19%, własna 19%.

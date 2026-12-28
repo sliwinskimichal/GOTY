@@ -226,3 +226,29 @@ Nowa scenografia ma własne ziarno losowania i dochodzi po zbudowaniu poziomu, �
 **Napisy.** Jedna tabela z odmianą przez liczby. „29 246 punktów”, ale „22 punkty”.
 
 **Twórcy.** Ekran z tytułu: Arsenal SC i National Park z treścią licencji, potem wszystko, co dojdzie. Dziś w grze nie ma ich wcale.
+
+## Interfejs jazdy (po 25 próbach i złożeniu)
+
+Gotowa klasa do przeniesienia: `wiedza/proby/pary/interfejs/hud.mjs`. Gra woła `krok(m, dt)` raz na klatkę.
+
+**Stałe wskaźniki.** Dwa grube paski bez ramek: burza i chwyt. W pionie w lewym górnym rogu, w poziomie w jednym rzędzie na środku góry. Pokazują się, zanim coś znaczą, i znikają. W pierwszym akcie są stale, żeby gracz je poznał.
+
+**Prędkość** pokazuje ziemia, nie liczba: nieregularne łachy i kamyki, a regularne zmarszczki gasną przy dużej prędkości. **Trasa i akt** tylko jako karta aktu.
+
+**Bursztyn** to łuk przy przycisku ostrogi. **Punkty** małe w rogu, a „+250” wyskakuje przy rozbitej rzeczy. **Seria** to pasek na środku góry, który pęka na pół, gdy przepada. Dziś koniec serii nie ma żadnego sygnału.
+
+**Przyciski** w tym samym miejscu od prawego dolnego rogu w pionie i w poziomie. Lewy dół pusty, bo tam pojawia się ster. Ostroga dostaje płomień zamiast błyskawicy, bo błyskawica w tej grze zabija.
+
+**Ostrzeżenie** stoi na samej przeszkodzie, w punkcie, w który jedzie czerw, i tylko wtedy, gdy obecny tor w nią trafia. Chwila zależy od manewru: bazalt 1 s, płyta 1,3 s, próg 2,8 s przed.
+
+**Znaki wyryte na przeszkodach.** Na płytach podwójna strzałka w dół, na progach w górę, jasne na tablicy z ciemnego bazaltu, co około 34 m. Ten sam znak co na przycisku nurkowania. Na piasku tylko lewo i prawo.
+
+**Barwy.** Cztery znaczenia: kremowa „wiedz”, bursztynowa „weź”, czerwona „uważaj”, niebieska „uciekaj”. Czerwień szala nigdy nie trafia do interfejsu. Krąg pioruna ma ciemny środek i nasycony niebieski brzeg. W kodzie jedna zmienna na barwę: dzisiejsze `#ffb84d` i `#ffc02e` z przepisów to dla oka to samo, zostaje `#ffc02e`.
+
+**Komunikaty** najwyżej trzy słowa, pokazane tyle metrów wcześniej, ile trwa czytanie i manewr. Miejsca w poziomie trzeba przesunąć, na przykład kręgi piorunów około 8 630 m zamiast 8 840, bo karta aktu IV zaczyna się przy 8 800.
+
+**Wibracja** to cztery słowa: trafienie, sukces, cios, koniec. **Błyski** najwyżej dwa na sekundę. „Mniej ruchu” z telefonu działa od razu, także w środku jazdy, a opcja „Wstrząsy i błyski” z menu ma nad nim pierwszeństwo.
+
+**Tekst** rośnie razem z ustawieniem telefonu do 200%. Dochodzi własna opcja „Wielkość pisma” ×1, ×1,3, ×1,6.
+
+**Zdjęcie.** Interfejs znika jednym ruchem, obraz zapisuje się w klatce, w której powstał.

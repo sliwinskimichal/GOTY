@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz, który ma w telefonie duże litery, dostaje w grze duże litery i cały ekran?",
+ "miary": [
+  {
+   "n": "napisy, które urosły tyle, ile trzeba, i są w całości widoczne (4 ekrany, 3 telefony, 5 powiększeń)",
+   "j": "%",
+   "cel": ">",
+   "prog": 97
+  },
+  {
+   "n": "główny przycisk na ekranie bez przewijania",
+   "j": "%",
+   "cel": ">",
+   "prog": 99
+  },
+  {
+   "n": "największe przesunięcie napisu, gdy nikt niczego nie powiększył",
+   "j": "px",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (px)": [
+   23.58,
+   100,
+   0
+  ],
+  "dziś w grze": [
+   28.3,
+   76.67,
+   null
+  ],
+  "samo rem": [
+   81.89,
+   100,
+   0
+  ],
+  "przepis": [
+   100,
+   100,
+   2
+  ]
+ },
+ "skrot": "2450c6a072",
+ "ok": true
+}

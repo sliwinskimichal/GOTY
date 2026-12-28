@@ -22,11 +22,10 @@ Plik tworzy `skille.mjs mapa`. Rozdziały wiedzy: 14.
 | [interfejs-pojawianie-i-znikanie](../../interfejs-pojawianie-i-znikanie/SKILL.md) | interfejs widać tylko wtedy, gdy jest potrzebny | Treść, Szlif | chwile bez potrzeby, w których wskaźnik i tak widać (%): 100 → 15,5 |
 | [interfejs-odswiezanie-oszczedne](../../interfejs-odswiezanie-oszczedne/SKILL.md) | DOM zmieniany tylko przy zmianie wartości | Stabilność | układ, styl i skrypt interfejsu na klatkę (µs): 203 → 29,4 |
 | [interfejs-znaki-w-swiecie](../../interfejs-znaki-w-swiecie/SKILL.md) | wskazówki namalowane na ziemi i skałach | Rozgrywka, Uroda | znaki odczytane w ostatniej chwili, w której jeszcze można zareagować (25 = zgadywanie) (%): 83,1 → 98,3 |
-| [interfejs-uklad-poziomy](../../interfejs-uklad-poziomy/SKILL.md) | ten sam ekran w poziomie | Układ, Stabilność | elementy ucięte, nałożone albo pod kciukiem (pięć telefonów) (%): 17,8 → 0 |
+| [interfejs-uklad-poziomy](../../interfejs-uklad-poziomy/SKILL.md) | ten sam ekran w poziomie | Układ, Stabilność | elementy ucięte, nałożone albo pod kciukiem (pięć telefonów) (%): 20 → 0 |
 | [interfejs-teksty-krotkie](../../interfejs-teksty-krotkie/SKILL.md) | trzy słowa zamiast zdania | Treść, Szlif | komunikaty przeczytane na czas (%): 30 → 100 |
 | [interfejs-wibracja](../../interfejs-wibracja/SKILL.md) | krótkie impulsy tam, gdzie telefon pozwala | Szlif | ważne zdarzenia bez wyczuwalnego albo z uciętym drgnięciem (%): 32,1 → 0 |
 | [interfejs-odroznianie-barw](../../interfejs-odroznianie-barw/SKILL.md) | gra działa bez rozróżniania czerwieni i zieleni | Wycinek, Stabilność | najgorzej odczytana para stanów wśród czterech typów widzenia (50 = zgadywanie) (%): 66,7 → 98,3 |
+| [interfejs-wielkosc-pisma](../../interfejs-wielkosc-pisma/SKILL.md) | powiększony tekst nie psuje układu | Stabilność | napisy, które urosły tyle, ile trzeba, i są w całości widoczne (4 ekrany, 3 telefony, 5 powiększeń) (%): 23,6 → 100 |
 | [interfejs-mniej-ruchu](../../interfejs-mniej-ruchu/SKILL.md) | ustawienie systemowe ogranicza wstrząsy i błyski | Treść, Stabilność | błyski całego ekranu w najgorszej sekundzie burzy (norma: do 3): 6 → 1 |
 | [interfejs-ukryj-interfejs](../../interfejs-ukryj-interfejs/SKILL.md) | czysty kadr do zdjęcia | Szlif, Wydanie | puste zdjęcia (%): 100 → 0 |
-
-Jeszcze bez skilla (1): wielkosc-pisma.

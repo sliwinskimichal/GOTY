@@ -68,7 +68,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 92 linie. **5** Szyny i głośność · **12** Muzyka, która reaguje · **18** Projektowanie efektu dźwiękowego · **23** Wiatr i jazda z samego szumu · **32** Journey: dźwięk, który opowiada · **42** Stworzenia i uderzenia · **50** Miks · **58** Muzyka i cisza · **64** Czego nauczyły próby · **77** Audyt dźwięku gry „Przed burzą”, wersja z grudnia 2026 · **89** Pomysł: pustynia śpiewa
 
 **[14 Interfejs i telefon](14-interfejs-i-telefon.md)**: Układ na telefonie, interfejs bez ramek, pierwsza klatka.\
-123 linie. **3** Układ na telefonie · **11** Interfejs, który nie wygląda jak interfejs · **20** Pierwsza klatka · **25** Skargi z telefonów · **33** Napisy na żywym obrazie · **42** Dotyk w grze z widokiem z oczu · **50** Menu jako część gry · **62** Menu „Przed burzą” w liczbach · **79** O co proszą gracze gier 3D w przeglądarce · **98** Dotyk w liczbach · **107** Strona, karta i „wstecz” · **114** Co wychodzi dopiero po złożeniu menu
+195 linii. **3** Układ na telefonie · **11** Interfejs, który nie wygląda jak interfejs · **20** Pierwsza klatka · **25** Skargi z telefonów · **33** Napisy na żywym obrazie · **42** Dotyk w grze z widokiem z oczu · **50** Menu jako część gry · **62** Menu „Przed burzą” w liczbach · **79** O co proszą gracze gier 3D w przeglądarce · **98** Dotyk w liczbach · **107** Strona, karta i „wstecz” · **114** Co wychodzi dopiero po złożeniu menu · **124** Interfejs jazdy „Przed burzą” w liczbach · **150** Co wychodzi dopiero po złożeniu interfejsu · **165** Wzrok kątem oka · **173** Znaki w świecie gry · **180** Wielkość tekstu z telefonu · **189** Dostępność w produkcji
 
 **[15 Frontlines w Robloksie: jak powstał i dlaczego działa na telefonie](15-frontlines-roblox.md)**: Studium przypadku: jak pięć osób zrobiło grę o wyglądzie AAA w Robloksie i co z tego przenosi się do przeglądarki.\
 118 linii. **7** Oś czasu · **27** Zespół i warsztat · **40** Praktyka widoczna w postach zespołu · **51** Wydajność według autorów · **57** Co wiadomo o silniku · **98** Co z tego brać do gry w przeglądarce · **112** Źródła
@@ -83,11 +83,11 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 142 linie. **9** Tabela: jedno spojrzenie · **25** Jak wybierać · **33** Jolt Physics · **43** meshoptimizer · **57** FastNoise Lite i FastNoise2 · **73** Effekseer · **85** Recast Navigation, recast-navigation-js, navcat · **93** ozz-animation · **100** Material Maker · **107** Terrain3D · **119** Voxel Tools · **130** Praca z agentem: antialgorithm, feature-dev, claude-md-management · **137** Czego nie udało się sprawdzić
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-239 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja · **222** Menu i ekrany
+253 linie. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja · **222** Menu i ekrany · **240** Interfejs w czasie jazdy
 
 ## Skille
 
-Łącznie 224 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 225 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
@@ -97,7 +97,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 - [Stworzenie: czerw](../.claude/skills/dyrygent/regaly/stworzenie.md): 26 z 26
 - [Animacja](../.claude/skills/dyrygent/regaly/animacja.md): 20 z 20
 - [Menu i ekrany](../.claude/skills/dyrygent/regaly/menu.md): 20 z 20
-- [Interfejs w czasie gry](../.claude/skills/dyrygent/regaly/interfejs.md): 24 z 25
+- [Interfejs w czasie gry](../.claude/skills/dyrygent/regaly/interfejs.md): 25 z 25
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka: cudze zbiory
@@ -115,5 +115,5 @@ Leżą poza `.claude/skills/`, więc nic nie ładuje się samo. Zasady: [bibliot
 ## Decyzje o samej grze
 
 **[decyzje.md](../sandworm/studia/decyzje.md)**\
-229 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia · **153** Ruch i otoczenie czerwia · **171** Ruch · **198** Menu i ekrany
+255 linii. **5** Co jest dziś złe · **17** Co musi zostać bez zmian · **24** Kierunek · **34** Mapa · **46** Budżet · **51** Decyzje z rozdziałów 03, 04, 06, 07 i 16 · **108** Ryzyka znalezione w obecnym kodzie · **115** Dźwięk · **128** Jeździec · **138** Wielkie zawalenia · **145** Głowa czerwia · **153** Ruch i otoczenie czerwia · **171** Ruch · **198** Menu i ekrany · **230** Interfejs jazdy
 <!-- auto: koniec -->

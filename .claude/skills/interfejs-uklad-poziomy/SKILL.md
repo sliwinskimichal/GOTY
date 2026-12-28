@@ -20,12 +20,13 @@ Układ z pionu po obróceniu telefonu ma 18% elementów uciętych, nałożonych 
 2. Przyciski mają stałe miejsce liczone od prawego dolnego rogu, w obu położeniach telefonu to samo. Pamięta je kciuk, nie oko.
 3. Lewy dół zostaje pusty, bo tam pojawia się ster.
 4. W poziomie burza i chwyt schodzą się w jeden rząd na środku góry, 6,5 stopnia od miejsca, na które patrzy gracz. W rogu byłoby 11.
-5. Pod nimi, zawsze w tej kolejności: seria, komunikat. Karta aktu zastępuje komunikat.
-6. Każdą zmianę sprawdź na pięciu telefonach z wcięciami z próby. Najczęściej psuje się 667 × 375.
+5. Pod nimi, zawsze w tej kolejności: seria, komunikat. Karta aktu stoi w tym samym pasie co komunikat, więc nigdy nie widać obu.
+6. Na starcie i z `pilnuj()` wołaj `miejsca(u, teksty, karty)`. Kładzie łuk bursztynu przy ostrodze i zwraca wolny prostokąt. Ostrzeżenia, strzałki i punkty przy rzeczach trzymaj tylko w nim.
+7. Każdą zmianę sprawdź na pięciu telefonach z wcięciami z próby. Najczęściej psuje się 667 × 375.
 
 ## Kod
 
-document.body.insertAdjacentHTML('beforeend', html); new Pasek(q('.pn')); new Pogon(q('.pg')); new Seria(q('.se'));
+document.body.insertAdjacentHTML('beforeend', html); let M; const uloz = () => { M = miejsca(u, teksty, karty); }; uloz(); pilnuj(u, uloz); // potem: y = clamp(y, M.gora.napis, M.y1). Gotowa klasa: wiedza/proby/pary/interfejs/hud.mjs
 
 ## Próba
 
@@ -33,7 +34,7 @@ Czy interfejs w poziomie jest tak samo czytelny i nic nie leży pod kciukiem ani
 
 | Miara | zwykła wersja (układ z pionu) | dziś w grze | wskaźniki na dole pośrodku | przepis | Warunek |
 |---|--:|--:|--:|--:|---|
-| elementy ucięte, nałożone albo pod kciukiem (pięć telefonów) (%) | 17,8 | 32 | 0 | 0 | < 1 |
+| elementy ucięte, nałożone albo pod kciukiem (pięć telefonów) (%) | 20 | 32 | 0 | 0 | < 1 |
 | burza i chwyt odczytane naraz jednym spojrzeniem (11 = zgadywanie) (%) | 100 | 59,8 | 100 | 100 | > 95 |
 | ile razy mniejsze mogłyby być wskaźniki, żeby dalej było 90% (×) | 3,3 | 0,42 | 6,1 | 5,7 |  |
 | trasa i jeździec pod interfejsem (%) | 0,067 | 0 | 0,067 | 0,067 | < 5 |
@@ -45,7 +46,7 @@ Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba interf
 
 ## Odrzucone
 
-Wskaźniki na dole pośrodku: tak samo czytelne i bez kolizji. Wybrana jest góra, bo w pionie też są u góry, a dół zasłaniałby grzbiet czerwia. To wybór, a nie wynik pomiaru.
+Wskaźniki na dole pośrodku: tak samo czytelne i bez kolizji. Wybrana jest góra, bo w pionie też są u góry, a dół zasłaniałby grzbiet czerwia. To wybór, a nie wynik pomiaru. Karta aktu niżej niż komunikat: wchodziła na nią seria i punkty.
 
 ## Odbiór
 
@@ -59,4 +60,4 @@ Paski są tak grube, że model oka czyta je także w rogu; przeniesienie daje za
 
 ## Źródło
 
-[Z] pięć telefonów z wcięciami w Chromium: kłopoty 18 → 32 (dziś) → 0 → 0%, burza i chwyt naraz 100 → 60 → 100 → 100%, wskaźniki mogłyby być mniejsze 3,3 → 0,4 → 6,1 → 5,7 raza, trasa zasłonięta najwyżej w 0,1%.
+[Z] pięć telefonów z wcięciami w Chromium: kłopoty 20 → 32 (dziś) → 0 → 0%, burza i chwyt naraz 100 → 60 → 100 → 100%, wskaźniki mogłyby być mniejsze 3,3 → 0,4 → 6,1 → 5,7 raza, trasa zasłonięta najwyżej w 0,1%. Cały interfejs na sześciu przejazdach: bez wolnego prostokąta złe chwile w 1–19% czasu, z nim 0%.
