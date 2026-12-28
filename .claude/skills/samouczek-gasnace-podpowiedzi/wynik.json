@@ -1,0 +1,73 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Co ma zniknąć, gdy ktoś już umie, a co powinno zostać?",
+ "miary": [
+  {
+   "n": "sekundy stracone ponad idealnego pomocnika, na 100 okazji (błędy i zbędne czytanie)",
+   "j": "s",
+   "cel": "<",
+   "prog": 37
+  },
+  {
+   "n": "błędy na 100 okazji"
+  },
+  {
+   "n": "w tym zbędne słowa na 100 okazji"
+  },
+  {
+   "n": "komunikaty ze słowami na przejazd",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "zestawy założeń, w których przepis jest tańszy",
+   "j": "% z 40"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (słowa zawsze)": [
+   89.07,
+   8.992,
+   80.97,
+   39,
+   100
+  ],
+  "bez podpowiedzi": [
+   130.9,
+   23.63,
+   0,
+   0,
+   100
+  ],
+  "dziś w grze (słowa raz)": [
+   69.74,
+   16.34,
+   3.647,
+   4,
+   100
+  ],
+  "słowa do trzeciego udanego razu, potem nic": [
+   32.45,
+   9.947,
+   21.73,
+   14,
+   97.5
+  ],
+  "słowa, potem znak, potem nic": [
+   47.68,
+   13.77,
+   4.535,
+   5.068,
+   90
+  ],
+  "przepis": [
+   26.13,
+   9.913,
+   16.26,
+   11.62,
+   null
+  ]
+ },
+ "skrot": "a0cb1f7570",
+ "ok": true
+}

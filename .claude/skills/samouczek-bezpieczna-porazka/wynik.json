@@ -1,0 +1,73 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Co zrobić z pierwszym błędem, żeby z niego coś zostało, a jazda się nie rwała?",
+ "miary": [
+  {
+   "n": "koszt nauki w całym przejeździe (stracony chwyt, powtórki, przerwy)",
+   "j": "s na osobę",
+   "cel": "<",
+   "prog": 50
+  },
+  {
+   "n": "osoby, które po dwóch minutach umieją oba ruchy bez pomocy",
+   "j": "%",
+   "cel": ">",
+   "prog": 27
+  },
+  {
+   "n": "chwyt stracony na błędach w pierwszych dwóch minutach",
+   "j": "na osobę",
+   "cel": "<",
+   "prog": 40
+  },
+  {
+   "n": "przerwania jazdy (cięcia) w pierwszych dwóch minutach",
+   "j": "na osobę",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "zestawy założeń, w których przepis uczy więcej osób",
+   "j": "% z 40"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (błąd cofa na początek aktu)": [
+   344.8,
+   49.83,
+   0,
+   7.404,
+   0
+  ],
+  "dziś w grze": [
+   60.63,
+   18.33,
+   127.5,
+   0,
+   90
+  ],
+  "cofnięcie przed przeszkodę aż do skutku": [
+   73.07,
+   49.83,
+   0,
+   7.404,
+   0
+  ],
+  "przepis bez słowa o przyczynie": [
+   49.28,
+   30.75,
+   20.2,
+   0,
+   42.5
+  ],
+  "przepis": [
+   46.42,
+   32,
+   21.13,
+   0,
+   null
+  ]
+ },
+ "skrot": "d9c2d8c71f",
+ "ok": true
+}

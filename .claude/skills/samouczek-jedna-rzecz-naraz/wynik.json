@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz dojeżdża do każdej nowości z wiedzą, której właśnie potrzebuje?",
+ "miary": [
+  {
+   "n": "pierwsze potrzeby, do których gracz dojeżdża z wiedzą",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "inne sprawy obok w chwili nauki (średnio)",
+   "cel": "<",
+   "prog": 0.4
+  },
+  {
+   "n": "średnie przesunięcie nowości wobec dzisiejszego miejsca",
+   "j": "s jazdy"
+  },
+  {
+   "n": "przeszkody i napisy zabrane z okna ciszy"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (wszystko w pierwszej minucie)": [
+   68.18,
+   1.4,
+   0,
+   0
+  ],
+  "co 20 s nowa rzecz": [
+   9.071,
+   1.1,
+   0,
+   0
+  ],
+  "dziś w grze": [
+   85.02,
+   0.8,
+   0,
+   0
+  ],
+  "przepis": [
+   97.5,
+   0,
+   0.725,
+   17
+  ]
+ },
+ "skrot": "192d4ccc87",
+ "ok": true
+}

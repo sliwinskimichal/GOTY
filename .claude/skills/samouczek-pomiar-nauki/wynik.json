@@ -1,0 +1,48 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy z ośmiu przejazdów widać, której lekcji ludzie nie rozumieją i co w niej poprawić?",
+ "miary": [
+  {
+   "n": "trafnie wskazana lekcja i przyczyna (8 osób)",
+   "j": "%",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "trafnie wskazana sama lekcja",
+   "j": "%"
+  },
+  {
+   "n": "fałszywy alarm, gdy nic nie jest zepsute",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "długość zapisu jednej osoby",
+   "j": "znaków"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (mapa miejsc, w których ludzie giną)": [
+   0,
+   74.05,
+   100,
+   null
+  ],
+  "odsetek porażek na ruch": [
+   0,
+   85.48,
+   98.33,
+   null
+  ],
+  "przepis": [
+   88.81,
+   90,
+   10,
+   89
+  ]
+ },
+ "skrot": "3b1bff3b76",
+ "ok": true
+}

@@ -1,0 +1,61 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy ktoś, kto wraca po przerwie, jeszcze umie, a jeśli nie, to czy gra to zauważy?",
+ "miary": [
+  {
+   "n": "sekundy stracone po powrocie ponad idealnego pomocnika, na 100 okazji",
+   "j": "s",
+   "cel": "<",
+   "prog": 14
+  },
+  {
+   "n": "błędy po powrocie na 100 okazji"
+  },
+  {
+   "n": "zbędne słowa na 100 okazji",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "komunikaty ze słowami na dwie minuty po powrocie",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "zestawy założeń, w których przepis jest tańszy",
+   "j": "% z 40"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (lekcja tylko pierwszym razem)": [
+   20.54,
+   9.007,
+   5.813,
+   1.781,
+   67.5
+  ],
+  "dziś w grze (słowa zawsze w tych samych miejscach)": [
+   73.1,
+   15.03,
+   4.659,
+   1.749,
+   95
+  ],
+  "wszystko od nowa po każdej przerwie": [
+   36.36,
+   7.463,
+   32.74,
+   8.443,
+   100
+  ],
+  "przepis": [
+   13.73,
+   7.929,
+   8.387,
+   3.077,
+   null
+  ]
+ },
+ "skrot": "19fc401c03",
+ "ok": true
+}

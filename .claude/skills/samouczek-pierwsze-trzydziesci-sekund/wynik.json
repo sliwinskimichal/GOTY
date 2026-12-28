@@ -1,0 +1,74 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Co musi się wydarzyć w pierwszej połowie minuty, żeby każdy zobaczył skutek i poczuł, że to jego skutek?",
+ "miary": [
+  {
+   "n": "pierwsze kruszenie u kogoś, kto nie dotyka ekranu",
+   "j": "s",
+   "cel": "<",
+   "prog": 7
+  },
+  {
+   "n": "pierwsze kruszenie u nowej osoby, która gra",
+   "j": "s",
+   "cel": "<",
+   "prog": 7
+  },
+  {
+   "n": "pierwszy skutek własnego ruchu",
+   "j": "s",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "najdłuższa przerwa bez niczego nowego w pierwszych 30 s u nowej osoby",
+   "j": "s",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "różne rzeczy poznane w 30 s"
+  },
+  {
+   "n": "zderzenia w pierwszych 27 s",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (najpierw pusta droga i napisy)": [
+   24.35,
+   24.37,
+   29.97,
+   6.067,
+   7,
+   0
+  ],
+  "dziś w grze": [
+   15.4,
+   15.48,
+   4.333,
+   7.05,
+   9,
+   0
+  ],
+  "pierwsza wieża wcześniej, reszta jak dziś": [
+   5.783,
+   5.817,
+   4.333,
+   15.57,
+   9,
+   0
+  ],
+  "przepis": [
+   5.333,
+   5.383,
+   4.333,
+   5.067,
+   10,
+   0
+  ]
+ },
+ "skrot": "560906c1b4",
+ "ok": true
+}

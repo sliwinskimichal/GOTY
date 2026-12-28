@@ -1,0 +1,56 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy podpowiedź ratuje tego, kto nie zna ruchu, i nie przeszkadza temu, kto go zna?",
+ "miary": [
+  {
+   "n": "osoby bez wiedzy, które przeszły pierwszą płytę i pierwszy próg",
+   "j": "%",
+   "cel": ">",
+   "prog": 97
+  },
+  {
+   "n": "zwolniony czas u kogoś, kto zna ruch",
+   "j": "s",
+   "cel": "<",
+   "prog": 0.2
+  },
+  {
+   "n": "osoby znające ruch, którym pokazano tekst",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "zwolniony czas u kogoś bez wiedzy",
+   "j": "s"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (tekst w stałym miejscu)": [
+   43.33,
+   0,
+   100,
+   0
+  ],
+  "dziś w grze": [
+   100,
+   2.356,
+   100,
+   2.608
+  ],
+  "zwolnienie od razu, 3 s przed": [
+   100,
+   7.037,
+   100,
+   3.391
+  ],
+  "przepis": [
+   100,
+   0.1624,
+   9.583,
+   2.553
+  ]
+ },
+ "skrot": "a86383ce25",
+ "ok": true
+}
