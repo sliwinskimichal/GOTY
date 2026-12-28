@@ -35,18 +35,18 @@ Czy przez łączenia gęstej siatki z rzadszą nie prześwituje niebo i czy grun
 
 | Miara | zwykła wersja | fartuchy | zszyty tylko brzeg | dzisiejsza: przejście w kwadratach | kwadraty z poprawioną granicą | przepis | Warunek |
 |---|--:|--:|--:|--:|--:|--:|---|
-| obce piksele w kadrze (dziura albo fartuch) | 3,5 | 9,4 | 0 | 2,9 | 0 | 0 | < 0,05 |
-| kadry z choć jednym obcym pikselem (%) | 75 | 95,8 | 0 | 79,2 | 0 | 0 | < 1 |
-| największy przeskok gruntu na metr jazdy (px) | 0,85 | 0,85 | 0,85 | 0,26 | 0,027 | 0,0081 | < 0,1 |
-| trójkąty (tys.) | 91,3 | 96,1 | 91,3 | 68,9 | 94,9 | 91,3 |  |
+| obce piksele w kadrze (dziura albo fartuch) | 6,3 | 21 | 0 | 3,5 | 0 | 0 | < 0,05 |
+| kadry z choć jednym obcym pikselem (%) | 70,8 | 100 | 0 | 79,2 | 0 | 0 | < 1 |
+| największy przeskok gruntu na metr jazdy (px) | 1 | 1 | 1 | 0,26 | 0,027 | 0,005 | < 0,1 |
+| trójkąty (tys.) | 84,3 | 88,9 | 84,3 | 68,9 | 94,9 | 84,3 |  |
 
-Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba teren-szwy-bez-dziur`. Wycinek 90 na 60 px w dużym powiększeniu, teren zielony, tło celowo różowe. Zwykła wersja: trzy różowe kreski, czyli dziury. Fartuchy: te same trzy miejsca zasłonięte niebieskim paskiem. Przepis: czysto.
+Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba teren-szwy-bez-dziur`. Mały wycinek w dużym powiększeniu, teren zielony, tło celowo różowe. Zwykła wersja: trzy różowe kreski, czyli dziury. Fartuchy: te same trzy miejsca zasłonięte niebieskim paskiem. Przepis: czysto.
 
 ![Porównanie wariantów](wynik.webp)
 
 ## Odrzucone
 
-Fartuchy: dziury znikają, ale sam pasek widać w 96% kadrów. Zszywanie tylko brzegu kawałka: ani jednej dziury, za to grunt przeskakuje o 0,85 px na metr jazdy, tak samo jak bez zszywania. Poprawiona reguła kwadratów działa równie dobrze jak przepis, lecz zużywa 52 zamiast 38 tysięcy wierzchołków.
+Fartuchy: dziury znikają, ale sam pasek widać w każdym kadrze. Zszywanie tylko brzegu kawałka: ani jednej dziury, za to grunt przeskakuje o 1 px na metr jazdy, tak samo jak bez zszywania. Poprawiona reguła kwadratów działa równie dobrze jak przepis, lecz rysuje 95 zamiast 84 tysięcy trójkątów.
 
 ## Odbiór
 
@@ -60,4 +60,4 @@ Kadry są liczone bez wygładzania krawędzi, które część szczelin rozmywa, 
 
 ## Źródło
 
-[Z] kadry z choć jednym obcym pikselem (bez zszycia → fartuchy → zszyty brzeg → dziś → poprawione kwadraty → przepis) 75 → 96 → 0 → 79 → 0 → 0%; największy przeskok gruntu na metr jazdy 0,85 → 0,85 → 0,85 → 0,26 → 0,03 → 0,01 px. [K] Podział po najdłuższym boku nie robi szczelin z zasady, ale wymaga shaderów obliczeniowych, których WebGL2 nie ma: Deliot, Dupuy i inni, Unity, SIGGRAPH 2021. [K] Dodatkowy rząd oczek przeciw szczelinom: geo-clipmap, tschie, MIT.
+[Z] kadry z choć jednym obcym pikselem (bez zszycia → fartuchy → zszyty brzeg → dziś → poprawione kwadraty → przepis) 71 → 100 → 0 → 79 → 0 → 0%; największy przeskok gruntu na metr jazdy 1,0 → 1,0 → 1,0 → 0,26 → 0,03 → 0,005 px. [K] Podział po najdłuższym boku nie robi szczelin z zasady, ale wymaga shaderów obliczeniowych, których WebGL2 nie ma: Deliot, Dupuy i inni, Unity, SIGGRAPH 2021. [K] Dodatkowy rząd oczek przeciw szczelinom: geo-clipmap, tschie, MIT.

@@ -12,9 +12,10 @@ export function elewacja(az, r, szczyty = SZCZYTY) { let m = 0; szczyty.forEach(
 export const GLSL = SZUM + `
 const float ZIARNA[8]=float[8](${SZCZYTY.map((p) => p.z.toFixed(2)).join(',')});uniform vec4 uSzczyty[8];
 float graN(float v,float z){float c=.18*sin(z*7.),t=v<c?(v+1.)/(c+1.):(1.-v)/(1.-c);if(t<=0.)return 0.;float a=1.-abs(szumB(vec2(v*2.3+z*3.,z)).x),b=1.-abs(szumB(vec2(v*6.1-z,z+4.)).x);return clamp(pow(t,1.15)*(.66+.4*a)+.07*(b-.6)*min(1.,t*4.),0.,1.08);}
-// c: barwa nieba; az, el: kierunek promienia w radianach; slonce: z której strony świeci (+1 z prawej); mgla: barwa przy horyzoncie; skala: barwa skały w cieniu i swiatlo: w słońcu
-vec3 gory(vec3 c,float az,float el,float slonce,vec3 mgla,vec3 skala,vec3 swiatlo){if(el>.32||el<-.02)return c;
+// c: barwa nieba w tym pikselu; az, el: kierunek promienia w radianach; slonce: z której strony świeci (+1 z prawej); cien, swiatlo: przez co mnożyć niebo na stoku ciemnym i jasnym, na przykład (.42,.44,.54) i (.90,.80,.70)
+// Góra bierze barwę z nieba, które zasłania, więc nigdy nie jest od niego jaśniejsza i przy podstawie w nim niknie
+vec3 gory(vec3 c,float az,float el,float slonce,vec3 cien,vec3 swiatlo){if(el>.32||el<-.02)return c;vec3 n=c;
  for(int i=0;i<8;i++){vec4 p=uSzczyty[i];float v=(az-p.x)/p.y;if(abs(v)>=1.||el>p.z*1.1)continue;float z=ZIARNA[i],H=p.z*graN(v,z),q=smoothstep(-.0009,.0009,H-el);if(q<=0.)continue;
-  float k=clamp(el/p.z,0.,1.),f=(v-.18*sin(z*7.))/(1.12-k),r=szumB(vec2(f*2.7+z,k*.5+z)).x+.45*szumB(vec2(f*7.3-z,k*1.1)).x,lit=smoothstep(-.35,.35,r+slonce*clamp(f*1.6,-.55,.55)),T=p.w*(.45+.55*smoothstep(-.1,.6,k)); // f: żebra rozchodzą się od szczytu jak wachlarz
-  c=mix(c,mix(mgla,mix(skala,swiatlo,lit),T),q);}return c;}
+  float k=clamp(el/p.z,0.,1.),f=(v-.18*sin(z*7.))/(1.12-k),r=szumB(vec2(f*2.7+z,k*.5+z)).x+.45*szumB(vec2(f*7.3-z,k*1.1)).x,lit=smoothstep(-.75,.75,r+slonce*clamp(f*1.4,-.45,.45)),T=min(1.,p.w*1.25)*smoothstep(-.15,.75,k); // f: żebra rozchodzą się od szczytu jak wachlarz
+  c=mix(c,n*mix(vec3(1.),mix(cien,swiatlo,lit),T),q);}return c;}
 `;

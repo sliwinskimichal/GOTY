@@ -28,3 +28,10 @@ export async function zywa({ podmiany = [], w = 412, h = 915, dpr = 1, poziom = 
 }
 // piksele z kadr() → tablica 0…1 dla modelu oka (warstwy z oko.mjs)
 export const naUlamki = (d) => { const o = Float32Array.from(d.dane, (v) => v / 255); o.w = d.w; o.h = d.h; return o; };
+// Moduł ES razem ze wszystkim, co importuje, jako jedno wyrażenie JS. Do wstrzyknięcia przepisów w grę: const Z = ${await paczka('/…/swiat.mjs')};
+export async function paczka(plik) {
+  const byly = new Map(), o = [], dodaj = async (f) => { if (byly.has(f)) return byly.get(f); const id = 'm' + byly.size; byly.set(f, id); let c = fs.readFileSync(f, 'utf8'); const W = /^import\s+(?:\*\s+as\s+(\w+)|(\{[^}]*\}))\s+from\s+'(\.[^']+)';/gm, N = {};
+    for (const m of c.matchAll(W)) N[m[3]] = await dodaj(path.resolve(path.dirname(f), m[3])); const ex = Object.keys(await import(f));
+    c = c.replace(W, (_, g, n, z) => (g ? `const ${g} = Z.${N[z]};` : `const ${n.replace(/(\w+)\s+as\s+(\w+)/g, '$1: $2')} = Z.${N[z]};`)).replace(/^export\s+(?=const|let|function|class|async)/gm, '').replace(/^export\s*\{[\w\s,$]*\};?\s*$/gm, ''); if (/^(import|export)\s/m.test(c)) throw new Error('nie umiem spakować: ' + f); o.push(`Z.${id} = (() => {\n${c}\nreturn { ${ex.join(', ')} };\n})();`); return id; };
+  const id = await dodaj(path.resolve(plik)); return `(() => { const Z = {};\n${o.join('\n')}\nreturn Z.${id}; })()`.replace(/<\/script/g, '<\\/script');
+}

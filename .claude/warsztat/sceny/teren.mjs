@@ -92,3 +92,6 @@ let CEL; export async function docelowy() {
   const wolno = (u, s) => sm(G.pas(s) + 4, G.pas(s) + 60, Math.abs(u)), h = (x, s) => { const u = x - G.srodek(s), w = wolno(u, s), g = grzbietyN(F, u, s); return G.bezRynny(x, s) + g[0] + (w * g[3] > 0 ? w * g[3] * wydmyZFazy(K, x, s, undefined, undefined, b)[0] : 0); };
   return CEL = { G, F, K, wolno, h, wielkie: (x, s) => F.wysokosc(x - G.srodek(s), s) };
 }
+
+// ile procent powierzchni wydm (wszystko powyżej 3°) stoi stromiej niż 34,5°, czyli stromiej, niż suchy piasek może; f(x, s): wysokość, G: dzis()
+export function zaStrome(f, G, [od, kon] = [150, 2600]) { let n = 0, z = 0; for (let s = 100; s < 13900; s += 31) for (let q = 0; q < 50; q++) for (const st of [-1, 1]) { const x = G.srodek(s) + st * (od + (kon - od) * ((q + (s * .37) % 1) / 50) ** 1.6), k = Math.hypot((f(x + 1, s) - f(x - 1, s)) / 2, (f(x, s + 1) - f(x, s - 1)) / 2); if (k < .0524) continue; n++; if (k > .687) z++; } return 100 * z / n; }

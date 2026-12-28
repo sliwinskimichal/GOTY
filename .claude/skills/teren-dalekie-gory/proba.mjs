@@ -15,7 +15,7 @@ export const blad = (f) => { let e = 0, n = 0; for (const [x, s] of MIEJSCA) { c
 const przerwa = (f) => Math.min(...MIEJSCA.map(([x, s]) => { const a = f(x, s); let c = 0, m = 0, b = 0, n = 0; a.forEach((v, i) => { if (Math.abs(az(i)) < .05) { c += v; m++; } else if (Math.abs(az(i)) > .12) { b += v; n++; } }); return (b / n - c / m) * 57.3; }));
 const rosnie = (f) => Math.max(...f(...MIEJSCA[4])) / Math.max(...f(0, 0));
 const FS = (a) => GLSL + `void main(){vec2 p=(gl_FragCoord.xy-vec2(206.,80.))/${PX}.;float el=p.y;vec3 M=vec3(${a.haze.map((v) => (v * .86).toFixed(3))}),N=vec3(${a.niebo.map((v) => v.toFixed(3))}),c=mix(M,N,clamp(el/.244,0.,1.));
- c=gory(c,p.x,el,1.,M,vec3(${a.niebo.map((v, i) => (v * [.40, .36, .42][i]).toFixed(3))}),vec3(${a.haze.map((v, i) => (v * [.62, .56, .54][i]).toFixed(3))}));if(el<0.)c=mix(M,vec3(.80,.52,.26),clamp(-el*9.,0.,1.));c*=${(a.exp * .98).toFixed(3)};c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);o=vec4(pow(c,vec3(1./2.2)),1.);}`;
+ c=gory(c,p.x,el,1.,vec3(.42,.44,.54),vec3(.90,.80,.70));if(el<0.)c=mix(M,vec3(.80,.52,.26),clamp(-el*9.,0.,1.));c*=${(a.exp * .98).toFixed(3)};c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);o=vec4(pow(c,vec3(1./2.2)),1.);}`;
 export default {
   pytanie: 'Czy dalekie góry rosną i rozsuwają się przed jadącym jak prawdziwe, bez ani jednego trójkąta?',
   miary: [{ n: 'błąd linii gór wobec prawdziwej perspektywy, średnio na trasie', j: 'px', cel: '<', prog: 2 }, { n: 'ile razy najwyższy szczyt rośnie od startu do mety', cel: '>', prog: 1.3 }, { n: 'przerwa nad celem: o ile boki stoją wyżej, najgorsze miejsce', j: '°', cel: '>', prog: 1 }, { n: 'liczby wysyłane na klatkę' }],

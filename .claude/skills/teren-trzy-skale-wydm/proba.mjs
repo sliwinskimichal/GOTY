@@ -1,10 +1,10 @@
 // Czy na każdej odległości, od 60 m po horyzont, jest coś do oglądania?
 import path from 'node:path';
 import { drobne } from './kod.mjs';
-import { Korytarz } from '../teren-korytarz-trasy/kod.mjs';
+import { Fale } from '../teren-wielkie-wydmy/kod.mjs';
 import { oktawy } from '../teren-szum-bez-kratki/kod.mjs';
 import { panorama, barwa, zapisz, siatka, dzis, pasma, rysunek, OKA, AKTY } from '../../warsztat/sceny/teren.mjs';
-const G = await dzis(), K = new Korytarz(G.pas), sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const G = await dzis(), K = new Fale(G.pas), sm = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const duza = (x, s) => K.wysokosc(x - G.srodek(s), s), wolno = (x, s) => sm(G.pas(s) + 4, G.pas(s) + 60, Math.abs(x - G.srodek(s)));
 export const TERENY = {
   'zwykła wersja': G.h,

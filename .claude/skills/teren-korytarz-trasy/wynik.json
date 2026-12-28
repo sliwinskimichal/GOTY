@@ -18,30 +18,46 @@
    "j": "m",
    "cel": ">",
    "prog": 90
+  },
+  {
+   "n": "wydmy stromsze, niż piasek może",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
   }
  ],
  "warianty": {
   "zwykła wersja": [
    0.7926,
    0,
-   20
+   20,
+   0.01682
   ],
   "wydmy ściszane przy drodze": [
-   0.7003,
+   0.8802,
    0,
-   28
+   12,
+   4.216
   ],
   "wydmy ucięte prosto": [
-   0.6981,
+   0.8747,
    0,
-   32
+   4,
+   7.27
+  ],
+  "przepis bez zsuwania": [
+   0.3641,
+   0,
+   84,
+   30.29
   ],
   "przepis": [
-   0.1861,
+   -0.1444,
    0,
-   100
+   120,
+   0.3706
   ]
  },
- "skrot": "52019a15cf",
+ "skrot": "874df8f929",
  "ok": true
 }

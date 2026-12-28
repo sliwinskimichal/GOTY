@@ -1,6 +1,6 @@
 {
  "data": "2026-12-28",
- "pytanie": "Czy na horyzoncie widać kilka warstw wydm jedna za drugą?",
+ "pytanie": "Czy w kadrze stoi naraz coś bliskiego i coś dalekiego?",
  "miary": [
   {
    "n": "warstwy głębi widoczne jedna nad drugą, średnio w kadrze",
@@ -18,30 +18,52 @@
    "j": "°",
    "cel": "<",
    "prog": 12
+  },
+  {
+   "n": "wydmy stromsze, niż piasek może",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
   }
  ],
  "warianty": {
   "zwykła wersja": [
    1.506,
    1.784,
-   4.777
+   4.777,
+   0.01682
   ],
-  "jeden rząd": [
-   2.162,
-   5.509,
-   7.715
+  "jeden rząd równej wysokości": [
+   1.681,
+   5.812,
+   8.202,
+   0.3706
   ],
-  "trzy rzędy tej samej wysokości": [
-   2.162,
-   5.509,
-   7.715
+  "trzy rzędy równej wysokości": [
+   1.681,
+   5.812,
+   8.202,
+   0.3682
+  ],
+  "przepis i dwa dalsze rzędy": [
+   2.216,
+   4.891,
+   6.901,
+   1.668
+  ],
+  "przepis bez zsuwania": [
+   2.681,
+   9.111,
+   14.31,
+   30.27
   ],
   "przepis": [
-   2.666,
-   6.874,
-   11.97
+   2.216,
+   4.891,
+   6.901,
+   1.77
   ]
  },
- "skrot": "9e72f9b3c1",
+ "skrot": "38c5cbe514",
  "ok": true
 }

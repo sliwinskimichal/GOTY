@@ -14,3 +14,6 @@ export function niebo(W, nx, ns, kx, ks, ile = 8) {
   for (let j = 0; j < ns; j++) for (let i = 0; i < nx; i++) { const a = j * nx + i, b = i ? a - 1 : a, c = i < nx - 1 ? a + 1 : a, d = j ? a - nx : a, e = j < ns - 1 ? a + nx : a; for (let q = 0; q < ile; q++) t[q] = H[q][a]; o[a] = Math.round(255 * ileNieba(t, (W[c] - W[b]) / ((c - b) * kx), (W[e] - W[d]) / ((e - d) / nx * ks), K)); }
   return o;
 }
+// Dolinki średnich wydm, których mapa nie zna: na dnie ubywa do 8 % nieba. h: wysokość średniej wydmy w tym miejscu (0: dno), m: ile jej wpuszczono (0…1). Obie liczby są już policzone, więc nic nie trzeba czytać
+export const dolinki = (h, m) => 1 - .08 * m * Math.max(0, 1 - h / 5);
+export const GLSL = `float dolinki(float h,float m){return 1.-.08*m*max(0.,1.-h*.2);}`;
