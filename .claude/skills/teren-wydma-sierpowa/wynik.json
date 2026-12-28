@@ -1,0 +1,43 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy wydma ma kształt półksiężyca z prawdziwym zsypem i czy widać po niej, skąd wieje wiatr?",
+ "miary": [
+  {
+   "n": "stok za granią pod kątem zsypu 30–35°",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "odchyłka szerokości od prawdziwych barchanów (10,3 · wysokość + 4 m)",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "kierunek wiatru odczytany jednym spojrzeniem (25 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0,
+   6.564,
+   25.63
+  ],
+  "kopuła minus kopuła": [
+   0.4513,
+   28,
+   90.75
+  ],
+  "przepis": [
+   90.32,
+   7.125,
+   87.5
+  ]
+ },
+ "skrot": "a235e00bba",
+ "ok": true
+}

@@ -1,0 +1,75 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy wydmy po bokach prowadzą wzrok do celu i mają widoczną bryłę?",
+ "miary": [
+  {
+   "n": "cel stoi we wcięciu horyzontu głębokim na",
+   "j": "°",
+   "cel": ">",
+   "prog": 2.5
+  },
+  {
+   "n": "miejsca trasy, w których boki stoją wyżej niż cel o ponad 1°",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "granica światła i cienia na wydmach",
+   "j": "px",
+   "cel": ">",
+   "prog": 450
+  },
+  {
+   "n": "ziemia w cieniu",
+   "j": "%",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "rozpiętość jasności ziemi (0–255)",
+   "cel": ">",
+   "prog": 50
+  },
+  {
+   "n": "czas jednego punktu",
+   "j": "ns"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.8704,
+   41.67,
+   496.8,
+   16.46,
+   24.43,
+   144.5
+  ],
+  "proste wały": [
+   3.206,
+   91.67,
+   695.3,
+   41.89,
+   64.03,
+   207.9
+  ],
+  "wydmy w poprzek": [
+   2.65,
+   91.67,
+   935.5,
+   33.98,
+   61.92,
+   383.7
+  ],
+  "przepis": [
+   2.795,
+   83.33,
+   909.3,
+   33.29,
+   55.29,
+   216.4
+  ]
+ },
+ "skrot": "a6ad322fd9",
+ "ok": true
+}

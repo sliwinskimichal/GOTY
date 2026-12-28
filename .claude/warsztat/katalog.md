@@ -287,7 +287,7 @@ Zapis: `## dziedzina | tytuł | rozdziały w wiedza/ | kolejność`, potem `- na
 - szum-bez-kratki | 3,10 | wydmy i skały nie zdradzają ukrytej siatki szumu
 - kraj-swiata | 5,8 | koniec mapy nie wygląda jak koniec
 - dalekie-gory | 5,8 | tanie warstwy na horyzoncie
-> czytaj: advances.realtimerendering.com Terrain Tessellation 2021; github red-reddington/web-demos (dune-relief)
+> czytaj: advances.realtimerendering.com Terrain Tessellation 2021; github aparis69/desertscapes-simulation, keaukraine/webgl-dunes, red-reddington/web-demos (versant)
 
 ## efekty | Efekty | 06 | 12
 - siedem-cech | 7,9 | lista tego, co ma gotowy efekt

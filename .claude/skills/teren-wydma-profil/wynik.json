@@ -1,0 +1,71 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy przekrój wydmy trzyma prawdziwy kąt zsypu i daje jasną i ciemną stronę, także gdy grań się wije?",
+ "miary": [
+  {
+   "n": "zsyp pod kątem 30–35°, udział stoków zawietrznych",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "mediana stoku od wiatru (w naturze ok. 10°)",
+   "j": "°",
+   "cel": "<",
+   "prog": 14
+  },
+  {
+   "n": "ziemia w cieniu w kadrze, wysokie słońce 36°",
+   "j": "%",
+   "cel": ">",
+   "prog": 10
+  },
+  {
+   "n": "rozpiętość jasności ziemi w kadrze (0–255)"
+  },
+  {
+   "n": "czas jednego punktu",
+   "j": "ns"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.6475,
+   13.86,
+   0.02466,
+   34.31,
+   183.4
+  ],
+  "dzisiejsza pustynia": [
+   0,
+   3.365,
+   0,
+   6.429,
+   50.5
+  ],
+  "zsyp ze średniej odległości": [
+   28.02,
+   8.697,
+   29.17,
+   97.19,
+   181.6
+  ],
+  "przepis": [
+   87.15,
+   8.689,
+   29.03,
+   63.52,
+   273.8
+  ],
+  "wzór z działu piasku (tylko shader)": [
+   58.72,
+   11.3,
+   null,
+   null,
+   null
+  ]
+ },
+ "wybrany": "przepis",
+ "skrot": "c9101451d8",
+ "ok": true
+}

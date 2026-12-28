@@ -1,0 +1,53 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy na wydmach z szumu widać kratkę, na której szum jest zbudowany?",
+ "miary": [
+  {
+   "n": "ślad kratki w jednej warstwie szumu (0 = brak)",
+   "cel": "<",
+   "prog": 0.05
+  },
+  {
+   "n": "ślad kratki w sumie trzech oktaw",
+   "cel": "<",
+   "prog": 0.03
+  },
+  {
+   "n": "czas jednej próbki szumu w JS",
+   "j": "ns"
+  },
+  {
+   "n": "największa różnica między JS a kartą graficzną",
+   "cel": "<",
+   "prog": 0.001
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.3835,
+   0.07557,
+   46.26,
+   null
+  ],
+  "kratka, oktawy obracane": [
+   0.3835,
+   0.01777,
+   33.71,
+   null
+  ],
+  "simpleks bez obracania": [
+   0.02274,
+   0.00743,
+   55.15,
+   0.00001304
+  ],
+  "przepis": [
+   0.02274,
+   0.008143,
+   55.04,
+   0.00001304
+  ]
+ },
+ "skrot": "7fe2cd49c9",
+ "ok": true
+}

@@ -87,7 +87,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 
 ## Skille
 
-Łącznie 235 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 239 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
@@ -99,6 +99,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 - [Menu i ekrany](../.claude/skills/dyrygent/regaly/menu.md): 20 z 20
 - [Interfejs w czasie gry](../.claude/skills/dyrygent/regaly/interfejs.md): 25 z 25
 - [Pierwsze minuty](../.claude/skills/dyrygent/regaly/samouczek.md): 10 z 10
+- [Teren i wydmy](../.claude/skills/dyrygent/regaly/teren.md): 4 z 17
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka: cudze zbiory
