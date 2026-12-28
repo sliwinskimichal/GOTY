@@ -1,0 +1,62 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy każdy napis w czasie jazdy da się przeczytać na jasnym piasku, na niebie i w burzy, bez stawiania ramek?",
+ "miary": [
+  {
+   "n": "napisy poniżej progu kontrastu (4,5, a od 24 px 3), 5 napisów × 10 kadrów",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "najgorszy napis: kontrast wobec wymaganego",
+   "j": "% progu",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "kontrast typowego napisu",
+   "j": ":1"
+  },
+  {
+   "n": "część kadru zmieniona przez napisy razem z tłem",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   32,
+   46.77,
+   4.904,
+   1.791
+  ],
+  "dziś w grze": [
+   26,
+   51.17,
+   4.886,
+   3.468
+  ],
+  "ciemna płytka 55%": [
+   0,
+   133.9,
+   9.498,
+   5.511
+  ],
+  "sam mocny cień": [
+   6,
+   80.46,
+   6.458,
+   5.362
+  ],
+  "przepis": [
+   0,
+   112.5,
+   8.763,
+   2.486
+  ]
+ },
+ "skrot": "49613f7b58",
+ "ok": true
+}

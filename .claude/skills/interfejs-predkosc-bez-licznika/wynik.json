@@ -1,0 +1,47 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "W jakiej części gruntu przed czerwiem oko widzi prawdziwy ruch, a nie migotanie?",
+ "miary": [
+  {
+   "n": "okienka gruntu z prawdziwym ruchem przy 60 m/s i 60 klatkach",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "to samo przy 30 klatkach",
+   "j": "%",
+   "cel": ">",
+   "prog": 70
+  },
+  {
+   "n": "widziana część prawdziwej prędkości przy 80 m/s",
+   "cel": ">",
+   "prog": 0.9
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   16.45,
+   10.68,
+   0.5414
+  ],
+  "mocniejsze zmarszczki": [
+   15.6,
+   10.9,
+   0.6443
+  ],
+  "duże łachy co 9 m": [
+   46.15,
+   34.4,
+   0.7134
+  ],
+  "przepis": [
+   92.52,
+   88.25,
+   0.9938
+  ]
+ },
+ "skrot": "ff4e695e51",
+ "ok": true
+}

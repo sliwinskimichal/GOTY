@@ -1,0 +1,53 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz wie, jak blisko jest burza, chociaż nie odrywa wzroku od trasy?",
+ "miary": [
+  {
+   "n": "dobrze odczytany zakres odległości (jeden z czterech)",
+   "j": "%",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "średnia pomyłka",
+   "j": "zakresu",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "najmniejsze zauważone zbliżenie ze 150 m",
+   "j": "%",
+   "cel": "<",
+   "prog": 28
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   74.17,
+   0.3792,
+   null
+  ],
+  "dziś w grze (liczba i barwa)": [
+   64.58,
+   0.4875,
+   null
+  ],
+  "kurz od krawędzi": [
+   43.75,
+   0.6458,
+   null
+  ],
+  "pas o skali w metrach": [
+   96.25,
+   0.0375,
+   10
+  ],
+  "przepis": [
+   98.75,
+   0.0125,
+   6
+  ]
+ },
+ "skrot": "c094c0cc69",
+ "ok": true
+}

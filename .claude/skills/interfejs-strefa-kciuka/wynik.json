@@ -1,0 +1,52 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czego nie widać spod kciuków, gdy gra się dwiema rękami w pionie?",
+ "miary": [
+  {
+   "n": "wskaźniki zasłonięte kciukami (średnio w czasie jazdy)",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "zapas bursztynu zasłonięty, gdy palec trzyma ostrogę",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "jeździec i trasa pod kciukami w najgorszych 5% chwil",
+   "j": "%",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "droga kciuka między nurkowaniem a ostrogą",
+   "j": "mm",
+   "cel": "<",
+   "prog": 20
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   6.3,
+   92.34,
+   0,
+   14.34
+  ],
+  "dziś w grze": [
+   0,
+   0,
+   0,
+   19.11
+  ],
+  "przepis": [
+   0.7639,
+   5.313,
+   0,
+   19.09
+  ]
+ },
+ "skrot": "8888cc723c",
+ "ok": true
+}

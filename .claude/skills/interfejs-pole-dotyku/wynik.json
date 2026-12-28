@@ -1,0 +1,73 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Ile naciśnięć bez patrzenia na przycisk robi to, czego gracz chciał?",
+ "miary": [
+  {
+   "n": "naciśnięcia bez skutku albo ze złym skutkiem",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "w tym bez skutku",
+   "j": "%"
+  },
+  {
+   "n": "w tym inna akcja",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "po dwudziestu naciśnięciach",
+   "j": "%",
+   "cel": "<",
+   "prog": 4
+  },
+  {
+   "n": "dolna połowa ekranu, która zostaje dla steru",
+   "j": "%",
+   "cel": ">",
+   "prog": 45
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   59.67,
+   51.45,
+   8.222,
+   58.76,
+   97.09
+  ],
+  "dziś w grze (pole = obrazek)": [
+   8.589,
+   8.439,
+   0.15,
+   8.175,
+   90.12
+  ],
+  "pole większe o 12 px": [
+   3.206,
+   2.656,
+   0.55,
+   2.883,
+   84.41
+  ],
+  "najbliższa krawędź bez nauki": [
+   0.8111,
+   0,
+   0.8111,
+   0.6917,
+   66.79
+  ],
+  "przepis": [
+   0.4,
+   0,
+   0.4,
+   0.3417,
+   66.79
+  ]
+ },
+ "skrot": "df31f52ee0",
+ "ok": true
+}

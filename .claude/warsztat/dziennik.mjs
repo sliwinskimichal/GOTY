@@ -1,0 +1,12 @@
+// Dziennik jazdy bota: stan wskaźników co klatkę i pełna treść zdarzeń gry. Próby interfejsu, drgań i punktów biorą stąd prawdziwe wartości zamiast wymyślonych. Gra jest tylko czytana.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import v8 from 'node:v8';
+import crypto from 'node:crypto';
+const JS = new URL('../../sandworm/src/js/', import.meta.url), PLIKI = ['terrain', 'course', 'level', 'sim'], POLA = ['s', 'x', 'y', 'v', 'grip', 'gap', 'fuel', 'score', 'chain', 'chainT', 'roll'];
+const proste = (o, g = 0) => { if (o === null || typeof o !== 'object') return typeof o === 'function' ? undefined : o; if (g > 1) return undefined; const w = {}; for (const k in o) { const v = proste(o[k], g + 1); if (v !== undefined && typeof v !== 'object') w[k] = v; } return w; };
+// → {dt, n, s, x, y, v, grip, gap, fuel, score, chain, chainT, roll: Float32Array po n, dive, air: Uint8Array, ev: [{k: klatka, t: nazwa, …}]}. Bot: {} – mistrz, {lag: .3, pump: false} – nowicjusz. Upadek kończy przejazd, chyba że wznow: true
+export async function dziennik({ bot = {}, od = 4, ile = 230, dt = 1 / 60, wznow = false } = {}) { const h = crypto.createHash('sha1').update(JSON.stringify([bot, od, ile, dt, wznow, 3])); for (const n of PLIKI) h.update(fs.readFileSync(new URL(n + '.js', JS))); const d = path.join(os.tmpdir(), 'goty-pamiec'), p = path.join(d, 'dziennik-' + h.digest('hex').slice(0, 16) + '.bin'); if (fs.existsSync(p)) return v8.deserialize(fs.readFileSync(p));
+  const [{ buildTerrain, finish }, { Course }, { makeLevel }, { Sim, Bot }] = await Promise.all(PLIKI.map((n) => import(new URL(n + '.js', JS).href))), T = finish(buildTerrain()), L = makeLevel(), C = new Course(T.h, L.flats), m = new Sim(C, L), b = new Bot(m, bot); m.v = 20; const K = Object.fromEntries(POLA.map((k) => [k, []])), dive = [], air = [], ev = []; for (let t = 0; t < od + ile && !m.done; t += dt) { m.step(dt, b.run(dt)); if (t >= od) { for (const e of m.ev) ev.push({ k: dive.length, ...proste(e) }); for (const k of POLA) K[k].push(m[k] || 0); dive.push(m.diving ? 1 : 0); air.push(m.air ? 1 : 0); } m.ev.length = 0; if (m.dead) { if (!wznow) break; m.reset(m.cp); m.v = 20; m.ev.length = 0; } }
+  const w = { dt, n: dive.length, ...Object.fromEntries(POLA.map((k) => [k, Float32Array.from(K[k])])), dive: Uint8Array.from(dive), air: Uint8Array.from(air), ev }; fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(p + process.pid, v8.serialize(w)); fs.renameSync(p + process.pid, p); return w; }

@@ -1,0 +1,58 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz widzi, że właśnie dostał punkty, i czy liczba na ekranie szybko mówi prawdę?",
+ "miary": [
+  {
+   "n": "zauważone punkty 80 ms po zdarzeniu, kątem oka (50 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "część jazdy, w której licznik pokazuje nieprawdę",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "najdłużej bez prawdy",
+   "j": "s",
+   "cel": "<",
+   "prog": 1.5
+  },
+  {
+   "n": "pierwsza widoczna zmiana liczby",
+   "j": "ms",
+   "cel": "<",
+   "prog": 40
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   63.13,
+   0,
+   0,
+   16.67
+  ],
+  "stałe tempo 400 na sekundę": [
+   64.38,
+   36.25,
+   50.83,
+   238.9
+  ],
+  "dziś w grze (skok i dopisek pod licznikiem)": [
+   71.25,
+   0,
+   0,
+   16.67
+  ],
+  "przepis": [
+   91.88,
+   5.939,
+   0.3333,
+   16.67
+  ]
+ },
+ "skrot": "909bba2d77",
+ "ok": true
+}

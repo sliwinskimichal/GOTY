@@ -1,0 +1,14 @@
+// Symulacja 300 graczy po 60 naciśnięć bez patrzenia na przyciski. Rozrzut dobrany do badania ze ślepym celowaniem kciukiem: siatka 4 × 4 na małym telefonie trafiana w 85% (Wang i in. 2013).
+import { Pola, DOTYK } from './kod.mjs';
+const los = (z) => () => { z = (z + 0x6D2B79F5) | 0; let t = Math.imul(z ^ (z >>> 15), 1 | z); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// środki i promienie na ekranie 412 × 915: dziś – prosto z arkusza stylów gry
+const DZIS = [{ id: 'nurkuj', x: 334, y: 831, r: 58 }, { id: 'ostroga', x: 256, y: 745, r: 44 }, { id: 'spojrz', x: 364, y: 725, r: 24 }], MALE = [{ id: 'nurkuj', x: 364, y: 867, r: 24 }, { id: 'ostroga', x: 308, y: 867, r: 24 }, { id: 'spojrz', x: 364, y: 811, r: 24 }];
+const kolo = (p, z = 0) => ({ wcisnij: (x, y) => { let w = null; for (const q of p) if (Math.hypot(x - q.x, y - q.y) <= q.r + z) w = q.id; return w; } }); // późniejszy element leży wyżej, jak w stronie
+export const WAR = { 'zwykła wersja': [MALE, () => kolo(MALE)], 'dziś w grze (pole = obrazek)': [DZIS, () => kolo(DZIS)], 'pole większe o 12 px': [DZIS, () => kolo(DZIS, 12)], 'najbliższa krawędź bez nauki': [DZIS, () => new Pola(DZIS, { nauka: 0 })], przepis: [DZIS, () => new Pola(DZIS)] };
+export const RUCH = { losowy: 3.2 / DOTYK.mm, staly: 2.4 / DOTYK.mm, dryf: .35 / DOTYK.mm }; // mm: rozrzut każdego naciśnięcia, stałe przesunięcie osoby, wędrówka kciuka na każde naciśnięcie
+function zmierz([p, nowe], graczy = 300, ile = 60) { const R = los(11), G = () => Math.sqrt(-2 * Math.log(R() + 1e-9)) * Math.cos(6.283185 * R()); let nic = 0, zle = 0, n = 0, konc = 0, nk = 0; for (let g = 0; g < graczy; g++) { const s = nowe(); let ox = G() * RUCH.staly, oy = G() * RUCH.staly; for (let i = 0; i < ile; i++) { const r = R(), q = p[r < .84 ? 0 : r < .95 ? 1 : 2]; ox += G() * RUCH.dryf; oy += G() * RUCH.dryf; ox *= .985; oy *= .985; const x = Math.min(411, q.x + ox + G() * RUCH.losowy), y = Math.min(914, q.y + oy + G() * RUCH.losowy), w = s.wcisnij(x, y); n++; if (!w) nic++; else if (w !== q.id) zle++; if (i >= 20) { nk++; if (w !== q.id) konc++; } } } const s = nowe(); let m = 0, z = 0; for (let y = 460; y < 915; y += 5) for (let x = 3; x < 412; x += 5) { m++; if (s.wcisnij.call({ ...s, gdzie: s.gdzie, nauka: 0, naj: 0 }, x, y)) z++; } return [(nic + zle) / n * 100, nic / n * 100, zle / n * 100, konc / nk * 100, 100 - z / m * 100]; }
+export default {
+  pytanie: 'Ile naciśnięć bez patrzenia na przycisk robi to, czego gracz chciał?',
+  miary: [{ n: 'naciśnięcia bez skutku albo ze złym skutkiem', j: '%', cel: '<', prog: 4 }, { n: 'w tym bez skutku', j: '%' }, { n: 'w tym inna akcja', j: '%', cel: '<', prog: 4 }, { n: 'po dwudziestu naciśnięciach', j: '%', cel: '<', prog: 4 }, { n: 'dolna połowa ekranu, która zostaje dla steru', j: '%', cel: '>', prog: 45 }],
+  warianty: Object.fromEntries(Object.entries(WAR).map(([k, w]) => [k, async () => zmierz(w)])),
+};

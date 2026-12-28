@@ -1,0 +1,62 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz, który patrzy na trasę, wie, ile zostało chwytu i że właśnie go stracił?",
+ "miary": [
+  {
+   "n": "dobrze odczytany poziom (jeden z czterech) kątem oka",
+   "j": "%",
+   "cel": ">",
+   "prog": 97
+  },
+  {
+   "n": "średnia pomyłka",
+   "j": "punktów",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "zauważona strata 12 punktów (50 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "zajęte miejsce",
+   "j": "px²"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   61.67,
+   16.67,
+   50,
+   800
+  ],
+  "liczba 46 px": [
+   70,
+   11.25,
+   50,
+   3300
+  ],
+  "cztery klocki": [
+   67.08,
+   8.229,
+   50,
+   2380
+  ],
+  "dziś w grze (paski 112 × 9)": [
+   92.92,
+   1.771,
+   50,
+   1008
+  ],
+  "przepis": [
+   99.58,
+   0.1042,
+   94.38,
+   2016
+  ]
+ },
+ "skrot": "8bcbcc3f11",
+ "ok": true
+}

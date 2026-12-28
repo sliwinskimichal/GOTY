@@ -1,0 +1,58 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy na każdym telefonie widać cały interfejs, a palec nie trafia w gesty systemu?",
+ "miary": [
+  {
+   "n": "elementy ucięte rogiem lub wycięciem (8 telefonów, pion i poziom)",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "przyciski na pasku gestów u dołu",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "niepotrzebnie stracona odległość od krawędzi",
+   "j": "px",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "miejsca startu steru, z których palec schodzi z ekranu przed pełnym skrętem",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   11.46,
+   25,
+   0,
+   20
+  ],
+  "samo env()": [
+   10.42,
+   4.167,
+   0,
+   20
+  ],
+  "dziś w grze (stała + env())": [
+   0,
+   0,
+   18,
+   20
+  ],
+  "przepis": [
+   0,
+   0,
+   1.781,
+   0
+  ]
+ },
+ "skrot": "6b9954ae31",
+ "ok": true
+}
