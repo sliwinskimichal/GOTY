@@ -16,13 +16,10 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 ## Stan
 
 <!-- auto: początek -->
-**Umiane 239, odrzucone po próbie 3, zostało 356 z 598.** Nauka: otwarta, kod gry zamknięty.
+**Umiane 244, odrzucone po próbie 3, zostało 351 z 598.** Nauka: otwarta, kod gry zamknięty.
 
 ### Następny etap: Teren i wydmy
 
-- [ ] **trzy-skale-wydm**: wielkie, średnie i małe formy naraz
-- [ ] **wielkie-wydmy**: fale ziemi na horyzoncie
-- [ ] **korytarz-trasy**: teren ustępuje drodze, ale tego nie widać
 - [ ] **siatka-wachlarz**: gęsta siatka tylko tam, gdzie patrzy kamera
 - [ ] **szwy-bez-dziur**: łączenie poziomów szczegółu
 - [ ] **normalne-z-wysokosci**: światło z mapy wysokości bez schodków
@@ -31,14 +28,13 @@ Nauka kończy się na wyraźne słowa osoby prowadzącej projekt. Do tego czasu 
 - [ ] **kanion**: ściany, które prowadzą i zwężają
 - [ ] **plaskowyz-i-ostance**: pionowe akcenty między wydmami
 - [ ] **erozja**: woda i wiatr rzeźbią siatkę wysokości
-- [ ] **kraj-swiata**: koniec mapy nie wygląda jak koniec
 
 Do przeczytania: advances.realtimerendering.com Terrain Tessellation 2021; github aparis69/desertscapes-simulation, keaukraine/webgl-dunes, red-reddington/web-demos (versant)
 
 
 ### Kolejka
 
-Teren i wydmy (13, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
+Teren i wydmy (8, 1 etap) → Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20, 2 etapy) → Niebo (18, 2 etapy) → Burza (14, 2 etapy) → Kompozycja kadru (15, 2 etapy) → Kamera (20, 2 etapy) → Sterowanie (14, 2 etapy) → Czucie (10, 1 etap) → Fizyka i zniszczenia (17, 2 etapy) → Przeciwnicy i reżyser (14, 2 etapy) → Poziom i tempo (24, 2 etapy) → Zasady, trudność, motywacja (20, 2 etapy) → Fabuła i świat (14, 2 etapy) → Sceny filmowe i zwiastun (14, 2 etapy) → Wydajność (22, 2 etapy) → Testy i jakość (12, 1 etap) → Produkcja: od pomysłu do wydania (25, 3 etapy) → Praca z agentem (14, 2 etapy)
 
 ### Stan dziedzin
 
@@ -54,7 +50,7 @@ Teren i wydmy (13, 2 etapy) → Efekty (31, 3 etapy) → Światło i cień (25, 
 | Menu i ekrany | 20 | 20 | 0 | 0 | 0 | 13 | 14 |
 | Interfejs w czasie gry | 25 | 25 | 0 | 0 | 0 | 21 | 14 |
 | Pierwsze minuty | 10 | 10 | 0 | 0 | 0 | 10 | 09, 14 |
-| Teren i wydmy | 17 | 4 | 0 | 0 | 13 | 0 | 04 |
+| Teren i wydmy | 17 | 9 | 0 | 0 | 8 | 0 | 04 |
 | Efekty | 31 | 0 | 0 | 0 | 31 | 0 | 06 |
 | Światło i cień | 25 | 0 | 0 | 0 | 25 | 0 | 02 |
 | Obraz końcowy | 20 | 0 | 0 | 0 | 20 | 0 | 02, 12 |

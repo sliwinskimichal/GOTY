@@ -1,0 +1,47 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy na horyzoncie widać kilka warstw wydm jedna za drugą?",
+ "miary": [
+  {
+   "n": "warstwy głębi widoczne jedna nad drugą, średnio w kadrze",
+   "cel": ">",
+   "prog": 2
+  },
+  {
+   "n": "horyzont wznosi się i opada w kadrze o",
+   "j": "°",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "najwyższy punkt horyzontu",
+   "j": "°",
+   "cel": "<",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   1.506,
+   1.784,
+   4.777
+  ],
+  "jeden rząd": [
+   2.162,
+   5.509,
+   7.715
+  ],
+  "trzy rzędy tej samej wysokości": [
+   2.162,
+   5.509,
+   7.715
+  ],
+  "przepis": [
+   2.666,
+   6.874,
+   11.97
+  ]
+ },
+ "skrot": "9e72f9b3c1",
+ "ok": true
+}

@@ -1,0 +1,47 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy widać, że teren rozstępuje się przed drogą, i czy pas jazdy zostaje nietknięty?",
+ "miary": [
+  {
+   "n": "ślad rynny w nachyleniach przy drodze (0 = jak w wolnym terenie)",
+   "cel": "<",
+   "prog": 0.35
+  },
+  {
+   "n": "zmiana wysokości na pasie jazdy",
+   "j": "cm",
+   "cel": "<",
+   "prog": 0.1
+  },
+  {
+   "n": "rozrzut odległości, w której zaczyna się wydma",
+   "j": "m",
+   "cel": ">",
+   "prog": 90
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.7926,
+   0,
+   20
+  ],
+  "wydmy ściszane przy drodze": [
+   0.7003,
+   0,
+   28
+  ],
+  "wydmy ucięte prosto": [
+   0.6981,
+   0,
+   32
+  ],
+  "przepis": [
+   0.1861,
+   0,
+   100
+  ]
+ },
+ "skrot": "52019a15cf",
+ "ok": true
+}

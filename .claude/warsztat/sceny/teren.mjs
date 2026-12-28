@@ -23,8 +23,12 @@ export function siatka(h, { x0 = -1600, s0 = -200, nx = 801, ns = 1001, krok = 4
   const f = (x, s) => { const u = (x - x0) / krok, v = (s - s0) / krok; if (!(u >= 0 && v >= 0 && u < nx - 1 && v < ns - 1)) return h(x, s); const i = u | 0, j = v | 0, p = u - i, q = v - j, k = j * nx + i, b = a[k], c = a[k + nx]; return (b + (a[k + 1] - b) * p) * (1 - q) + (c + (a[k + nx + 1] - c) * p) * q; };
   f.a = a; f.nx = nx; f.ns = ns; f.krok = krok; f.x0 = x0; f.s0 = s0; return f;
 }
-// ile słońca dociera do punktu: marsz w stronę słońca, półcień ±0,45°
-export function cienPunktu(h, x, y, s, L, { max = 1400, gora = 200 } = {}) { const r = Math.hypot(L[0], L[2]), dx = L[0] / r, ds = L[2] / r, t = L[1] / r; let m = 9; for (let d = 2.5; d < max; d *= 1.1) { const z = y + .25 + t * d; if (z > gora) break; const k = (z - h(x + dx * d, s + ds * d)) / d; if (k < m) { m = k; if (m < -.008) return 0; } } return sm(-.008, .008, m); }
+// ile słońca dociera do punktu: marsz w stronę słońca, półcień ±0,45°. Najciaśniejsze miejsce dopracowane, żeby ostra grań nie wypadała między kroki
+export function cienPunktu(h, x, y, s, L, { max = 1400, gora = 200 } = {}) {
+  const r = Math.hypot(L[0], L[2]), dx = L[0] / r, ds = L[2] / r, t = L[1] / r, k = (d) => (y + .25 + t * d - h(x + dx * d, s + ds * d)) / d; let m = 9, g = 0;
+  for (let d = 2.5; d < max; d *= 1.1) { if (y + t * d > gora) break; const v = k(d); if (v < m) { m = v; g = d; if (m < -.008) return 0; } }
+  if (m > .12) return 1; let a = g / 1.1, b = g * 1.1; for (let i = 0; i < 6; i++) { const p = a + (b - a) * .382, q = a + (b - a) * .618, u = k(p), v = k(q); if (Math.min(u, v) < m) { m = Math.min(u, v); if (m < -.008) return 0; } if (u < v) b = q; else a = p; } return sm(-.008, .008, m);
+}
 // oko: [x, wysokość bezwzględna, s]; kier: radiany w prawo od +s; góra, dol: granice obrazu w stopniach elewacji
 export function panorama(h, { oko, kier = 0, w = 412, px = PX, gora = 9, dol = -22, zasieg = 7000, od = 5, akt = AKTY.III, hc = h, cien = true, geste = .004, daleko = 0 }) {
   const hh = Math.round((gora - dol) / RAD * px), n = w * hh, D = new Float32Array(n), X = new Float32Array(n), S = new Float32Array(n), N = new Float32Array(n * 3), C = new Float32Array(n), sky = new Float32Array(w), L = slonce(akt), g = gora / RAD;
@@ -69,7 +73,15 @@ export function linie(P, o, cel, { prog = 9, tol = 12, od = 40 } = {}) {
 }
 // długość granicy światła i cienia na gruncie, w px obrazu o szerokości 412: im dłuższa, tym lepiej widać bryłę wydm
 export function rysunek(P, od = 60) { const { w, h } = P, j = (q) => P.C[q] * (P.N[q * 3] * P.L[0] + P.N[q * 3 + 1] * P.L[1] + P.N[q * 3 + 2] * P.L[2]) > .12; let g = 0; for (let y = 1; y < h; y++) for (let x = 1; x < w; x++) { const q = y * w + x; if (!P.D[q] || P.D[q] < od) continue; const a = j(q); if (P.D[q - 1] && a !== j(q - 1)) g++; if (P.D[q - w] && a !== j(q - w)) g++; } return g * 412 / w; }
+// kontrast drobnego rysunku w pasmach odległości, w % jasności: odchylenie wewnątrz okienek około 1,2°. granice = [60, 200, 600, …]
+export function pasma(P, o, granice) {
+  const { w, h } = P, r = Math.max(3, Math.round(.6 / RAD * P.px)), J = new Float32Array(w * h); for (let i = 0; i < w * h; i++) J[i] = .2126 * o[i * 4] + .7152 * o[i * 4 + 1] + .0722 * o[i * 4 + 2];
+  return granice.slice(1).map((g1, b) => { const g0 = granice[b]; let S = 0, n = 0; for (let y = 0; y < h; y += r) for (let x = 0; x < w; x += r) { let a = 0, k = 0, c = 0; for (let j = y; j < Math.min(h, y + 2 * r); j++) for (let i = x; i < Math.min(w, x + 2 * r); i++) { const q = j * w + i; if (P.D[q] < g0 || P.D[q] >= g1) continue; a += J[q]; k += J[q] * J[q]; c++; } if (c < 1.2 * r * r) continue; a /= c; S += Math.sqrt(Math.max(0, k / c - a * a)) / Math.max(20, a) * 100; n++; } return n ? S / n : null; });
+}
+// ile warstw głębi stoi jedna nad drugą w kolumnie kadru (średnio): skok odległości co najmniej 1,25 raza, dalej niż od metrów, z widoczną różnicą jasności
+export function warstwyGlebi(P, o, { od = 500, skok = 1.25, prog = 5 } = {}) { const { w, h } = P, J = (q) => .2126 * o[q * 4] + .7152 * o[q * 4 + 1] + .0722 * o[q * 4 + 2]; let n = 0; for (let x = 0; x < w; x++) for (let y = h - 3; y > 2; y--) { const a = P.D[y * w + x], b = P.D[(y - 1) * w + x]; if (!a || Math.max(b, a) < od) continue; const dalej = b || 60000; if (dalej / a > skok && Math.abs(J((y + 1) * w + x) - J((y - 2) * w + x)) > prog) n++; } return n / w; }
 // siodło: o ile stopni horyzont po bokach (dalej niż 5° od celu) stoi wyżej niż w kierunku celu (±2,5°). Dodatnie = cel stoi we wcięciu, więc oko samo do niego zjeżdża
 export function siodlo(P, cel) { let a = 0, na = 0, b = 0, nb = 0; for (let i = 0; i < P.w; i++) { const d = Math.abs(P.kier + (i + .5 - P.w / 2) / P.px - cel) * RAD; if (d < 2.5) { a += P.sky[i]; na++; } else if (d > 5) { b += P.sky[i]; nb++; } } return na && nb ? b / nb - a / na : 0; }
 // dzisiejszy teren gry (tylko odczyt): h(x, s), środek trasy i połowa szerokości pasa
-export async function dzis() { const { gra } = await import('./uczen.mjs'), { T, Course, makeLevel } = await gra(), C = new Course(T.h, makeLevel().flats || []); return { C, h: (x, s) => C.height(x, s), srodek: (s) => C.center(s), pas: (s) => C.at(C.W, s) }; }
+export async function dzis() { const { gra } = await import('./uczen.mjs'), { T, Course, makeLevel } = await gra(), C = new Course(T.h, makeLevel().flats || []); const bezRynny = (x, s) => { const d = Math.min(1, Math.max(0, Math.abs(x - C.center(s)) - C.at(C.W, s)) / 150); return C.height(x, s) - d * d * (3 - 2 * d) * C.at(C.V, s); }; // bez dzisiejszego podniesienia terenu za pasem jazdy
+  return { C, bezRynny, h: (x, s) => C.height(x, s), srodek: (s) => C.center(s), pas: (s) => C.at(C.W, s) }; }
