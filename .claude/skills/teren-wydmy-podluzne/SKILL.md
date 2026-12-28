@@ -38,10 +38,10 @@ Czy wydmy po bokach prowadzą wzrok do celu i mają widoczną bryłę?
 |---|--:|--:|--:|--:|---|
 | cel stoi we wcięciu horyzontu głębokim na (°) | 0,87 | 3,2 | 2,6 | 2,8 | > 2,5 |
 | miejsca trasy, w których boki stoją wyżej niż cel o ponad 1° (%) | 41,7 | 91,7 | 91,7 | 83,3 | > 80 |
-| granica światła i cienia na wydmach (px) | 497 | 695 | 936 | 909 | > 450 |
-| ziemia w cieniu (%) | 16,5 | 41,9 | 34 | 33,3 | > 25 |
-| rozpiętość jasności ziemi (0–255) | 24,4 | 64 | 61,9 | 55,3 | > 50 |
-| czas jednego punktu (ns) | 145 | 208 | 384 | 216 |  |
+| granica światła i cienia na wydmach (px) | 497 | 677 | 930 | 898 | > 450 |
+| ziemia w cieniu (%) | 16,5 | 42,4 | 34,2 | 34,5 | > 25 |
+| rozpiętość jasności ziemi (0–255) | 24,4 | 64,1 | 62 | 55,4 | > 50 |
+| czas jednego punktu (ns) | 200 | 227 | 376 | 205 |  |
 
 Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba teren-wydmy-podluzne`. U góry akt II, na dole akt III, po lewej dziś, po prawej przepis, z tych samych kamer gry. Dziś horyzont jest niemal poziomą kreską. W przepisie z lewej wyrasta jasna ściana z ciemną nieckią, z prawej ciemna, a między nimi zostaje wolny przesmyk w stronę celu. Pas, po którym się jedzie, jest identyczny.
 
@@ -64,4 +64,4 @@ Pomiar obalił moje założenie: do celu prowadzi wolny pas między wydmami, a n
 
 ## Źródło
 
-[Z] wcięcie horyzontu nad celem (dziś → proste wały → w poprzek → przepis) 0,9 → 3,2 → 2,6 → 2,8°; ziemia w cieniu 16 → 42 → 34 → 33%; granica światła i cienia 497 → 695 → 936 → 909 px; czas punktu 0,14 → 0,21 → 0,38 → 0,22 µs. [S] Wydmy podłużne biegną wzdłuż wypadkowego wiatru i mają dwa stoki zsypowe, do 300 m wysokości.
+[Z] wcięcie horyzontu nad celem (dziś → proste wały → w poprzek → przepis) 0,9 → 3,2 → 2,6 → 2,8°; ziemia w cieniu 17 → 42 → 34 → 35%; granica światła i cienia 497 → 677 → 930 → 898 px; czas punktu 0,20 → 0,23 → 0,38 → 0,21 µs. [S] Wydmy podłużne biegną wzdłuż wypadkowego wiatru i mają dwa stoki zsypowe, do 300 m wysokości.

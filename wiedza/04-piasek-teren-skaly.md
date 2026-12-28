@@ -185,3 +185,73 @@ Każdy element stał najpierw sam: zwykła wersja przeciw przepisowi, z miarą i
 - Ściana z pola ma 438 tys. trójkątów. Sama redukcja daje kolce. Działa podział ról: siatka niesie filary i półki (6 tys.), a jedna płytka 32 × 48 m, przyłożona według wysokości, niesie bloki i szczeliny wszystkich skał świata.
 - Pierwsza płytka z równymi blokami wyglądała jak mur z cegły. Trzeba zamknąć co trzecią szczelinę, część rozewrzeć i pochylić ściany bloków.
 - Lakier pustynny jest ciemny, a wiatr go zdziera: jasna strona nawietrzna, ciemna zawietrzna, zacieki pod półkami.
+
+## Co wyszło w 17 próbach terenu
+
+Przepisy: `skille.mjs polka uklad teren`. Każdy stał sam przeciw zwykłej wersji, na dwunastu prawdziwych kamerach z gry.
+
+**Kompozycja: wydmy prowadzą, nie wypełniają [Z]**
+1. Oko prowadzi wolny pas, nie kierunek wydm. Wcięcie horyzontu nad celem ma 2,6° przy wydmach ustawionych w poprzek i 2,8° przy grzbietach wzdłuż drogi. Najpierw wyznacz korytarz, potem kieruj wydmy.
+2. Rzędy tej samej wysokości chowają się za pierwszym i dają tyle co jeden. Kolejny rząd musi mieć większy kąt widzenia niż poprzedni i być przesunięty w fazie: widać 2,7 warstwy zamiast 1,5.
+3. Wydmę kotwicz stopą poza pasem jazdy, a jej wysokość licz od stopy. Wygaszanie wydm przy drodze zostawia rynnę, którą widać od razu.
+4. Granica korytarza jest widoczna dopiero daleko: ±130 m wchodzi w pionowy kadr po ok. 425 m, ściana 60 m od osi po 185 m.
+5. Punkty orientacyjne stawia rachunek, nie ręka i nie rytm. Losowe ostańce widać w 14–26% kadrów, ustawione co 1100 m na zmianę w 72%, dobrane do kadrów w 98%, i nigdy przed celem. Sąsiednie muszą się różnić sylwetką.
+6. Kanion odsłania widok tylko za łukiem drogi. Łuk ma odejść od prostej o co najmniej 1,3 odległości ściany. Wysoka ściana stoi po zewnętrznej stronie łuku i naprzeciw słońca.
+
+**Kształt [Z]**
+7. Ostrą grań daje profil w metrach: długi łagodny stok, krótki zsyp 33°. Zsyp licz z miejscowego rozstawu wydm (`długość fali / |gradient fazy|`), inaczej na zakrętach robi się za stromy lub znika.
+8. Trzy skale potrzebują jednego wiatru. Sam szum też daje kontrast, ale nie mówi, skąd wieje.
+9. Małe wydmy kładź tylko na łagodnych stokach. Na zsypie i tuż przy grani robią z linii zęby piły.
+10. Zapamiętuj w kafelku to, co gładkie: przesunięcie fazy i wysokość. Grań policz wzorem w każdym pikselu. Kafelek z gotową wysokością rozmywa ją zawsze.
+11. Doliny z sensem daje prawo rzek: licz, ile wody spływa przez punkt, i kop od ujścia w górę. Krople symulowane osobno zostawiają dwie trzecie terenu bez odpływu. Siatkę węzłów lekko rozrzuć, bo woda płynie po kratce (43 → 18% dolin).
+12. Płaskowyż, ostaniec i iglica to ta sama skała w różnym wieku. Zatrzymuj erozję, gdy zostanie zadany procent wierzchu, a nie po liczbie kroków.
+13. Ścianę opisuj głębokością w skale, nie wysokością. Wtedy żleby i półki wcinają się w głąb i nic nie wchodzi na drogę.
+
+**Siatka, światło, cień [Z]**
+14. Kolumny siatki prowadź wzdłuż grani. Każda siatka ustawiona obojętnie wycina w grani zęby, a zagęszczanie tylko je zmniejsza.
+15. Przejście między poziomami szczegółu licz od kamery i kończ je jedną kratkę przed granicą. Inaczej w szwach widać niebo.
+16. Nachylenia dodawaj, normalnych nie. Mieszanie normalnych daje największy błąd ze wszystkich sprawdzonych sposobów (9,6% wobec 1,9%).
+17. Do cienia zapisz kąt horyzontu, a nie „cień lub nie”. Jedna mapa 1,6 MB działa dla całej drogi słońca, jednym odczytem. Osiem kroków w stronę słońca gubi połowę cienia wielkich wydm.
+18. Ta sama mapa policzona w ośmiu kierunkach mówi, ile nieba widzi dolina. Popularne „wysokość minus rozmyta wysokość” jest prawie tak złe jak nic (16 wobec 19% błędu).
+19. Cień dużych wydm sięga drogi dopiero przy niskim słońcu. Dla pasa ±100 m i słońca 62° od kierunku jazdy: 26° wysokości to 1% drogi w cieniu, 21° 4%, 18° 12%, 15° 37%, 13° 59%, 10° 87%. Najlepszy rytm światła i cienia daje 15–18°.
+
+**Pułapki pomiaru [Z]**
+20. Próbna kamera w losowym miejscu stoi twarzą w zbocze. Używaj kamer z prawdziwego przejazdu.
+21. Miara, w której zwykły szum wypada dobrze przypadkiem, jest zła. Każdą sprawdzaj na czymś, co ma przegrać.
+22. Wzór to nie siatka. Ścianę kanionu narysuj też z trójkątów i policz piksele bez trójkąta.
+
+## Jak rosną wydmy (Desertscapes, Paris i inni 2019, MIT) **[K]**
+
+- Kod przeczytany, nie uruchamiany. Losujesz pole siatki, wiatr podnosi 0,1 m piasku i niesie go do trzech skoków. W cieniu wiatru piasek zawsze opada, na piasku z szansą 60%, na gołej skale 40%.
+- Wiatr na stoku zwróconym do niego przyspiesza nawet dwa razy. Cień wiatru sięga 10 m i zaczyna się od kąta 5–15°.
+- Po każdym opadnięciu piasek osuwa się do ośmiu sąsiadów, aż stok zejdzie poniżej kąta zsypu. Skała osuwa się dopiero przy 68°.
+- Z tych samych zasad wychodzą cztery krajobrazy. Dużo piasku (3–5 m) daje wydmy poprzeczne, mało (0,5–2 m) i mocniejszy wiatr barchany, bardzo mało i ścieranie skały jardangi, a rośliny nebki.
+- **[S]** Proporcje z terenu: zsyp ok. 34°, stok od wiatru 10–15°, barchan szeroki na 10,3 wysokości + 4 m, wydmy podłużne do 300 m wysokości co 1,5–2,5 km.
+
+## Dlaczego ściana na siatce terenu wygląda jak pod prześcieradłem (wayfarer-canyon-run, red-mesa-rally, MIT) **[K]**
+
+- Jedna funkcja wysokości opisuje dno, ścianę, żleby i ławy. Żleby (11 m co 41 m i 4,5 m co 15 m) wcinają się tylko w głąb.
+- To samo falowanie ławic liczy kształt i kolor, więc pasy barwy leżą dokładnie na półkach.
+- Siatka co 9,8 m gubi żleby. Autor zagęścił ją do 2,45 m wzdłuż trasy, i to raz na starcie, bo kamera jedzie znaną drogą.
+- Pionowe zacieki to szum, który pomija wysokość. Zmienność bierze się z jednej wspólnej tekstury, nie z liczenia szumu w każdym pikselu.
+- Formacje w oddali to bryły obrotowe 22 × 16 z trzema profilami: iglica, ostaniec z rozszerzoną stopą w dolnej ćwiartce, stoliwo z osypiskiem w dolnej trzeciej. Trzydzieści cztery sztuki wystarczają na cały horyzont.
+- Uwaga z cudzego dziennika prac (canyonworks, bez licencji, tylko obserwacja): filary bez rozszerzonej stopy wyglądają na ucięte, a łuk z belek na płytę. Pomaga stopa, wcięcie w talii i pochylony kamień na szczycie.
+
+## Obliczyć dokładnie, a nie rozmyć (Inigo Quilez) **[K]**
+
+- Wzór powtarzalny uśrednij wzorem: wartość piksela to różnica całki na jego końcach podzielona przez szerokość. Działa dla pasów, krat, szachownicy i dla profilu wydmy.
+- Cosinus węższy niż piksel gaś funkcją `smoothstep(2π, 0, szerokość)`, każdą oktawę szumu osobno.
+- Miękki cień w marszu promienia: najmniejszy stosunek `k · odległość / droga`. Poprawka Aaltonena bierze dwa kolejne kroki i usuwa pasy.
+
+## Filtr, który udaje erozję (Johansen 2026) **[K]**
+
+- Paski ułożone wzdłuż stoku, w kilku skalach. Nachylenie z większej skali kieruje mniejszą. Nic nie czyta sąsiadów, więc działa w shaderze i na nieskończonym terenie.
+- Potrzebuje szumu z dokładnymi pochodnymi. Sąsiednie żleby nie łączą się w prawdziwą sieć rzek, co przyznaje autor.
+- Nasza uproszczona wersja tego pomysłu przegrała: 100% masywu bez odpływu. Filtr nadaje się na dalekie tło, nie na góry, przez które się jedzie. Oryginał ma licencję MPL-2.0, więc nie kopiujemy kodu.
+
+## Góry i kaniony w produkcji studiów (80.lv) **[K]**
+
+- Scrape-Goat: ściany kanionu mają piętra jak po wietrze i wodzie, a wielkie odsłonięcie czeka za każdym zakrętem. Najpierw blok z pudełek, potem materiał skały w trzech skalach.
+- Disintegration: ta sama góra wraca w innej skali i z innym materiałem. Krajobraz składa się z trzech warstw: dalekie szczyty, falujący środek i teren, który łączy je z bliskim planem.
+- Epic Landscape Production: gęstość powtórzeń tekstury zależy od odległości, do cienia służy uproszczona bryła, a strefy mają być wyraźnie rozdzielone, bez bardzo długich widoków.
+- Podział siatki przez połowienie najdłuższego boku (Unity, SIGGRAPH 2021) z budowy nie ma szwów, ale wymaga shaderów obliczeniowych, których WebGL2 nie ma.

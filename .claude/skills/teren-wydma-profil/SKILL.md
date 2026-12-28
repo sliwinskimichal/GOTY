@@ -38,7 +38,7 @@ Czy przekrój wydmy trzyma prawdziwy kąt zsypu i daje jasną i ciemną stronę,
 | mediana stoku od wiatru (w naturze ok. 10°) (°) | 13,9 | 3,4 | 8,7 | 8,7 | 11,3 | < 14 |
 | ziemia w cieniu w kadrze, wysokie słońce 36° (%) | 0,025 | 0 | 29,2 | 29 | null | > 10 |
 | rozpiętość jasności ziemi w kadrze (0–255) | 34,3 | 6,4 | 97,2 | 63,5 | null |  |
-| czas jednego punktu (ns) | 183 | 50,5 | 182 | 274 | null |  |
+| czas jednego punktu (ns) | 193 | 59,2 | 173 | 304 | null |  |
 
 Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba teren-wydma-profil`. Trzy pustynie z tej samej wysokości nad granią. Suma sinusów: obłe wzgórza z okrągłymi plamami cienia. Dzisiejsza pustynia: prawie płaska jasna płyta. Przepis: jasny stok i ciemny zsyp rozdzielone jedną ostrą, wijącą się linią, a dalej rzędy następnych grani.
 
