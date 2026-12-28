@@ -20,7 +20,7 @@ Dziś gra nie wie o geście „wstecz”. Jeden ruch palcem od krawędzi zamyka 
 2. Zamknięcie przyciskiem w grze to `w.zamknij()`. Gest woła zapisaną funkcję sam.
 3. W czasie jazdy „wstecz” otwiera pauzę, a nie tytuł.
 4. Na tytule nie zatrzymuj niczego: drugi gest wychodzi ze strony.
-5. W historii przeglądarki trzymaj najwyżej jeden dodatkowy wpis. Kod sam go dokłada i zdejmuje.
+5. W historii przeglądarki trzymaj najwyżej jeden dodatkowy wpis. Kod sam go dokłada i zdejmuje, i to dopiero na końcu zadania: `zamknij()` i zaraz `otworz()` nie rusza historii.
 6. Gdzie jest `CloseWatcher`, kod używa jego zamiast historii. Ten sam mechanizm obsługuje Esc na komputerze.
 
 ## Kod

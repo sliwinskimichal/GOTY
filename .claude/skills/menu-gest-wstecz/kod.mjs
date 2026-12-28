@@ -6,6 +6,8 @@ export class Wstecz {
   // ekran zamknięty przyciskiem w grze, a nie gestem
   zamknij(ile = 1) { this.stos.length = Math.max(0, this.stos.length - ile); this.pilnuj(); }
   cofnij() { const f = this.stos.pop(); if (f) f(); this.pilnuj(); }
-  pilnuj() { const o = this.o; if (this.tryb === 'system') { if (this.stos.length && !this.cw) { const c = (this.cw = new o.CloseWatcher()); c.onclose = () => { if (this.cw !== c) return; this.cw = null; this.cofnij(); }; } else if (!this.stos.length && this.cw) { const c = this.cw; this.cw = null; c.destroy(); } return; }
+  // wyrównanie dopiero na końcu zadania: „zamknij” i zaraz „otworz” nie może ruszyć historii, bo history.back() działa z opóźnieniem
+  pilnuj() { if (!this.czeka) { this.czeka = true; queueMicrotask(() => { this.czeka = false; this.wyrownaj(); }); } }
+  wyrownaj() { const o = this.o; if (this.tryb === 'system') { if (this.stos.length && !this.cw) { const c = (this.cw = new o.CloseWatcher()); c.onclose = () => { if (this.cw !== c) return; this.cw = null; this.cofnij(); }; } else if (!this.stos.length && this.cw) { const c = this.cw; this.cw = null; c.destroy(); } return; }
     if (this.stos.length && !this.wpis) { o.history.pushState({ gra: 1 }, ''); this.wpis = true; } else if (!this.stos.length && this.wpis) { this.wpis = false; this.moje++; o.history.back(); } }
 }

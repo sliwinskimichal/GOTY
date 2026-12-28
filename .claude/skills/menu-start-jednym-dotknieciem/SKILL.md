@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   dziedzina: menu
   pokoje: uklad, tresc
-  sprawdzony: 2026-12-27
+  sprawdzony: 2026-12-28
 ---
 
 # Start jednym dotknięciem
@@ -21,7 +21,7 @@ Dziś grę zaczyna tylko przycisk, czyli 6% ekranu. Z czterech rodzajów natural
 3. Dotknięcie do 14 px od małego przycisku należy do niego. Pomyłka w tę stronę kosztuje jedno dotknięcie, w drugą cały ekran tytułowy.
 4. Gdy gra jeszcze się ładuje, zapamiętaj chęć i odblokuj dźwięk od razu. `gotowa()` ruszy sama.
 5. Pomiń drugi palec, przeciągnięcie dłuższe niż 28 px i gest przerwany przez system.
-6. Klawiatura: Enter i spacja, ale tylko gdy żaden przycisk nie jest zaznaczony.
+6. Klawiatura: Enter i spacja zaczynają grę także wtedy, gdy zaznaczony jest główny przycisk. Tylko małe przyciski mają własny Enter.
 
 ## Kod
 
@@ -38,7 +38,7 @@ Ile dotknięć ekranu tytułowego naprawdę zaczyna grę, bez pomyłek przy mał
 | przy pierwszym dotknięciu wolno włączyć dźwięk (100 = tak) | 100 | 0 | 100 | > 99 |
 | nietrafione Ustawienia i Sterowanie (%) | 6,3 | 6,3 | 0 |  |
 
-Sprawdzone 2026-12-27, powtórka: `node .claude/warsztat/skille.mjs proba menu-start-jednym-dotknieciem`.
+Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba menu-start-jednym-dotknieciem`.
 
 ## Odrzucone
 

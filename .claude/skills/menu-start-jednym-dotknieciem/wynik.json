@@ -1,5 +1,5 @@
 {
- "data": "2026-12-27",
+ "data": "2026-12-28",
  "pytanie": "Ile dotknięć ekranu tytułowego naprawdę zaczyna grę, bez pomyłek przy małych przyciskach i z działającym dźwiękiem?",
  "miary": [
   {
@@ -44,6 +44,6 @@
    0
   ]
  },
- "skrot": "94c38d83e1",
+ "skrot": "32503e52a8",
  "ok": true
 }

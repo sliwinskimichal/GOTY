@@ -20,8 +20,8 @@ Dziś główny przycisk przeskakuje między ekranami o 402 px, powrót na tytuł
 2. Cień pod treścią jest jeden. Przy zmianie ekranu przesuwa tylko górną krawędź.
 3. Główny przycisk nie znika ani na klatkę, zmienia się tylko napis.
 4. Stara treść gaśnie w 130 ms, nowa wchodzi w 220 ms, przesunięta o 14 px. W głąb od dołu, z powrotem od góry.
-5. Stary ekran od razu przestaje przyjmować dotyk (`inert`), nowy od razu go przyjmuje.
-6. Wyjątek: stuknięcie w to samo miejsce w ciągu 0,32 s po zmianie przepada, bo było dla starego ekranu.
+5. Stary ekran od razu przestaje przyjmować dotyk (`inert`), nowy od razu go przyjmuje. Gdy nie ma żadnego ekranu, warstwa menu przepuszcza dotyk do gry.
+6. Wyjątek: stuknięcie w to samo miejsce w ciągu 0,32 s po zmianie przepada, bo było dla starego ekranu. Blokada łapie już przyłożenie palca, nie tylko kliknięcie.
 7. Przy ograniczonym ruchu zostaje samo przenikanie, bez przesunięcia.
 
 ## Kod
@@ -38,7 +38,7 @@ Czy ekrany menu przechodzą jeden w drugi tak, że palec i oko nie muszą niczeg
 | drugie szybkie stuknięcie uruchamia coś na nowym ekranie (%) | 27,8 | 0 | 0 | < 1 |
 | stuknięcie w główny przycisk pół sekundy po zmianie działa (%) | 100 | 100 | 100 | > 99 |
 | najdłużej bez widocznego głównego przycisku (ms) | 390 | 0 | 0 | < 50 |
-| największa zmiana obrazu w jednej klatce (% jasności) | 25,1 | 2,7 | 2,4 | < 5 |
+| największa zmiana obrazu w jednej klatce (% jasności) | 25,1 | 2,7 | 2,6 | < 5 |
 
 Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba menu-przejscia-ekranow`. Cztery ekrany obok siebie: tytuł, ustawienia, pauza, wynik. Żółty przycisk leży we wszystkich na tej samej wysokości i ma tę samą wielkość, a treść rośnie od niego w górę.
 
@@ -60,4 +60,4 @@ Drugie stuknięcia sprawdzono po 70, 160 i 250 ms. Przy zmianie samej sceny (pow
 
 ## Źródło
 
-[Z] skok przycisku 402 → 56 → 0 px, przypadkowe drugie stuknięcie 28 → 0 → 0%, bez przycisku 390 → 0 → 0 ms, największa zmiana obrazu w klatce 25 → 2,7 → 2,4%.
+[Z] skok przycisku 402 → 56 → 0 px, przypadkowe drugie stuknięcie 28 → 0 → 0%, bez przycisku 390 → 0 → 0 ms, największa zmiana obrazu w klatce 25 → 2,7 → 2,6%.

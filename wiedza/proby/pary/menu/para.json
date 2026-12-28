@@ -1,0 +1,7 @@
+{
+  "nazwa": "Całe menu od tytułu do „Jeszcze raz”",
+  "data": "2026-12-28",
+  "skille": ["menu-przejscia-ekranow", "menu-gest-wstecz", "menu-start-jednym-dotknieciem", "menu-pauza", "menu-ekran-wyniku", "menu-ustawienia-minimum", "menu-stan-opcji-widoczny", "menu-kroj-i-hierarchia", "menu-ruch-w-menu", "menu-powrot-z-odliczaniem", "menu-tworcy-i-licencje", "menu-powrot-z-tla", "menu-jezyk-i-teksty"],
+  "ok": true,
+  "wniosek": "Trzynaście przepisów na jednej stronie, 37 sytuacji z prawdziwym dotykiem, klawiszami i historią przeglądarki, cztery ekrany na trzech telefonach. Każdy przepis zdał próbę osobno, a po złożeniu działało 13 z 37 sytuacji. Pięć kolizji: warstwa menu bez ekranu zasłaniała grze dotyk; drugie stuknięcie w „Gotowe” zaczynało grę, bo tytuł rusza przy puszczeniu palca, a blokada łapała tylko kliknięcie; Enter nie działał, gdy zaznaczony był główny przycisk; zamknięcie ekranu i otwarcie następnego w tej samej chwili cofało historię i wyrzucało ze strony; Esc trafiał i do pauzy, i do systemowego „wstecz”. Małe przyciski na tytule miały na piasku kontrast 1,7–2,4, więc cień pod treścią jest też na tytule. Po poprawkach 37 z 37, bez usterek układu, trzy wielkości pisma, do głównego przycisku najdalej 10 mm. Nie sprawdzono: prawdziwego gestu na Androidzie, Safari i samej gry pod spodem."
+}

@@ -110,3 +110,13 @@
 - `CloseWatcher` łączy gest „wstecz” na Androidzie i Esc na komputerze. Zamyka od ostatnio otwartego, ma ograniczenia przeciw zamykaniu gracza w stronie i nie wszędzie działa.
 - Wyrzucenie karty z pamięci nie wysyła żadnego zdarzenia. Pewne chwile na zapis to `visibilitychange` z ukrytą stroną i `pagehide`. `unload` psuje szybki powrót do strony.
 - Krój na licencji OFL wolno dołączyć do programu, jeśli razem z nim idą prawa autorskie i treść licencji.
+
+## Co wychodzi dopiero po złożeniu menu **[Z]**
+
+Trzynaście przepisów działało osobno, a razem dawało 13 dobrych sytuacji na 37. Kolizje, których szukaj w każdej grze:
+
+- Warstwa menu na cały ekran zabiera grze dotyk także wtedy, gdy nic nie pokazuje. `pointer-events: none` na warstwie, `auto` na ekranach.
+- Jeden element słucha puszczenia palca, drugi kliknięcia. Blokada drugiego stuknięcia musi łapać przyłożenie.
+- `history.back()` działa z opóźnieniem. „Zamknij” i zaraz „otwórz” trzeba złożyć w jedną zmianę.
+- Esc idzie najpierw do strony, a potem do systemowego „wstecz”. `preventDefault()` w `keydown` zatrzymuje drugi krok.
+- Napisy bez podkładu na jasnym piasku mają kontrast poniżej 2,5.

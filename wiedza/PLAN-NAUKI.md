@@ -51,7 +51,7 @@ Interfejs w czasie gry (25, 3 etapy) → Pierwsze minuty (10, 1 etap) → Teren 
 | Postać: jeździec | 25 | 22 | 3 | 0 | 0 | 17 | 08 |
 | Stworzenie: czerw | 26 | 26 | 0 | 0 | 0 | 19 | 08 |
 | Animacja | 20 | 20 | 0 | 0 | 0 | 8 | 08 |
-| Menu i ekrany | 20 | 20 | 0 | 0 | 0 | 0 | 14 |
+| Menu i ekrany | 20 | 20 | 0 | 0 | 0 | 13 | 14 |
 | Interfejs w czasie gry | 25 | 0 | 0 | 0 | 25 | 0 | 14 |
 | Pierwsze minuty | 10 | 0 | 0 | 0 | 10 | 0 | 09, 14 |
 | Teren i wydmy | 17 | 0 | 0 | 0 | 17 | 0 | 04 |

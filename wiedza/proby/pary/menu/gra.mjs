@@ -1,0 +1,33 @@
+// Całe menu gry bez samej gry: tytuł → ustawienia, twórcy → jazda → pauza → wynik → jeszcze raz. Złożone wyłącznie z przepisów menu-*, jazda jest udawana.
+import { Ekrany, css as cssE } from '/s/menu-przejscia-ekranow/kod.mjs';
+import { Wstecz } from '/s/menu-gest-wstecz/kod.mjs';
+import { Start } from '/s/menu-start-jednym-dotknieciem/kod.mjs';
+import { pauza, podlacz as podlaczPauze, samaStaje } from '/s/menu-pauza/kod.mjs';
+import { wynik, podlacz as podlaczWynik } from '/s/menu-ekran-wyniku/kod.mjs';
+import { Ustawienia, css as cssU } from '/s/menu-ustawienia-minimum/kod.mjs';
+import { css as cssK, ujednolic, spis } from '/s/menu-kroj-i-hierarchia/kod.mjs';
+import { Oddech } from '/s/menu-ruch-w-menu/kod.mjs';
+import { Powrot, Bramka } from '/s/menu-powrot-z-odliczaniem/kod.mjs';
+import { tworcy, css as cssT } from '/s/menu-tworcy-i-licencje/kod.mjs';
+import { Kopia } from '/s/menu-powrot-z-tla/kod.mjs';
+import { teksty } from '/s/menu-jezyk-i-teksty/kod.mjs';
+const t = teksty({ pl: { brakuje: 'Do {co} brakuje {n} {n|punktu|punktów|punktów}' } }, 'pl'), Q = new URLSearchParams(location.search);
+const css = `*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#160c07}body{font:400 16px/1.35 'National Park',sans-serif;color:#f8ecd6;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:none;touch-action:manipulation}#tlo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#hp{position:absolute;right:12px;top:12px;width:56px;height:56px}#hp[hidden]{display:none}
+.ty{position:absolute;inset:0}.ty h1{position:absolute;left:28px;top:9%;font:400 64px/.9 'Arsenal SC'}.ty-dol{position:absolute;left:0;right:0;bottom:0;padding:0 18px}.ty-m{display:flex;gap:6px}.ty-m button{min-height:48px;padding:0 10px;font-size:16px}.tw-e{position:absolute;inset:0;display:flex;align-items:flex-end}.tw-e>div{max-height:100%;overflow:auto;width:100%;padding:88px 20px 0}@media (max-height:480px){.ty-m{justify-content:flex-end}}`;
+document.head.append(Object.assign(document.createElement('style'), { textContent: cssK + ujednolic(css + pauza().css + wynik({ punkty: 1, rekord: 0, progi: [2], nazwy: ['a'], medale: ['a'] }).css + cssU + cssT + cssE) }));
+const el = document.getElementById('menu'), hp = document.getElementById('hp'), ek = new Ekrany(el, { spokoj: Q.has('spokoj') }), W = new Wstecz({ straznik: Q.get('s') || 'historia' }), U = new Ustawienia('u'), G = (window.G = { stan: '', tempo: 0, droga: 0, dzwiek: 0, log: [], spis });
+const TY = `<section class="ty"><h1>Przed<br>burzą</h1><div class="ty-dol"><div class="ty-m"><button data-co="opcje">Ustawienia</button><button data-co="tworcy">Twórcy</button></div></div><button class="ty-g">Wezwij czerwia</button></section>`;
+const stan = (s) => { G.stan = s; G.log.push(s); hp.hidden = s !== 'jazda' && s !== 'powrot'; }; let start = null, oddech = null, zdejmij = null, powrot = null, bramka = new Bramka(), palec = false;
+const kopia = new Kopia('jazda', 'p1', () => (['jazda', 'powrot', 'pauza'].includes(G.stan) ? { droga: G.droga } : null));
+function tytul() { stan('tytuł'); G.tempo = 0; const e = ek.pokaz(TY, { glowny: '.ty-g', glebiej: false, fokus: null }), m = [...e.querySelectorAll('.ty-m button')]; start?.X.abort(); oddech?.zdejmij(); start = new Start(e, { male: m, gest: () => G.dzwiek++, rusz: () => jedz(true) }); start.gotowa(); oddech = new Oddech(e.querySelector('.ty-g')); m[0].addEventListener('click', () => ustawienia(tytul)); m[1].addEventListener('click', () => ludzie()); }
+function jedz(nowa) { if (nowa) G.droga = 0; oddech?.zdejmij(); start?.X.abort(); ek.pokaz(null); stan('jazda'); G.tempo = 1; W.otworz(() => pauzuj()); }
+function pauzuj() { if (!['jazda', 'powrot'].includes(G.stan)) return; if (W.stos.length && G.zGry) W.zamknij(); G.zGry = false; bramka.pauza({ ster: 0, przyciski: [] }); G.tempo = 0; kopia.teraz(); pokazPauze(true); }
+function pokazPauze(glebiej) { stan('pauza'); const { html } = pauza({ akt: 'II', postep: '38% drogi' }), e = ek.pokaz(html, { glowny: '.pz-dalej', glebiej }); zdejmij?.(); zdejmij = podlaczPauze(e, { dalej: () => { W.zamknij(); ek.pokaz(null); stan('powrot'); powrot = new Powrot(); bramka.zamknij({ ster: 0, przyciski: [] }); W.otworz(() => pauzuj()); }, akt: () => { W.zamknij(); G.droga = 0; jedz(); }, opcje: () => ustawienia(() => pokazPauze(false)), koniec: () => { W.zamknij(); kopia.skasuj(); tytul(); } }); if (glebiej) W.otworz(() => { zdejmij(); kopia.skasuj(); tytul(); }); }
+function ustawienia(wroc) { stan('ustawienia'); const e = ek.pokaz(U.html(), { glowny: '.us-ok' }); U.podlacz(e, () => { W.zamknij(); wroc(); }); W.otworz(wroc); }
+function ludzie() { stan('twórcy'); const e = ek.pokaz(`<section class="tw-e"><div>${tworcy([{ nazwa: 'Arsenal SC', rodzaj: 'Kroje pisma', autor: 'The Arsenal Project Authors', licencja: 'OFL-1.1', prawa: '(c)', tresc: 'Treść licencji' }])}</div></section><button class="tw-ok">Gotowe</button>`, { glowny: '.tw-ok' }); e.querySelector('.tw-ok').addEventListener('click', () => { W.zamknij(); tytul(); }); W.otworz(tytul); }
+window.koniecJazdy = () => { W.zamknij(); G.tempo = 0; kopia.skasuj(); stan('wynik'); const w = { punkty: 29246, rekord: 26032, progi: [22000, 36000], nazwy: ['brązu', 'srebra'], medale: ['brąz', 'srebro'] }, e = ek.pokaz(wynik(w, [['Czas', '3:42'], ['Do srebra', t('brakuje', { n: 6754, co: 'srebra' })]]).html, { glowny: '.wy-r' }); podlaczWynik(e, { raz: () => { W.zamknij(); jedz(true); }, tytul: () => { W.zamknij(); tytul(); } }); W.otworz(tytul); };
+hp.addEventListener('click', () => { G.zGry = true; pauzuj(); }); samaStaje(() => { if (['jazda', 'powrot'].includes(G.stan)) { G.zGry = true; pauzuj(); } });
+addEventListener('pointerdown', () => (palec = true)); for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => (palec = false));
+if (Q.get('s') !== 'system') addEventListener('keydown', (e) => { if (e.code === 'Escape' && ['jazda', 'powrot'].includes(G.stan)) { G.zGry = true; pauzuj(); e.stopImmediatePropagation(); } }, true);
+let p = performance.now(); const petla = (n) => { const dt = Math.min(.1, (n - p) / 1000); p = n; if (G.stan === 'powrot') { const k = powrot.krok(dt, palec); G.tempo = k.tempo; if (k.gotowe) stan('jazda'); } G.droga += 60 * dt * G.tempo; kopia.krok(dt * G.tempo); if (G.stan === 'tytuł') oddech.krok(n / 1000); requestAnimationFrame(petla); }; requestAnimationFrame(petla);
+const s = kopia.wczytaj(); tytul(); if (s) { G.droga = s.droga; start.X.abort(); oddech.zdejmij(); W.otworz(() => pauzuj()); G.stan = 'jazda'; G.zGry = true; pauzuj(); } window.gotowe = true;
