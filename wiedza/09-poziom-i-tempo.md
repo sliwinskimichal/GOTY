@@ -118,3 +118,61 @@ Rozbiór kilku znanych biegaczy na cztery rodzaje odcinków. Każdy odcinek ma j
 - Najważniejszy wynik: **dlaczego przestali**, słowo w słowo.
 - Z góry zapisana tabela „jeżeli zrobią X, zmieniamy Y”. Przykłady: nie użyli ruchu w dwóch pierwszych mapach → lekcja przychodzi za późno; trzy śmierci w jednym miejscu → to skok trudności; „nie widać było, skąd” → zapowiedź ciosu na tę odległość.
 - Nic się nie zmienia, dopóki nie zagrają wszyscy troje.
+
+## Pierwsze minuty „Przed burzą” w liczbach **[Z]**
+
+Człowiek jest tu modelem (pamięć, ręka, czytanie, w szerokich widełkach), a fizyka, trasa i obraz są prawdziwe. Liczba mówi więc, która wersja jest lepsza, a nie ilu ludziom się uda. Skille: `samouczek-*`.
+
+| Pytanie | dziś | przepis |
+|---|--:|--:|
+| Zwolniony czas u kogoś, kto zna ruch | 2,4 s | 0,16 s |
+| Sekundy stracone na 100 okazji przez błędy i zbędne słowa | 70 | 26 |
+| To samo po przerwie w graniu | 73 | 14 |
+| Nowe rzeczy, do których dojeżdża się z wiedzą | 85% | 97,5% |
+| Koszt nauki na osobę (powtórki, chwyt, przerwy) | 61 s | 46 s |
+| Pierwsze kruszenie u kogoś, kto nie dotyka ekranu | 15,4 s | 5,3 s |
+| Miejsca trasy, z których widać cel | 4 z 12 | 12 z 12 |
+| Kto jedzie tylko za bursztynem, przejeżdża płytę i próg | 9% | 94% |
+| Pierwsze udane podejście bez znajomości języka | 23% | 80% |
+| Zepsuta lekcja rozpoznana razem z przyczyną (8 osób) | 0% | 89% |
+
+Co z tego wynika dla każdej gry:
+
+- **Zdanie nie uczy rytmu.** „Zanurkuj przed progiem i puść” nie mówi, jak długo trzymać. Kto rozumie każde słowo, też udaje w 27%, czyli prawie jak zgadywanie. Rysunek z paskiem „tu naciśnij, tu puść” w prawdziwym tempie gry daje 80%.
+- **Nagroda położona przed przeszkodą jest instrukcją.** Bursztyn metr nad piaskiem uczy jechać prosto w płytę. Ten sam bursztyn schodzący pod piasek uczy nurkować.
+- **Ratunek w ostatniej chwili** ratuje wszystkich, ale tylko wtedy, gdy rusza tuż przed granicą. Ruszający wcześniej przeszkadza tym, którzy umieją.
+- **Łatwiejsza przeszkoda nie pomaga, gdy trudny jest rytm**, a nie wysokość.
+- **Słowa gasną po drugim udanym razie, znak na przeszkodzie zostaje na zawsze.** Wraca jedno przypomnienie, gdy szansa, że ktoś pamięta, spadnie poniżej połowy.
+- **Mapa śmierci zawsze oskarża najtrudniejszą przeszkodę**, także gdy nic nie jest zepsute.
+- **Prawdziwa perspektywa ukrywa cel podróży.** Coś oddalonego o 14 km przez połowę drogi prawie nie rośnie. Cel ma rosnąć o podobny procent w każdym akcie.
+
+## Co wychodzi dopiero po złożeniu pierwszych minut **[Z]**
+
+Dziesięć przepisów razem na prawdziwej trasie: `wiedza/proby/pary/samouczek/`. Po dwóch minutach następna płyta wychodzi bez pomocy 62% osób zamiast 28%, a następny próg 63% zamiast 18%.
+
+- **Jeden głos naraz.** Obraz lekcji, rada po błędzie, ratunek i zwykły napis osobno są dobre, a razem mówiły jednocześnie przez 2,9 s. Kolejność: ratunek, rada, obraz, reszta czeka.
+- **Miejsca na lekcje przygotowuje się z góry.** „Powtórka 10 s po błędzie” stawiała przeszkodę tam, gdzie akurat było coś innego.
+- **Sukces z pomocą to jeszcze nie umiejętność.** Taki ruch wraca, dopóki raz nie wyjdzie samodzielnie.
+- **Ratunek psuje pomiar.** Gra, która pomaga w ostatniej chwili, zapisuje same sukcesy. Zapisywać trzeba to, co ktoś zrobił, zanim mu pomogła.
+- **Lekcja nie może zasłaniać tego, czego uczy.** W poziomie pasek na środku zakrywał miejsce przejazdu przez 92–96% czasu.
+- **Uzgodnienia nie uczą lepiej**, tylko usuwają zgrzyty. Druga grupa osób wypadła raz trochę gorzej, raz trochę lepiej niż bez nich.
+- **Błąd modelu wygląda jak odkrycie.** Pierwszy przebieg pokazał trzy razy dłuższe zwolnienie niż dziś. Winna była osoba z modelu, która decydowała, zanim mogła obejrzeć obraz do końca.
+
+## Uczenie bez samouczka: co powtarzają ludzie z branży **[K]**
+
+- Samouczek ma być grany, a nie czytany (Alex Pine). Osobny poziom z samouczkiem ludzie pomijają, a pokazana raz rzecz potrzebna godzinę później jest już zapomniana (Caleb Compton).
+- Kolejność, która wraca w każdym opisie: ruch sam na pustym polu, potem z drugą rzeczą, na końcu tam, gdzie błąd boli (Josh Bycer). „Inside” uczy tak sześciu ruchów w około osiem minut bez jednego słowa (Joey Simas).
+- Przeszkoda, której nie da się minąć bez nowego ruchu, sprawdza naukę sama. Pierwszy ekran Mario działa właśnie tak.
+- W pamięci roboczej mieszczą się około trzy rzeczy. Uczyć w działaniu, z powodem, i nie karać podczas nauki. Potem przypominać: ruch A, przypomnienie A, ruch B, znowu A (Celia Hodent, 2016).
+- Ozdoba, która wygląda jak przycisk albo przejście, uczy fałszu. Wrogowie w Mario Galaxy mają pole trafienia mniejsze od modelu, żeby gracz czuł się traktowany uczciwie (Celia Hodent, 2014).
+- Projekt to hipoteza, a test to doświadczenie. Patrzeć, co ludzie robią, a nie co mówią. Średnia ukrywa skrajności (Mike Ambinder, Valve, 2009).
+- Dostosować do tego, co ktoś już zna, dopiero potem uczyć nowego, na końcu przyspieszyć (Aki Järvinen, 2010).
+- Osobne zdarzenie w pomiarach dla każdego kroku nauki. Najpierw wiele małych kroków, potem scalanie. Powrót 45% osób następnego dnia uchodzi za dobry początek (Elran Ettinger, 2025).
+- Słup światła po pokonanym kolosie widać prawie z każdego miejsca, więc staje się drogowskazem (Ian Colquhoun o Shadow of the Colossus, 2017).
+
+## Pamięć i pomoc w badaniach **[S]**
+
+- Osiem wersji samouczka, trzy gry, 45 000 graczy: samouczek wydłużył granie najwyżej o 29%, i to tylko w najbardziej złożonej grze (Andersen i inni, 2012).
+- Zapominanie: szansa, że ktoś pamięta, maleje o połowę co pewien czas, a ten czas rośnie z każdą udaną powtórką (Duolingo). To podstawa `samouczek-przypomnienie`.
+- Pomoc dobra dla nowych szkodzi wprawnym. Metaanaliza na 5 924 osobach potwierdza ten kierunek.
+- Bruce Shelley: gra ma wciągnąć w pierwszych 15 minutach. W przeglądarce to nadal za długo, tam liczy się pierwsze pół minuty.

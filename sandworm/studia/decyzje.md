@@ -252,3 +252,27 @@ Gotowa klasa do przeniesienia: `wiedza/proby/pary/interfejs/hud.mjs`. Gra woła 
 **Tekst** rośnie razem z ustawieniem telefonu do 200%. Dochodzi własna opcja „Wielkość pisma” ×1, ×1,3, ×1,6.
 
 **Zdjęcie.** Interfejs znika jednym ruchem, obraz zapisuje się w klatce, w której powstał.
+
+## Pierwsze minuty (po 10 próbach i złożeniu)
+
+Gotowe do przeniesienia: `wiedza/proby/pary/samouczek/nauczyciel.mjs` (lekcje) i `poczatek.mjs` (ułożenie pierwszych 2,4 km). Gra woła `krok(naciska, dt, teraz)` raz na klatkę i dostaje najwyżej jedną rzecz do pokazania oraz tempo czasu.
+
+**Pierwsze 30 sekund.** Kolumna na osi trasy w s = 236 (pęka w szóstej sekundzie także u kogoś, kto nie dotyka ekranu), dwie z boku w 296 i 312, wieża w 505, długi mur w 700, piorun obok trasy w 930. Znika obecny odcinek od 500 do 1100. Napisy: ster w 70, taranowanie w 335.
+
+**Trzy miejsca lekcji** na wyrównanym piasku: płyta w 1400, próg w 1805 i trzecie w 2150. Dwa pierwsze są dla wszystkich. Trzecie dostaje ten ruch, który jeszcze nie wyszedł samodzielnie, a kto oba umie, ma tam wieże. Dwie wieże i mur za progiem odsuwają się do 2262, 2290 i 2310, bo w ciszy 5 s przed lekcją i 2 s po niej nic innego się nie dzieje. Przeszkody z trzeciego miejsca trzeba narysować od razu i tylko odsłaniać, bo siatki powstają na początku.
+
+**Bursztyn** przed płytą i progiem schodzi pod piasek w świecącej bruździe. Pierwsza bruzda leży na pustym piasku 260 m przed płytą, nic tam nie grozi. Zmienia to paliwo i punkty, więc boty trzeba policzyć od nowa.
+
+**Pasek z lekcją** zamiast zdania: rysunek z boku, ruch w prawdziwym tempie, pod nim pasek „tu naciśnij, tu puść”. W pionie na środku pod serią, w poziomie przy lewej krawędzi. Na niskim telefonie zmniejsza się do 68%.
+
+**Ratunek** działa jak dziś, ale rusza tuż przed granicą i tylko u kogoś, kto jeszcze się uczy. Słowa ratunku zdejmują pasek.
+
+**Dziesięć stałych napisów** znika. Zostają słowa przy pierwszych dwóch spotkaniach i jedno przypomnienie po dłuższej przerwie. Znak na przeszkodzie zostaje na zawsze.
+
+**Pierwszy błąd** w lekcji nie zabiera chwytu ani prędkości, najwyżej dwa razy na ruch.
+
+**Cel na horyzoncie**: dwa rogi skalne i światło między nimi zamiast masywu Wrót, od pierwszej sekundy, rosną od 0,10 do 0,78 radiana.
+
+**Zapis nauki**: na ekranie wyniku przycisk „Kopiuj zapis testu”. Jedna linijka bez imion, nic się nie wysyła.
+
+**Do sprawdzenia na ludziach** (model tego nie rozstrzygnie): czy pasek jest zrozumiały bez słowa, czy rogi czyta się jako cel, czy bruzda wygląda na zaproszenie, a nie na przeszkodę.
