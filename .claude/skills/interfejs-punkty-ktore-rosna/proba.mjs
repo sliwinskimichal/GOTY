@@ -1,4 +1,5 @@
 // Prawdziwe punkty z dwóch przejazdów (mistrz 31 zdarzeń na minutę, nowicjusz 19) i model oka: czy widać, że punkty właśnie wpadły.
+import { BARWY } from '../interfejs-jedno-znaczenie-koloru/kod.mjs';
 import { dziennik } from '../../warsztat/dziennik.mjs';
 import { wytnij, tla, katem, zamknij } from '../../warsztat/sceny/katem.mjs';
 import { TRASA } from '../../warsztat/sceny/hud.mjs';
@@ -7,7 +8,7 @@ import { Licznik, Dopisek, DOPISEK, liczba } from './kod.mjs';
 const los = (z) => () => (z = (z * 16807) % 2147483647) / 2147483647, CIEN = 'text-shadow:0 0 2px rgba(28,12,3,.75),0 1px 14px rgba(28,12,3,.62)';
 const skok = () => ({ p: 0, dodaj(i) { this.p += i; }, krok() { return this.p; } }), stale = () => ({ p: 0, c: 0, dodaj(i) { this.c += i; }, krok(dt) { this.p = Math.min(this.c, this.p + 400 * dt); return Math.round(this.p); } });
 const licz = (n) => `<div style="position:absolute;right:10px;top:16px;font:400 32px/1 'Arsenal SC';color:#f8ecd6;${CIEN}">${liczba(n)}</div>`, dopisek = (i) => `<div style="position:absolute;right:10px;top:54px;font:700 16px/1.2 'National Park';color:#f8ecd6;${CIEN}">Kolumna +${i}</div>`;
-const obok = (i) => `<div style="position:absolute;left:0;right:0;top:20px;text-align:center;font-weight:700;line-height:1;${napis(DOPISEK.px, { barwa: '#ffc266' })}">+${i}</div>`;
+const obok = (i) => `<div style="position:absolute;left:0;right:0;top:20px;text-align:center;font-weight:700;line-height:1;${napis(DOPISEK.px, { barwa: BARWY.wez })}">+${i}</div>`;
 // [licznik, rysunek (liczba, nagroda), odległość od środka wzroku, kawałek kadru]
 export const WAR = { 'zwykła wersja': [skok, (n) => licz(n), 9.5, [0, 20, 400, 160]], 'stałe tempo 400 na sekundę': [stale, (n) => licz(n), 9.5, [0, 20, 400, 160]], 'dziś w grze (skok i dopisek pod licznikiem)': [skok, (n, i) => licz(n) + (i ? dopisek(i) : ''), 9.5, [0, 20, 400, 160]], przepis: [() => new Licznik(), (n, i) => (i ? obok(i) : ''), 3, [60, 260, 330, 260]] };
 async function zmierz([nowy, rys, E, kad]) { let zle = 0, n = 0, naj = 0; for (const bot of [{}, { lag: .3, pump: false }]) { const D = await dziennik({ bot, wznow: true }), L = nowy(); let c = 0, j = 0, od = -1, os = 1; const Z = D.ev.filter((e) => e.t === 'score'); for (let k = 0; k < D.n; k++) { while (j < Z.length && Z[j].k === k) { L.dodaj(Z[j].p); c += Z[j].p; os = Z[j].p; j++; } const w = L.krok(D.dt); n++; if (Math.abs(w - c) > os * .1) { zle++; if (od < 0) od = k; naj = Math.max(naj, (k - od + 1) * D.dt); } else od = -1; } }

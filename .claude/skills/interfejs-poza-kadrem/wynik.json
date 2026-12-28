@@ -1,0 +1,51 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy strzałka na brzegu ekranu zawsze pokazuje właściwą stronę i nie skacze, gdy cel zostaje z tyłu?",
+ "miary": [
+  {
+   "n": "chwile ze strzałką obróconą o ponad 25° od właściwej strony",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "największy przeskok w jednej klatce (95 na 100 celów)",
+   "j": "px",
+   "cel": "<",
+   "prog": 60
+  },
+  {
+   "n": "mignięcia krótsze niż 0,4 s na 100 celów",
+   "cel": "<",
+   "prog": 8
+  },
+  {
+   "n": "chwile ze strzałką pod kciukiem albo na brzegu telefonu",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   31.6,
+   940.3,
+   10,
+   11.08
+  ],
+  "z odwróceniem za kamerą": [
+   27.33,
+   423.6,
+   10,
+   11.88
+  ],
+  "przepis": [
+   0,
+   16.03,
+   2.222,
+   0
+  ]
+ },
+ "skrot": "431a6cd2cd",
+ "ok": true
+}

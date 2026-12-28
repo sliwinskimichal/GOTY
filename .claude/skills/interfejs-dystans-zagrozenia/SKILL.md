@@ -18,7 +18,7 @@ Liczba metrów kątem oka jest zgadywanką: dobry zakres w 65–74% spojrzeń. K
 
 1. Pas 150 × 18 px: jasne tło, po prawej znak gracza, od lewej sunie ciemna masa.
 2. Skala logarytmiczna: `miejsce(m)`. Od 1000 do 200 m masa przechodzi połowę pasa, a ostatnie 200 m to druga połowa.
-3. Poniżej 220 m masa robi się ostrzegawcza, a gaśnie dopiero od 260 m.
+3. Poniżej 220 m masa bierze barwę ostrzeżenia, a pas dostaje ciemną ramkę 6 px. Wraca dopiero od 260 m.
 4. Kurz, przygaszenie i dźwięk włączaj z `nastroj(m)`: mówią „jest źle”, a pas mówi, jak bardzo.
 5. Liczby metrów w czasie jazdy nie pokazuj. Zostaw ją na ekran wyniku.
 
@@ -34,15 +34,15 @@ Czy gracz wie, jak blisko jest burza, chociaż nie odrywa wzroku od trasy?
 |---|--:|--:|--:|--:|--:|---|
 | dobrze odczytany zakres odległości (jeden z czterech) (%) | 74,2 | 64,6 | 43,8 | 96,3 | 98,8 | > 95 |
 | średnia pomyłka (zakresu) | 0,38 | 0,49 | 0,65 | 0,037 | 0,013 | < 0,1 |
-| najmniejsze zauważone zbliżenie ze 150 m (%) | null | null | null | 10 | 6 | < 28 |
+| najmniejsze zauważone zbliżenie ze 150 m (%) | null | null | null | 6 | 6 | < 28 |
 
-Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba interfejs-dystans-zagrozenia`. Pięć sposobów przy 600 i 150 m. W przepisie masa przy 150 m jest pomarańczowa i sięga za połowę pasa, przy 600 m zostaje małym ciemnym końcem.
+Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba interfejs-dystans-zagrozenia`. Pięć sposobów przy 600 i 150 m. W przepisie masa przy 150 m jest czerwona, w ciemnej ramce, i sięga za połowę pasa; przy 600 m zostaje małym ciemnym końcem.
 
 ![Porównanie wariantów](wynik.webp)
 
 ## Odrzucone
 
-Kurz od krawędzi jako jedyny znak: 44%, bo myli się z ciemnym kadrem. Pas w zwykłych metrach: 96%, ale zmiana ze 150 m jest widoczna dopiero przy 10%, a nie przy 6%.
+Kurz od krawędzi jako jedyny znak: 44%, bo myli się z ciemnym kadrem. Pas w zwykłych metrach: 96%, za to pomyłka trzy razy większa, bo ostatnie 200 m to tylko jedna piąta pasa.
 
 ## Odbiór
 
@@ -56,4 +56,4 @@ Model oka, nie ludzie. Pas i pasek chwytu stoją blisko siebie, więc muszą ró
 
 ## Źródło
 
-[Z] dobrze odczytany zakres 74 (liczba) → 65 (dziś, liczba i barwa) → 44 (kurz) → 96 (metry) → 99%, najmniejsze zauważone zbliżenie ze 150 m: 10 → 6%. [S] stłoczenie cyfr na obwodzie: Pelli i Tillman 2008.
+[Z] dobrze odczytany zakres 74 (liczba) → 65 (dziś, liczba i barwa) → 44 (kurz) → 96 (metry) → 99%, średnia pomyłka .04 → .01 zakresu (metry i przepis). [S] stłoczenie cyfr na obwodzie: Pelli i Tillman 2008.

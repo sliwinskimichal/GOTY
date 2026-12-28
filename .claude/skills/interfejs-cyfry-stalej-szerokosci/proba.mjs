@@ -1,0 +1,14 @@
+// Prawdziwe punkty z przejazdu wpisywane w licznik na stronie: o ile pikseli przesuwają się cyfry, które się NIE zmieniły.
+import fs from 'node:fs';
+import { ekran } from '../../warsztat/sceny/ekran.mjs';
+import { dziennik } from '../../warsztat/dziennik.mjs';
+import { Licznik, liczba } from '../interfejs-punkty-ktore-rosna/kod.mjs';
+const KOD = fs.readFileSync(new URL('./kod.mjs', import.meta.url), 'utf8').replace(/export /g, '');
+let S = null; const seria = async () => S || (S = await (async () => { const D = await dziennik({ bot: {}, wznow: true }), L = new Licznik(), E = D.ev.filter((e) => e.t === 'score'), W = []; let j = 0; for (let k = 0; k < Math.min(D.n, 60 * 90); k++) { while (j < E.length && E[j].k === k) L.dodaj(E[j++].p); const t = liczba(L.krok(D.dt)); if (t !== W[W.length - 1]) W.push(t); } return W; })());
+export const WAR = { 'zwykła wersja': [`font-family:'Arsenal SC'`, 'tekst'], 'dziś w grze (tabular-nums na kroju bez tnum)': [`font-family:'Arsenal SC';font-variant-numeric:tabular-nums`, 'tekst'], 'krój z tnum na liście cech (National Park)': [`font-family:'National Park';font-variant-numeric:tabular-nums`, 'tekst'], przepis: [`font-family:'Arsenal SC'`, 'kod'] };
+async function zmierz([styl, jak]) { const W = await seria(), p = await ekran({ html: `<style id=st></style><div style="position:absolute;right:20px;top:60px;font-size:32px;line-height:1;${styl}" id=l></div>` }); const r = await p.evaluate(({ W, jak, KOD }) => { const el = document.getElementById('l'), F = new Function(KOD + ';return { css, Cyfry };')(); document.getElementById('st').textContent = F.css; const c = jak === 'kod' ? new F.Cyfry(el) : null; let b = null, ruch = 0, ile = 0, naj = 0, zmiany = 0; const poz = (t) => { if (c) { const K = [...el.children].map((q) => { const g = document.createRange(); g.selectNodeContents(q); return g.getBoundingClientRect().x + g.getBoundingClientRect().width / 2; }); return K; } const n = el.firstChild, O = []; for (let i = 0; i < t.length; i++) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const q = g.getBoundingClientRect(); O.push(q.x + q.width / 2); } return O; }; for (const t of W) { if (c) c.pisz(t); else el.textContent = t; const P = poz(t); if (b) { for (let i = 1; i <= Math.min(t.length, b.t.length); i++) if (t[t.length - i] === b.t[b.t.length - i]) { const d = Math.abs(P[P.length - i] - b.P[b.P.length - i]); ruch += d; ile++; naj = Math.max(naj, d); } zmiany++; } b = { t, P }; } return { ruch: ruch / ile, naj, sekundy: zmiany }; }, { W, jak, KOD }); await p.context().close(); return [r.ruch, r.naj]; }
+export default {
+  pytanie: 'Czy cyfry, które się nie zmieniły, stoją w miejscu, gdy licznik rośnie?',
+  miary: [{ n: 'średnie przesunięcie cyfry, która się nie zmieniła', j: 'px', cel: '<', prog: .05 }, { n: 'największe przesunięcie', j: 'px', cel: '<', prog: .5 }],
+  warianty: Object.fromEntries(Object.entries(WAR).map(([k, v]) => [k, () => zmierz(v)])),
+};

@@ -1,0 +1,51 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy interfejs jazdy może zabrać mniej obrazu i powiedzieć więcej?",
+ "miary": [
+  {
+   "n": "burza i chwyt odczytane naraz jednym spojrzeniem kątem oka (11 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "część kadru zmieniona przez stały interfejs",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "stałe wskaźniki do pilnowania",
+   "cel": "<",
+   "prog": 4.5
+  },
+  {
+   "n": "najsłabszy napis wobec wymaganego kontrastu",
+   "j": "%",
+   "cel": ">",
+   "prog": 100
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   62.7,
+   10.33,
+   6,
+   179.6
+  ],
+  "dziś w grze": [
+   92.06,
+   4.981,
+   6,
+   61.32
+  ],
+  "przepis": [
+   100,
+   1.636,
+   4,
+   231.4
+  ]
+ },
+ "skrot": "84729e3d74",
+ "ok": true
+}

@@ -1,0 +1,40 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy ważne drgnięcia docierają do dłoni w całości, a telefon nie brzęczy bez przerwy?",
+ "miary": [
+  {
+   "n": "ważne zdarzenia bez wyczuwalnego albo z uciętym drgnięciem",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "drganie telefonu na minutę jazdy",
+   "j": "s",
+   "cel": "<",
+   "prog": 1.2
+  },
+  {
+   "n": "ważne zdarzenia w dwóch przejazdach"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   32.14,
+   1.907,
+   28
+  ],
+  "dziś w grze": [
+   7.143,
+   0.8048,
+   28
+  ],
+  "przepis": [
+   0,
+   0.5656,
+   28
+  ]
+ },
+ "skrot": "bc39d50298",
+ "ok": true
+}

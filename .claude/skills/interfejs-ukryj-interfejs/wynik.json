@@ -1,0 +1,57 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy zdjęcie z gry coś zawiera, i czy nie ma na nim interfejsu?",
+ "miary": [
+  {
+   "n": "puste zdjęcia",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "zdjęcia z interfejsem w kadrze",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "szerokość zdjęcia",
+   "j": "px",
+   "cel": ">",
+   "prog": 900
+  },
+  {
+   "n": "gra zepsuta po zdjęciu (rozdzielczość, interfejs)",
+   "cel": "<",
+   "prog": 0.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   100,
+   0,
+   618,
+   0
+  ],
+  "po następnej klatce": [
+   100,
+   0,
+   618,
+   0
+  ],
+  "zrzut ekranu telefonu (z interfejsem)": [
+   0,
+   100,
+   412,
+   0
+  ],
+  "przepis": [
+   0,
+   0,
+   927,
+   0
+  ]
+ },
+ "skrot": "2de057968b",
+ "ok": true
+}

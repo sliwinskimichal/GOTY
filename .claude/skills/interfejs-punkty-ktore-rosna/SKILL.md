@@ -32,7 +32,7 @@ Czy gracz widzi, że właśnie dostał punkty, i czy liczba na ekranie szybko m�
 
 | Miara | zwykła wersja | stałe tempo 400 na sekundę | dziś w grze (skok i dopisek pod licznikiem) | przepis | Warunek |
 |---|--:|--:|--:|--:|---|
-| zauważone punkty 80 ms po zdarzeniu, kątem oka (50 = zgadywanie) (%) | 63,1 | 64,4 | 71,3 | 91,9 | > 90 |
+| zauważone punkty 80 ms po zdarzeniu, kątem oka (50 = zgadywanie) (%) | 63,1 | 64,4 | 71,3 | 94,4 | > 90 |
 | część jazdy, w której licznik pokazuje nieprawdę (%) | 0 | 36,3 | 0 | 5,9 | < 15 |
 | najdłużej bez prawdy (s) | 0 | 50,8 | 0 | 0,33 | < 1,5 |
 | pierwsza widoczna zmiana liczby (ms) | 16,7 | 239 | 16,7 | 16,7 | < 40 |
@@ -55,4 +55,4 @@ Model oka na dziesięciu kadrach, punkty z dwóch prawdziwych przejazdów botów
 
 ## Źródło
 
-[Z] zauważone po 80 ms: 63 → 64 → 71 (dziś) → 92%, jazda z nieprawdziwym licznikiem 0 → 36 → 0 → 6%, najdłuższe spóźnienie 0 → 51 → 0 → .33 s.
+[Z] zauważone po 80 ms: 63 → 64 → 71 (dziś) → 94%, jazda z nieprawdziwym licznikiem 0 → 36 → 0 → 6%, najdłuższe spóźnienie 0 → 51 → 0 → .33 s.

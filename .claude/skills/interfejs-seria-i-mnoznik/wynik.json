@@ -1,0 +1,46 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz wie, ile czasu zostało serii, i czy czuje, że ją stracił?",
+ "miary": [
+  {
+   "n": "dobrze odczytany zapas czasu (dużo, połowa, zaraz koniec)",
+   "j": "%",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "zauważona utrata serii (50 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "odległość od środka wzroku",
+   "j": "°"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   48.89,
+   85,
+   8.622
+  ],
+  "dziś w grze (dopisek na 0,85 s)": [
+   41.11,
+   50,
+   8.622
+  ],
+  "pierścień w rogu": [
+   96.11,
+   93.33,
+   8.622
+  ],
+  "przepis": [
+   100,
+   100,
+   8.49
+  ]
+ },
+ "skrot": "d6693ece3a",
+ "ok": true
+}

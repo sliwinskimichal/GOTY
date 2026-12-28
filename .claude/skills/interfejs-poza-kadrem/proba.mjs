@@ -1,0 +1,26 @@
+// Kamera z prawdziwego przejazdu mija 90 celów po obu stronach trasy. Pytamy, czy strzałka pokazuje właściwą stronę, czy nie przeskakuje i czy nie leży pod kciukiem.
+import fs from 'node:fs';
+import path from 'node:path';
+import { czysty } from '../../warsztat/sceny/reakcja.mjs';
+import { ekran, OPIS } from '../../warsztat/sceny/ekran.mjs';
+import { poziom } from '../../warsztat/poziom.mjs';
+import { zaslania } from '../interfejs-strefa-kciuka/kod.mjs';
+import { PozaKadrem, pole, znacznik } from './kod.mjs';
+const w = 412, h = 915, F = h / 2 / Math.tan(68.75 * Math.PI / 360), los = (z) => () => (z = (z * 16807) % 2147483647) / 2147483647, N = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); }, X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+// układ prawoskrętny gry: x w prawo, y w górę, naprzód = −z, więc tor idzie w stronę −s
+export const kamera = (oko, na) => { const f = N([na[0] - oko[0], na[1] - oko[1], oko[2] - na[2]]), r = N(X(f, [0, 1, 0])), u = X(r, f); return (p) => { const d = [p[0] - oko[0], p[1] - oko[1], oko[2] - p[2]]; return [D(d, r), D(d, u), D(d, f)]; }; };
+const przytnij = (v, a, b) => Math.max(a, Math.min(b, v));
+export const WAR = {
+  'zwykła wersja': () => (X, Y, Z) => { const ex = w / 2 + X / Z * F, ey = h / 2 - Y / Z * F; return ex > 0 && ex < w && ey > 0 && ey < h && Z > 0 ? null : { x: przytnij(ex, 24, w - 24), y: przytnij(ey, 24, h - 24) }; },
+  'z odwróceniem za kamerą': () => (X, Y, Z) => { const ex = w / 2 + X / Math.abs(Z) * F, ey = h / 2 - Y / Math.abs(Z) * F; return ex > 0 && ex < w && ey > 0 && ey < h && Z > 0 ? null : { x: przytnij(ex, 24, w - 24), y: przytnij(ey, 24, h - 24) }; },
+  przepis: () => { const p = new PozaKadrem(), r = pole(w, h); return (X, Y, Z, dt) => p.krok(X, Y, Z, F, w / 2, h / 2, r, dt); },
+};
+let C = null; const dane = async () => C || (C = await (async () => { const { H, srodek } = await czysty({ od: 6, ile: 170 }), P = await poziom(), R = los(11), K = []; for (let i = 0; i < H.length; i++) { let j = i; while (j > 0 && H[i].s - H[j].s < 32) j--; let g = i; while (g > 0 && H[i].s - H[g].s < 15) g--; const a = H[j], b = H[g], y = P.wysokosc(a.x, a.s); K.push({ s: H[i].s, k: kamera([a.x + 3.2, Math.max(y, a.y) + 10.6, a.s], [b.x + Math.sin(b.psi) * 34, b.y + 2, b.s + Math.cos(b.psi) * 34]) }); } const T = []; for (let s = 500; s < H[H.length - 1].s - 300 && T.length < 90; s += 100) { const u = (T.length % 2 ? 1 : -1) * (14 + 50 * R()), x = srodek(s) + u; T.push([x, P.wysokosc(x, s) + 3 + 14 * R(), s]); } return { K, T }; })());
+async function zmierz(f) { const { K, T } = await dane(), pr = zaslania(w, h, 'prawa', 330, 833), le = zaslania(w, h, 'lewa', 105, 770), dt = 1 / 30; let n = 0, zla = 0, pod = 0, mig = 0; const J = []; for (const c of T) { const z = f(); let b = null, naj = 0, od = -9, wl = 0; K.forEach(({ s, k }, i) => { if (c[2] - s > 220 || s - c[2] > 60) return; const [X, Y, Z] = k(c), m = z(X, Y, Z, dt); if (m) { n++; const a = Math.atan2(m.y - h / 2, m.x - w / 2) - Math.atan2(-Y, X), e = Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) * 57.3; if (e > 25) zla++; if (pr(m.x, m.y) || le(m.x, m.y) || m.x < 24 || m.y < 60) pod++; if (b) naj = Math.max(naj, Math.hypot(m.x - b.x, m.y - b.y)); } if (!!m !== !!b) { if (i - od < 12) wl++; od = i; } b = m; }); J.push(naj); mig += wl; } J.sort((x, y) => x - y); return [zla / n * 100, J[Math.floor(J.length * .95)], mig / T.length * 100, pod / n * 100]; }
+const DZWON = 'M0-11c5 0 7 4 7 9 0 5 3 6 3 8H-10c0-2 3-3 3-8 0-5 2-9 7-9ZM-3 8H3c0 4-6 4-6 0Z';
+export default {
+  pytanie: 'Czy strzałka na brzegu ekranu zawsze pokazuje właściwą stronę i nie skacze, gdy cel zostaje z tyłu?',
+  miary: [{ n: 'chwile ze strzałką obróconą o ponad 25° od właściwej strony', j: '%', cel: '<', prog: 1 }, { n: 'największy przeskok w jednej klatce (95 na 100 celów)', j: 'px', cel: '<', prog: 60 }, { n: 'mignięcia krótsze niż 0,4 s na 100 celów', cel: '<', prog: 8 }, { n: 'chwile ze strzałką pod kciukiem albo na brzegu telefonu', j: '%', cel: '<', prog: 1 }],
+  warianty: Object.fromEntries(Object.entries(WAR).map(([k, f]) => [k, () => zmierz(f)])),
+  async obraz(lab) { const L = [], cel = [[70, 14, 60, '60 m w bok, 60 m przed kamerą'], [40, 8, -20, 'z boku, już za kamerą'], [-6, 4, -60, 'prosto za graczem']]; for (const [x, y, z, t] of cel) { const n = 'trasa-6', o = OPIS[n].kamera, k = kamera(o.oko, o.na), f = N([o.na[0] - o.oko[0], 0, o.na[2] - o.oko[2]]), g = [o.oko[0] + f[2] * x + f[0] * z, y, o.oko[2] - f[0] * x + f[2] * z], c = k([g[0], o.oko[1] - 10 + y, g[2]]); const p = await ekran({ obraz: n, html: `<svg style="position:absolute;inset:0" width=${w} height=${h}>${Object.entries(WAR).map(([nz, fab], i) => { const m = fab(); let q; for (let j = 0; j < 9; j++) q = m(...c, 1 / 30); return q ? znacznik({ kat: Math.atan2(q.y - h / 2, q.x - w / 2), skala: 1, krycie: 1, ...q }, i === 2 ? DZWON : 'M-7-7 7 7M7-7-7 7', ['#9fb7c9', '#c9b79f', '#ffb84d'][i]) : ''; }).join('')}</svg>` }), q = path.join(lab.tmp, `pk-${L.length}.png`); fs.writeFileSync(q, await p.screenshot()); await p.context().close(); L.push({ plik: q, podpis: t }); } return lab.arkusz(path.join(lab.dir, 'wynik.webp'), L, { szer: 260, kol: 3 }); },
+};

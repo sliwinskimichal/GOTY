@@ -1,0 +1,44 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy z samej barwy, widzianej kątem oka, wiadomo, co zrobić?",
+ "miary": [
+  {
+   "n": "znaczenie odgadnięte z samej barwy (25 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 88
+  },
+  {
+   "n": "kłótnie: jedna barwa o dwóch znaczeniach albo dwie barwy jednego",
+   "cel": "<",
+   "prog": 1
+  },
+  {
+   "n": "różne barwy w interfejsie"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja (jedna barwa akcentu)": [
+   29.58,
+   20,
+   2
+  ],
+  "dziś w grze": [
+   63.89,
+   12,
+   8
+  ],
+  "światła uliczne": [
+   76.67,
+   3,
+   6
+  ],
+  "przepis": [
+   90.28,
+   0,
+   4
+  ]
+ },
+ "skrot": "b5007cb1e0",
+ "ok": true
+}

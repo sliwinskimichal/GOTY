@@ -1,0 +1,47 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy osoba, która nie odróżnia barw, odczyta kątem oka te same stany co wszyscy?",
+ "miary": [
+  {
+   "n": "najgorzej odczytana para stanów wśród czterech typów widzenia (50 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "średnio odczytane stany",
+   "j": "%",
+   "cel": ">",
+   "prog": 95
+  },
+  {
+   "n": "przypadki poniżej 90% (z 16)",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   66.67,
+   88.39,
+   8
+  ],
+  "dziś w grze": [
+   50,
+   75.78,
+   12
+  ],
+  "sama dobrana barwa": [
+   86.67,
+   93.96,
+   3
+  ],
+  "przepis": [
+   98.33,
+   99.43,
+   0
+  ]
+ },
+ "skrot": "a580826cdd",
+ "ok": true
+}

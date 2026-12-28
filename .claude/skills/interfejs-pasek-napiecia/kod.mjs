@@ -1,6 +1,8 @@
 // Jeden zasób (chwyt, życie, tlen) czytany kątem oka: krótki, gruby, gładki pasek, a po stracie gruba obwódka i ślad tego, co ubyło.
+import { BARWY } from '../interfejs-jedno-znaczenie-koloru/kod.mjs';
+import { drugi } from '../interfejs-odroznianie-barw/kod.mjs';
 export const PASEK = { w: 112, h: 18, niski: 35, wroc: 42, czeka: .35, schodzi: .5 }; // px CSS; progi w procentach (w dół i z powrotem w górę); ślad stoi, potem dogania wartość
-export const css = `.pn{position:relative;transform-origin:0 0;width:${PASEK.w}px;height:${PASEK.h}px;border-radius:4px;background:rgba(28,12,3,.72);overflow:hidden}.pn i,.pn s{position:absolute;inset:0;transform-origin:0 50%;background:#f8ecd6}.pn s{background:#ff5a2c}.pn.niski i{background:#ff5a2c}.pn.niski s{background:#fff}.pn.trafiony{overflow:visible;box-shadow:0 0 0 8px #ff5a2c;transform:scale(1.12)}`;
+export const css = `.pn{position:relative;transform-origin:0 0;width:${PASEK.w}px;height:${PASEK.h}px;border-radius:4px;background:rgba(28,12,3,.72);overflow:hidden}.pn i,.pn s{position:absolute;inset:0;transform-origin:0 50%;background:${BARWY.wiedz}}.pn s{background:${BARWY.uwazaj}}.pn.niski i{background:${BARWY.uwazaj}}.pn.niski s{background:#fff}.pn.trafiony{overflow:visible;box-shadow:0 0 0 8px ${BARWY.uwazaj};transform:scale(1.12)}${drugi(['.pn.niski'])}`;
 export const html = '<div class="pn" role="img" aria-label="Chwyt"><s></s><i></i></div>';
 export class Pasek {
   constructor(el, o = {}) { this.o = { ...PASEK, ...o }; this.el = el; this.i = el.querySelector('i'); this.s = el.querySelector('s'); this.v = this.slad = 100; this.t = 9; this.niski = this.traf = false; this.w = {}; }

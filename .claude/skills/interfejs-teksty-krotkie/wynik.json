@@ -1,0 +1,57 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz zdąży przeczytać komunikat, zanim trzeba zrobić to, o czym mówi?",
+ "miary": [
+  {
+   "n": "komunikaty przeczytane na czas",
+   "j": "%",
+   "cel": ">",
+   "prog": 98
+  },
+  {
+   "n": "wzrok poza drogą na jeden komunikat",
+   "j": "s",
+   "cel": "<",
+   "prog": 1.3
+  },
+  {
+   "n": "słowa w komunikacie",
+   "cel": "<",
+   "prog": 3.1
+  },
+  {
+   "n": "komunikaty z uwagami",
+   "j": "%",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   30,
+   4.743,
+   13.1,
+   100
+  ],
+  "dziś w grze": [
+   45,
+   2.274,
+   5.9,
+   100
+  ],
+  "krótko, w dzisiejszych miejscach": [
+   80,
+   1.073,
+   2.4,
+   0
+  ],
+  "przepis": [
+   100,
+   1.073,
+   2.4,
+   0
+  ]
+ },
+ "skrot": "145a902903",
+ "ok": true
+}

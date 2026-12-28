@@ -1,0 +1,38 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy cyfry, które się nie zmieniły, stoją w miejscu, gdy licznik rośnie?",
+ "miary": [
+  {
+   "n": "średnie przesunięcie cyfry, która się nie zmieniła",
+   "j": "px",
+   "cel": "<",
+   "prog": 0.05
+  },
+  {
+   "n": "największe przesunięcie",
+   "j": "px",
+   "cel": "<",
+   "prog": 0.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   2.387,
+   12.25
+  ],
+  "dziś w grze (tabular-nums na kroju bez tnum)": [
+   2.387,
+   12.25
+  ],
+  "krój z tnum na liście cech (National Park)": [
+   2.196,
+   11.2
+  ],
+  "przepis": [
+   0,
+   0
+  ]
+ },
+ "skrot": "421dd186ba",
+ "ok": true
+}

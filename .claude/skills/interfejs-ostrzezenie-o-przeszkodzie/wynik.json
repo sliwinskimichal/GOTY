@@ -1,0 +1,55 @@
+{
+ "data": "2026-12-28",
+ "pytanie": "Czy gracz dowiaduje się o przeszkodzie na czas, i czy ostrzeżenia nie krzyczą bez powodu?",
+ "miary": [
+  {
+   "n": "zderzenia bez ostrzeżenia albo z ostrzeżeniem za późnym",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "ostrzeżenia na minutę w czystym przejeździe",
+   "cel": "<",
+   "prog": 6
+  },
+  {
+   "n": "część czystego przejazdu z ostrzeżeniem na ekranie",
+   "j": "%",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "koszt jednego sprawdzenia",
+   "j": "µs"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   43.14,
+   6.901,
+   11.15,
+   0.9528
+  ],
+  "stała odległość 200 m": [
+   1.961,
+   10.8,
+   34.81,
+   1.058
+  ],
+  "dwie sekundy przed, na wprost": [
+   25.49,
+   8.101,
+   19.72,
+   0.9578
+  ],
+  "przepis": [
+   5.882,
+   4.201,
+   9.052,
+   8.771
+  ]
+ },
+ "skrot": "c1c894b742",
+ "ok": true
+}
