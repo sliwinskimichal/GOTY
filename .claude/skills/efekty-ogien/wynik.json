@@ -1,0 +1,55 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak zrobić ogień, który porusza się jak prawdziwy, nie skacze między klatkami i widać go w pełnym słońcu?",
+ "miary": [
+  {
+   "n": "języki płyną w górę inaczej niż w prawdziwym ogniu (pomyłka prędkości, średnio z pięciu wysokości)",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "szarpanie: nierówność zmian między kolejnymi klatkami ekranu",
+   "j": "%",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "barwa płomienia odróżnia się od piasku i nieba w słońcu (OKLab × 100)",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "obraz różni się od prawdziwego ognia",
+   "j": "%"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   36.04,
+   19.52,
+   4.18,
+   null
+  ],
+  "płomień z latarni": [
+   52.69,
+   21.99,
+   11.33,
+   null
+  ],
+  "te same klatki bez mapy ruchu": [
+   100,
+   154.8,
+   4.797,
+   22.89
+  ],
+  "przepis": [
+   1.956,
+   15.88,
+   9.461,
+   8.108
+  ]
+ },
+ "skrot": "237a4702c2",
+ "ok": true
+}

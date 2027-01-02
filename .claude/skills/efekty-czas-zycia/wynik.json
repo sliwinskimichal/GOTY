@@ -1,0 +1,52 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak długo ma żyć efekt, obok którego kamera przelatuje w pół sekundy?",
+ "miary": [
+  {
+   "n": "życie kłębów pyłu, które mija poza kadrem",
+   "j": "%",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "ile sekund życia kłębów trzeba policzyć (dzisiaj = 100)",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "pył zasłania drogę przed jeźdźcem (ponad 30 %), na minutę jazdy",
+   "j": "s",
+   "cel": "<",
+   "prog": 3.6
+  },
+  {
+   "n": "krycie całego kadru w pierwszych 0,3 s po uderzeniu",
+   "j": "%",
+   "cel": ">",
+   "prog": 7.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   86.64,
+   100,
+   3.611,
+   7.574
+  ],
+  "wszystko trzy razy krócej": [
+   61.72,
+   33.33,
+   4.653,
+   10
+  ],
+  "przepis": [
+   2.058,
+   10.38,
+   2.502,
+   8.653
+  ]
+ },
+ "skrot": "8f4e8da834",
+ "ok": true
+}

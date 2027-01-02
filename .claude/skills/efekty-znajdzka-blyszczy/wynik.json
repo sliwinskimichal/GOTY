@@ -1,0 +1,38 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak sprawić, żeby znajdźkę było widać z daleka w słońcu, pod słońce i w burzy?",
+ "miary": [
+  {
+   "n": "z tylu metrów widać, że to bursztyn (80 % spojrzeń)",
+   "j": "m",
+   "cel": ">",
+   "prog": 180
+  },
+  {
+   "n": "rozpoznany w spojrzeniach, średnio z 60–340 m",
+   "j": "%",
+   "cel": ">",
+   "prog": 80
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   108,
+   72.78
+  ],
+  "słup światła": [
+   129.5,
+   79.91
+  ],
+  "zwykły kryształ, nie mniejszy niż 14 px": [
+   124,
+   87.95
+  ],
+  "przepis": [
+   340,
+   98.45
+  ]
+ },
+ "skrot": "1dc582b37f",
+ "ok": true
+}

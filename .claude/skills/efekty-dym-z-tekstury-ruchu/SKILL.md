@@ -59,7 +59,7 @@ Klatki zmieniane bez mieszania: skaczą. Zwykłe przenikanie tej samej wielkośc
 
 ## Granice
 
-Jeden wypiek, widok z boku. Z góry i z bliska (poniżej 15 m) widać, że to płaskie karty. Kłąb czyta tekstury sześć razy na piksel, trzy razy więcej niż kłąb z `efekty-czastki-oswietlone`, więc zostaw go dla największych chmur. Kosztu na telefonie nikt nie zmierzył. Symulacja nie zna ziemi, dlatego dół chmury trzeba przykryć kurzem.
+Jeden wypiek, widok z boku. Z góry i z bliska (poniżej 15 m) widać, że to płaskie karty. Kłąb czyta tekstury osiem razy na piksel, cztery razy więcej niż kłąb z `efekty-czastki-oswietlone`, więc zostaw go dla największych chmur. Kosztu na telefonie nikt nie zmierzył. Symulacja nie zna ziemi, dlatego dół chmury trzeba przykryć kurzem.
 
 ## Źródło
 

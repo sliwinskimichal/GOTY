@@ -1,0 +1,40 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak pokazać słup piasku, który naprawdę się kręci i wciąga, a nie obraca się jak puszka?",
+ "miary": [
+  {
+   "n": "pył porusza się inaczej niż powietrze w wirze (na wysokości 8, 25 i 45 m)",
+   "j": "%",
+   "cel": "<",
+   "prog": 25
+  },
+  {
+   "n": "postrzępiony brzeg: średnie odchylenie od gładkiej linii (część promienia)",
+   "j": "%",
+   "cel": ">",
+   "prog": 4
+  },
+  {
+   "n": "odczytów tekstury na piksel"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   59.87,
+   0.9183,
+   2
+  ],
+  "trzy rury, miękkie brzegi": [
+   35.68,
+   3.68,
+   12
+  ],
+  "przepis": [
+   16.27,
+   8.98,
+   20
+  ]
+ },
+ "skrot": "5b7a6583d3",
+ "ok": true
+}

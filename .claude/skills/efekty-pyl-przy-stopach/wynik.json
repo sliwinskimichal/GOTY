@@ -1,0 +1,37 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak odciąć ciemne nogi postaci od ciemnego podłoża bez sztucznej obwódki?",
+ "miary": [
+  {
+   "n": "obrys ciemnych nóg i szat, którego nie widać na tle",
+   "j": "%",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "o ile zmienia się barwa samej postaci (ΔE×100)",
+   "cel": "<",
+   "prog": 5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   74.77,
+   0
+  ],
+  "jasna plama na ziemi": [
+   37.06,
+   0.09202
+  ],
+  "mgła od wysokości": [
+   0,
+   6.817
+  ],
+  "przepis": [
+   8.333,
+   0.9723
+  ]
+ },
+ "skrot": "94646d6930",
+ "ok": true
+}

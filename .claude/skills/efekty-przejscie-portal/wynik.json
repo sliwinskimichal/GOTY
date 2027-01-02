@@ -1,0 +1,42 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak przejechać przez bramę do innego świata bez błysku i cięcia?",
+ "miary": [
+  {
+   "n": "czas, w którym na ekranie nic nie widać",
+   "j": "s",
+   "cel": "<",
+   "prog": 0.05
+  },
+  {
+   "n": "największa zmiana obrazu między dwiema klatkami (z 255)",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "drugi świat widoczny przed wjazdem (część ostatnich 0,75 s)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   0.8333,
+   20.8,
+   0
+  ],
+  "obrazek w ramie": [
+   0.03333,
+   36.48,
+   95.56
+  ],
+  "przepis": [
+   0,
+   10.3,
+   100
+  ]
+ },
+ "skrot": "caa9550181",
+ "ok": true
+}

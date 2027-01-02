@@ -1,0 +1,47 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak pokazać zebranie rzeczy przy pełnej prędkości, żeby każda sztuka była zauważona?",
+ "miary": [
+  {
+   "n": "osobnych mignięć przy 6 sztukach zebranych co 0,2 s",
+   "cel": ">",
+   "prog": 5
+  },
+  {
+   "n": "zauważone zebranie, kątem oka (50 = zgadywanie)",
+   "j": "%",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "gdzie jest nagroda po 0,35 s: od postaci",
+   "j": "m",
+   "cel": "<",
+   "prog": 1
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   3,
+   95.88,
+   14.86
+  ],
+  "gonią postać co klatkę": [
+   3,
+   100,
+   5.256
+  ],
+  "leci do licznika w rogu": [
+   6,
+   51.63,
+   null
+  ],
+  "przepis": [
+   6,
+   100,
+   0
+  ]
+ },
+ "skrot": "4722859d49",
+ "ok": true
+}

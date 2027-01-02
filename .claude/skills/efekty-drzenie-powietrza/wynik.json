@@ -1,0 +1,43 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak pokazać żar nad pustynią, żeby daleki horyzont drżał, a przeszkoda 90 metrów przed graczem stała nieruchomo?",
+ "miary": [
+  {
+   "n": "krawędź wieży 90 m przed graczem przesuwa się o",
+   "j": "px",
+   "cel": "<",
+   "prog": 0.35
+  },
+  {
+   "n": "krawędź skały 1,5 km dalej drży o",
+   "j": "px",
+   "cel": ">",
+   "prog": 0.6
+  },
+  {
+   "n": "miraż: pas pod horyzontem ma barwę nieba",
+   "j": "%",
+   "cel": ">",
+   "prog": 20
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   2.01,
+   2.151,
+   10.44
+  ],
+  "falowanie rośnie z odległością": [
+   1.003,
+   1.069,
+   9.43
+  ],
+  "przepis": [
+   0.3309,
+   0.9127,
+   37.31
+  ]
+ },
+ "skrot": "133bd3e7b3",
+ "ok": true
+}

@@ -1,0 +1,43 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak pociągnąć za szybkim przedmiotem wstęgę, która jest gładka i tak samo długa na wolnym i szybkim telefonie?",
+ "miary": [
+  {
+   "n": "długość wstęgi przy 30 i 120 klatkach na sekundę różni się o",
+   "j": "%",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "najdalej od prawdziwego toru (część szerokości wstęgi, 30–120 klatek na sekundę)",
+   "j": "%",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "najgorsze wywinięcie w zakręcie (część pola)",
+   "j": "%",
+   "cel": "<",
+   "prog": 2
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   233.1,
+   17.76,
+   3.201
+  ],
+  "punkty z godziną, proste odcinki": [
+   3.011,
+   17.76,
+   1.328
+  ],
+  "przepis": [
+   0.1829,
+   9.713,
+   0.2246
+  ]
+ },
+ "skrot": "ebddfc5843",
+ "ok": true
+}

@@ -1,0 +1,55 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Posąg wysoki na 37 metrów wali się 84 metry od kamery. Jak sypnąć kurzem, żeby było widać, co upada, a chmura urosła dopiero tam, gdzie posąg uderzy?",
+ "miary": [
+  {
+   "n": "gruz przykryty kurzem po 3,6 s",
+   "j": "%",
+   "cel": ">",
+   "prog": 60
+  },
+  {
+   "n": "widać walący się posąg, zanim uderzy o ziemię (% jego pola, do 2 s)",
+   "j": "%",
+   "cel": ">",
+   "prog": 85
+  },
+  {
+   "n": "nowy kurz rośnie z dala od uderzeń i od lecących brył",
+   "j": "m",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "najwięcej warstw na piksel"
+  },
+  {
+   "n": "średnio warstw na piksel, w najgorszej chwili"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   4.486,
+   82.74,
+   0.5093,
+   34,
+   1.134
+  ],
+  "jedna chmura w chwili ciosu": [
+   42.42,
+   73.86,
+   2.23,
+   11,
+   0.3749
+  ],
+  "przepis": [
+   87.85,
+   88.29,
+   1.46,
+   36,
+   1.072
+  ]
+ },
+ "skrot": "4e043bdf6f",
+ "ok": true
+}

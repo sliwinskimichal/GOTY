@@ -1,0 +1,42 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Jak pokazać kurz w powietrzu, żeby było widać snopy światła, a nie śnieg?",
+ "miary": [
+  {
+   "n": "światło drobin, które wisi w cieniu",
+   "j": "%",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "pod słońce jaśniejsze niż ze słońcem za plecami",
+   "j": "razy",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "drobin na sekundę, które wyskakują albo gasną w jednej klatce",
+   "cel": "<",
+   "prog": 3
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   77.98,
+   1,
+   435.7
+  ],
+  "kropki tylko w słońcu": [
+   0,
+   1,
+   182.6
+  ],
+  "przepis": [
+   0,
+   17.53,
+   0
+  ]
+ },
+ "skrot": "472511c495",
+ "ok": true
+}

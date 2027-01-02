@@ -229,7 +229,7 @@ Zwykły sposób na miękki styk dymu z ziemią wymaga tekstury głębi. Tutaj wy
 
 ## Co wyszło w próbach efektów **[Z]**
 
-Dwanaście przepisów, każdy sprawdzony osobno na tym samym stole: piasek, niebo i słońce z aktów gry, kamera 45 metrów od zdarzenia. Liczby to zwykła wersja → przepis.
+Dwadzieścia cztery przepisy, każdy sprawdzony osobno na tym samym stole: piasek, niebo i słońce z aktów gry. Liczby to zwykła wersja → przepis.
 
 | Przepis | Co się zmieniło |
 |---|---|
@@ -245,6 +245,18 @@ Dwanaście przepisów, każdy sprawdzony osobno na tym samym stole: piasek, nieb
 | `efekty-fala-uderzeniowa` | front widoczny na gładkim piasku 59 → 83% okręgu, a samo wyginanie obrazu 0% |
 | `efekty-wodospad-piasku` | prędkość wzoru różni się od spadania o 28 → 4% |
 | `efekty-dym-z-tekstury-ruchu` | skoki między klatkami 107 → 10%, kłąb ma bryłę i cień |
+| `efekty-czas-zycia` | życie kłębów, którego nikt nie widzi 87 → 2% (220 uderzeń nagranych w grze) |
+| `efekty-rozpad-budowli` | gruz pod kurzem po 3,6 s 4,5 → 88%, a walący się posąg widać lepiej |
+| `efekty-ogien` | języki płyną w górę z pomyłką 36 → 2% |
+| `efekty-wir-piaskowy` | pył porusza się inaczej niż powietrze w wirze o 60 → 16% |
+| `efekty-drzenie-powietrza` | przeszkoda 90 m dalej przesuwa się o 2 → 0,3 px, horyzont dalej drży |
+| `efekty-slad-za-ruchem` | długość wstęgi przy 30 i 120 klatkach różni się o 233 → 0,2% |
+| `efekty-znajdzka-blyszczy` | bursztyn rozpoznany ze 108 → 340 m |
+| `efekty-zebranie` | osobnych mignięć przy sześciu sztukach 3 → 6 |
+| `efekty-pylki-w-swietle` | światło drobin w cieniu 78 → 0% |
+| `efekty-przejscie-portal` | czas bez obrazu 0,83 → 0 s |
+| `efekty-odciski-na-powierzchni` | ślad na właściwym miejscu 45 → 99,8% |
+| `efekty-pyl-przy-stopach` | niewidoczny obrys ciemnych nóg 75 → 8% |
 
 - **Dzisiejsze uderzenie w grze** dostaje od przeglądu średnio 2,8 wady, a przy każdej sile „nic nie zostaje”. Siła zmienia w nim liczbę ziaren i ich prędkość, a nie wielkość kłębów.
 - **Krycie nasyca się do jedynki.** Kto gasi kłąb przez krycie, dostaje twardą bryłę, która nagle znika. Zapisuj ilość pyłu i gaś właśnie ją: wtedy giną najpierw cienkie brzegi.
@@ -254,3 +266,40 @@ Dwanaście przepisów, każdy sprawdzony osobno na tym samym stole: piasek, nieb
 - **Mapa drogi nie czyni cudów.** Przy tej samej pamięci błąd obrazu spada z 20 do 14%. Najwięcej zysku jest na początku, gdy wszystko jedzie szybko; pod koniec drobne wiry i tak rozchodzą się w różne strony. Ważniejsze okazało się gęste ułożenie pierwszych klatek i klatka przybliżona do dymu.
 - **Prawdziwa symulacja mieści się w repozytorium.** Siatka 64³ i 400 tysięcy drobin w czystym JavaScripcie to 25 sekund liczenia i plik 86 KB. Blendera ani Houdiniego nie trzeba.
 - **Zakładany wynik to nie wynik.** W próbie smug kierunek przepisu był najpierw wpisany jako zero, bo „wynika ze wzoru”. Zmierzony na obrazie ma 3,4°, a kreski przyklejone do ekranu 12,6°.
+- **Efekt przy drodze ma pół sekundy.** Przy 60 m/s kamera wyprzedza miejsce na ziemi po 0,4 s, a kurz na boki wychodzi z pionowego kadru jeszcze szybciej. Dłuższe życie cząstek nic nie daje. Dłużej trwa tylko to, co jedzie z postacią, leci do przodu, wznosi się wysoko albo zostaje w terenie.
+- **Kurz ma się rodzić tam, gdzie coś ląduje.** Chmura puszczona w chwili ciosu stoi w pustym miejscu i zasłania sam upadek.
+- **Ślad zapisuje czas, nie klatki.** To samo dotyczy każdej rzeczy, która „pamięta” ostatnie położenia: liczba klatek na sekundę nie może zmieniać wyglądu.
+- **„Co klatkę o 15% bliżej” nie dogoni niczego, co jedzie.** Zostaje z tyłu o prędkość · czas klatki · (1 − k) / k, przy 60 m/s prawie 6 m.
+- **Z daleka rzecz ginie przez barwę, a nie przez wielkość.** Samo powiększenie bursztynu dało 16 metrów zasięgu, barwa z ciemną podkładką jeszcze 216.
+- **Nagroda w rogu ekranu jest niewidzialna.** Kątem oka trafność wyszła 52%, czyli tyle co zgadywanie.
+- **Symulację sprawdzaj prawem fizycznym, zanim ją wypieczesz.** Ogień wyglądał dobrze, choć z podłogi bił strumień 16 m/s. Wykryła to dopiero prędkość na osi, taka sama na każdej wysokości. W zamkniętym pudle płomień jest z kolei gładką rurą i nie oddycha.
+- **Wzór przypięty do miejsca narodzin nie skręca się bez końca.** Dotyczy wirów: kto obraca teksturę szybciej w środku, po minucie ma ziarno.
+- **Zniekształcanie obrazu potrzebuje próbek z filtrem** i odrzucania tego, co stoi bliżej. Inaczej krawędzie dostają zęby, a wieża rozmazuje się po tle.
+- **Pył świeci pod słońce i na ciemnym tle.** Na jasnym piasku nie widać ani kurzu w powietrzu, ani pyłu przy stopach. To efekty do cienia, bram i świątyń.
+- **Nowy świat zaczyna się na progu, a nie w kamerze.** Gdy mgłę liczy się od progu, chwila przejazdu jest zwykłą klatką.
+- **Gdy wszystkie wersje dają tę samą liczbę, zepsuta jest próba.** Raz tła nie dojechały do modelu oka, raz wiersze obrazu szły od drugiej strony.
+
+## Wstęga, pocisk, pierścień, ogień, szkło i odcisk (rng-vfx, MIT) **[K]**
+
+- **Cięcie i wstęga.** Tor końca ostrza, widoczny wycinek 90–140°. Najszersze tuż za czołem (0,15–0,25 promienia), zewnętrzny brzeg ostry, wewnętrzny miękki. Czoło przebiega w 2–4 klatki, pełny kształt stoi 1–2, a gaśnie od ogona przez 6–12. Lepsze są 2–3 pasma o różnej szerokości i życiu niż jedno.
+- **Pocisk.** Jądro i kształt 1,5–3 razy dłuższy niż szeroki, ogon zwężony. Kończy się dokładnie w klatce zetknięcia.
+- **Pierścień.** Rodzi się gruby (0,1–0,15 końcowego promienia) i cienieje, gdy rośnie. Trwa 6–12 klatek.
+- **Ogień.** Kształt daje ruch. Zwężające się trójkąty, najgoręcej przy podstawie i w środku. Języki odrywają się u góry i żyją 2–4 klatki. Rozmiar utrzymuj, otwierając podłużne dziury, a nie zmniejszając płomień. Duży ogień to wolna masa w środku i mniejsze, szybsze płomienie przy brzegu. Odchyla się od kierunku ruchu, a wyżej zamienia się w dym. Iskier daj więcej, niż wydaje się potrzebne.
+- **Materia przezroczysta (bursztyn, lód).** Barwę daje grubość, brzegi odbijają niebo, światło przechodzi na wylot, gdy słońce jest z tyłu. W środku pęknięcia i bąble z własnym przesunięciem.
+- **Odcisk.** Przyciemnia przez mnożenie, jest nieregularny, ma promieniste smugi i krople dookoła. Pojawia się w szczycie uderzenia i ma mniejszy kontrast niż ono.
+- **Zniekształcenie.** Żar: drobny szum płynący w górę, najmocniejszy tuż nad źródłem. Kilka dużych kart jest lepszych niż wiele małych. Front ciśnienia: cienki pierścień na kilka klatek.
+- **Światło z efektu.** Jeden punkt w klatkach błysku, po kilku klatkach 10%. Stoi przed powierzchnią, a nie na niej. Zasięg 2–5 razy większy niż główny kształt.
+
+## Wir, ognisko i znajdźki z opisów autorów **[K]**
+
+- **Trąba powietrzna** (Maxime Catel, 80.lv). Skręcone siatki walców, dwa gęste szumy o różnej prędkości, środek szybszy od brzegu, góra i dół wygaszone barwą wierzchołków. Za szybki obrót odbiera wielkość, za wolny odbiera grozę.
+- **Ognisko** (Erik Forsström, 80.lv). 14 źródeł: 6 ognia, 3 iskier, żar, 2 dymu, 2 światła. Przełomem było mniej postrzępione tło szumu. Cząstki ustawione wzdłuż prędkości, rodzą się niewidoczne i szybko się pojawiają.
+- **Znajdźki** (Josh Bycer, gamedeveloper.com). Mają odstawać od otoczenia, mieć własną barwę i krótki dźwięk w pobliżu, a każda sztuka coś daje.
+
+## Ogień i wiry w liczbach **[S]**
+
+Tylko z opisów w wyszukiwarce, nikt nie otworzył tych prac w całości.
+
+- Prędkość gazu na osi płomienia rośnie jak pierwiastek z wysokości, w strefie pulsowania jest prawie stała, a wyżej maleje jak z^(−1/3) (NBSIR 79-1910). Stała 6,84 użyta w próbie jest z pamięci. [Z] Własna symulacja: 3,7, 5,7 i 6,6 m/s na 0,4, 0,8 i 1,2 m, potem stale około 6.
+- Częstość pulsowania maleje jak jeden przez pierwiastek ze średnicy. Podawane stałe różnią się: od 0,9 do 1,75 na sekundę dla średnicy 1 m.
+- Wir pyłowy: w rdzeniu prędkość rośnie z promieniem, na zewnątrz maleje jak jeden przez pierwiastek z promienia. Wznoszenie to od ćwierci do połowy prędkości obrotu.

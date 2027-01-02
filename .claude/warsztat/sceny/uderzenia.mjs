@@ -1,0 +1,27 @@
+// Prawdziwe uderzenia nagrane w grze: 148 s jazdy mistrza (s 0–8600), 220 rozbić, skoków i lądowań, każdy kłąb pyłu, każde ziarno i kamera w każdej klatce. Do prób, w których liczy się to, co gracz naprawdę widzi. Obraz bez wysokości terenu i bez zasłaniania przez skały.
+// const r = await nagranie(); r.kam[i] = [oko x, y, s, cel x, y, s, pole widzenia, jeździec x, y, s]; r.ud[j] = { k: klatka, t, rodz, v, s, p: kłęby, z: ziarna }
+// kłąb: [x, y, s, t, vx, vy, vs, promień, życie, wzrost, krycie]; ziarno: [x, y, s, t, vx, vy, vs, promień, życie, opór, grawitacja]
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { pamiecPlikowA } from '../pamiec.mjs';
+import { zywa } from './zywa.mjs';
+const TU = path.dirname(fileURLToPath(import.meta.url)), GRA = path.join(TU, '../../..', 'sandworm', 'dist', 'index.html'), DT = 1 / 60;
+export const nagranie = () => pamiecPlikowA([GRA, fileURLToPath(import.meta.url)], 1, async () => { const g = await zywa({ poziom: 1 }); const r = await g.zrob((G) => {
+  const f = G.klatka, X = G.X; G.frame = f; G.save.learned = true; G.begin(); G.bot = new G.Bot(G.m, {}); G.noDraw = true;
+  const o = { ud: [], kam: [] }; let on = null, kl = 0; const D = X.dust.bind(X), Z = X.grain.bind(X), C = X.collapse.bind(X), B = X.burst.bind(X), N = X.ring.bind(X);
+  X.dust = (...a) => { if (on) on.p.push(a.slice(0, 11)); D(...a); }; X.grain = (...a) => { if (on) on.z.push(a.slice(0, 11)); Z(...a); };
+  const zap = (rodz, fn, t, a) => { const u = o.ud[o.ud.length - 1]; on = u && u.k === kl ? u : null; if (!on) { on = { k: kl, t, rodz, v: G.m.v, s: G.m.s, p: [], z: [] }; o.ud.push(on); } fn(...a); on = null; };
+  X.collapse = (...a) => zap('rozbicie', C, a[1], a); X.burst = (...a) => zap('wybuch', B, a[3], a); X.ring = (...a) => zap('krąg', N, a[2], a);
+  while (G.m.s < 8600 && kl < 26000) { f(1 / 60); const c = G.S.cam; o.kam.push([...c.eye, ...c.at, c.fov, G.m.x, G.m.y, G.m.s]); kl++; } return o; }); await g.zamknij(); return r; });
+// osie kamery w klatce i; połowy pola widzenia dla pionowego telefonu 412 × 915
+export function kamera(r, i) { const c = r.kam[i], F = [c[3] - c[0], c[4] - c[1], c[5] - c[2]], l = Math.hypot(...F), f = F.map((v) => v / l), h = Math.hypot(f[0], f[2]), TY = Math.tan(c[6] / 2); return { o: c, f, P: [f[2] / h, 0, -f[0] / h], G: [-f[1] * f[0] / h, h, -f[1] * f[2] / h], TY, TX: TY * 412 / 915 }; }
+export const rzut = (K, x, y, s) => { const a = x - K.o[0], b = y - K.o[1], c = s - K.o[2], d = (v) => a * v[0] + b * v[1] + c * v[2]; return [d(K.P), d(K.G), d(K.f)]; };
+// część życia drobin, w której są poza kadrem albo za kamerą. zycie(a, u) → sekundy
+export function naDarmo(r, co, zycie = (a) => a[8]) { let n = 0, w = 0; for (const u of r.ud) for (const a of u[co]) { const L = zycie(a, u), k = co === 'z' ? a[9] : 1.5; for (let q = 0; q < L; q += .05) { const i = u.k + Math.round((a[3] - u.t + q) / DT); if (i >= r.kam.length) break; const e = (1 - Math.exp(-k * q)) / k, K = (r.os ||= [])[i] ||= kamera(r, i), [X, Y, Z] = rzut(K, a[0] + a[4] * e, a[1] + a[5] * e - (co === 'z' ? .5 * a[10] * q * q : 0), a[2] + a[6] * e), R = co === 'z' ? .1 : a[7]; n++; if (Z < .3 || Math.abs(X) - R > Z * K.TX || Math.abs(Y) - R > Z * K.TY) w++; } } return 100 * w / n; }
+// średnia maska kłębu z gry w odległości ρ od środka (szum uśredniony)
+const MASKA = Float32Array.from({ length: 33 }, (_, i) => { const q = i / 32; let s = 0; for (let a = 0; a < 12; a++) for (let b = 0; b < 12; b++) { const n = .5 + .17 * Math.tan((a + .5) / 12 * 2 - 1), m = .5 + .17 * Math.tan((b + .5) / 12 * 2 - 1), d = Math.min(1, Math.max(0, (1 - q * q) * 1.3 - (1 - n) * .9 - (1 - m) * .42 + .24)); s += d * d * (3 - 2 * d); } return s / 144; });
+// krycie pyłu w każdej klatce: [cały kadr, pole, w które patrzy gracz]. War: { zycie(a, u), krycie(x, los), blisko(z, R) }; siatka 14 × 28 punktów, bez zasłaniania przez teren
+export function krycia(r, { zycie, krycie, blisko, pas = () => 1 }, krok = 2) {
+  const n = r.kam.length, lista = Array.from({ length: n }, () => []); let id = 0; for (const u of r.ud) for (const a of u.p) { const L = zycie(a, u), los = (id++ * .618034) % 1, k0 = u.k + (a[3] - u.t) / DT; for (let i = Math.ceil(k0); i < Math.min(n, k0 + L / DT); i++) if (i % krok === 0) lista[i].push([a, (i - k0) * DT, L, los]); }
+  const o = [], NX = 14, NY = 28; for (let i = 0; i < n; i += krok) { const K = (r.os ||= [])[i] ||= kamera(r, i), T = new Float32Array(NX * NY).fill(1); for (const [a, q, L, los] of lista[i]) { const x = q / L, e = (1 - Math.exp(-1.5 * q)) / 1.5, [X, Y, Z] = rzut(K, a[0] + a[4] * e, a[1] + a[5] * e, a[2] + a[6] * e); if (Z < .4) continue; const R = a[7] * (.45 + .55 * x ** .45) * (1 + a[9] * x), al = a[10] * krycie(x, los) * blisko(Z, R); if (al < .003) continue; const sx = X / Z / K.TX, sy = Y / Z / K.TY, rx = R / Z / K.TX, ry = R / Z / K.TY; if (Math.abs(sx) - rx > 1 || Math.abs(sy) - ry > 1) continue; for (let b = 0; b < NY; b++) { const Ye = 1 - (b + .5) / NY * 2, v = (Ye - sy) / ry; if (v * v >= 1) continue; for (let c = 0; c < NX; c++) { const Xe = (c + .5) / NX * 2 - 1, w = (Xe - sx) / rx, d = v * v + w * w; if (d < 1) T[b * NX + c] *= 1 - al * pas(Xe, Ye) * MASKA[Math.sqrt(d) * 32 | 0]; } } }
+    let c = 0, g = 0, m = 0; for (let b = 0; b < NY; b++) for (let a = 0; a < NX; a++) { const v = 1 - T[b * NX + a]; c += v; if (b >= 9 && b < 15 && a >= 3 && a < 11) { g += v; m++; } } o.push([c / T.length, g / m]); } return o; }
