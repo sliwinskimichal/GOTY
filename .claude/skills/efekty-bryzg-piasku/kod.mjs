@@ -7,10 +7,12 @@ export const naWysokosc = (h, g = 9.8) => Math.sqrt(2 * g * h) / Math.sin(50 / 5
 export const q0 = (b) => (b.v1 / b.vmax) ** (1 / b.e);
 // wektory dla shadera: uB0 = [x, y, z, R], uB1 = [v1, e, g, k], uB2 = [niesie x, niesie z, kier, gest], uB3 = [q0, Tk, ziarno, 0]
 export const wektory = (b, [x, y, z] = [0, 0, 0], ziarno = 0) => ({ uB0: [x, y, z, b.R], uB1: [b.v1, b.e, b.g, b.k], uB2: [...b.niesie, b.kier, b.gest], uB3: [q0(b), .8 * Math.sqrt(b.R / b.g), ziarno, 0] });
+// nierówność korony: w jednych kierunkach piasek leci szybciej, w innych wolniej (±26%). Bez niej bryzg wygląda jak wiadro. Najwyżej 8 fal na obwód, bo siatka ma 48 kolumn
+export const nierowno = (f, z) => 1 + .10 * Math.sin(3 * f + z * 1.7) + .09 * Math.sin(5 * f + z * 4.1) + .07 * Math.sin(8 * f + z * 2.3);
 export const GLSL = `uniform vec4 uB0,uB1,uB2,uB3;
 // miejsce (xyz) i wiek od oderwania (w, ujemny: jeszcze nie poleciało) ziarna z kierunku f (rad) i odległości q w chwili t
 vec4 bryzg(float f,float q,float t){float q0=uB3.x,w=t-uB3.y*(pow(q,2.5)-pow(q0,2.5)),s=(q-q0)/(1.-q0),a=(50.-8.*sin(3.1416*s)+8.*s*s)/57.2958;vec2 d=vec2(cos(f),sin(f)),n=uB2.xy;float l=length(n),c=l>.01?dot(d,n)/l:0.;
- vec3 v=uB1.x*pow(q,-uB1.y)*(1.+uB2.z*c)*vec3(d.x*cos(a),sin(a),d.y*cos(a))+vec3(n.x,0.,n.y)*(1.-.6*s);float u=max(w,0.),k=uB1.w,e=(1.-exp(-k*u))/k;
+ vec3 v=uB1.x*pow(q,-uB1.y)*(1.+uB2.z*c)*(1.+.10*sin(3.*f+uB3.z*1.7)+.09*sin(5.*f+uB3.z*4.1)+.07*sin(8.*f+uB3.z*2.3))*vec3(d.x*cos(a),sin(a),d.y*cos(a))+vec3(n.x,0.,n.y)*(1.-.6*s);float u=max(w,0.),k=uB1.w,e=(1.-exp(-k*u))/k;
  vec3 p=vec3(d.x*q*uB0.w,0.,d.y*q*uB0.w)+v*e;p.y-=uB1.z*(u-e)/k;return vec4(uB0.xyz+p,w);}
 // ile piasku przypada na metr kwadratowy ściany w tym miejscu: tyle samo ziaren na coraz większej powierzchni
 float gestosc(float f,float q,float t){float h=.012;vec3 a=bryzg(f,max(q-h,uB3.x),t).xyz,b=bryzg(f,min(q+h,1.),t).xyz,c=bryzg(f,q,t).xyz;float r=max(length(c.xz-uB0.xz-uB2.xy*max(t,0.)*.8),.3);return uB2.w*9.*q*q*uB0.w*uB0.w/(r*max(length(b-a)/(2.*h),.2))*1.5;}
@@ -32,5 +34,5 @@ export const ZIARNA_VS = GLSL + `uniform float uMig;out vec2 vU;out float vL,vS;
  if(p.w<0.||p.y<uB0.y-.05){gl_Position=vec4(2,2,2,1);return;}vec4 a=ekran(p.xyz),b=ekran(p0.xyz);vec2 A=a.xy/a.w*R*.5,B=b.xy/b.w*R*.5,D=A-B;float l=length(D);D=l>1e-3?D/l:vec2(0,1);float s=max(i0.w*uF0/a.w,.75);vL=l/(2.*s);vec2 c=aP.x>0.?A:B;c+=(D*aP.x+vec2(-D.y,D.x)*aP.y)*s;gl_Position=vec4(c/(R*.5)*a.w,a.zw);}`;
 export const ZIARNA_FS = `in vec2 vU;in float vL,vS;out vec4 o;void main(){vec2 e=vec2(max(abs(vU.x)*(vL+1.)-vL,0.),vU.y);if(dot(e,e)>1.)discard;o=vec4(mix(vec3(.30,.15,.06),vec3(.72,.43,.19),vS)*(uSunC*(.35+.45*max(uSun.y,0.))+uAmb*.8),1.);}`;
 // ta sama droga w JS: do dźwięku, śladów i prób
-export function miejsce(f, q, t, b = DOMYSLNE) { const a0 = q0(b), Tk = .8 * Math.sqrt(b.R / b.g), w = t - Tk * (q ** 2.5 - a0 ** 2.5), s = (q - a0) / (1 - a0), a = (50 - 8 * Math.sin(Math.PI * s) + 8 * s * s) / 57.2958, d = [Math.cos(f), Math.sin(f)], n = b.niesie, l = Math.hypot(...n), c = l > .01 ? (d[0] * n[0] + d[1] * n[1]) / l : 0, v = b.v1 * q ** -b.e * (1 + b.kier * c), V = [v * d[0] * Math.cos(a) + n[0] * (1 - .6 * s), v * Math.sin(a), v * d[1] * Math.cos(a) + n[1] * (1 - .6 * s)], u = Math.max(w, 0), e = (1 - Math.exp(-b.k * u)) / b.k;
+export function miejsce(f, q, t, b = DOMYSLNE, ziarno = 0) { const a0 = q0(b), Tk = .8 * Math.sqrt(b.R / b.g), w = t - Tk * (q ** 2.5 - a0 ** 2.5), s = (q - a0) / (1 - a0), a = (50 - 8 * Math.sin(Math.PI * s) + 8 * s * s) / 57.2958, d = [Math.cos(f), Math.sin(f)], n = b.niesie, l = Math.hypot(...n), c = l > .01 ? (d[0] * n[0] + d[1] * n[1]) / l : 0, v = b.v1 * q ** -b.e * (1 + b.kier * c) * nierowno(f, ziarno), V = [v * d[0] * Math.cos(a) + n[0] * (1 - .6 * s), v * Math.sin(a), v * d[1] * Math.cos(a) + n[1] * (1 - .6 * s)], u = Math.max(w, 0), e = (1 - Math.exp(-b.k * u)) / b.k;
   return { p: [d[0] * q * b.R + V[0] * e, V[1] * e - b.g * (u - e) / b.k, d[1] * q * b.R + V[2] * e], v: [V[0] * Math.exp(-b.k * u), V[1] * Math.exp(-b.k * u) - b.g * e, V[2] * Math.exp(-b.k * u)], wiek: w }; }

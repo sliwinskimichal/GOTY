@@ -1,0 +1,54 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Uderzenie ma cztery warstwy. Kiedy która ma wejść i co ma rosnąć z siłą, żeby cios było czuć od razu, a mocny różnił się od słabego?",
+ "miary": [
+  {
+   "n": "ile obrazu 0,2 s po styku robi główny kształt (%)",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "od styku do pełnego kontrastu (ms)",
+   "cel": "<",
+   "prog": 100
+  },
+  {
+   "n": "najmniejszy krok wielkości między czterema siłami (%)",
+   "cel": ">",
+   "prog": 15
+  },
+  {
+   "n": "wad w przeglądzie siedmiu cech (średnio)",
+   "cel": "<",
+   "prog": 0.5
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   16.51,
+   70.83,
+   18.98,
+   2.75
+  ],
+  "wszystko naraz": [
+   71.8,
+   62.5,
+   17.93,
+   0.25
+  ],
+  "warstwy jedna po drugiej": [
+   50,
+   283.3,
+   16.35,
+   1
+  ],
+  "przepis": [
+   79.66,
+   79.17,
+   18.05,
+   0.25
+  ]
+ },
+ "skrot": "c0c8e6e469",
+ "ok": true
+}

@@ -226,3 +226,31 @@ Zwykły sposób na miękki styk dymu z ziemią wymaga tekstury głębi. Tutaj wy
 - Guillermo Rossell: każda warstwa osobno ma narastanie, szczyt i skutek, a razem składają się na jedno takie narastanie. **Przed wielkim uderzeniem ma być czysto**, bo inaczej szczyt ginie. Iskry zaczynają jako kreski, a kończą jako kropki.
 - Gregory Silva (wybuch jak w Zeldzie): kolczasta kula, fala z kawałków pierścienia, odłamki, rozgrzany dym, rozproszenie. Trzy pierwsze trwają chwilę, dwa ostatnie się ciągną. Dym najpierw rozciąga się od środka, potem zachowuje się jak karta zwrócona do kamery. Cztery kanały jednej tekstury: cień, żar, wzór nadgryzania, krycie.
 - RiME i The Showdown Effect: wzór, którym dym się nadgryza, ma pochodzić **z tej samej bryły co jego światło** (mapa wysokości i mapa normalnych jednego rzeźbienia). Wtedy kłąb znika, zachowując objętość. Przypadkowy wzór niszczy ją w pierwszej chwili zanikania.
+
+## Co wyszło w próbach efektów **[Z]**
+
+Dwanaście przepisów, każdy sprawdzony osobno na tym samym stole: piasek, niebo i słońce z aktów gry, kamera 45 metrów od zdarzenia. Liczby to zwykła wersja → przepis.
+
+| Przepis | Co się zmieniło |
+|---|---|
+| `efekty-bryzg-piasku` | bryła widoczna mimo rozmycia wzroku, bez pyłu 2,4 → 14% kadru |
+| `efekty-pyl-uderzenia` | pył zasłania zdarzenie 31 → 8%, a po 3 s zostaje 1 → 43% |
+| `efekty-odlamki` | droga toczenia różni się od prawdziwej o 127 → 10%; w piątej sekundzie jeszcze się kręci 100 → 2% |
+| `efekty-iskry-i-okruchy` | błąd toru 171 → 9% |
+| `efekty-czastki-oswietlone` | odtworzone światło prawdziwej bryły 46 → 86% |
+| `efekty-czastki-miekkie` | błąd krycia przy ziemi i murach 12 → 3% |
+| `efekty-fazy-uderzenia` | główny kształt 0,2 s po styku 17 → 80% obrazu |
+| `efekty-siedem-cech` | właściwa nazwa wady 50 → 94%, zero fałszywych zarzutów |
+| `efekty-smugi-predkosci` | brzeg kadru, na którym widać pęd 8 → 43%, środek wolny |
+| `efekty-fala-uderzeniowa` | front widoczny na gładkim piasku 59 → 83% okręgu, a samo wyginanie obrazu 0% |
+| `efekty-wodospad-piasku` | prędkość wzoru różni się od spadania o 28 → 4% |
+| `efekty-dym-z-tekstury-ruchu` | skoki między klatkami 107 → 10%, kłąb ma bryłę i cień |
+
+- **Dzisiejsze uderzenie w grze** dostaje od przeglądu średnio 2,8 wady, a przy każdej sile „nic nie zostaje”. Siła zmienia w nim liczbę ziaren i ich prędkość, a nie wielkość kłębów.
+- **Krycie nasyca się do jedynki.** Kto gasi kłąb przez krycie, dostaje twardą bryłę, która nagle znika. Zapisuj ilość pyłu i gaś właśnie ją: wtedy giną najpierw cienkie brzegi.
+- **Jasny efekt na jasnym piasku nie istnieje.** Dotyczy smug, iskier i fal. Działa para jasne i ciemne obok siebie albo ciemniejszy spód.
+- **Równy znaczy sztuczny.** Równa korona wygląda jak wiadro, równy pierścień kurzu jak celownik, równe płatki jak kwiat. Wystarczy zmiana prędkości o ćwierć i kilka fal o różnej długości.
+- **Przypinaj wzór do chwili narodzin, a nie do miejsca.** Piasek z krawędzi, kurz i strugi same wtedy przyspieszają i się rozciągają.
+- **Mapa drogi nie czyni cudów.** Przy tej samej pamięci błąd obrazu spada z 20 do 14%. Najwięcej zysku jest na początku, gdy wszystko jedzie szybko; pod koniec drobne wiry i tak rozchodzą się w różne strony. Ważniejsze okazało się gęste ułożenie pierwszych klatek i klatka przybliżona do dymu.
+- **Prawdziwa symulacja mieści się w repozytorium.** Siatka 64³ i 400 tysięcy drobin w czystym JavaScripcie to 25 sekund liczenia i plik 86 KB. Blendera ani Houdiniego nie trzeba.
+- **Zakładany wynik to nie wynik.** W próbie smug kierunek przepisu był najpierw wpisany jako zero, bo „wynika ze wzoru”. Zmierzony na obrazie ma 3,4°, a kreski przyklejone do ekranu 12,6°.

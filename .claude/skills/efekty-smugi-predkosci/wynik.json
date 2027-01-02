@@ -1,0 +1,54 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Czerw robi zryw do 80 m/s. Jak pokazać pęd na brzegach kadru, nie zasłaniając drogi i nie kłamiąc w zakręcie?",
+ "miary": [
+  {
+   "n": "brzeg kadru, na którym widać pęd (% oczek po 1,5°)",
+   "cel": ">",
+   "prog": 35
+  },
+  {
+   "n": "smugi na środku kadru, gdzie patrzy gracz (% ich widocznej zmiany obrazu)",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "kierunek smug różni się od prawdziwego ruchu (°, 8 najszybszych chwil przejazdu)",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "smugi przy zwykłej jeździe, 45 m/s (% tych przy 80 m/s)",
+   "cel": "<",
+   "prog": 10
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   7.617,
+   11.48,
+   6.671,
+   136.8
+  ],
+  "kreski przyklejone do ekranu": [
+   26.17,
+   0,
+   12.57,
+   100
+  ],
+  "pył w świecie, w całym kadrze": [
+   52.93,
+   25.54,
+   4.025,
+   0
+  ],
+  "przepis": [
+   42.58,
+   0,
+   3.387,
+   0
+  ]
+ },
+ "skrot": "e5eb47ba0c",
+ "ok": true
+}

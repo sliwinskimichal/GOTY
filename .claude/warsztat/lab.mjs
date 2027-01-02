@@ -9,7 +9,7 @@ import { M } from './miary.mjs';
 import { GL } from './glsl.mjs';
 import { O } from './obrazy.mjs';
 
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')); let ucho = null, kolejka = [], przegladarka = null, nr = 0;
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lab-')); let ucho = null, kolejka = [], przegladarka = null, startuje = null, nr = 0;
 
 // Uszy: nagranie → głośność, strata na głośniku telefonu, zakres, pasma
 function uszy() { if (ucho) return ucho; ucho = spawn('python3', ['-I', path.join(WARSZTAT, 'pomiar.py'), '--serwer'], { stdio: ['pipe', 'pipe', 'inherit'] }); let b = ''; ucho.stdout.on('data', (d) => { b += d; let i; while ((i = b.indexOf('\n')) >= 0) { const l = b.slice(0, i); b = b.slice(i + 1); kolejka.shift()(JSON.parse(l)); } }); return ucho; }
@@ -28,7 +28,7 @@ export const lab = {
   async wav(L, R = L, nazwa = 'n' + nr++) { const { wav } = await import('../skills/dzwiek-klocki/kod.mjs'); const p = path.join(TMP, nazwa + '.wav'); fs.writeFileSync(p, wav(L, R)); return p; },
   async ucho(L, R = L, nazwa) { const p = await this.wav(L, R, nazwa); return new Promise((ok) => { kolejka.push(ok); uszy().stdin.write(p + '\n'); }); },
   // Przeglądarka: jedna na całe uruchomienie
-  async strona(w = 412, h = 915, o = {}) { if (!przegladarka) { const { chromium } = createRequire('/')('playwright'); przegladarka = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=document-user-activation-required'] }); } const c = await przegladarka.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: o.dpr || 1, isMobile: !!o.tel, hasTouch: !!o.tel, reducedMotion: o.spokoj ? 'reduce' : 'no-preference' }), p = await c.newPage(); p.bledy = []; p.on('pageerror', (e) => p.bledy.push(String(e))); p.on('console', (m) => m.type() === 'error' && p.bledy.push(m.text())); return p; },
+  async strona(w = 412, h = 915, o = {}) { if (!przegladarka) { const { chromium } = createRequire('/')('playwright'); startuje ||= chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=document-user-activation-required'] }); przegladarka = await startuje; } const c = await przegladarka.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: o.dpr || 1, isMobile: !!o.tel, hasTouch: !!o.tel, reducedMotion: o.spokoj ? 'reduce' : 'no-preference' }), p = await c.newPage(); p.bledy = []; p.on('pageerror', (e) => p.bledy.push(String(e))); p.on('console', (m) => m.type() === 'error' && p.bledy.push(m.text())); return p; },
   // Arkusz porównawczy A | B zapisany jako lekki webp
   arkusz(plik, obrazy, o = {}) { const j = JSON.stringify({ plik, obrazy, szer: o.szer || 420, kol: o.kol || obrazy.length, limit: o.limit || 78000 }); const r = spawnSync('python3', ['-I', path.join(WARSZTAT, 'arkusz.py')], { input: j, encoding: 'utf8' }); if (r.status) throw new Error(r.stderr); return r.stdout.trim(); },
   async koniec() { if (ucho) ucho.stdin.end(); if (przegladarka) await przegladarka.close(); fs.rmSync(TMP, { recursive: true, force: true }); },

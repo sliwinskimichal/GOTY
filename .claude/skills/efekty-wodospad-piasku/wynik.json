@@ -1,0 +1,52 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Piasek sypie się z gzymsu albo z dłoni posągu, 16 metrów w dół. Jak zrobić, żeby leciał, a nie przesuwał się jak tapeta?",
+ "miary": [
+  {
+   "n": "prędkość wzoru różni się od prawdziwego spadania (% średnio na 4 wysokościach)",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "ilość piasku na dole względem góry: odchyłka od prawdy (%)",
+   "cel": "<",
+   "prog": 35
+  },
+  {
+   "n": "strugę widać z 32 m (% wysokości spadku)",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "wierzchołków na osiem strug i kurz"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   28.1,
+   257.8,
+   100,
+   1176
+  ],
+  "szybciej na dole, ten sam wzór": [
+   131.2,
+   273.2,
+   100,
+   1176
+  ],
+  "osobne ziarna (900)": [
+   0,
+   147.9,
+   100,
+   3600
+  ],
+  "przepis": [
+   3.819,
+   2.331,
+   100,
+   1336
+  ]
+ },
+ "skrot": "af897d7ffd",
+ "ok": true
+}

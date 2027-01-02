@@ -1,0 +1,43 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Coś wielkiego uderza w pustynię. Jak pokazać falę, która biegnie po ziemi, skoro piasek i niebo nie mają wzoru, który mogłaby wygiąć?",
+ "miary": [
+  {
+   "n": "front fali widoczny we właściwym miejscu (% okręgu, pierwsze 0,25 s)",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "głaz przy kamerze, przed falą: zmieniony choć nie powinien (% pikseli)",
+   "cel": "<",
+   "prog": 2
+  },
+  {
+   "n": "kadr zmieniony pół sekundy po uderzeniu (%)"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   58.95,
+   0,
+   23.77
+  ],
+  "koło na ekranie": [
+   0,
+   0.1605,
+   0
+  ],
+  "samo załamanie, z głębią": [
+   0,
+   0,
+   0
+  ],
+  "przepis": [
+   83.16,
+   0,
+   17.24
+  ]
+ },
+ "skrot": "cd45b6a88d",
+ "ok": true
+}

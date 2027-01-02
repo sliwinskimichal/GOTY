@@ -1,0 +1,58 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Dym i kurz mają się kłębić jak prawdziwe. W grze nie ma czasu liczyć powietrza, a film z dymem waży za dużo. Ile klatek wystarczy i co zrobić między nimi?",
+ "miary": [
+  {
+   "n": "obraz różni się od prawdziwego dymu (% widoczności dymu, średnio w całym życiu)",
+   "cel": "<",
+   "prog": 16
+  },
+  {
+   "n": "skoki: zmiana między chwilami inna niż prawdziwa (%)",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "najmniejsza ostrość między klatkami (% prawdziwej)",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "pamięć tekstur (KB)"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   29.04,
+   106.9,
+   89.95,
+   2016
+  ],
+  "te same klatki, przenikanie": [
+   20.19,
+   28.03,
+   87.89,
+   2016
+  ],
+  "31 klatek, przenikanie": [
+   12.76,
+   15.63,
+   86.57,
+   2976
+  ],
+  "11 klatek z mapą drogi": [
+   19.94,
+   10.44,
+   87.67,
+   1408
+  ],
+  "przepis": [
+   14.35,
+   9.875,
+   83.69,
+   2048
+  ]
+ },
+ "skrot": "39a49143f8",
+ "ok": true
+}
