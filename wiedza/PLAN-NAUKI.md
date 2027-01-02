@@ -54,7 +54,7 @@ Efekty (31, 3 etapy) → Światło i cień (25, 3 etapy) → Obraz końcowy (20,
 | Menu i ekrany | 20 | 20 | 0 | 0 | 0 | 13 | 14 |
 | Interfejs w czasie gry | 25 | 25 | 0 | 0 | 0 | 21 | 14 |
 | Pierwsze minuty | 10 | 10 | 0 | 0 | 0 | 10 | 09, 14 |
-| Teren i wydmy | 17 | 17 | 0 | 0 | 0 | 0 | 04 |
+| Teren i wydmy | 17 | 17 | 0 | 0 | 0 | 15 | 04 |
 | Efekty | 31 | 0 | 0 | 0 | 31 | 0 | 06 |
 | Światło i cień | 25 | 0 | 0 | 0 | 25 | 0 | 02 |
 | Obraz końcowy | 20 | 0 | 0 | 0 | 20 | 0 | 02, 12 |

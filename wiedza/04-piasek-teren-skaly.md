@@ -188,14 +188,14 @@ Każdy element stał najpierw sam: zwykła wersja przeciw przepisowi, z miarą i
 
 ## Co wyszło w 17 próbach terenu
 
-Przepisy: `skille.mjs polka uklad teren`. Każdy stał sam przeciw zwykłej wersji, na dwunastu prawdziwych kamerach z gry.
+Przepisy: `skille.mjs polka uklad teren`. Każdy stał sam przeciw zwykłej wersji, na dwunastu prawdziwych kamerach z gry. Potem piętnaście z nich złożyło się w prawdziwej grze (`wiedza/proby/pary/teren/`) i jedenaście trzeba było poprawić. Liczby poniżej są po poprawkach.
 
 **Kompozycja: wydmy prowadzą, nie wypełniają [Z]**
-1. Oko prowadzi wolny pas, nie kierunek wydm. Wcięcie horyzontu nad celem ma 2,6° przy wydmach ustawionych w poprzek i 2,8° przy grzbietach wzdłuż drogi. Najpierw wyznacz korytarz, potem kieruj wydmy.
-2. Rzędy tej samej wysokości chowają się za pierwszym i dają tyle co jeden. Kolejny rząd musi mieć większy kąt widzenia niż poprzedni i być przesunięty w fazie: widać 2,7 warstwy zamiast 1,5.
+1. Oko prowadzi wolny pas, nie kierunek wydm. Wcięcie horyzontu nad celem ma 2,6° przy wydmach ustawionych w poprzek i 2,7° przy grzbietach wzdłuż drogi. Najpierw wyznacz korytarz, potem kieruj wydmy.
+2. Rzędy tej samej wysokości chowają się za pierwszym i dają tyle co jeden (1,7 widocznej warstwy). Działa jeden rząd, który oddycha: co ok. 1,5 km wznosi się do 380–400 m, pomiędzy opada do zera, na przemian z lewej i z prawej. Widać wtedy 2,2 warstwy zamiast 1,5. Dwa dalsze rzędy za nim nie dodały nic.
 3. Wydmę kotwicz stopą poza pasem jazdy, a jej wysokość licz od stopy. Wygaszanie wydm przy drodze zostawia rynnę, którą widać od razu.
 4. Granica korytarza jest widoczna dopiero daleko: ±130 m wchodzi w pionowy kadr po ok. 425 m, ściana 60 m od osi po 185 m.
-5. Punkty orientacyjne stawia rachunek, nie ręka i nie rytm. Losowe ostańce widać w 14–26% kadrów, ustawione co 1100 m na zmianę w 72%, dobrane do kadrów w 98%, i nigdy przed celem. Sąsiednie muszą się różnić sylwetką.
+5. Punkty orientacyjne stawia rachunek, nie ręka i nie rytm. Losowe ostańce widać w 3–8% kadrów. Ustawione co 1100 m na zmianę widać w 89%, ale w 39% kadrów stoją w świetle celu. Dobrane rachunkiem widać tak samo często i nigdy w tym świetle. Sąsiednie muszą się różnić sylwetką, a licznik musi znać mgłę: skała schowana w burzy to skała zmarnowana.
 6. Kanion odsłania widok tylko za łukiem drogi. Łuk ma odejść od prostej o co najmniej 1,3 odległości ściany. Wysoka ściana stoi po zewnętrznej stronie łuku i naprzeciw słońca.
 
 **Kształt [Z]**
@@ -203,22 +203,34 @@ Przepisy: `skille.mjs polka uklad teren`. Każdy stał sam przeciw zwykłej wers
 8. Trzy skale potrzebują jednego wiatru. Sam szum też daje kontrast, ale nie mówi, skąd wieje.
 9. Małe wydmy kładź tylko na łagodnych stokach. Na zsypie i tuż przy grani robią z linii zęby piły.
 10. Zapamiętuj w kafelku to, co gładkie: przesunięcie fazy i wysokość. Grań policz wzorem w każdym pikselu. Kafelek z gotową wysokością rozmywa ją zawsze.
-11. Doliny z sensem daje prawo rzek: licz, ile wody spływa przez punkt, i kop od ujścia w górę. Krople symulowane osobno zostawiają dwie trzecie terenu bez odpływu. Siatkę węzłów lekko rozrzuć, bo woda płynie po kratce (43 → 18% dolin).
+11. Doliny z sensem daje prawo rzek: licz, ile wody spływa przez punkt, i kop od ujścia w górę. Krople symulowane osobno zostawiają dwie trzecie terenu bez odpływu. Siatkę węzłów lekko rozrzuć, bo woda płynie po kratce (43 → 18% dolin, przypadek dałby 25%).
 12. Płaskowyż, ostaniec i iglica to ta sama skała w różnym wieku. Zatrzymuj erozję, gdy zostanie zadany procent wierzchu, a nie po liczbie kroków.
 13. Ścianę opisuj głębokością w skale, nie wysokością. Wtedy żleby i półki wcinają się w głąb i nic nie wchodzi na drogę.
 
 **Siatka, światło, cień [Z]**
 14. Kolumny siatki prowadź wzdłuż grani. Każda siatka ustawiona obojętnie wycina w grani zęby, a zagęszczanie tylko je zmniejsza.
 15. Przejście między poziomami szczegółu licz od kamery i kończ je jedną kratkę przed granicą. Inaczej w szwach widać niebo.
-16. Nachylenia dodawaj, normalnych nie. Mieszanie normalnych daje największy błąd ze wszystkich sprawdzonych sposobów (9,6% wobec 1,9%).
-17. Do cienia zapisz kąt horyzontu, a nie „cień lub nie”. Jedna mapa 1,6 MB działa dla całej drogi słońca, jednym odczytem. Osiem kroków w stronę słońca gubi połowę cienia wielkich wydm.
-18. Ta sama mapa policzona w ośmiu kierunkach mówi, ile nieba widzi dolina. Popularne „wysokość minus rozmyta wysokość” jest prawie tak złe jak nic (16 wobec 19% błędu).
-19. Cień dużych wydm sięga drogi dopiero przy niskim słońcu. Dla pasa ±100 m i słońca 62° od kierunku jazdy: 26° wysokości to 1% drogi w cieniu, 21° 4%, 18° 12%, 15° 37%, 13° 59%, 10° 87%. Najlepszy rytm światła i cienia daje 15–18°.
+16. Nachylenia dodawaj, normalnych nie. Mieszanie normalnych daje największy błąd ze wszystkich sprawdzonych sposobów (7,5% wobec 2,1%).
+17. Do cienia zapisz kąt horyzontu, a nie „cień lub nie”. Jedna mapa 1,6 MB działa dla całej drogi słońca, jednym odczytem. Osiem kroków w stronę słońca gubi prawie cały cień wielkich wydm.
+18. Ta sama mapa policzona w ośmiu kierunkach mówi, ile nieba widzi dolina. Popularne „wysokość minus rozmyta wysokość” pomaga mało (w dolinach 9,1% błędu wobec 11,9% bez niczego i 4% z mapą i jedną linijką wzoru).
+19. Cień dużych wydm sięga drogi dopiero przy niskim słońcu. Dla słońca 62° od kierunku jazdy: 18° wysokości to 1% drogi w cieniu, 15° 6%, 13° 17%, 10° 54%, 7,5° 76%. Najlepszy rytm światła i cienia daje 10–13°. Gdy słońce stoi prawie na wprost (8°), cień wchodzi na drogę dopiero poniżej 7,5°.
 
 **Pułapki pomiaru [Z]**
 20. Próbna kamera w losowym miejscu stoi twarzą w zbocze. Używaj kamer z prawdziwego przejazdu.
 21. Miara, w której zwykły szum wypada dobrze przypadkiem, jest zła. Każdą sprawdzaj na czymś, co ma przegrać.
 22. Wzór to nie siatka. Ścianę kanionu narysuj też z trójkątów i policz piksele bez trójkąta.
+
+**Co wyszło dopiero po złożeniu w prawdziwej grze [Z]**
+23. Przekrój to nie stok. Profil wydmy policzony w poprzek drogi bywa dobry, a cała powierzchnia i tak za stroma, bo grzbiet jednocześnie wznosi się wzdłuż drogi. Cztery przepisy, które solo przeszły, miały 25–66% takiej powierzchni. Mierz pełny stok w metrach i zsuwaj piasek, aż się utrzyma.
+24. Przy naturalnych stokach wydma obok prostej drogi nie wzniesie się wyżej niż 8–9° nad horyzont. Wysokość w kadrze muszą dać skały, łuki, posągi i cel.
+25. Jeden zakres zanikania dla wysokości i dla światła. Zsyp wygaszony tylko w świetle daje jasną plamę na czymś, co w siatce nadal jest ścianą.
+26. Góra malowana na niebie bierze barwę z nieba za sobą, pomnożoną, nigdy własną. Nie może też być ciemniejsza niż zamglone rzeczy przed nią, więc jej stopy giną w tym samym pyle.
+27. Telefon poziomo widzi trzy razy szerzej i ma o połowę mniej pikseli na metr. Wystarczy połowa rzędów siatki, ale boki kadru potrzebują drugiego wachlarza obróconego o 90°. Nigdy nie ucinaj listy kawałków, lepiej zmniejsz gęstość.
+28. Test na dziury: pomaluj niebo pod horyzontem na różowo i policz różowe piksele w prawdziwych kadrach. Trwa minutę i znajduje to, czego nie widać okiem.
+29. Wielkość wady mierz w prawdziwej grze. Na kopii bez wygładzania krawędzi szwy prześwitywały w 79% kadrów, w grze w 3 z 51, po jednym lub dwóch pikselach.
+30. Budynek na stoku stoi na najniższym miejscu pod podstawą. Przy fundamencie liczonym z dwóch punktów 9 z 43 wież i łuków wisiało do 2 m nad ziemią.
+31. Skały dalekie i bliskie mają inne reguły. Dalekie nigdy w świetle celu. Bliskie, przy samej drodze, wypadają w nim zawsze, więc wolno im zasłonić do 45% jego wysokości. Bez bliskich akt ze skałami traci wąwóz.
+32. Suma trzech dopuszczalnych stoków bywa za stroma: duża wydma, średnia i drobny grunt dały razem 7,1% takiego gruntu, choć każda osobno 0,4–2,4%. Liczenie zsypu od poziomu, a nie od zbocza, prawie nic nie zmieniło (7,1 → 7,07%). Zostawione, bo z kamery widać z tego tylko cienkie ciemne kreski.
 
 ## Jak rosną wydmy (Desertscapes, Paris i inni 2019, MIT) **[K]**
 

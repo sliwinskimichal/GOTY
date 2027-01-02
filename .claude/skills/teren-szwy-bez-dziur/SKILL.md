@@ -5,14 +5,14 @@ disable-model-invocation: true
 metadata:
   dziedzina: teren
   pokoje: stabilnosc
-  sprawdzony: 2026-12-28
+  sprawdzony: 2027-01-02
 ---
 
 # Szwy terenu bez dziur
 
 ## Problem
 
-Na styku gęstej i rzadszej siatki gęsta ma wierzchołek, o którym rzadsza nie wie, i zostaje szczelina. Dzisiejsza gra ma na to przejście, ale duży kawałek zaczyna je, zanim przestanie dotykać mniejszego. Na mojej kopii tej reguły niebo prześwituje w 79% kadrów.
+Na styku gęstej i rzadszej siatki gęsta ma wierzchołek, o którym rzadsza nie wie, i zostaje szczelina. Dzisiejsza gra ma na to przejście, ale duży kawałek zaczyna je, zanim przestanie dotykać mniejszego. W powiększeniu, bez wygładzania krawędzi, niebo prześwituje tak w 79% kadrów. W prawdziwej grze dziurę widać w 3 kadrach na 51, po jednym lub dwa piksele, więc to drobne błyski, a nie ciągłe kreski.
 
 ## Przepis
 
@@ -40,7 +40,7 @@ Czy przez łączenia gęstej siatki z rzadszą nie prześwituje niebo i czy grun
 | największy przeskok gruntu na metr jazdy (px) | 1 | 1 | 1 | 0,26 | 0,027 | 0,005 | < 0,1 |
 | trójkąty (tys.) | 84,3 | 88,9 | 84,3 | 68,9 | 94,9 | 84,3 |  |
 
-Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba teren-szwy-bez-dziur`. Mały wycinek w dużym powiększeniu, teren zielony, tło celowo różowe. Zwykła wersja: trzy różowe kreski, czyli dziury. Fartuchy: te same trzy miejsca zasłonięte niebieskim paskiem. Przepis: czysto.
+Sprawdzone 2027-01-02, powtórka: `node .claude/warsztat/skille.mjs proba teren-szwy-bez-dziur`. Mały wycinek w dużym powiększeniu, teren zielony, tło celowo różowe. Zwykła wersja: trzy różowe kreski, czyli dziury. Fartuchy: te same trzy miejsca zasłonięte niebieskim paskiem. Przepis: czysto.
 
 ![Porównanie wariantów](wynik.webp)
 
@@ -56,7 +56,7 @@ Fartuchy: dziury znikają, ale sam pasek widać w każdym kadrze. Zszywanie tylk
 
 ## Granice
 
-Kadry są liczone bez wygładzania krawędzi, które część szczelin rozmywa, więc w grze może ich być widać mniej. Dziury liczyłem na kopii reguły podziału, a nie na zrzutach z telefonu. Przepis zakłada, że sąsiednie poziomy różnią się gęstością dokładnie dwa razy.
+Próba liczy kadry bez wygładzania krawędzi, żeby złapać każdą szczelinę. W grze z wygładzaniem widać ich dużo mniej: 3 kadry na 51 dziś, 0 na 24 z przepisem. Na prawdziwym telefonie nikt tego jeszcze nie sprawdził. Przepis zakłada, że sąsiednie poziomy różnią się gęstością dokładnie dwa razy.
 
 ## Źródło
 

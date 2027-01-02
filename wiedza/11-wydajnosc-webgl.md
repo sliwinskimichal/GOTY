@@ -34,6 +34,9 @@
 - Wartości zmieniające się bardzo wolno nie mieszczą się w 16-bitowym buforze. Zmianę zbierać i zapisywać porcjami. **[K]**
 - Zostawić 20–30% zapasu na nagrzany telefon. Podawać 95. i 99. percentyl czasu klatki, a nie średnią. **[K]**
 - Czy problemem jest zamalowywanie, sprawdza się bez profilera: ta sama liczba cząstek, dziesięć razy mniejsza powierzchnia. **[K]**
+- WebGL2 gwarantuje 16 jednostek tekstur na jeden etap shadera, ale 32 razem. Jednostki od 16 w górę wolno zajmować, o ile jeden program nie czyta więcej niż 16 naraz. Sprawdzone na terenie, który dostał jednostki 16–19. **[Z]**
+- `gl.finish()` w Chromium nie czeka na kartę, więc pomiar jednego przebiegu pokazuje 0 ms. Narysuj ten przebieg sześć razy w jednej klatce, odczytaj jeden piksel, odejmij czas zwykłej klatki i podziel przez pięć. **[Z]**
+- Gęstość siatki dobieraj do pikseli na radian, a nie do szerokości ekranu. Ten sam telefon ma w pionie ok. 600, a w poziomie ok. 340. **[Z]**
 
 ## Budżety i upraszczanie z cudzych pomiarów (2024–2026)
 

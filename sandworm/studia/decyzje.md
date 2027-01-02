@@ -276,3 +276,28 @@ Gotowe do przeniesienia: `wiedza/proby/pary/samouczek/nauczyciel.mjs` (lekcje) i
 **Zapis nauki**: na ekranie wyniku przycisk „Kopiuj zapis testu”. Jedna linijka bez imion, nic się nie wysyła.
 
 **Do sprawdzenia na ludziach** (model tego nie rozstrzygnie): czy pasek jest zrozumiały bez słowa, czy rogi czyta się jako cel, czy bruzda wygląda na zaproszenie, a nie na przeszkodę.
+
+## Teren (po 17 próbach i złożeniu w prawdziwej grze)
+
+Gotowe do przeniesienia: `wiedza/proby/pary/teren/swiat.mjs` (wysokości, mapy, shadery) i `gra.mjs` (lista podmian w kodzie gry, każda sprawdzona). Fizyka i układ przeszkód bez zmian: siedem botów jedzie identycznie.
+
+**Układ.** Trasa biegnie wolnym pasem między wydmami zakotwiczonymi stopą poza pasem jazdy. Dzisiejsza rampa w kształcie V znika. Po każdej stronie jeden rząd, który co ok. 1,5 km wznosi się do 380–400 m i pomiędzy opada do zera, na przemian z lewej i z prawej. Bliski łańcuch 90 m tylko jako opcja na mocne telefony. Między 12 900 a 13 800 m wydmy schodzą do zera, żeby odsłonić Wrota.
+
+**Skale.** Średnie wydmy tylko na stokach łagodniejszych niż 24° i do 1,2–3 km od oka, małe do 200–500 m. Jeden wiatr. Kształt z kafelka fazy 2 MB, światło liczone wzorem w każdym pikselu.
+
+**Skały.** Dziewięć dalekich w policzonych miejscach, żadnej w burzy i żadnej w świetle celu. W akcie III zostaje 29 dzisiejszych bliskich skał w nowym kształcie. Po ustawieniu ruin, dłoni i głowy miejsca trzeba policzyć od nowa. Masyw przy Wrotach z prawa rzek.
+
+**Budynki na stokach.** Fundament sięga najniższego miejsca pod podstawą. Dotyczy wież, łuków i przyszłych posągów.
+
+**Światło.** Cień wydm z mapy kąta horyzontu (1,6 MB, dwa kierunki słońca), światło nieba w dolinach z mapy 100 KB. Przy słońcu 13–10° cienie wydm kładą się na drogę na przemian, to jest rytm aktu IV. Wyżej droga jest cała jasna, niżej prawie cała ciemna.
+
+**Horyzont.** Osiem dalekich szczytów w shaderze nieba, w barwie nieba za nimi, za dwoma rogami skalnymi. Nad celem przerwa. W burzy stopy rogów giną w pyle.
+
+**Siatka.** Wachlarz z kolumnami wzdłuż grani: 56 rzędów w pionie (ok. 49 tys. wierzchołków), 28 w poziomie (ok. 55 tys.), dla szerokiego kadru drugi wachlarz obrócony o 90°, jedno wywołanie rysowania. Skrzynka wysokości terenu rośnie z 78 do co najmniej 340 m.
+
+**Koszt.** Tabele i mapy 0,5 s raz przy starcie i 3,7 MB. Bez karty graficznej sam teren kosztuje 1,6 raza więcej, a cała klatka 1,1 raza. Trzeba to zmierzyć na telefonie, zanim wejdzie do gry. Jeśli będzie za drogo, pierwsze do zamrożenia w teksturze są nachylenia średnich wydm.
+
+**Do decyzji przy planie gry**
+- Kanion wymaga prawdziwego zakrętu trasy: łuk musi odejść od prostej o co najmniej 1,3 odległości ściany. Dzisiejsze zwężenie (10 240–10 720) jest proste i może być tylko ciasnym przejściem.
+- Jedna wielka wydma po wewnętrznej stronie zakrętu jako bohater kadru.
+- Co nowe wydmy zasłonią z ruin, dłoni i głowy. Sprawdzić przed budową.

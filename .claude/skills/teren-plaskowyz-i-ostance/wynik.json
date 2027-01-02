@@ -1,5 +1,5 @@
 {
- "data": "2026-12-28",
+ "data": "2027-01-02",
  "pytanie": "Czy nad wydmami zawsze stoi pion, który od razu czyta się jako skałę?",
  "miary": [
   {
@@ -15,7 +15,7 @@
    "prog": 50
   },
   {
-   "n": "kadry, w których zasłania kierunek celu",
+   "n": "kadry, w których wchodzi w światło celu",
    "j": "%",
    "cel": "<",
    "prog": 5
@@ -45,46 +45,46 @@
    null
   ],
   "stożki z szumu, postawione losowo": [
-   14,
-   28.72,
-   6,
-   12,
+   0,
+   22.33,
+   15.79,
+   9,
    null,
    null
   ],
   "walce z szumem, postawione losowo": [
-   22,
-   75.21,
-   6,
-   12,
+   7.895,
+   84.24,
+   15.79,
+   9,
    null,
    null
   ],
   "skały z przepisu, postawione losowo": [
-   26,
-   74.76,
-   38,
-   12,
+   2.632,
+   64.18,
+   15.79,
+   9,
    null,
    null
   ],
   "skały z przepisu co 1100 m, raz z lewej, raz z prawej": [
-   72,
-   77.5,
-   6,
+   89.47,
+   79.4,
+   39.47,
    12,
    null,
    null
   ],
   "przepis": [
-   98,
-   75.85,
+   89.47,
+   76.85,
    0,
-   12,
+   9,
    1500,
-   528.9
+   530.8
   ]
  },
- "skrot": "79f3bcbe5e",
+ "skrot": "33d8957074",
  "ok": true
 }

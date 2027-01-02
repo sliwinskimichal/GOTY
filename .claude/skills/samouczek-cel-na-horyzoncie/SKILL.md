@@ -22,12 +22,13 @@ Dzisiejszy masyw Wrót rośnie według prawdziwej perspektywy i tonie w mgle, wi
 4. Wielkość licz z postępu, nie z odległości: `wysokosc(p)` rośnie od 0,10 do 0,78 radiana o stały procent na metr trasy.
 5. Mgła może zabrać skale najwyżej 38% krycia. Prawdziwa mgła na 14 km zabrałaby wszystko.
 6. Podstawę skał rozjaśnij pyłem, żeby ciemne ruiny przed nimi nie straciły zarysu.
-7. Kierunek licz z prawdziwego położenia Wrót. W pionowym kadrze cel jest wtedy w polu widzenia na całej trasie, bo droga odchyla się od niego najwyżej o 14°.
+7. W burzy utop podstawy rogów w pyle (`pyl` = 1): szczyty i światło zostają, dół znika. Rzecz namalowana na niebie nie może być ciemniejsza niż to, co stoi przed nią we mgle, bo bliższa skała wycina w niej jasne okno.
+8. Kierunek licz z prawdziwego położenia Wrót. W pionowym kadrze cel jest wtedy w polu widzenia na całej trasie, bo droga odchyla się od niego najwyżej o 14°.
 
 ## Kod
 
 float az = atan(d.x,-d.z) - atan(xWrot-uCam.x, max(zWrot,1700.)), el = atan(d.y,length(d.xz));
-c = wrota(c, az, el, uWysokosc, uPostep, vec3(1.,.74,.42)); // uWysokosc = wysokosc(s/14000)
+c = wrota(c, az, el, uWysokosc, uPostep, vec3(1.,.74,.42), uPyl); // uWysokosc = wysokosc(s/14000); uPyl: 0 czyste powietrze, 1 burza
 
 ## Próba
 
@@ -46,13 +47,13 @@ Sprawdzone 2026-12-28, powtórka: `node .claude/warsztat/skille.mjs proba samouc
 
 ## Odrzucone
 
-Prawdziwa odległość i mgła: cel widać z połowy miejsc, dopiero od 5600 m. Obraz stałej wielkości na niebie: widać go wszędzie, lecz nie rośnie, więc nie widać też postępu. Ząbkowany brzeg skał: z daleka wyglądał jak palma.
+Prawdziwa odległość i mgła: cel widać z połowy miejsc, dopiero od 5600 m. Obraz stałej wielkości na niebie: widać go wszędzie, lecz nie rośnie, więc nie widać też postępu. Ząbkowany brzeg skał: z daleka wyglądał jak palma. Rogi w burzy aż do ziemi: wydma i skała przed nimi, rozjaśnione pyłem, wyglądały jak dziury w rogu.
 
 ## Odbiór
 
 - [ ] Na pierwszym kadrze z jazdy ktoś, kto nie zna gry, pokazuje palcem, dokąd się jedzie.
 - [ ] Kadry z początku dwóch kolejnych aktów położone obok siebie różnią się wielkością celu na pierwszy rzut oka.
-- [ ] W burzy słup światła nadal widać.
+- [ ] W burzy słup światła nadal widać, a podstawy rogów giną w pyle.
 - [ ] Wieże i kolumny stojące przed rogami mają czytelny zarys.
 
 ## Granice
