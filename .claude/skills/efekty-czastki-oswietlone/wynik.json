@@ -1,0 +1,52 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Kłąb pyłu to płaska karta. Jak dać mu jasną i ciemną stronę zgodną z bryłą, dla dowolnego położenia słońca?",
+ "miary": [
+  {
+   "n": "odtworzona zmienność światła na kłębie (R², %)",
+   "cel": ">",
+   "prog": 80
+  },
+  {
+   "n": "to samo przy najgorszym z 10 kierunków słońca (%)",
+   "cel": ">",
+   "prog": 60
+  },
+  {
+   "n": "błąd krycia, gdy kłąb się rozwiewa (%)",
+   "cel": "<",
+   "prog": 12
+  },
+  {
+   "n": "odczytów tekstury na piksel"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   46.46,
+   21.53,
+   20.68,
+   4
+  ],
+  "bez światła (jedna barwa)": [
+   0,
+   0,
+   null,
+   0
+  ],
+  "światło jak na kuli": [
+   38.26,
+   -2.025,
+   null,
+   0
+  ],
+  "przepis": [
+   86.02,
+   77.32,
+   10.72,
+   2
+  ]
+ },
+ "skrot": "5e5cdb4ac7",
+ "ok": true
+}

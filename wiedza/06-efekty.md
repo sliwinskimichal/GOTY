@@ -185,3 +185,44 @@ Zwykły sposób na miękki styk dymu z ziemią wymaga tekstury głębi. Tutaj wy
 - Opadły kłąb staje (prędkość ×0,35) i topi się jako niski kopiec, zamiast znikać w powietrzu.
 - Pula 900, przy braku miejsca ginie najstarsza z trzech losowych. Martwe zamieniane z ostatnią, a na kartę idzie tylko żywy początek tablicy.
 - **Te same liczby sterują pyłem i dźwiękiem**, więc nigdy się nie rozjeżdżają.
+
+## Od zamiaru do paska klatek (effekseer-vfx-skill, MIT) **[K]**
+
+- Zanim powstanie warstwa: po co jest efekt, jaki kształt ma być odczytany pierwszy, jak duży jest wobec postaci, kiedy jest styk i co zostaje. Trzy klatki opisane słowami: najwcześniejsza czytelna, ta, w której ciało przejmuje uwagę od styku, i ostatni celowy ślad.
+- Jasność i objętość to **dwie osobne krzywe**. Jasność ma szczyt przy styku, objętość później.
+- Każda warstwa musi nazywać problem, który naprawia. Warstwa „żeby było bogaciej” wypada.
+- „Naklejka” to obrazek, który tylko zmienia barwę, wielkość i przezroczystość. Ratuje go: nadgryzanie, zmiana kształtu, nierówna prędkość (zryw, potem zawiśnięcie), jasny środek z ciemnym obrzeżem i reakcja kadru. Bez reakcji kadru efekt nadal ma działać.
+- Gdy wszystko zlewa się w białą plamę, wyłączać warstwy po jednej. W ich przykładzie błysk trwał 14 zamiast 3 klatek i zasłaniał kształt.
+- **Czerwone flagi z paska klatek** (zmiana obrazu względem pustej sceny): ledwo widać (poniżej 0,25% kadru w najmocniejszej klatce), martwy ogon (ostatnie 35% czasu bez klatki powyżej 5% szczytu), wypalenie (ponad 10% czystej bieli dłużej niż 2 próbki), ucięcie (w ostatniej klatce nadal widać), szczyt dalej niż 6 klatek od zapowiedzianego styku, prawie biel dłużej niż 12 klatek.
+- Jedna klasa problemu na rundę, potem porównanie z poprzednim paskiem.
+
+## Czasy, szerokości i skala (effekseer-vfx-skill, MIT) **[K]**
+
+- W klatkach przy 60 na sekundę: zapowiedź 2–14, styk 2–5 (i 1,5–2 razy większy od ciała efektu), ciało 8–20, drugi plan 10–40, rozproszenie 20–60. Wybuch ognia 1,3 s: błysk 9–12, kula 6–40, dym 14–76.
+- Film rozciąga czas jak pierwiastek z wielkości, **gry jak wielkość do potęgi 0,25**: rzecz 8 razy większa trwa 1,7 raza dłużej, 40 razy większa 2,5 raza. Przy olbrzymach: mniej, ale większych kawałków, dłuższy ogon, wolniejszy drugi plan.
+- Gorący rdzeń 0,2–0,5 szerokości ciała, ciemny podkład 1,1–1,4. Zamiast pełnego pierścienia kilka łuków po 60–200°.
+- Odłamki lecą zgodnie z kierunkiem uderzenia. Dwa efekty z jednej rodziny muszą się różnić w co najmniej trzech z pięciu: kształt, ruch, rytm, materiał, drugi plan.
+- Budżet: trafienie do 60 cząstek, pocisk do 100, umiejętność do 150, boss do 250. Najwyżej 3 dodawane światłem warstwy na cały ekran.
+- Klatki dymu: sprawdzić czytelność przy 32 pikselach, nie robić mniejszych kopii atlasu bez odstępów, pamiętać, że zatrzymanie gry zatrzyma też klatki.
+
+## Piasek wyrzucony z krateru: co zmierzono **[S]**
+
+Źródła znam ze streszczeń w wyszukiwarce, nie z pełnych prac.
+
+- Ziarna z miejsca bliżej środka startują wcześniej i szybciej, z dalszego później i wolniej. Prędkość spada jak potęga odległości. Dlatego wszystkie razem tworzą **cienką, ukośną ścianę**, a nie chmurę.
+- Kąt startu: najpierw ok. 50°, potem spada do ok. 40°, a pod koniec otwierania się dziury rośnie do ok. 60°.
+- Uderzenie pod kątem daje ścianę niesymetryczną, wyższą po stronie ruchu i bardziej rozproszoną.
+
+## Wektory ruchu w klatkach dymu **[S]**
+
+- Mapa ruchu może mieć połowę rozdzielczości klatek albo mniej. Zawodzi, gdy sąsiednie klatki za bardzo się różnią: działa tylko tam, gdzie ich kształty się nakładają.
+- Zła siła przesunięcia daje albo zwykłe przenikanie, albo ślizganie się obrazu.
+- Star Citizen: 32 klatki rozciągnięte ponad 30 razy dzięki mieszaniu z ruchem, dym policzony w świetle z pięciu kierunków i zamieniony na mapę barwy i normalnych, temperatura jako osobna mapa barwiona gradientem. **[K]** (80.lv)
+
+## Rzemiosło z opisów autorów (80.lv, Simon Schreibt) **[K]**
+
+- Andreas Glad: najpierw cały efekt zgrubsza, potem szczegóły. Wstrząs kamery z granicą odległości. Ślad i odłamki opowiadają, co się stało, komuś, kto akurat nie patrzył.
+- Fabio Silva (Naughty Dog): najpierw jakość, potem koszt. Skala i czas oceniane w prawdziwym miejscu, a nie na pustej scenie. Połowę wrażenia robią rozmycie, poświata i dźwięk.
+- Guillermo Rossell: każda warstwa osobno ma narastanie, szczyt i skutek, a razem składają się na jedno takie narastanie. **Przed wielkim uderzeniem ma być czysto**, bo inaczej szczyt ginie. Iskry zaczynają jako kreski, a kończą jako kropki.
+- Gregory Silva (wybuch jak w Zeldzie): kolczasta kula, fala z kawałków pierścienia, odłamki, rozgrzany dym, rozproszenie. Trzy pierwsze trwają chwilę, dwa ostatnie się ciągną. Dym najpierw rozciąga się od środka, potem zachowuje się jak karta zwrócona do kamery. Cztery kanały jednej tekstury: cień, żar, wzór nadgryzania, krycie.
+- RiME i The Showdown Effect: wzór, którym dym się nadgryza, ma pochodzić **z tej samej bryły co jego światło** (mapa wysokości i mapa normalnych jednego rzeźbienia). Wtedy kłąb znika, zachowując objętość. Przypadkowy wzór niszczy ją w pierwszej chwili zanikania.

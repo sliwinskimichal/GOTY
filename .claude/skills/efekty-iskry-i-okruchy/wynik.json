@@ -1,0 +1,43 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Stal albo kamień krzesze iskry. Jaki wzór prowadzi je jak w powietrzu i jak je narysować, żeby nie migały z 45 metrów?",
+ "miary": [
+  {
+   "n": "błąd toru przez 1,2 s (% zasięgu iskry)",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "zasięg poziomy po 1,2 s (% prawdziwego)"
+  },
+  {
+   "n": "skok jasności między klatkami (%)",
+   "cel": "<",
+   "prog": 4
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   171,
+   445.6,
+   16.29
+  ],
+  "opór liniowy 5/s": [
+   33.81,
+   85.75,
+   16.29
+  ],
+  "opór kwadratowy, spadek bez oporu": [
+   74.56,
+   94.28,
+   1.71
+  ],
+  "przepis": [
+   8.819,
+   94.28,
+   1.71
+  ]
+ },
+ "skrot": "0189378fd6",
+ "ok": true
+}

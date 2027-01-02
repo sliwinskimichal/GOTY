@@ -1,0 +1,48 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Kłąb pyłu wchodzi w ziemię i w mur. Jak ukryć cięcie, nie gasząc całego kłębu?",
+ "miary": [
+  {
+   "n": "błąd krycia względem prawdziwej bryły (% średnio na kłębach)",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "ostrych szwów, których nie ma w prawdzie (na 1000 pikseli)",
+   "cel": "<",
+   "prog": 3
+  },
+  {
+   "n": "odczytów głębi na piksel"
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   12.17,
+   24.21,
+   1
+  ],
+  "ostre cięcie": [
+   4.937,
+   13.35,
+   0
+  ],
+  "zanik na 1 metrze, karta przysunięta": [
+   8.73,
+   15.49,
+   1
+  ],
+  "przepis bez tekstury głębi": [
+   2.752,
+   1.93,
+   0
+  ],
+  "przepis": [
+   2.663,
+   1.374,
+   1
+  ]
+ },
+ "skrot": "8879dfb157",
+ "ok": true
+}

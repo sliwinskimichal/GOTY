@@ -44,7 +44,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 95 linii. **3** Darmowe źródła, które da się pobrać z samego GitHuba · **13** Rzeźbienie z pola odległości · **28** Mapy detalu w jednym pliku HTML · **33** Czego nie brać · **37** Kiedy model wygląda na zrobiony byle jak · **46** Słownik brył i kolejność pracy · **53** Drzewo na jednej karcie · **61** Od skanu i pola odległości do gry: droga, która się sprawdziła · **72** Pułapki, które kosztowały najwięcej czasu przy obiektach · **83** Rzuty tekstury bez UV · **87** Drobne rzeczy z etapu obiektów
 
 **[06 Efekty](06-efekty.md)**: Siedem cech gotowego efektu, czasy uderzenia, kurz, rozpad, pióropusze piasku.\
-188 linii. **3** Siedem cech gotowego efektu · **15** Budowa pojedynczego efektu · **23** Kurz i dym · **29** Rozpad budowli · **34** Bezpieczeństwo · **38** Fala spod olbrzyma: siatka, a nie cząstki · **55** Dym i ogień · **61** Czytelność · **66** Uderzenie w ziemię krok po kroku (60 kl./s) · **84** Dym i pył z bliska · **94** Wzory do przeniesienia · **103** Piorun · **107** Jasność a poświata · **111** Najczęstsze powody odrzucenia · **115** Czas i warstwy efektu, uzupełnienie · **128** Łamiąca się fala z jednego przekroju · **141** Rozbita ściana w pięciu warstwach · **150** Dym objętościowy w produkcji · **160** Trzydzieści układów cząstek naraz · **167** Efekt w scenie, a nie na czarnym tle · **174** Pióropusz spod nart bez drugiego renderowania sceny
+229 linii. **3** Siedem cech gotowego efektu · **15** Budowa pojedynczego efektu · **23** Kurz i dym · **29** Rozpad budowli · **34** Bezpieczeństwo · **38** Fala spod olbrzyma: siatka, a nie cząstki · **55** Dym i ogień · **61** Czytelność · **66** Uderzenie w ziemię krok po kroku (60 kl./s) · **84** Dym i pył z bliska · **94** Wzory do przeniesienia · **103** Piorun · **107** Jasność a poświata · **111** Najczęstsze powody odrzucenia · **115** Czas i warstwy efektu, uzupełnienie · **128** Łamiąca się fala z jednego przekroju · **141** Rozbita ściana w pięciu warstwach · **150** Dym objętościowy w produkcji · **160** Trzydzieści układów cząstek naraz · **167** Efekt w scenie, a nie na czarnym tle · **174** Pióropusz spod nart bez drugiego renderowania sceny · **189** Od zamiaru do paska klatek · **199** Czasy, szerokości i skala · **208** Piasek wyrzucony z krateru: co zmierzono · **216** Wektory ruchu w klatkach dymu · **222** Rzemiosło z opisów autorów
 
 **[07 Kierunek artystyczny](07-kierunek-artystyczny.md)**: Kompozycja, skala, punkty widokowe, scenariusz barwny.\
 183 linie. **3** Skala · **9** Kompozycja i prowadzenie wzroku · **19** Scenariusz barwny · **25** Architektura i świat · **33** Świecący olbrzym · **38** Skala w Shadow of the Colossus · **60** Ruch też buduje skalę · **65** Pustynia, która nie jest pusta · **73** Co naprawdę podniosło obraz: jeden projekt, pomiar przed i po · **97** Pierwszy obraz każdego odcinka · **108** Co wraca w każdej rundzie krytyki · **120** Siedem reguł, którym podlega każdy kadr · **132** Rzecz, na którą gracz patrzy cały czas · **143** Gramatyka świata · **151** Obiekty w kadrze: czego nauczyły próby · **165** Język otoczenia · **175** Skala i cel wnętrz oraz budowli
@@ -83,11 +83,11 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 142 linie. **9** Tabela: jedno spojrzenie · **25** Jak wybierać · **33** Jolt Physics · **43** meshoptimizer · **57** FastNoise Lite i FastNoise2 · **73** Effekseer · **85** Recast Navigation, recast-navigation-js, navcat · **93** ozz-animation · **100** Material Maker · **107** Terrain3D · **119** Voxel Tools · **130** Praca z agentem: antialgorithm, feature-dev, claude-md-management · **137** Czego nie udało się sprawdzić
 
 **[Źródła](zrodla.md)**: autorzy, licencje, co wolno wziąć.\
-270 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja · **222** Menu i ekrany · **240** Interfejs w czasie jazdy · **254** Pierwsze minuty i uczenie gracza · **261** Teren
+275 linii. **5** Repozytoria przeczytane w kodzie · **40** Artykuły, wykłady i strony · **100** Simon Schreibt, sztuczki z gier · **106** Game Developer, 80.lv i Codrops · **116** Proces produkcji · **128** Skille, które uczą się na sobie · **133** Dźwięk i muzyka · **149** Piasek · **156** Obiekty, skały, posągi, architektura · **167** Gotowe narzędzia i silniki · **179** Biblioteka: cudze zbiory · **183** Postać · **196** Stworzenie · **204** Stworzenie: ruch i wielkość · **209** Animacja · **222** Menu i ekrany · **240** Interfejs w czasie jazdy · **254** Pierwsze minuty i uczenie gracza · **261** Teren · **271** Efekty
 
 ## Skille
 
-Łącznie 252 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
+Łącznie 258 sprawdzonych. Regał to lista skilli z jednej dziedziny, z opisem i liczbą z próby.
 
 - [Dźwięk](../.claude/skills/dyrygent/regaly/dzwiek.md): 34 z 34
 - [Muzyka](../.claude/skills/dyrygent/regaly/muzyka.md): 14 z 14
@@ -100,6 +100,7 @@ Liczba przed nazwą działu to numer linii, w której się zaczyna. Do przeczyta
 - [Interfejs w czasie gry](../.claude/skills/dyrygent/regaly/interfejs.md): 25 z 25
 - [Pierwsze minuty](../.claude/skills/dyrygent/regaly/samouczek.md): 10 z 10
 - [Teren i wydmy](../.claude/skills/dyrygent/regaly/teren.md): 17 z 17
+- [Efekty](../.claude/skills/dyrygent/regaly/efekty.md): 6 z 31
 - [Fizyka i zniszczenia](../.claude/skills/dyrygent/regaly/fizyka.md): 1 z 18
 
 ## Biblioteka: cudze zbiory

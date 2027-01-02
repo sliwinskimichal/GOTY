@@ -1,0 +1,68 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Ciało uderza w piasek 45 m od kamery. Jak rozesłać kurz, żeby było czuć rozchodzącą się falę, a nie mgłę, która zasłania samo zdarzenie?",
+ "miary": [
+  {
+   "n": "zasłania miejsce zdarzenia, 4–14 m nad ziemią (% światła, średnio do 1,2 s)",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "ziemia w promieniu 15 m przykryta kurzem po 1 s (%)",
+   "cel": ">",
+   "prog": 75
+  },
+  {
+   "n": "zostaje po 3 s (% największego krycia)",
+   "cel": ">",
+   "prog": 25
+  },
+  {
+   "n": "zasięg po 0,1 s (% końcowego)"
+  },
+  {
+   "n": "średnio warstw na piksel"
+  },
+  {
+   "n": "najwięcej warstw na piksel",
+   "cel": "<",
+   "prog": 14
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   30.99,
+   100,
+   1.297,
+   71.84,
+   3.502,
+   20
+  ],
+  "połowa dzisiejszych kłębów": [
+   12.92,
+   96.67,
+   0.9509,
+   74.76,
+   1.651,
+   10
+  ],
+  "kłęby lecą razem z frontem": [
+   13.05,
+   86.25,
+   27.92,
+   50.73,
+   1.693,
+   20
+  ],
+  "przepis": [
+   8.224,
+   96.25,
+   42.87,
+   46.12,
+   1.188,
+   12
+  ]
+ },
+ "skrot": "5c2278ca1a",
+ "ok": true
+}

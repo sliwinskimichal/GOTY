@@ -1,0 +1,54 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Z rozbitego muru leci 60 odłamków. Jak policzyć upadek jednym wzorem, żeby wyglądał jak upadek kamienia, a nie jak ślizg po lodzie?",
+ "miary": [
+  {
+   "n": "droga po pierwszym uderzeniu w ziemię: różnica od prawdziwego klocka (%)",
+   "cel": "<",
+   "prog": 20
+  },
+  {
+   "n": "rusza się albo kręci, gdy prawdziwy klocek już leży (% w 5. sekundzie)",
+   "cel": "<",
+   "prog": 5
+  },
+  {
+   "n": "średni błąd położenia przez 6 s (% zasięgu)",
+   "cel": "<",
+   "prog": 13
+  },
+  {
+   "n": "największa różnica między wzorem w JS a shaderem (mm)",
+   "cel": "<",
+   "prog": 20
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   127.3,
+   100,
+   20.12,
+   null
+  ],
+  "staje tam, gdzie spadł": [
+   99.78,
+   0,
+   13.03,
+   null
+  ],
+  "jedno odbicie, prędkość × 0,5": [
+   85.13,
+   100,
+   15.37,
+   null
+  ],
+  "przepis": [
+   9.945,
+   2.041,
+   11.75,
+   0.009438
+  ]
+ },
+ "skrot": "3a5dc32351",
+ "ok": true
+}

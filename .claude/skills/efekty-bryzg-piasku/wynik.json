@@ -1,0 +1,78 @@
+{
+ "data": "2027-01-02",
+ "pytanie": "Głowa czerwia spada na piasek 45 m od kamery. Jak sypnąć, żeby było widać ciężką, zwartą ścianę piasku, a nie rozsypane confetti?",
+ "miary": [
+  {
+   "n": "wisi jeszcze 2,2 s po uderzeniu (% największej bryły)",
+   "cel": "<",
+   "prog": 10
+  },
+  {
+   "n": "bryła widoczna mimo rozmycia wzroku (% kadru)",
+   "cel": ">",
+   "prog": 8
+  },
+  {
+   "n": "sąsiednie ziarna lecą razem (%)",
+   "cel": ">",
+   "prog": 90
+  },
+  {
+   "n": "odchyłka kąta ściany od pomiarów kraterów, 50° (°)",
+   "cel": "<",
+   "prog": 15
+  },
+  {
+   "n": "średnio warstw na piksel"
+  },
+  {
+   "n": "najwięcej warstw na piksel",
+   "cel": "<",
+   "prog": 12
+  }
+ ],
+ "warianty": {
+  "zwykła wersja": [
+   55.57,
+   26.18,
+   85.86,
+   36.47,
+   2.597,
+   19
+  ],
+  "zwykła bez pyłu": [
+   0,
+   2.365,
+   85.86,
+   36.47,
+   0.03596,
+   3
+  ],
+  "losowe w stożku 35–60°": [
+   12.79,
+   1.455,
+   77.24,
+   5.002,
+   0.02004,
+   4
+  ],
+  "same ziarna według prawa krateru": [
+   0,
+   1.466,
+   93.61,
+   13.21,
+   0.02026,
+   4
+  ],
+  "przepis": [
+   1.334,
+   13.54,
+   93.61,
+   13.21,
+   0.3201,
+   6
+  ]
+ },
+ "skrot": "aa56c78835",
+ "ok": true
+}
